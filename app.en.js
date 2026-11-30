@@ -1384,7 +1384,7 @@ const CIBLE_CERCLE = { biomecanique: ".cercle.bio", individuel: ".cercle.ind", e
 function dessinerLiaisons() {
   if (!scene || !svgLiaisons) return;   // factors schema absent (pages without #scene)
   svgLiaisons.innerHTML = "";
-  if (window.matchMedia("(max-width: 900px)").matches) return;
+  if (window.matchMedia("(max-width: 659px)").matches) return;   /* téléphone : schéma empilé, sans liaisons */
   const r = scene.getBoundingClientRect();
   if (r.width === 0) return;
   svgLiaisons.setAttribute("viewBox", "0 0 " + r.width + " " + r.height);

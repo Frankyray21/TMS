@@ -2287,6 +2287,12 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
     .contenu { flex-direction: column; }
     aside.retenir { flex: none; width: 100%; }
 
+    .sim-resultat { position: static; }
+    #texte-prog { display: none; }
+  }
+  /* Schéma des facteurs : version empilée réservée aux téléphones.
+     Dès 660 px (tablettes, y compris en portrait) le schéma garde ses cercles et ses pastilles reliées. */
+  @media (max-width: 659px) {
     .scene { aspect-ratio: auto; }
     .scene::before, #svg-liaisons, .fleche-combo, .bandeau-centre { display: none; }
 
@@ -2318,12 +2324,19 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
     }
     .pastille:hover, .pastille:focus-visible { transform: scale(1.04); }
     .pastille .libelle { font-size: .84rem; }
-
-    .sim-resultat { position: static; }
-    #texte-prog { display: none; }
   }
-  @media (min-width: 901px) {
+  @media (min-width: 660px) {
     .grille-pastilles { display: contents; }
+  }
+  /* Tablettes (660-980 px, pleine largeur sans sommaire latéral) : même schéma que sur ordinateur,
+     textes un peu plus grands et mots plus faciles à toucher (doigt, gants). */
+  @media (min-width: 660px) and (max-width: 980px) {
+    .insitu .scene .cercle .nom { font-size: .84rem; }
+    .insitu .scene .sous-item { font-size: .74rem; padding: 3px 5px; }
+  }
+  @media (min-width: 760px) and (max-width: 980px) {
+    .insitu .scene .pastille .libelle { font-size: .76rem; }
+    .insitu .scene .pastille .rond { width: 46px; height: 46px; }
   }
 
 /* ---------- Évaluation du poste : appel + surcouche ---------- */
