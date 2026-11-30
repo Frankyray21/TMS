@@ -13,7 +13,7 @@ const CORE = [
   "formation-guidee.en.html",
   "evaluation-poste.html",
   "evaluation-poste.en.html",
-  /* App autonome « Évalue ton poste » (evaluation/) : installable à part, utilisable hors ligne */
+  /* App autonome « Autoévaluation TMS » (evaluation/) : installable à part, utilisable hors ligne */
   "evaluation/",
   "evaluation/index.en.html",
   "evaluation/affiche.html",

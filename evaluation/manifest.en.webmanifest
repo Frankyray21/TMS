@@ -1,7 +1,7 @@
 {
   "id": "/TMS/evaluation/",
-  "name": "Assess your workstation · MSD prevention",
-  "short_name": "Assess workstation",
+  "name": "MSD self-assessment · Machines Roger",
+  "short_name": "MSD self-check",
   "description": "Assess your workstation in 2 minutes: check off the strains present, see your rough MSD risk level and get a report with what to do.",
   "lang": "en-CA",
   "start_url": "./index.en.html",
@@ -11,8 +11,21 @@
   "background_color": "#0a0e17",
   "theme_color": "#0a0e17",
   "icons": [
-    { "src": "../images/eval-icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "../images/eval-icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "../images/eval-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "../images/eval-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../images/eval-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../images/eval-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

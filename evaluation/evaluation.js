@@ -1,4 +1,4 @@
-/* App autonome « Évalue ton poste » : partage par code QR et petits ajustements de la coquille.
+/* App autonome « Autoévaluation TMS » : partage par code QR et petits ajustements de la coquille.
    La logique de l'évaluation elle-même reste dans app.js / app.en.js (une seule source pour le site et l'app). */
 (function () {
   "use strict";
@@ -79,8 +79,8 @@
     natif.hidden = false;
     natif.addEventListener("click", function () {
       navigator.share({
-        title: EN ? "Assess your workstation" : "Évalue ton poste",
-        text: EN ? "Assess your workstation in 2 minutes (MSD prevention)." : "Évalue ton poste de travail en 2 minutes (prévention des TMS).",
+        title: EN ? "MSD self-assessment" : "Autoévaluation TMS",
+        text: EN ? "MSD self-assessment: assess your workstation in 2 minutes." : "Autoévaluation TMS : évalue ton poste de travail en 2 minutes.",
         url: URL_APP
       }).catch(function () {});
     });
