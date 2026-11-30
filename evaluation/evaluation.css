@@ -107,6 +107,28 @@
 .pl-effacer{margin-left:auto;background:none;border:none;color:var(--dim);font:inherit;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 .3rem}
 .pl-effacer:hover{color:#fca5a5}
 .pl-effacer[hidden]{display:none}
+.pl-ident{margin-top:1.1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.08)}
+.pl-nom-l{display:block;font-family:var(--font-display);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text);margin-bottom:.35rem}
+.pl-nom-wrap{position:relative;max-width:440px}
+.pl-nom{width:100%;min-height:46px;padding:.55rem .85rem;border-radius:10px;border:1px solid var(--border);background:var(--bg-2);color:var(--text);font:inherit;font-size:1rem}
+.pl-nom::placeholder{color:var(--dim)}
+.pl-nom:focus{outline:2px solid var(--accent-l);outline-offset:1px}
+.pl-nom-liste{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);margin:0;padding:.3rem;list-style:none;background:var(--card-2);border:1px solid var(--border);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.5);max-height:260px;overflow:auto}
+.pl-nom-liste[hidden]{display:none}
+.pl-nom-opt{padding:.6rem .7rem;border-radius:8px;cursor:pointer;color:var(--text);min-height:44px;display:flex;align-items:center}
+.pl-nom-opt:hover,.pl-nom-opt[aria-selected="true"]{background:rgba(210,35,37,.18)}
+.pl-nom-aide{margin:.4rem 0 0;font-size:.85rem;color:var(--muted)}
+.pl-nom-aide.ok{color:#6ee7b7}
+.pl-nom-aide.erreur{color:#fca5a5;font-weight:700}
+.pl-envoi{margin-top:.7rem;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem}
+.pl-envoi:empty{display:none}
+.pl-envoi-t{margin:0;font-size:.92rem;font-weight:700;color:var(--muted);flex-basis:100%}
+.pl-envoi-t.ok{color:#6ee7b7}
+.pl-envoi-t.attente{color:#fcd34d}
+.pl-envoi-t.erreur{color:#fca5a5}
+.pl-envoi-t.encours{color:#93c5fd}
+.pl-reessayer{background:none;border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;font-size:.85rem;font-weight:700;min-height:40px;padding:.3rem .8rem;cursor:pointer}
+.pl-reessayer:hover{border-color:var(--accent-l)}
 .pl-note{margin:.8rem 0 0;font-size:.85rem;color:var(--muted)}
 .pl-app.pl-inactif .pl-resume,.pl-app.pl-inactif .pl-astuce{display:none}
 

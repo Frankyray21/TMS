@@ -1,0 +1,115 @@
+// Worker : réception des plans d'action de l'app « Autoévaluation TMS » (POST /plan).
+// Airtable est simulé : on vérifie les appels envoyés, sans réseau.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../worker/worker.js';
+
+const ENV = { AIRTABLE_TOKEN: 'patTEST' };
+const PDF = 'data:application/pdf;base64,' + Buffer.from('%PDF-1.3 test').toString('base64');
+
+/* Faux Airtable : une table de plans en mémoire + journal des appels */
+function fauxAirtable() {
+  const lignes = new Map(); const appels = []; let n = 0;
+  const fetch = async (url, opts = {}) => {
+    const u = new URL(url); const methode = opts.method || 'GET';
+    appels.push({ methode, chemin: u.pathname, corps: opts.body ? JSON.parse(opts.body) : null, recherche: u.searchParams.get('filterByFormula') });
+    const ok = (o) => new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    if (u.hostname === 'content.airtable.com') return ok({ id: 'att' });
+    if (u.pathname.endsWith('tbllKuNePDWZMr1cz')) {           // liste des employés
+      const f = u.searchParams.get('filterByFormula') || '';
+      return ok({ records: f.includes('"jean tremblay"') ? [{ id: 'recEMPLOYE000001', fields: { Name: 'Jean Tremblay' } }] : [] });
+    }
+    if (methode === 'GET') {                                    // recherche par Réf
+      const m = /\{Réf\}="([^"]+)"/.exec(u.searchParams.get('filterByFormula') || '');
+      const id = m && [...lignes].find(([, v]) => v['Réf'] === m[1])?.[0];
+      return ok({ records: id ? [{ id, fields: {} }] : [] });
+    }
+    const corps = JSON.parse(opts.body);
+    if (methode === 'POST') { const id = 'recPLAN' + String(++n).padStart(9, '0'); lignes.set(id, corps.fields); return ok({ id, fields: corps.fields }); }
+    if (methode === 'PATCH') { const id = u.pathname.split('/').pop(); lignes.set(id, { ...lignes.get(id), ...corps.fields }); return ok({ id }); }
+    return new Response('?', { status: 400 });
+  };
+  return { fetch, lignes, appels };
+}
+
+function requete(chemin, corps, methode = 'POST') {
+  return new Request('https://attestations-tms.example.workers.dev' + chemin, {
+    method: methode, headers: { 'Content-Type': 'application/json', Origin: 'https://frankyray21.github.io' },
+    body: methode === 'POST' ? JSON.stringify(corps) : undefined,
+  });
+}
+
+const PLAN = {
+  ref: 'pa-k3x9-2b7f-1a', name: 'Jean Tremblay', lang: 'FR', date: '2026-11-30', score: 42, niveau: 'modere',
+  contraintes: ['Charges lourdes', 'Pauses écourtées'],
+  mesures: [
+    { t: 'Fractionner les charges', qui: 'Moi', quand: 'Cette semaine', contrainte: 'Charges lourdes', perso: false },
+    { t: 'Demander un chariot', qui: 'Avec mon superviseur', quand: 'Ce mois-ci', contrainte: 'Charges lourdes', perso: true },
+  ],
+  pdf: PDF, filename: 'plan-action-tms-2026-11-30.pdf',
+};
+
+test('GET /plan annonce que le Worker sait recevoir les plans', async () => {
+  const r = await worker.fetch(requete('/plan', null, 'GET'), ENV);
+  assert.deepEqual(await r.json(), { ok: true, plans: true });
+});
+
+test('un nouveau plan crée une ligne reliée à l\'employé, avec son PDF', async () => {
+  const at = fauxAirtable(); const avant = globalThis.fetch; globalThis.fetch = at.fetch;
+  try {
+    const r = await worker.fetch(requete('/plan', PLAN), ENV);
+    const d = await r.json();
+    assert.equal(r.status, 200); assert.equal(d.ok, true); assert.equal(d.updated, false); assert.equal(d.linked, true); assert.equal(d.pdf, true);
+    const ligne = at.lignes.get(d.id);
+    assert.equal(ligne['Nom'], 'Jean Tremblay');
+    assert.deepEqual(ligne['Employé'], ['recEMPLOYE000001']);
+    assert.equal(ligne['Statut'], 'Reçu');
+    assert.equal(ligne['Niveau de risque'], 'Modéré');
+    assert.equal(ligne['Nombre de mesures'], 2);
+    assert.match(ligne['Mesures'], /Fractionner les charges — Moi, Cette semaine \(Charges lourdes\)/);
+    assert.match(ligne['Mesures ajoutées par le travailleur'], /Demander un chariot/);
+    assert.doesNotMatch(ligne['Mesures ajoutées par le travailleur'], /Fractionner/);
+    const envoi = at.appels.find((a) => a.chemin.endsWith('/uploadAttachment'));
+    assert.ok(envoi.chemin.includes('fldSfwC2DfyP9dsTo'));
+    assert.equal(envoi.corps.contentType, 'application/pdf');
+    assert.equal(envoi.corps.filename, 'plan-action-tms-2026-11-30.pdf');
+  } finally { globalThis.fetch = avant; }
+});
+
+test('le même plan renvoyé met la ligne à jour : pas de doublon, statut du superviseur conservé', async () => {
+  const at = fauxAirtable(); const avant = globalThis.fetch; globalThis.fetch = at.fetch;
+  try {
+    const d1 = await (await worker.fetch(requete('/plan', PLAN), ENV)).json();
+    at.lignes.get(d1.id)['Statut'] = 'Suivi fait';
+    const d2 = await (await worker.fetch(requete('/plan', { ...PLAN, score: 30, mesures: PLAN.mesures.slice(0, 1) }), ENV)).json();
+    assert.equal(d2.ok, true); assert.equal(d2.updated, true); assert.equal(d2.id, d1.id);
+    assert.equal(at.lignes.size, 1);
+    const ligne = at.lignes.get(d1.id);
+    assert.equal(ligne['Statut'], 'Suivi fait');
+    assert.equal(ligne['Score de risque'], 30);
+    assert.equal(ligne['Nombre de mesures'], 1);
+    const patch = at.appels.find((a) => a.methode === 'PATCH');
+    assert.deepEqual(patch.corps.fields['Plan (PDF)'], []);   // ancien PDF retiré avant le nouveau
+  } finally { globalThis.fetch = avant; }
+});
+
+test('nom absent de la liste : « À relier » et « Nom saisi manuellement »', async () => {
+  const at = fauxAirtable(); const avant = globalThis.fetch; globalThis.fetch = at.fetch;
+  try {
+    const d = await (await worker.fetch(requete('/plan', { ...PLAN, ref: 'pa-zzzz-0000-1b', name: 'Inconnu Untel', manualName: true }), ENV)).json();
+    const ligne = at.lignes.get(d.id);
+    assert.equal(d.linked, false); assert.equal(ligne['Statut'], 'À relier'); assert.equal(ligne['Nom saisi manuellement'], true);
+    assert.deepEqual(ligne['Employé'], []);
+  } finally { globalThis.fetch = avant; }
+});
+
+test('requêtes refusées : référence invalide, nom manquant, aucune mesure', async () => {
+  const at = fauxAirtable(); const avant = globalThis.fetch; globalThis.fetch = at.fetch;
+  try {
+    for (const corps of [{ ...PLAN, ref: 'x"), 1=1' }, { ...PLAN, name: ' ' }, { ...PLAN, mesures: [] }]) {
+      const r = await worker.fetch(requete('/plan', corps), ENV);
+      assert.equal(r.status, 400);
+    }
+    assert.equal(at.appels.length, 0);
+  } finally { globalThis.fetch = avant; }
+});
