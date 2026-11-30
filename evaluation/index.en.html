@@ -137,6 +137,147 @@ html.tms-loading{overflow:hidden!important}
       </div>
     </section>
 
+    <!-- MON PLAN D'ACTION : le travailleur choisit ses mesures pour réduire le risque (evaluation/plan.js) -->
+    <section class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
+      <div class="wrap">
+        <div class="eyebrow">Take action</div>
+        <h3 class="sub-h" id="planTitre">My action plan</h3>
+        <p class="lead">An assessment protects no one until something changes at the workstation. For each strain you checked, <strong>choose at least one measure you will put in place</strong>, with whom and when. Add your own: you know your workstation better than anyone.</p>
+        <div id="planApp" class="pl-app"></div>
+      </div>
+    </section>
+
+    <!-- SCHÉMA INTERACTIF DES FACTEURS DE RISQUE (même balisage que l'accueil du site ;
+         son comportement — fiches, liaisons, éléments consultés — vient de app.js) -->
+    <section class="ev-facteurs" aria-labelledby="facteurs">
+      <div class="wrap">
+        <div class="eyebrow">Understand your results</div>
+        <h3 id="facteurs" class="sub-h reveal">Risk factors</h3>
+        <p class="lead reveal" style="margin-bottom:1.2rem">For workers, the risk comes mainly from the task, the body and the immediate environment:</p>
+        <div class="insitu reveal">
+          <p class="consigne">👆 Everything is clickable: the 3 families, each word inside the circles, the 10 chips around them, each one linked by a dotted line to its colour family.</p>
+          <div class="legende" aria-label="Colour legend">
+      <strong>Each chip is linked to its family:</strong>
+      <span><span class="point pb"></span>Biomechanical factors</span>
+      <span><span class="point pi"></span>Individual factors</span>
+      <span><span class="point pe"></span>Environmental factors</span>
+    </div>
+<section class="bloc" id="schema">
+    <div class="contenu">
+
+      <aside class="retenir ireveal">
+        <div class="titre"><span class="ampoule">💡</span> KEY TAKEAWAY</div>
+        <p>An MSD doesn't have a single cause: it's often a mix of effort, posture, repetition, fatigue and environment. Acting early keeps the problem from setting in.</p>
+        <button class="btn-savoir" data-cle="agir-tot">💡 Why act early?</button>
+      </aside>
+
+      <div class="schema ireveal">
+        <div class="scene" id="scene">
+
+          <svg id="svg-liaisons" aria-hidden="true"></svg>
+
+          <button class="bandeau-centre" data-cle="combinaison" data-resume="The key message of the diagram: click to understand why combining factors increases the risk.">RISK FACTORS</button>
+
+          <!-- Les trois grandes familles -->
+          <div class="cercle bio" data-cle="biomecanique" data-famille="biomecanique"
+                  data-resume="The physical demands of the task: effort, pace, posture, material handling, compression. Click for the details, or right on a word.">
+            <span class="nom" role="button" tabindex="0" data-cle="biomecanique" aria-label="Biomechanical factors, open the details">Biomechanical<br>factors</span>
+            <ul>
+              <li><button class="sous-item" data-cle="efforts"><span class="si">💪</span>Effort</button></li>
+              <li><button class="sous-item" data-cle="mouvements-repetes"><span class="si">⏱️</span>Pace</button></li>
+              <li><button class="sous-item" data-cle="postures"><span class="si">🪑</span>Posture</button></li>
+              <li><button class="sous-item" data-cle="manutention"><span class="si">📦</span>Material handling</button></li>
+              <li><button class="sous-item" data-cle="compression"><span class="si">⬇️</span>Compression</button></li>
+            </ul>
+          </div>
+
+          <div class="cercle ind" data-cle="individuel" data-famille="individuel"
+                  data-resume="What belongs to the person: recovery, physical capacity, current pain, history, experience.">
+            <span class="nom" role="button" tabindex="0" data-cle="individuel" aria-label="Individual factors, open the details">Individual<br>factors</span>
+            <ul>
+              <li><button class="sous-item" data-cle="recuperation"><span class="si">🛌</span>Recovery</button></li>
+              <li><button class="sous-item" data-cle="condition-physique"><span class="si">🏃</span>Physical capacity</button></li>
+              <li><button class="sous-item" data-cle="douleur-presente"><span class="si">🎯</span>Current pain</button></li>
+              <li><button class="sous-item" data-cle="antecedents"><span class="si">📋</span>History</button></li>
+              <li><button class="sous-item" data-cle="experience"><span class="si">⭐</span>Experience</button></li>
+            </ul>
+          </div>
+
+          <div class="cercle env" data-cle="environnement" data-famille="environnement"
+                  data-resume="The physical setting: temperature, vibrations, space, support surface, work height.">
+            <span class="nom" role="button" tabindex="0" data-cle="environnement" aria-label="Environmental factors, open the details">Environmental<br>factors</span>
+            <ul>
+              <li><button class="sous-item" data-cle="temperature"><span class="si">🌡️</span>Temperature</button></li>
+              <li><button class="sous-item" data-cle="outils-vibrants"><span class="si">📳</span>Vibrations</button></li>
+              <li><button class="sous-item" data-cle="espace-travail"><span class="si">↔️</span>Space</button></li>
+              <li><button class="sous-item" data-cle="surface-appui"><span class="si">🔲</span>Support surface</button></li>
+              <li><button class="sous-item" data-cle="hauteur-travail"><span class="si">↕️</span>Work height</button></li>
+            </ul>
+          </div>
+
+          <button class="fleche-combo g" data-cle="combinaison" aria-label="Interaction between the factor families" data-resume="The families interact: click to understand why combining them increases the risk.">↔</button>
+          <button class="fleche-combo d" data-cle="combinaison" aria-label="Interaction between the factor families" data-resume="The families interact: click to understand why combining them increases the risk.">↔</button>
+
+          <!-- Pastilles périphériques, reliées logiquement à leur famille -->
+          <div class="grille-pastilles">
+            <button class="pastille p-bras-leves" data-cle="bras-leves" data-famille="biomecanique"
+                    data-resume="Hands above the shoulders: constant strain on the shoulders. Family: biomechanical factors.">
+              <span class="rond">🙆</span><span class="libelle">Working with arms raised</span>
+            </button>
+            <button class="pastille p-gestes" data-cle="mouvements-repetes" data-famille="biomecanique"
+                    data-resume="The same quick movement repeated without a break: the build-up causes injury. Family: biomechanical factors.">
+              <span class="rond">🔁</span><span class="libelle">Quick non-stop movements</span>
+            </button>
+            <button class="pastille p-boite" data-cle="charges" data-famille="biomecanique"
+                    data-resume="A load carried far from the body multiplies the effort on the lower back. Family: biomechanical factors.">
+              <span class="rond">📦</span><span class="libelle">Box far from the body</span>
+            </button>
+            <button class="pastille p-genou" data-cle="travail-genoux" data-famille="biomecanique"
+                    data-resume="Kneeling or squatting compresses the knee. Family: biomechanical factors.">
+              <span class="rond">🧎</span><span class="libelle">Resting on the knee</span>
+            </button>
+            <button class="pastille p-prise" data-cle="prise-serree" data-famille="biomecanique"
+                    data-resume="Gripping a tool hard or pinching with your fingertips strains the tendons of the hand and forearm. Family: biomechanical factors.">
+              <span class="rond">✊</span><span class="libelle">Tight grip</span>
+            </button>
+            <button class="pastille p-froid" data-cle="froid" data-famille="environnement"
+                    data-resume="Cold stiffens the muscles and reduces dexterity. Family: environmental factors.">
+              <span class="rond">❄️</span><span class="libelle">Cold and damp</span>
+            </button>
+            <button class="pastille p-percussion" data-cle="outil-percussion" data-famille="environnement"
+                    data-resume="Shocks and vibrations passed to the hands and arms with every impact. Family: environmental factors.">
+              <span class="rond">🔨</span><span class="libelle">Percussion tool</span>
+            </button>
+            <button class="pastille p-passage" data-cle="passage-etroit" data-famille="environnement"
+                    data-resume="Tight spaces: twisting, shoulders pulled in, loads carried off to the side. Family: environmental factors.">
+              <span class="rond">🚧</span><span class="libelle">Narrow passage</span>
+            </button>
+            <button class="pastille p-sol" data-cle="sol-inegal" data-famille="environnement"
+                    data-resume="An unstable floor forces a constant balancing effort and awkward movements. Family: environmental factors.">
+              <span class="rond">⛰️</span><span class="libelle">Unstable footing</span>
+            </button>
+            <button class="pastille p-plan" data-cle="hauteur-travail" data-famille="environnement"
+                    data-resume="A work surface that's too high: shoulders raised all the time. Family: environmental factors.">
+              <span class="rond">📏</span><span class="libelle">Surface too high</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <button class="avertissement ireveal" data-cle="combinaison">
+      <span class="picto">⚠️</span>
+      <span>The risk goes up when several factors combine.
+        <span class="mini">Click to understand how the factors multiply each other.</span>
+      </span>
+    </button>
+  </section>
+        </div>
+        <p class="cap reveal">An MSD doesn't have a single cause: effort, posture, repetition, fatigue and environment all add up.</p>
+      </div>
+    </section>
+
     <footer class="foot ev-foot">
       <div class="wrap">
         <div class="foot-grid">
@@ -378,6 +519,7 @@ html.tms-loading{overflow:hidden!important}
 <div id="toasts" aria-live="polite"></div>
 <canvas id="confettis"></canvas>
 <script src="app.en.js" defer></script>
+<script src="evaluation/plan.js" defer></script>
 <script src="evaluation/evaluation.js" defer></script>
 </body>
 </html>
