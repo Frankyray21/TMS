@@ -137,6 +137,137 @@ html.tms-loading{overflow:hidden!important}
       </div>
     </section>
 
+    <!-- SCHÉMA INTERACTIF DES FACTEURS DE RISQUE (même balisage que l'accueil du site ;
+         son comportement — fiches, liaisons, éléments consultés — vient de app.js) -->
+    <section class="ev-facteurs" aria-labelledby="facteurs">
+      <div class="wrap">
+        <div class="eyebrow">Comprendre tes résultats</div>
+        <h3 id="facteurs" class="sub-h reveal">Les facteurs de risque</h3>
+        <p class="lead reveal" style="margin-bottom:1.2rem">Chez les travailleurs, le risque vient surtout de la tâche, du corps et de l'environnement immédiat :</p>
+        <div class="insitu reveal">
+          <p class="consigne">👆 Tout est cliquable : les 3 familles, chaque mot dans les cercles, les 10 pastilles autour, chacune est reliée en pointillé à sa famille de couleur.</p>
+          <div class="legende" aria-label="Légende des couleurs">
+      <strong>Chaque pastille est reliée à sa famille :</strong>
+      <span><span class="point pb"></span>Facteurs biomécaniques</span>
+      <span><span class="point pi"></span>Facteurs individuels</span>
+      <span><span class="point pe"></span>Facteurs environnementaux</span>
+    </div>
+<section class="bloc" id="schema">
+    <div class="contenu">
+
+      <aside class="retenir ireveal">
+        <div class="titre"><span class="ampoule">💡</span> À RETENIR</div>
+        <p>Un TMS n'a pas une seule cause : c'est souvent un mélange d'effort, de posture, de répétition, de fatigue et d'environnement. Agir tôt évite que le problème s'installe.</p>
+        <button class="btn-savoir" data-cle="agir-tot">💡 Pourquoi agir tôt ?</button>
+      </aside>
+
+      <div class="schema ireveal">
+        <div class="scene" id="scene">
+
+          <svg id="svg-liaisons" aria-hidden="true"></svg>
+
+          <button class="bandeau-centre" data-cle="combinaison" data-resume="Le message clé du schéma : cliquez pour comprendre pourquoi la combinaison des facteurs augmente le risque.">LES FACTEURS DE RISQUE</button>
+
+          <!-- Les trois grandes familles -->
+          <div class="cercle bio" data-cle="biomecanique" data-famille="biomecanique"
+                  data-resume="Les contraintes physiques de la tâche : effort, cadence, posture, manutention, compression. Cliquez pour la fiche, ou directement sur un mot.">
+            <span class="nom" role="button" tabindex="0" data-cle="biomecanique" aria-label="Facteurs biomécaniques, ouvrir la fiche">Facteurs<br>biomécaniques</span>
+            <ul>
+              <li><button class="sous-item" data-cle="efforts"><span class="si">💪</span>Effort</button></li>
+              <li><button class="sous-item" data-cle="mouvements-repetes"><span class="si">⏱️</span>Cadence</button></li>
+              <li><button class="sous-item" data-cle="postures"><span class="si">🪑</span>Posture</button></li>
+              <li><button class="sous-item" data-cle="manutention"><span class="si">📦</span>Manutention</button></li>
+              <li><button class="sous-item" data-cle="compression"><span class="si">⬇️</span>Compression</button></li>
+            </ul>
+          </div>
+
+          <div class="cercle ind" data-cle="individuel" data-famille="individuel"
+                  data-resume="Ce qui appartient à la personne : récupération, capacité physique, douleur présente, antécédents, expérience.">
+            <span class="nom" role="button" tabindex="0" data-cle="individuel" aria-label="Facteurs individuels, ouvrir la fiche">Facteurs<br>individuels</span>
+            <ul>
+              <li><button class="sous-item" data-cle="recuperation"><span class="si">🛌</span>Récupération</button></li>
+              <li><button class="sous-item" data-cle="condition-physique"><span class="si">🏃</span>Capacité physique</button></li>
+              <li><button class="sous-item" data-cle="douleur-presente"><span class="si">🎯</span>Douleur présente</button></li>
+              <li><button class="sous-item" data-cle="antecedents"><span class="si">📋</span>Antécédents</button></li>
+              <li><button class="sous-item" data-cle="experience"><span class="si">⭐</span>Expérience</button></li>
+            </ul>
+          </div>
+
+          <div class="cercle env" data-cle="environnement" data-famille="environnement"
+                  data-resume="Le contexte matériel : température, vibrations, espace, surface d'appui, niveau de travail.">
+            <span class="nom" role="button" tabindex="0" data-cle="environnement" aria-label="Facteurs environnementaux, ouvrir la fiche">Facteurs<br>environnementaux</span>
+            <ul>
+              <li><button class="sous-item" data-cle="temperature"><span class="si">🌡️</span>Température</button></li>
+              <li><button class="sous-item" data-cle="outils-vibrants"><span class="si">📳</span>Vibrations</button></li>
+              <li><button class="sous-item" data-cle="espace-travail"><span class="si">↔️</span>Espace</button></li>
+              <li><button class="sous-item" data-cle="surface-appui"><span class="si">🔲</span>Surface d'appui</button></li>
+              <li><button class="sous-item" data-cle="hauteur-travail"><span class="si">↕️</span>Niveau de travail</button></li>
+            </ul>
+          </div>
+
+          <button class="fleche-combo g" data-cle="combinaison" aria-label="Interaction entre les familles de facteurs" data-resume="Les familles interagissent : cliquez pour comprendre pourquoi la combinaison augmente le risque.">↔</button>
+          <button class="fleche-combo d" data-cle="combinaison" aria-label="Interaction entre les familles de facteurs" data-resume="Les familles interagissent : cliquez pour comprendre pourquoi la combinaison augmente le risque.">↔</button>
+
+          <!-- Pastilles périphériques, reliées logiquement à leur famille -->
+          <div class="grille-pastilles">
+            <button class="pastille p-bras-leves" data-cle="bras-leves" data-famille="biomecanique"
+                    data-resume="Mains au-dessus des épaules : tension constante sur les épaules. Famille : facteurs biomécaniques.">
+              <span class="rond">🙆</span><span class="libelle">Travail bras levés</span>
+            </button>
+            <button class="pastille p-gestes" data-cle="mouvements-repetes" data-famille="biomecanique"
+                    data-resume="Le même geste rapide répété sans pause : l'accumulation blesse. Famille : facteurs biomécaniques.">
+              <span class="rond">🔁</span><span class="libelle">Gestes rapides en continu</span>
+            </button>
+            <button class="pastille p-boite" data-cle="charges" data-famille="biomecanique"
+                    data-resume="Une charge portée loin du tronc multiplie l'effort du bas du dos. Famille : facteurs biomécaniques.">
+              <span class="rond">📦</span><span class="libelle">Boîte loin du corps</span>
+            </button>
+            <button class="pastille p-genou" data-cle="travail-genoux" data-famille="biomecanique"
+                    data-resume="S'agenouiller ou s'accroupir comprime le genou. Famille : facteurs biomécaniques.">
+              <span class="rond">🧎</span><span class="libelle">Appui sur genou</span>
+            </button>
+            <button class="pastille p-prise" data-cle="prise-serree" data-famille="biomecanique"
+                    data-resume="Serrer fort un outil ou pincer du bout des doigts sollicite tendons de la main et de l'avant-bras. Famille : facteurs biomécaniques.">
+              <span class="rond">✊</span><span class="libelle">Prise serrée</span>
+            </button>
+            <button class="pastille p-froid" data-cle="froid" data-famille="environnement"
+                    data-resume="Le froid raidit les muscles et réduit la dextérité. Famille : facteurs environnementaux.">
+              <span class="rond">❄️</span><span class="libelle">Froid et humidité</span>
+            </button>
+            <button class="pastille p-percussion" data-cle="outil-percussion" data-famille="environnement"
+                    data-resume="Chocs et vibrations transmis aux mains et aux bras à chaque impact. Famille : facteurs environnementaux.">
+              <span class="rond">🔨</span><span class="libelle">Outil à percussion</span>
+            </button>
+            <button class="pastille p-passage" data-cle="passage-etroit" data-famille="environnement"
+                    data-resume="Espaces étroits : torsions, épaules rentrées, charges portées de côté. Famille : facteurs environnementaux.">
+              <span class="rond">🚧</span><span class="libelle">Passage étroit</span>
+            </button>
+            <button class="pastille p-sol" data-cle="sol-inegal" data-famille="environnement"
+                    data-resume="Un sol instable impose un effort d'équilibre permanent et des faux mouvements. Famille : facteurs environnementaux.">
+              <span class="rond">⛰️</span><span class="libelle">Sol instable</span>
+            </button>
+            <button class="pastille p-plan" data-cle="hauteur-travail" data-famille="environnement"
+                    data-resume="Plan de travail trop haut : épaules levées en permanence. Famille : facteurs environnementaux.">
+              <span class="rond">📏</span><span class="libelle">Plan trop haut</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <button class="avertissement ireveal" data-cle="combinaison">
+      <span class="picto">⚠️</span>
+      <span>Le risque augmente quand plusieurs facteurs se combinent.
+        <span class="mini">Cliquez pour comprendre comment les facteurs se multiplient entre eux.</span>
+      </span>
+    </button>
+  </section>
+        </div>
+        <p class="cap reveal">Un TMS n'a pas une seule cause : effort, posture, répétition, fatigue et environnement se cumulent.</p>
+      </div>
+    </section>
+
     <footer class="foot ev-foot">
       <div class="wrap">
         <div class="foot-grid">

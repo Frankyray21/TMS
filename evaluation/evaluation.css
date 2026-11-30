@@ -43,6 +43,10 @@
 .ev-h1::after{transform:none}
 .ev-main .sim-page .sim-bilan{scroll-margin-top:80px}
 
+/* ---- Schéma des facteurs de risque (balisage et styles repris de l'accueil) ---- */
+.ev-facteurs{margin-top:3rem;padding-top:2.6rem;border-top:1px solid var(--border);scroll-margin-top:70px}
+.ev-facteurs h3.sub-h{margin-top:.2rem;padding-top:0;border-top:none}
+
 /* ---- Pied de page ---- */
 .ev-foot{margin-top:3rem}
 .ev-foot .foot-grid{grid-template-columns:minmax(200px,1fr) minmax(220px,1.3fr) minmax(220px,1fr)}
