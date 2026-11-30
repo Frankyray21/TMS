@@ -1,0 +1,93 @@
+/* ================================================================
+   App autonome « Évalue ton poste » (evaluation/)
+   Réutilise styles.css du site ; ce fichier ne pose que la coquille de l'app :
+   barre d'en-tête, colonne unique sans sommaire, partage par code QR.
+   ================================================================ */
+
+.ev-app{display:block}
+.ev-main{position:relative;z-index:2;overflow-x:clip}
+.ev-main .wrap{max-width:1000px}
+
+/* ---- Barre d'en-tête ---- */
+.ev-bar{position:sticky;top:0;z-index:160;display:flex;align-items:center;gap:.9rem;
+  padding:.55rem max(1.3rem,env(safe-area-inset-right)) .55rem max(1.3rem,env(safe-area-inset-left));
+  padding-top:max(.55rem,env(safe-area-inset-top));
+  background:rgba(10,14,23,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border)}
+.ev-bar::after{content:'';position:absolute;left:0;bottom:-1px;width:88px;height:3px;background:var(--g-red);border-radius:0 3px 3px 0}
+.ev-marque{display:block;flex-shrink:0;line-height:0;border-radius:8px}
+.ev-marque img{display:block;width:auto;height:34px;background:#000;border-radius:6px;padding:.2rem .35rem}
+.ev-nom{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+.ev-nom-t{font-family:var(--font-display);font-weight:800;font-size:1.25rem;letter-spacing:.03em;text-transform:uppercase;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-nom-s{font-family:var(--font-display);font-weight:600;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.ev-actions{margin-left:auto;display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+
+.ev-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.5rem 1rem;
+  border-radius:12px;border:1px solid var(--border);background:rgba(26,35,50,.7);color:var(--text);
+  font-family:var(--font-display);font-weight:700;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;
+  cursor:pointer;transition:background .2s,border-color .2s,transform .2s cubic-bezier(.22,.61,.36,1)}
+.ev-btn:hover{border-color:rgba(210,35,37,.6);background:rgba(210,35,37,.12);transform:translateY(-1px)}
+.ev-btn svg{color:var(--accent-l);flex-shrink:0}
+.ev-btn-plein{background:var(--g-red);border-color:transparent;color:#fff}
+.ev-btn-plein:hover{background:var(--g-red);box-shadow:0 8px 22px rgba(210,35,37,.35)}
+.ev-btn[hidden]{display:none}
+
+.ev-lang{display:flex;gap:.1rem;background:rgba(13,19,32,.72);border:1px solid var(--border);border-radius:50px;padding:.14rem}
+.ev-lang a{display:inline-flex;align-items:center;min-height:36px;padding:.2rem .65rem;border-radius:50px;font-size:.74rem;font-weight:800;letter-spacing:.03em;color:var(--muted);transition:color .2s,background .2s}
+.ev-lang a:hover{color:#fff}
+.ev-lang a.on{background:var(--brand);color:#fff;box-shadow:0 3px 12px rgba(210,35,37,.35)}
+
+/* ---- Contenu ---- */
+#evaluation{padding:2.6rem 0 1rem;scroll-margin-top:70px}
+#evaluation:focus{outline:none}
+.ev-h1::after{transform:none}
+.ev-main .sim-page .sim-bilan{scroll-margin-top:80px}
+
+/* ---- Pied de page ---- */
+.ev-foot{margin-top:3rem}
+.ev-foot .foot-grid{grid-template-columns:minmax(200px,1fr) minmax(220px,1.3fr) minmax(220px,1fr)}
+.ev-foot .foot-qr-img{width:132px;height:132px}
+.ev-foot .foot-qr p{max-width:30ch}
+.ev-foot .foot-bar{align-items:center}
+.ev-foot-logo{height:28px;width:auto;background:#000;border-radius:5px;padding:.15rem .3rem}
+
+/* ---- Fenêtre de partage (code QR) ---- */
+.ev-partage{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:1rem;
+  background:rgba(5,8,14,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ev-partage[hidden]{display:none}
+.ev-partage-box{position:relative;width:min(420px,100%);max-height:calc(100dvh - 2rem);overflow:auto;
+  background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);
+  padding:1.6rem 1.5rem 1.4rem;text-align:center;animation:evIn .28s cubic-bezier(.22,.61,.36,1)}
+@keyframes evIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ev-partage-x{top:.6rem;right:.6rem}
+.ev-partage-t{font-family:var(--font-display);font-weight:800;font-size:1.45rem;text-transform:uppercase;letter-spacing:.02em;line-height:1.1;margin:0 2.4rem .5rem}
+.ev-partage-p{color:var(--muted);font-size:.95rem;line-height:1.5;margin-bottom:1rem}
+.ev-partage-qr{display:block;width:min(260px,72vw);height:auto;aspect-ratio:1;margin:0 auto;border-radius:10px}
+.ev-partage-url{margin:.8rem 0 1.1rem;font-family:var(--font-display);font-weight:700;letter-spacing:.04em;color:var(--accent-l);word-break:break-all}
+.ev-partage-btns{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+
+/* ---- Mobile ---- */
+@media (max-width:980px){
+  .ev-main .wrap{padding:0 1.1rem}
+  .ev-foot .foot-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .ev-bar{gap:.6rem;padding-left:max(.8rem,env(safe-area-inset-left));padding-right:max(.8rem,env(safe-area-inset-right))}
+  .ev-marque img{height:28px}
+  .ev-nom-t{font-size:1.05rem}
+  .ev-nom-s{font-size:.66rem;letter-spacing:.12em}
+  .ev-btn-t{display:none}
+  .ev-bar .ev-btn{padding:.5rem .7rem}
+  #evaluation{padding-top:1.8rem}
+}
+@media (max-width:430px){ .ev-marque{display:none} }
+
+@media (prefers-reduced-motion:reduce){
+  .ev-partage-box{animation:none}
+  .ev-btn{transition:none}
+}
+
+/* ---- Impression : le bilan, sans la coquille ---- */
+@media print{
+  .ev-bar,.ev-foot,.totop,.pwa-install,.ev-partage,.progress,.sim-boutons{display:none!important}
+}

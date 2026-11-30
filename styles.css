@@ -2328,6 +2328,10 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
 
 /* ---------- Évaluation du poste : appel + surcouche ---------- */
 .eval-cta{display:flex;align-items:center;gap:1.1rem;width:100%;margin-top:1.3rem;text-align:left;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(160deg,rgba(210,35,37,.16),rgba(17,24,39,.7));border:1px solid rgba(210,35,37,.5);border-radius:16px;padding:1.1rem 1.3rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+/* Lien vers l'app autonome de l'évaluation (evaluation/), sous le bouton */
+.eval-app-lien{margin:.7rem 0 0;font-size:.92rem;color:var(--muted)}
+.eval-app-lien a{color:var(--accent-l);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.eval-app-lien a:hover{color:#fff}
 .eval-cta:hover,.eval-cta:focus-visible{transform:translateY(-3px);border-color:var(--brand,#d22325);box-shadow:0 14px 38px rgba(0,0,0,.45),0 6px 24px rgba(210,35,37,.25);outline:none}
 .eval-cta .ec-ico{flex-shrink:0;width:52px;height:52px;border-radius:14px;background:rgba(210,35,37,.18);color:#ff7b84;display:grid;place-items:center}
 .eval-cta .ec-txt{flex:1;min-width:0}

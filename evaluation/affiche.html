@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Affiche · Évalue ton poste</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/eval-icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Affiche à imprimer et à poser au poste ou au bureau de chantier.
+   Fond blanc à l'impression (économie d'encre, lisible sous un éclairage faible une fois plastifiée). */
+:root{--rouge:#d22325;--noir:#0a0e17;--gris:#4b5563;--fond:#e9edf3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Barlow',system-ui,sans-serif;background:var(--fond);color:var(--noir);min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1.2rem 16px 2rem}
+.outils{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.outils button,.outils a{font:700 .95rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.7rem 1.2rem;min-height:44px;border-radius:10px;border:1px solid #c5ccd8;background:#fff;color:var(--noir);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.outils button{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.page{width:min(210mm,100%);aspect-ratio:210/297;background:#fff;box-shadow:0 10px 40px rgba(10,14,23,.18);padding:clamp(18px,6%,16mm) clamp(16px,7%,16mm);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.page::before{content:'';position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(135deg,var(--rouge) 0 16px,#fff 16px 32px)}
+.logo{height:clamp(34px,7vw,52px);width:auto;background:#000;border-radius:8px;padding:.3rem .5rem;margin-top:.6rem}
+.sur{margin-top:clamp(12px,3.5%,26px);font:800 clamp(.8rem,2vw,1.05rem) 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rouge)}
+h1{font:800 clamp(2rem,8.5vw,4.1rem)/0.95 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin-top:.3rem}
+.barre{width:90px;height:6px;border-radius:3px;background:var(--rouge);margin:.8rem auto 0}
+.en{font:700 clamp(1.05rem,3.6vw,1.7rem) 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--gris);margin-top:.55rem;letter-spacing:.03em}
+.qr{width:min(64%,100mm);aspect-ratio:1;margin:clamp(14px,4%,30px) auto 0;padding:10px;border:3px solid var(--noir);border-radius:16px}
+.qr img{display:block;width:100%;height:100%}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,2vw,16px);width:100%;margin-top:clamp(14px,4%,30px)}
+.etape{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.n{width:clamp(26px,5vw,36px);height:clamp(26px,5vw,36px);border-radius:50%;background:var(--rouge);color:#fff;font:800 clamp(.9rem,2.4vw,1.2rem) 'Barlow Condensed',sans-serif;display:flex;align-items:center;justify-content:center}
+.etape b{font:700 clamp(.82rem,2.4vw,1.15rem)/1.15 'Barlow',sans-serif}
+.etape span:not(.n){font-size:clamp(.7rem,1.9vw,.92rem);color:var(--gris);line-height:1.25}
+.url{margin-top:auto;font:700 clamp(.78rem,2.2vw,1.05rem) 'Barlow Condensed',sans-serif;letter-spacing:.05em;color:var(--noir)}
+.pied{font-size:clamp(.62rem,1.6vw,.78rem);color:var(--gris);margin-top:.35rem}
+@page{size:letter portrait;margin:0}
+@media print{
+  body{background:#fff;padding:0;display:block;min-height:0}
+  .outils{display:none}
+  .page{width:100%;height:100vh;aspect-ratio:auto;box-shadow:none;padding:14mm 16mm 10mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="outils">
+  <button type="button" onclick="window.print()">Imprimer / Print</button>
+  <a href="../images/qr-evaluation.png" download="qr-evalue-ton-poste.png">Code QR (PNG)</a>
+  <a href="../images/qr-evaluation.svg" download="qr-evalue-ton-poste.svg">Code QR (SVG)</a>
+  <a href="./">← Retour à l'app</a>
+</div>
+
+<main class="page">
+  <img class="logo" src="../images/logo_roger.png" alt="Machines Roger International">
+  <p class="sur">Prévention des TMS · 2 minutes</p>
+  <h1>Évalue ton poste<br>de travail</h1>
+  <div class="barre" aria-hidden="true"></div>
+  <p class="en" lang="en">Assess your workstation</p>
+
+  <div class="qr"><img src="../images/qr-evaluation.svg" alt="Code QR : frankyray21.github.io/TMS/evaluation"></div>
+
+  <div class="etapes">
+    <div class="etape"><span class="n">1</span><b>Scanne</b><span lang="en">Scan</span></div>
+    <div class="etape"><span class="n">2</span><b>Coche tes contraintes</b><span lang="en">Check your strains</span></div>
+    <div class="etape"><span class="n">3</span><b>Lis ton bilan</b><span lang="en">Read your report</span></div>
+  </div>
+
+  <p class="url">frankyray21.github.io/TMS/evaluation</p>
+  <p class="pied">Niveau de risque indicatif, pas un diagnostic. Une douleur ? Parles-en à ton superviseur. · <span lang="en">Rough risk level, not a diagnosis.</span></p>
+</main>
+</body>
+</html>
