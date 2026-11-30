@@ -1865,6 +1865,17 @@ function calculerSim() {
   rendreBilan(document.getElementById("sim-bilan-page"), etat);
   const voirBilan = $("#sim-voir-bilan");
   if (voirBilan) voirBilan.hidden = !coches.length;
+
+  /* Standalone app (evaluation/): the action plan reads the current assessment (evaluation/plan.js) */
+  window.TMS_EVAL = {
+    score: pct, niveau: etat.niveau, niveauTexte: coches.length ? txt : "", couleur: coul,
+    coches: coches.map(i => ({
+      cle: i.cle, cat: i.cat, catNom: SIM_CATS[i.cat], libelle: i.libelle, poids: i.poids, conseil: i.conseil,
+      pistes: i.fiches.flatMap(f => (DETAILS[f] && DETAILS[f].prevention) || []),
+      fiches: i.fiches.filter(f => DETAILS[f]).map(f => ({ cle: f, titre: DETAILS[f].titre, icone: DETAILS[f].icone }))
+    }))
+  };
+  document.dispatchEvent(new CustomEvent("tms:evaluation", { detail: window.TMS_EVAL }));
 }
 formSim.addEventListener("change", calculerSim);
 $("#sim-raz").addEventListener("click", () => {

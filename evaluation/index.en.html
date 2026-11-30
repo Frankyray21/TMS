@@ -137,6 +137,16 @@ html.tms-loading{overflow:hidden!important}
       </div>
     </section>
 
+    <!-- MON PLAN D'ACTION : le travailleur choisit ses mesures pour réduire le risque (evaluation/plan.js) -->
+    <section class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
+      <div class="wrap">
+        <div class="eyebrow">Take action</div>
+        <h3 class="sub-h" id="planTitre">My action plan</h3>
+        <p class="lead">An assessment protects no one until something changes at the workstation. For each strain you checked, <strong>choose at least one measure you will put in place</strong>, with whom and when. Add your own: you know your workstation better than anyone.</p>
+        <div id="planApp" class="pl-app"></div>
+      </div>
+    </section>
+
     <!-- SCHÉMA INTERACTIF DES FACTEURS DE RISQUE (même balisage que l'accueil du site ;
          son comportement — fiches, liaisons, éléments consultés — vient de app.js) -->
     <section class="ev-facteurs" aria-labelledby="facteurs">
@@ -509,6 +519,7 @@ html.tms-loading{overflow:hidden!important}
 <div id="toasts" aria-live="polite"></div>
 <canvas id="confettis"></canvas>
 <script src="app.en.js" defer></script>
+<script src="evaluation/plan.js" defer></script>
 <script src="evaluation/evaluation.js" defer></script>
 </body>
 </html>
