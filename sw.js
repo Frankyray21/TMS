@@ -96,6 +96,21 @@ const EXTRA = ["videos/preserver-son-corps.mp4",
   "vendor/draco/draco_decoder.js", "vendor/draco/draco_decoder.wasm", "vendor/draco/draco_wasm_wrapper.js"];
 const OFFLINE_ALL = Array.from(new Set(PAGES.concat(CORE, EXTRA)));
 
+/* Polices Google du site (même adresse dans toutes les pages). À la toute première visite, la page
+   n'est pas encore contrôlée par le service worker : sans préchargement, les polices ne seraient
+   jamais mises en cache, et l'app ouverte depuis le code QR perdrait sa typographie hors ligne. */
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap";
+async function precacheFonts(cache) {
+  try {
+    const res = await fetch(FONT_CSS, { mode: "cors" });
+    if (!res.ok) return;
+    const css = await res.clone().text();
+    await cache.put(FONT_CSS, res);
+    const files = Array.from(new Set(css.match(/https:\/\/fonts\.gstatic\.com\/[^)'"\s]+/g) || []));
+    await Promise.allSettled(files.map((u) => cache.add(new Request(u, { mode: "cors" }))));
+  } catch (_) { /* hors ligne à l'installation : les polices se mettront en cache au fil des visites */ }
+}
+
 async function offlineMissing(cache) {
   const out = [];
   for (const u of OFFLINE_ALL) if (!(await cache.match(u, { ignoreSearch: true }))) out.push(u);
@@ -135,6 +150,7 @@ self.addEventListener("install", (e) => {
     /* images : best-effort, cache HTTP autorise (revalidation 304 peu couteuse) -> pas de re-telechargement force a chaque version */
     const ASSETS = CORE.filter((u) => PAGES.indexOf(u) === -1);
     await Promise.allSettled(ASSETS.map((u) => cache.add(u)));
+    await precacheFonts(cache);
     /* NB : la grosse video (~26 Mo) n'est plus prechargee -> elle se charge a la lecture, ce qui allege fortement le 1er chargement / les MAJ */
     self.skipWaiting();
   })());
@@ -201,7 +217,9 @@ self.addEventListener("fetch", (e) => {
           return (await caches.match(req)) || Response.error();
         }
       }
-      const cached = await caches.match(req);
+      /* ignoreVary : la feuille des polices est servie avec « Vary » sur des en-têtes de requête
+         qui diffèrent entre le préchargement et l'appel de la page */
+      const cached = await caches.match(req, isFont ? { ignoreVary: true } : undefined);
       if (cached) return cached;
       try {
         const net = await fetch(req);
