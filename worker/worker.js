@@ -26,6 +26,17 @@
          "appRating":4, "appComment":"(sondage d'appréciation de l'app, facultatif)",
          "manualName":true (opt : nom absent de la liste, entré à la main → case « Nom saisi manuellement »),
          "signature":"data:image/png;base64,… (signature tracée, obligatoire côté site)" }
+   • GET  /plan        → { ok:true, plans:true } : l'app vérifie que ce Worker sait
+                         recevoir les plans avant d'en envoyer un.
+   • POST /plan        → plan d'action de l'app « Autoévaluation TMS »,
+                         table « Plans d'action TMS (web) ». Corps JSON :
+       { "ref":"pa-…(identifiant du plan sur l'appareil)", "name":"...", "employeeId":"rec…(opt)",
+         "manualName":true(opt), "lang":"FR"|"EN", "date":"AAAA-MM-JJ", "score":42,
+         "niveau":"faible"|"modere"|"eleve"|"tres-eleve", "contraintes":["…"],
+         "mesures":[{ "t":"…", "qui":"…", "quand":"…", "contrainte":"…", "perso":false }],
+         "pdf":"data:application/pdf;base64,…", "filename":"plan-….pdf" }
+       Même « ref » renvoyée → la ligne existante est MISE À JOUR (pas de doublon) :
+       l'app peut réessayer sans risque après une coupure.
    • POST /feedback    → retour sur une question de quiz (pouce + commentaire),
                          table « Retours quiz TMS (web) ». Corps JSON :
        { "key":"fg:m1:0", "rating":"up"|"down", "comment":"(opt)",
@@ -43,6 +54,8 @@
 const AIRTABLE_BASE  = "appmq82YjvEUglYZU";   // base « Formations »
 const AIRTABLE_TABLE = "tblSNMDt0yj7nBxXm";   // table « Attestations TMS (web) »
 const FEEDBACK_TABLE = "tblHTxU78BWS513fF";   // table « Retours quiz TMS (web) » — POST /feedback
+const PLAN_TABLE     = "tbl1AstxfQ4HRpCH4";   // table « Plans d'action TMS (web) » — POST /plan
+const PLAN_PDF_FIELD = "fldSfwC2DfyP9dsTo";   // champ « Plan (PDF) »
 
 /* Liste des employés, pour relier l'attestation au bon dossier. */
 const EMP_TABLE      = "tbllKuNePDWZMr1cz";   // « Liste employé (registre formation) »
@@ -67,9 +80,12 @@ export default {
       return new Response(null, { status: 204, headers: cors });
     }
 
+    const path = new URL(request.url).pathname.replace(/\/+$/, "");
+
     // GET : recherche d'employés (?q=...) ou simple page d'état.
     if (request.method === "GET") {
       const url = new URL(request.url);
+      if (path === "/plan") return json({ ok: true, plans: true }, 200, cors);
       if (url.searchParams.has("q")) {
         return searchEmployees(url.searchParams.get("q") || "", env, cors);
       }
@@ -82,8 +98,13 @@ export default {
 
     // POST /feedback : retour sur la qualité d'une question de quiz.
     // Table dédiée « Retours quiz TMS (web) » — n'a rien à voir avec les attestations.
-    if (new URL(request.url).pathname.replace(/\/+$/, "") === "/feedback") {
+    if (path === "/feedback") {
       return recordFeedback(request, env, cors);
+    }
+
+    // POST /plan : plan d'action de l'app « Autoévaluation TMS ».
+    if (path === "/plan") {
+      return recordPlan(request, env, cors);
     }
 
     // Lecture du corps JSON envoyé par le site.
@@ -265,6 +286,112 @@ async function recordFeedback(request, env, cors) {
   }
   const rec = await at.json();
   return json({ ok: true, id: rec.id, updated: !!existingId }, 200, cors);
+}
+
+/* ── plan d'action → « Plans d'action TMS (web) » ────────────────────────── */
+const NIVEAUX = { "faible": "Faible", "modere": "Modéré", "eleve": "Élevé", "tres-eleve": "Très élevé" };
+
+async function recordPlan(request, env, cors) {
+  let body;
+  try {
+    body = await request.json();
+  } catch (_) {
+    return json({ ok: false, error: "Corps JSON invalide." }, 400, cors);
+  }
+  const ref = clean(body.ref, 80);
+  if (!/^pa-[A-Za-z0-9-]{6,76}$/.test(ref)) return json({ ok: false, error: "Référence de plan invalide." }, 400, cors);
+  const name = clean(body.name, 120);
+  if (!name) return json({ ok: false, error: "Nom manquant." }, 400, cors);
+  const mesures = Array.isArray(body.mesures) ? body.mesures.slice(0, 120) : [];
+  if (!mesures.length) return json({ ok: false, error: "Aucune mesure." }, 400, cors);
+  if (!env.AIRTABLE_TOKEN) return json({ ok: false, error: "AIRTABLE_TOKEN non configuré sur le Worker." }, 500, cors);
+
+  let empId = validRecId(body.employeeId);
+  if (!empId) empId = await findEmployeeByName(name, env);
+  const manualName = body.manualName === true;
+  const contraintes = (Array.isArray(body.contraintes) ? body.contraintes : []).slice(0, 40).map((c) => clean(c, 200)).filter(Boolean);
+  const ligne = (m) => "• " + clean(m.t, 300) + " — " + clean(m.qui, 60) + ", " + clean(m.quand, 60) + (m.contrainte ? " (" + clean(m.contrainte, 200) + ")" : "");
+  const perso = mesures.filter((m) => m && m.perso === true);
+  const score = Math.max(0, Math.min(100, parseInt(body.score, 10) || 0));
+
+  const fields = {
+    "Nom": name,
+    "Date": isoDate(body.date),
+    "Statut": empId ? "Reçu" : "À relier",
+    "Score de risque": score,
+    "Contraintes": contraintes.map((c) => "• " + c).join("\n"),
+    "Mesures": mesures.map(ligne).join("\n").slice(0, 90000),
+    "Nombre de mesures": mesures.length,
+    "Mesures ajoutées par le travailleur": perso.map(ligne).join("\n").slice(0, 20000),
+    "Langue": String(body.lang || "FR").toUpperCase() === "EN" ? "EN" : "FR",
+    "Nom saisi manuellement": manualName && !empId,
+    "Réf": ref,
+    "Source": "app Autoévaluation TMS",
+  };
+  const niveau = NIVEAUX[String(body.niveau || "")];
+  if (niveau) fields["Niveau de risque"] = niveau;
+  fields["Employé"] = empId ? [empId] : [];
+
+  const url = `https://api.airtable.com/v0/${AIRTABLE_BASE}/${PLAN_TABLE}`;
+  const authH = { "Authorization": `Bearer ${env.AIRTABLE_TOKEN}`, "Content-Type": "application/json" };
+
+  // Une ligne par plan : si la référence existe déjà (renvoi après coupure, ou plan
+  // modifié puis réenregistré), on met à jour au lieu de créer un doublon.
+  let existingId = "";
+  try {
+    const q = url + "?maxRecords=1&fields%5B%5D=" + encodeURIComponent("Réf") + "&filterByFormula=" + encodeURIComponent(`{Réf}="${ref}"`);
+    const found = await fetch(q, { headers: authH });
+    if (!found.ok) return json({ ok: false, error: "Airtable indisponible (recherche)." }, 502, cors);
+    const d = await found.json();
+    if (d.records && d.records[0]) existingId = d.records[0].id;
+  } catch (e) {
+    return json({ ok: false, error: "Airtable injoignable." }, 502, cors);
+  }
+  // Statut « Suivi fait » posé par le superviseur : ne pas l'écraser lors d'une mise à jour.
+  if (existingId) delete fields["Statut"];
+  // Le PDF précédent est retiré : la ligne garde seulement la dernière version du plan.
+  if (existingId && body.pdf) fields["Plan (PDF)"] = [];
+
+  let at;
+  try {
+    at = existingId
+      ? await fetch(url + "/" + existingId, { method: "PATCH", headers: authH, body: JSON.stringify({ fields, typecast: true }) })
+      : await fetch(url, { method: "POST", headers: authH, body: JSON.stringify({ fields, typecast: true }) });
+  } catch (e) {
+    return json({ ok: false, error: "Airtable injoignable." }, 502, cors);
+  }
+  if (!at.ok) {
+    const detail = await at.text();
+    return json({ ok: false, error: "Airtable a refusé le plan.", detail }, 502, cors);
+  }
+  const rec = await at.json();
+  let pdf = false;
+  if (rec && rec.id && body.pdf) {
+    const fname = (clean(body.filename, 80).replace(/[^A-Za-z0-9 ._-]/g, "") || "plan-action-tms.pdf");
+    pdf = await uploadAttachment(rec.id, body.pdf, fname, "application/pdf", PLAN_PDF_FIELD, env);
+  }
+  return json({ ok: true, id: rec.id, updated: !!existingId, linked: !!empId, pdf }, 200, cors);
+}
+
+/* Téléverse un fichier (data URL base64) dans un champ pièce jointe. */
+async function uploadAttachment(recordId, dataUrl, filename, defaultType, fieldId, env) {
+  try {
+    let b64 = String(dataUrl || ""), ct = defaultType;
+    const m = b64.match(/^data:([^;]+);base64,(.*)$/);
+    if (m) { ct = m[1]; b64 = m[2]; }
+    if (!b64 || b64.length > 7000000 || !/^[A-Za-z0-9+/=]+$/.test(b64)) return false;
+    const r = await fetch(
+      `https://content.airtable.com/v0/${AIRTABLE_BASE}/${recordId}/${fieldId}/uploadAttachment`,
+      {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${env.AIRTABLE_TOKEN}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ contentType: ct, file: b64, filename }),
+      }
+    );
+    return r.ok;
+  } catch (e) {
+    return false;
+  }
 }
 
 /* ── recherche d'employés (autocomplétion, insensible casse + accents) ────── */

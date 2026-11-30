@@ -39,6 +39,7 @@ const CORE = [
   "manifest.en.webmanifest",
   "vendor/model-viewer.min.js",
   "vendor/modern-screenshot.umd.js",
+  "vendor/jspdf.umd.min.js",
   "images/assis_basdudos.jpg",
   "images/icon-180.png",
   "images/icon-192.png",

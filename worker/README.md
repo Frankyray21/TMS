@@ -95,3 +95,43 @@ La formation guidée produit **deux versions** :
 > table. Si elles venaient à manquer, le Worker **réessaie sans elles** et
 > l'attestation est quand même enregistrée (l'image détaillée contient de toute
 > façon le suivi du temps).
+
+---
+
+## Plans d'action de l'app « Autoévaluation TMS » (`/plan`)
+
+L'app autonome (`evaluation/`) permet au travailleur d'**enregistrer son plan
+d'action en PDF** sur l'appareil. Le même plan (avec le PDF) est transmis par
+ce Worker dans la table **« Plans d'action TMS (web) »** (`tbl1AstxfQ4HRpCH4`)
+de la base **Formations**, reliée à **« Liste employé (registre formation) »**.
+
+- `GET  /plan` → `{ "ok": true, "plans": true }`. L'app vérifie cette réponse
+  **avant** d'envoyer : tant que le Worker déployé n'a pas cette version, rien
+  n'est posté (un ancien Worker aurait pris le plan pour une attestation) et le
+  plan reste en attente sur l'appareil.
+- `POST /plan` → crée la ligne, ou la **met à jour** si la même référence
+  (`Réf`, générée sur l'appareil) existe déjà : les renvois après une coupure ne
+  créent jamais de doublon. Le statut « Suivi fait » posé à la main est conservé,
+  et le PDF est remplacé par la dernière version.
+
+**Hors ligne** : le plan est mis en file d'attente sur l'appareil et part tout
+seul quand le réseau revient (au retour du réseau, en rouvrant l'app, puis
+toutes les minutes tant qu'elle est ouverte). Plusieurs plans peuvent attendre.
+
+| Colonne Airtable | Source |
+|---|---|
+| Nom | nom choisi dans la liste (ou saisi à la main) |
+| Employé | lien vers la liste ; sinon correspondance exacte du nom |
+| Statut | `Reçu` si relié, `À relier` sinon ; `Suivi fait` à poser à la main |
+| Score de risque / Niveau de risque | jauge de l'évaluation (0-100, 4 niveaux) |
+| Contraintes | contraintes qui ont au moins une mesure |
+| Mesures | mesure — avec qui, quand (contrainte) |
+| Nombre de mesures | |
+| Mesures ajoutées par le travailleur | ses propres idées, à part |
+| Plan (PDF) | le PDF enregistré sur l'appareil |
+| Langue, Nom saisi manuellement, Réf, Source, Date, Date de création | |
+
+> **Déploiement** : cette fonction demande de redéployer le Worker
+> (`npx wrangler deploy`, ou coller `worker.js` dans le tableau de bord comme
+> ci-dessus). Le jeton `AIRTABLE_TOKEN` doit avoir accès en écriture à la
+> nouvelle table (même base : rien à changer si le jeton couvre déjà la base).

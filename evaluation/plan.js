@@ -8,7 +8,8 @@
    (window.TMS_EVAL + événement « tms:evaluation »). Les mesures proposées
    viennent du conseil de chaque contrainte et des pistes de prévention de
    ses fiches : une seule source de contenu avec le reste du site.
-   Le plan reste sur l'appareil (localStorage), rien n'est envoyé.
+   Le plan reste sur l'appareil (localStorage) ; « Enregistrer » crée le PDF
+   et le transmet à Airtable (Worker, POST /plan), en différé si hors ligne.
    ================================================================ */
 (function () {
   "use strict";
@@ -34,13 +35,37 @@
     complet: "✓ Every strain has its measure. Well done: now put it into practice!",
     resumeT: "My plan",
     resumeVide: "No measure chosen yet. Pick at least one per strain above.",
-    imprimer: "🖨️ Print my plan",
+    enregistrer: "💾 Save my plan (PDF)",
+    nomL: "Your name",
+    nomPh: "Start typing your name…",
+    nomAide: "Pick your name from the list: your plan will be linked to your file.",
+    nomHorsLigne: "Offline: type your full name. It will be matched to the list when the plan is sent.",
+    nomManuel: "Not in the list? Type your full name: it will be checked.",
+    nomRelie: "✓ Linked to the employee list",
+    nomRequis: "Type your name to save your plan.",
+    enreg: "✓ PDF saved on this device.",
+    pdfErreur: "The PDF could not be created on this device. Try again, or use Share.",
+    ENV: {
+      attente: "⏳ Waiting for a connection: your plan will be sent to Machines Roger automatically.",
+      envoi: "Sending to Machines Roger…",
+      ok: function (d) { return "✓ Sent to Machines Roger on " + d + "."; },
+      modifie: "Your plan has changed since it was sent: save it again to send the update.",
+      erreur: "⚠ Sending failed. It will retry automatically as soon as possible.",
+      service: "⏳ Sending is not available yet: your plan is kept and will be sent automatically.",
+      reessayer: "Retry now",
+      autres: function (n) { return "⏳ " + n + (n > 1 ? " other saved plans are" : " other saved plan is") + " waiting to be sent."; }
+    },
+    fichier: "msd-action-plan",
+    docNom: "Worker",
+    docDate: "Date",
+    docPerso: "(my own idea)",
+    docPage: function (a, b) { return "Page " + a + " of " + b; },
     partager: "📤 Share my plan",
     copier: "📋 Copy my plan",
     copie: "✓ Plan copied",
     effacer: "Clear my plan",
     effacerQ: "Clear all the measures in your plan on this device?",
-    note: "Your plan stays on this device only. Talk about it with your supervisor: some measures need their agreement or resources.",
+    note: "Saving creates a PDF on this device and sends your plan to Machines Roger (Airtable) as soon as there is a connection. Talk about it with your supervisor: some measures need their agreement or resources.",
     docT: "My action plan",
     docApp: "MSD self-assessment · Machines Roger International",
     docNiveau: "Rough risk level",
@@ -68,13 +93,37 @@
     complet: "✓ Chaque contrainte a sa mesure. Bien joué : il reste à passer à l'action !",
     resumeT: "Mon plan",
     resumeVide: "Aucune mesure choisie pour l'instant. Choisis-en au moins une par contrainte ci-dessus.",
-    imprimer: "🖨️ Imprimer mon plan",
+    enregistrer: "💾 Enregistrer mon plan (PDF)",
+    nomL: "Ton nom",
+    nomPh: "Commence à taper ton nom…",
+    nomAide: "Choisis ton nom dans la liste : ton plan sera relié à ton dossier.",
+    nomHorsLigne: "Hors ligne : écris ton nom complet. Il sera relié à la liste à l'envoi.",
+    nomManuel: "Pas dans la liste ? Écris ton nom complet : il sera vérifié.",
+    nomRelie: "✓ Relié à la liste des employés",
+    nomRequis: "Écris ton nom pour enregistrer ton plan.",
+    enreg: "✓ PDF enregistré sur l'appareil.",
+    pdfErreur: "Le PDF n'a pas pu être créé sur cet appareil. Réessaie, ou utilise Partager.",
+    ENV: {
+      attente: "⏳ En attente de connexion : ton plan sera transmis automatiquement à Machines Roger.",
+      envoi: "Transmission à Machines Roger…",
+      ok: function (d) { return "✓ Transmis à Machines Roger le " + d + "."; },
+      modifie: "Ton plan a changé depuis l'envoi : enregistre-le de nouveau pour transmettre la mise à jour.",
+      erreur: "⚠ La transmission n'a pas abouti. Nouvel essai automatique dès que possible.",
+      service: "⏳ Transmission pas encore disponible : ton plan est gardé et sera envoyé automatiquement.",
+      reessayer: "Réessayer maintenant",
+      autres: function (n) { return "⏳ " + n + (n > 1 ? " autres plans enregistrés attendent" : " autre plan enregistré attend") + " d'être transmis."; }
+    },
+    fichier: "plan-action-tms",
+    docNom: "Travailleur",
+    docDate: "Date",
+    docPerso: "(ma proposition)",
+    docPage: function (a, b) { return "Page " + a + " sur " + b; },
     partager: "📤 Partager mon plan",
     copier: "📋 Copier mon plan",
     copie: "✓ Plan copié",
     effacer: "Effacer mon plan",
     effacerQ: "Effacer toutes les mesures de ton plan sur cet appareil ?",
-    note: "Ton plan reste seulement sur cet appareil. Parles-en à ton superviseur : certaines mesures demandent son accord ou des moyens.",
+    note: "L'enregistrement crée un PDF sur cet appareil et transmet ton plan à Machines Roger (Airtable) dès qu'il y a du réseau. Parles-en à ton superviseur : certaines mesures demandent son accord ou des moyens.",
     docT: "Mon plan d'action",
     docApp: "Autoévaluation TMS · Machines Roger International",
     docNiveau: "Niveau de risque indicatif",
@@ -203,7 +252,7 @@
     return art;
   }
 
-  var zoneCartes, zoneProgres, zoneResume, boutons = {};
+  var zoneCartes, zoneProgres, zoneResume, zoneEnvoi, boutons = {};
 
   function construire() {
     racine.innerHTML = "";
@@ -221,20 +270,27 @@
     res.appendChild(el("h4", "pl-resume-t", T.resumeT));
     zoneResume = el("div", "pl-resume-corps");
     res.appendChild(zoneResume);
+    res.appendChild(blocIdentite());
     var act = el("div", "pl-actions");
-    boutons.imprimer = el("button", "ev-btn ev-btn-plein", T.imprimer);
+    boutons.enregistrer = el("button", "ev-btn ev-btn-plein", T.enregistrer);
     boutons.partager = el("button", "ev-btn", navigator.share ? T.partager : T.copier);
     boutons.effacer = el("button", "pl-effacer", T.effacer);
-    [boutons.imprimer, boutons.partager, boutons.effacer].forEach(function (b) { b.type = "button"; act.appendChild(b); });
+    [boutons.enregistrer, boutons.partager, boutons.effacer].forEach(function (b) { b.type = "button"; act.appendChild(b); });
     res.appendChild(act);
+    zoneEnvoi = el("div", "pl-envoi"); zoneEnvoi.setAttribute("role", "status"); zoneEnvoi.setAttribute("aria-live", "polite");
+    res.appendChild(zoneEnvoi);
     res.appendChild(el("p", "pl-note", T.note));
     racine.appendChild(res);
 
-    boutons.imprimer.addEventListener("click", imprimer);
+    boutons.enregistrer.addEventListener("click", enregistrer);
     boutons.partager.addEventListener("click", partager);
     boutons.effacer.addEventListener("click", function () {
       if (!window.confirm(T.effacerQ)) return;
-      plan = {}; sauver(); rendre();
+      plan = {}; sauver();
+      /* plan suivant = nouvelle ligne dans Airtable ; un envoi encore en attente reste dans la file */
+      try { localStorage.removeItem(CLE_REF); } catch (e) {}
+      if (zoneEnvoi) delete zoneEnvoi.dataset.enreg;
+      rendre();
     });
   }
 
@@ -269,7 +325,8 @@
       zoneResume.appendChild(ol);
     }
     var aucun = !choisies.length;
-    boutons.imprimer.disabled = aucun; boutons.partager.disabled = aucun; boutons.effacer.hidden = aucun;
+    boutons.enregistrer.disabled = aucun; boutons.partager.disabled = aucun; boutons.effacer.hidden = aucun;
+    rendreEnvoi();
   }
 
   /* Redessine tout ; garde le focus sur l'élément manipulé (case ou champ d'ajout) */
@@ -322,41 +379,360 @@
     else window.prompt("", txt);
   }
 
-  /* ---- Impression : un document propre dans un cadre caché (fonctionne hors ligne) ---- */
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function imprimer() {
-    var rangs = "";
+  /* ================================================================
+     IDENTIFICATION : le nom du travailleur, relié à la liste Airtable
+     (« Liste employé (registre formation) ») par le Worker du site.
+     En ligne : recherche au fil de la frappe. Hors ligne : nom libre,
+     relié par correspondance exacte au moment de l'envoi.
+     ================================================================ */
+  var ENDPOINT = "https://attestations-tms.frankyray-21.workers.dev";
+  var CLE_IDENT = "tms-eval-identite";      /* { name, empId, manual } */
+  var CLE_REF = "tms-plan-ref";             /* identifiant du plan en cours (une ligne Airtable par plan) */
+  var CLE_ENVOI = "tms-plan-envois";        /* file d'envoi : { ref: { ref, payload, etat, empreinte, maj, envoyeLe, id } } */
+
+  var identite = lire(CLE_IDENT, null);
+  if (!identite || !identite.name) {
+    /* même appareil que le site : reprendre l'identité déjà choisie dans la formation */
+    var sess = lire("tms_session", null);
+    identite = sess && sess.name ? { name: String(sess.name), empId: sess.empId || "", manual: !sess.empId } : { name: "", empId: "", manual: false };
+  }
+  var champNom, aideNom, listeNom;
+
+  function enLigne() { return navigator.onLine !== false; }
+
+  function majAideNom() {
+    if (!aideNom) return;
+    aideNom.className = "pl-nom-aide";
+    if (identite.empId) { aideNom.textContent = T.nomRelie; aideNom.classList.add("ok"); }
+    else if (!enLigne()) aideNom.textContent = T.nomHorsLigne;
+    else if (identite.name && identite.manual) aideNom.textContent = T.nomManuel;
+    else aideNom.textContent = T.nomAide;
+  }
+
+  function blocIdentite() {
+    var bloc = el("div", "pl-ident");
+    var lab = el("label", "pl-nom-l", T.nomL); lab.htmlFor = "plNom";
+    bloc.appendChild(lab);
+    var wrap = el("div", "pl-nom-wrap");
+    champNom = el("input", "pl-nom"); champNom.id = "plNom"; champNom.type = "text"; champNom.autocomplete = "off";
+    champNom.maxLength = 120; champNom.placeholder = T.nomPh; champNom.value = identite.name || "";
+    champNom.setAttribute("role", "combobox"); champNom.setAttribute("aria-autocomplete", "list");
+    champNom.setAttribute("aria-expanded", "false"); champNom.setAttribute("aria-controls", "plNomListe");
+    champNom.setAttribute("aria-describedby", "plNomAide");
+    listeNom = el("ul", "pl-nom-liste"); listeNom.id = "plNomListe"; listeNom.setAttribute("role", "listbox"); listeNom.hidden = true;
+    wrap.appendChild(champNom); wrap.appendChild(listeNom);
+    bloc.appendChild(wrap);
+    aideNom = el("p", "pl-nom-aide"); aideNom.id = "plNomAide";
+    bloc.appendChild(aideNom);
+    majAideNom();
+
+    var minuterie = null, requete = null, actif = -1, resultats = [];
+    function fermer() { listeNom.hidden = true; listeNom.innerHTML = ""; champNom.setAttribute("aria-expanded", "false"); champNom.removeAttribute("aria-activedescendant"); actif = -1; }
+    function choisir(r) {
+      identite = { name: r.name, empId: r.id, manual: false };
+      ecrire(CLE_IDENT, identite); champNom.value = r.name; fermer(); majAideNom(); rendreEnvoi();
+    }
+    function surligner(i) {
+      var opts = listeNom.querySelectorAll("[role=option]");
+      opts.forEach(function (o, k) { o.setAttribute("aria-selected", k === i ? "true" : "false"); });
+      actif = i;
+      if (opts[i]) champNom.setAttribute("aria-activedescendant", opts[i].id);
+    }
+    function afficher(liste) {
+      resultats = liste; listeNom.innerHTML = "";
+      if (!liste.length) { fermer(); return; }
+      liste.forEach(function (r, i) {
+        var li = el("li", "pl-nom-opt", r.name); li.id = "plNomOpt" + i; li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+        li.addEventListener("mousedown", function (e) { e.preventDefault(); choisir(r); });
+        listeNom.appendChild(li);
+      });
+      listeNom.hidden = false; champNom.setAttribute("aria-expanded", "true"); actif = -1;
+    }
+    champNom.addEventListener("input", function () {
+      var v = champNom.value.replace(/\s+/g, " ").trim();
+      identite = { name: v, empId: "", manual: !!v };
+      ecrire(CLE_IDENT, identite); majAideNom(); rendreEnvoi();
+      clearTimeout(minuterie);
+      if (requete) { try { requete.abort(); } catch (e) {} requete = null; }
+      if (v.length < 2 || !enLigne()) { fermer(); return; }
+      minuterie = setTimeout(function () {
+        requete = window.AbortController ? new AbortController() : null;
+        fetch(ENDPOINT + "?q=" + encodeURIComponent(v), { signal: requete ? requete.signal : undefined })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { if (champNom.value.replace(/\s+/g, " ").trim() === v) afficher((d && d.results) || []); })
+          .catch(function () {});
+      }, 250);
+    });
+    champNom.addEventListener("keydown", function (e) {
+      if (listeNom.hidden) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); surligner(Math.min(actif + 1, resultats.length - 1)); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); surligner(Math.max(actif - 1, 0)); }
+      else if (e.key === "Enter" && actif >= 0) { e.preventDefault(); choisir(resultats[actif]); }
+      else if (e.key === "Escape") { e.preventDefault(); fermer(); }
+    });
+    champNom.addEventListener("blur", function () { setTimeout(fermer, 150); });
+    return bloc;
+  }
+
+  /* ================================================================
+     PDF : un vrai fichier, généré sur l'appareil (jsPDF, servi en local
+     et mis en cache par le service worker : fonctionne hors ligne).
+     ================================================================ */
+  var jsPDFCharge = null;
+  function chargerJsPDF() {
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+    if (jsPDFCharge) return jsPDFCharge;
+    jsPDFCharge = new Promise(function (ok, ko) {
+      var s = document.createElement("script");
+      s.src = "vendor/jspdf.umd.min.js";   /* <base href="../"> : racine du site */
+      s.onload = function () { window.jspdf && window.jspdf.jsPDF ? ok(window.jspdf.jsPDF) : ko(new Error("jsPDF")); };
+      s.onerror = function () { jsPDFCharge = null; ko(new Error("jsPDF")); };
+      document.head.appendChild(s);
+    });
+    return jsPDFCharge;
+  }
+
+  function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+  function construirePDF(JsPDF, nom) {
+    var doc = new JsPDF({ unit: "pt", format: "letter" });
+    var W = 612, H = 792, M = 40, y;
+    var ROUGE = [210, 35, 37], NOIR = [10, 14, 23], GRIS = [75, 85, 99], TRAIT = [154, 163, 178];
+    var COL = [{ l: T.docContrainte, w: 150 }, { l: T.docMesure, w: 196 }, { l: T.qui, w: 84 }, { l: T.quand, w: 84 }, { l: "", w: 18 }];
+    function entete() {
+      doc.setFillColor.apply(doc, ROUGE); doc.rect(0, 0, W, 6, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor.apply(doc, ROUGE);
+      doc.text(T.docApp.toUpperCase(), M, 30);
+    }
+    function enteteTableau() {
+      doc.setFillColor(238, 241, 245); doc.setDrawColor.apply(doc, TRAIT); doc.setLineWidth(0.6);
+      doc.rect(M, y, W - 2 * M, 22, "FD");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, NOIR);
+      var x = M;
+      COL.forEach(function (c) { if (c.l) doc.text(c.l.toUpperCase(), x + 5, y + 14); x += c.w; });
+      y += 22;
+    }
+    entete();
+    doc.setFont("helvetica", "bold"); doc.setFontSize(22); doc.setTextColor.apply(doc, NOIR);
+    doc.text(T.docT.toUpperCase(), M, 58);
+    doc.setFillColor.apply(doc, ROUGE); doc.rect(M, 66, 56, 3.5, "F");
+    doc.setFontSize(10.5); y = 90;
+    function meta(lbl, val) {
+      doc.setFont("helvetica", "bold"); doc.setTextColor.apply(doc, GRIS); doc.text(lbl + T.sep, M, y);
+      var w = doc.getTextWidth(lbl + T.sep);
+      doc.setFont("helvetica", "normal"); doc.setTextColor.apply(doc, NOIR); doc.text(val, M + w, y); y += 15;
+    }
+    meta(T.docNom, nom);
+    meta(T.docDate, T.date(new Date()));
+    if (evalEnCours.niveauTexte) meta(T.docNiveau, evalEnCours.score + "/100 · " + evalEnCours.niveauTexte);
+    y += 8;
+    enteteTableau();
+
+    var LH = 11.5, PAD = 6;
+    doc.setFontSize(9);
     planActuel().forEach(function (x) {
       if (!x.m.length) return;
       x.m.forEach(function (m, i) {
-        rangs += "<tr>" + (i === 0 ? "<td rowspan='" + x.m.length + "' class='c'><span class='cat'>" + esc(x.c.catNom) + "</span>" + esc(x.c.libelle) + "</td>" : "") +
-          "<td>" + esc(m.t) + "</td><td>" + esc(T.QUI[m.qui || 0]) + "</td><td>" + esc(T.QUAND[m.quand || 0]) + "</td><td class='ok'></td></tr>";
+        doc.setFont("helvetica", "normal");
+        var mes = doc.splitTextToSize(m.t + (m.perso ? " " + T.docPerso : ""), COL[1].w - 10);
+        var qui = doc.splitTextToSize(T.QUI[m.qui || 0], COL[2].w - 10);
+        var quand = doc.splitTextToSize(T.QUAND[m.quand || 0], COL[3].w - 10);
+        doc.setFont("helvetica", "bold");
+        var con = i === 0 ? doc.splitTextToSize(x.c.libelle, COL[0].w - 10) : [];
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7);
+        var cat = i === 0 ? doc.splitTextToSize(x.c.catNom.toUpperCase(), COL[0].w - 10) : [];
+        doc.setFontSize(9);
+        var lignesCon = con.length + cat.length * 0.8;
+        var h = Math.max(mes.length, qui.length, quand.length, lignesCon, 1) * LH + 2 * PAD;
+        if (y + h > H - 120) {
+          doc.addPage(); entete(); y = 48; enteteTableau();
+          if (i > 0) { doc.setFont("helvetica", "bold"); con = doc.splitTextToSize(x.c.libelle, COL[0].w - 10); doc.setFont("helvetica", "normal"); }
+        }
+        doc.setDrawColor.apply(doc, TRAIT); doc.setLineWidth(0.6);
+        var xx = M;
+        COL.forEach(function (c) { doc.rect(xx, y, c.w, h); xx += c.w; });
+        var ty = y + PAD + 8;
+        if (cat.length) { doc.setFont("helvetica", "bold"); doc.setFontSize(7); doc.setTextColor.apply(doc, GRIS); doc.text(cat, M + 5, ty, { lineHeightFactor: 1.15 }); ty += cat.length * 8.5 + 2; doc.setFontSize(9); }
+        doc.setTextColor.apply(doc, NOIR);
+        if (con.length) { doc.setFont("helvetica", "bold"); doc.text(con, M + 5, ty, { lineHeightFactor: 1.28 }); }
+        doc.setFont("helvetica", "normal");
+        doc.text(mes, M + COL[0].w + 5, y + PAD + 8, { lineHeightFactor: 1.28 });
+        doc.text(qui, M + COL[0].w + COL[1].w + 5, y + PAD + 8, { lineHeightFactor: 1.28 });
+        doc.text(quand, M + COL[0].w + COL[1].w + COL[2].w + 5, y + PAD + 8, { lineHeightFactor: 1.28 });
+        doc.rect(M + W - 2 * M - COL[4].w + 4, y + PAD, 10, 10);   /* case à cocher « fait » */
+        y += h;
       });
     });
-    var html = "<!doctype html><html lang='" + (EN ? "en" : "fr") + "'><head><meta charset='utf-8'><title>" + esc(T.docT) + "</title><style>" +
-      "@page{size:letter;margin:14mm}body{font:11pt/1.45 'Barlow',Arial,sans-serif;color:#0a0e17;margin:0}" +
-      "h1{font:800 22pt/1.1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;margin:0}" +
-      ".app{color:#d22325;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:9pt}" +
-      ".barre{width:70px;height:4px;background:#d22325;margin:8px 0 12px}.meta{margin:0 0 14px}" +
-      "table{width:100%;border-collapse:collapse;font-size:10pt}th,td{border:1px solid #9aa3b2;padding:6px 7px;text-align:left;vertical-align:top}" +
-      "th{background:#eef1f5;font-size:8.5pt;text-transform:uppercase;letter-spacing:.04em}td.c{font-weight:700;width:30%}.cat{display:block;font-weight:600;font-size:8pt;color:#4b5563;text-transform:uppercase}" +
-      "td.ok{width:9%}.sign{display:flex;gap:18px;margin-top:28px}.sign div{flex:1;border-top:1px solid #0a0e17;padding-top:4px;font-size:9pt;color:#4b5563}" +
-      "p.pied{margin-top:18px;font-size:8.5pt;color:#4b5563}</style></head><body>" +
-      "<div class='app'>" + esc(T.docApp) + "</div><h1>" + esc(T.docT) + "</h1><div class='barre'></div>" +
-      "<p class='meta'>" + esc(T.date(new Date())) + (evalEnCours.niveauTexte ? " · " + esc(T.docNiveau) + esc(T.sep) + "<strong>" + evalEnCours.score + "/100</strong> · " + esc(evalEnCours.niveauTexte) : "") + "</p>" +
-      "<table><thead><tr><th>" + esc(T.docContrainte) + "</th><th>" + esc(T.docMesure) + "</th><th>" + esc(T.qui) + "</th><th>" + esc(T.quand) + "</th><th>✓</th></tr></thead><tbody>" + rangs + "</tbody></table>" +
-      "<div class='sign'>" + T.docSign.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join("") + "</div>" +
-      "<p class='pied'>" + esc(T.docPied) + "</p></body></html>";
-    var fr = document.createElement("iframe");
-    fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
-    fr.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
-    document.body.appendChild(fr);
-    var d = fr.contentDocument; d.open(); d.write(html); d.close();
-    setTimeout(function () {
-      try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) {}
-      setTimeout(function () { if (fr.parentNode) fr.parentNode.removeChild(fr); }, 1500);
-    }, 250);
+
+    /* signatures et pied */
+    if (y > H - 120) { doc.addPage(); entete(); y = 60; }
+    y += 46;
+    var lw = (W - 2 * M - 40) / 3;
+    doc.setDrawColor.apply(doc, NOIR); doc.setLineWidth(0.8); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor.apply(doc, GRIS);
+    T.docSign.forEach(function (s, k) { var x = M + k * (lw + 20); doc.line(x, y, x + lw, y); doc.text(s, x, y + 12); });
+    var pied = doc.splitTextToSize(T.docPied, W - 2 * M);
+    var n = doc.getNumberOfPages();
+    for (var pg = 1; pg <= n; pg++) {
+      doc.setPage(pg); doc.setFontSize(7.5); doc.setTextColor.apply(doc, GRIS);
+      if (pg === n) doc.text(pied, M, H - 48);
+      doc.text("frankyray21.github.io/TMS/evaluation", M, H - 24);
+      doc.text(T.docPage(pg, n), W - M, H - 24, { align: "right" });
+    }
+    return doc;
   }
+
+  function base64(buf) {
+    var b = new Uint8Array(buf), s = "", pas = 0x8000;
+    for (var i = 0; i < b.length; i += pas) s += String.fromCharCode.apply(null, b.subarray(i, i + pas));
+    return btoa(s);
+  }
+
+  function telecharger(blob, nomFichier) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = nomFichier; a.rel = "noopener"; a.style.display = "none";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
+  }
+
+  /* Ce que contient le plan (sert à détecter un plan modifié après l'envoi) */
+  function contenuPlan() {
+    var mesures = [], contraintes = [];
+    planActuel().forEach(function (x) {
+      contraintes.push(x.c.libelle);
+      x.m.forEach(function (m) { mesures.push({ t: m.t, qui: T.QUI[m.qui || 0], quand: T.QUAND[m.quand || 0], contrainte: x.c.libelle, perso: !!m.perso }); });
+    });
+    return { name: identite.name, employeeId: identite.empId || "", contraintes: contraintes, mesures: mesures, score: evalEnCours.score || 0, niveau: evalEnCours.niveau || "" };
+  }
+  function empreinte() { return JSON.stringify(contenuPlan()); }
+
+  function refPlan() {
+    var ref = lire(CLE_REF, "");
+    if (!/^pa-[A-Za-z0-9-]{6,76}$/.test(ref || "")) {
+      var alea = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10));
+      ref = "pa-" + alea.replace(/[^A-Za-z0-9-]/g, "").slice(0, 60);
+      ecrire(CLE_REF, ref);
+    }
+    return ref;
+  }
+
+  function enregistrer() {
+    var nom = (champNom && champNom.value || "").replace(/\s+/g, " ").trim();
+    if (!nom) { aideNom.textContent = T.nomRequis; aideNom.className = "pl-nom-aide erreur"; champNom.focus(); return; }
+    identite.name = nom; ecrire(CLE_IDENT, identite);
+    var b = boutons.enregistrer; b.disabled = true;
+    chargerJsPDF().then(function (JsPDF) {
+      var doc = construirePDF(JsPDF, nom);
+      var buf = doc.output("arraybuffer");
+      var nomFichier = T.fichier + "-" + dateISO(new Date()) + ".pdf";
+      telecharger(new Blob([buf], { type: "application/pdf" }), nomFichier);
+      var c = contenuPlan();
+      var payload = {
+        ref: refPlan(), name: nom, employeeId: identite.empId || "", manualName: !identite.empId,
+        lang: EN ? "EN" : "FR", date: dateISO(new Date()), score: c.score, niveau: c.niveau,
+        contraintes: c.contraintes.filter(function (l, i) { return planActuel()[i].m.length; }),
+        mesures: c.mesures, pdf: "data:application/pdf;base64," + base64(buf), filename: nomFichier
+      };
+      /* La file garde chaque plan sous sa référence : un plan encore en attente n'est jamais écrasé
+         par le suivant (plan effacé puis refait hors ligne, par exemple). */
+      var file = lireFile();
+      file[payload.ref] = { ref: payload.ref, payload: payload, etat: "attente", empreinte: empreinte(), maj: Date.now() };
+      Object.keys(file).forEach(function (r) { if (r !== payload.ref && file[r].etat === "envoye") delete file[r]; });   /* garder seulement les plans à envoyer */
+      if (!ecrireFile(file)) { file[payload.ref].payload.pdf = ""; ecrireFile(file); }   /* stockage plein : envoyer sans le PDF plutôt que rien */
+      b.disabled = false;
+      zoneEnvoi.dataset.enreg = "1";
+      envoyer();
+    }).catch(function () {
+      b.disabled = false;
+      zoneEnvoi.innerHTML = ""; zoneEnvoi.appendChild(el("p", "pl-envoi-t erreur", T.pdfErreur));
+    });
+  }
+
+  function lireFile() { var f = lire(CLE_ENVOI, {}); return f && typeof f === "object" && !Array.isArray(f) ? f : {}; }
+  function ecrireFile(f) { try { localStorage.setItem(CLE_ENVOI, JSON.stringify(f)); return true; } catch (e) { return false; } }
+  function aEnvoyer(f) { return Object.keys(f).map(function (r) { return f[r]; }).filter(function (x) { return x && x.payload && x.etat !== "envoye"; }).sort(function (a, b) { return a.maj - b.maj; }); }
+  function majEntree(ref, modif) { var f = lireFile(); if (!f[ref]) return; modif(f[ref]); ecrireFile(f); }
+
+  /* ================================================================
+     ENVOI DIFFÉRÉ vers Airtable : chaque plan reste dans la file de
+     l'appareil tant que le Worker n'a pas confirmé. Réessais : au
+     chargement, au retour du réseau, au retour dans l'app et toutes les
+     minutes. La même « ref » met à jour la même ligne : réessayer ne crée
+     jamais de doublon.
+     ================================================================ */
+  var envoiEnCours = false;
+  function avecDelai(promesse, ms) {
+    return Promise.race([promesse, new Promise(function (_, ko) { setTimeout(function () { ko(new Error("délai")); }, ms); })]);
+  }
+  function envoyer() {
+    if (envoiEnCours) return;
+    var liste = aEnvoyer(lireFile());
+    if (!liste.length) { rendreEnvoi(); return; }
+    if (!enLigne()) { liste.forEach(function (x) { majEntree(x.ref, function (e) { e.etat = "attente"; }); }); rendreEnvoi(); return; }
+    envoiEnCours = true; rendreEnvoi();
+    /* l'ancien Worker traiterait le plan comme une attestation : on vérifie d'abord qu'il connaît /plan */
+    avecDelai(fetch(ENDPOINT + "/plan", { method: "GET", cache: "no-store" }).then(function (r) { return r.json(); }), 12000)
+      .then(function (d) {
+        if (!d || d.plans !== true) { var e = new Error("service"); e.service = true; throw e; }
+        /* les plans en attente partent l'un après l'autre, du plus ancien au plus récent */
+        return liste.reduce(function (suite, x) { return suite.then(function () { return envoyerUn(x); }); }, Promise.resolve());
+      })
+      .catch(function (e) {
+        aEnvoyer(lireFile()).forEach(function (x) { majEntree(x.ref, function (g) { g.etat = e && e.service ? "service" : (enLigne() ? "erreur" : "attente"); }); });
+      })
+      .then(function () {
+        envoiEnCours = false; rendreEnvoi();
+        /* réenregistré pendant l'envoi : la nouvelle version part tout de suite */
+        if (aEnvoyer(lireFile()).some(function (x) { return x.etat === "attente"; }) && enLigne()) envoyer();
+      });
+  }
+  function envoyerUn(x) {
+    var version = x.maj;
+    return avecDelai(fetch(ENDPOINT + "/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(x.payload) }), 45000)
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }, function () { return { ok: false }; }); })
+      .then(function (res) {
+        var reussi = res.ok && res.d && res.d.ok === true && res.d.id;
+        majEntree(x.ref, function (g) {
+          if (g.maj !== version) return;   /* une version plus récente a été enregistrée entre-temps */
+          if (reussi) { g.etat = "envoye"; g.envoyeLe = new Date().toISOString(); g.id = res.d.id; g.payload.pdf = ""; }   /* PDF libéré : il est dans Airtable et sur l'appareil */
+          else g.etat = "erreur";
+        });
+      }, function () {
+        majEntree(x.ref, function (g) { if (g.maj === version) g.etat = enLigne() ? "erreur" : "attente"; });
+      });
+  }
+
+  function rendreEnvoi() {
+    if (!zoneEnvoi) return;
+    var file = lireFile(), refCourante = lire(CLE_REF, "");
+    var f = file[refCourante] || null;
+    var autres = aEnvoyer(file).filter(function (x) { return x.ref !== refCourante; }).length;
+    zoneEnvoi.innerHTML = "";
+    if (zoneEnvoi.dataset.enreg) zoneEnvoi.appendChild(el("p", "pl-envoi-t ok", T.enreg));
+    if (f && f.payload) {
+      var p = el("p", "pl-envoi-t");
+      if (envoiEnCours && f.etat !== "envoye") { p.textContent = T.ENV.envoi; p.classList.add("encours"); }
+      else if (f.etat === "envoye") {
+        p.textContent = T.ENV.ok(T.date(new Date(f.envoyeLe))); p.classList.add("ok");
+        if (f.empreinte !== empreinte()) { zoneEnvoi.appendChild(p); p = el("p", "pl-envoi-t attente", T.ENV.modifie); }
+      }
+      else if (f.etat === "service") { p.textContent = T.ENV.service; p.classList.add("attente"); }
+      else if (f.etat === "erreur") { p.textContent = T.ENV.erreur; p.classList.add("erreur"); }
+      else { p.textContent = enLigne() ? T.ENV.envoi : T.ENV.attente; p.classList.add("attente"); }
+      zoneEnvoi.appendChild(p);
+    }
+    if (autres) zoneEnvoi.appendChild(el("p", "pl-envoi-t attente", T.ENV.autres(autres)));
+    if (!envoiEnCours && aEnvoyer(file).length && enLigne()) {
+      var b = el("button", "pl-reessayer", T.ENV.reessayer); b.type = "button";
+      b.addEventListener("click", envoyer);
+      zoneEnvoi.appendChild(b);
+    }
+  }
+
+  window.addEventListener("online", function () { majAideNom(); envoyer(); });
+  window.addEventListener("offline", function () { majAideNom(); rendreEnvoi(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") envoyer(); });
+  setInterval(function () { if (aEnvoyer(lireFile()).length && enLigne()) envoyer(); }, 60000);
 
   /* ---- Sous le bilan : inviter à passer à l'action ---- */
   var bilan = document.getElementById("sim-bilan");
@@ -385,4 +761,7 @@
     memo.forEach(function (k) { var i = form.querySelector("input[data-cle='" + k + "']"); if (i) i.checked = true; });
     form.dispatchEvent(new Event("change"));
   }
+
+  /* Un plan enregistré hors ligne part dès que l'app retrouve le réseau */
+  envoyer();
 })();
