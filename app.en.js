@@ -1636,9 +1636,10 @@ function blocContacts() {
   return div;
 }
 
-/* Link to another part: reuse the table-of-contents address (right page, right language, right track) */
+/* Link to another part: reuse the table-of-contents address (right page, right language, right track).
+   The standalone app (evaluation/) has no table of contents: it provides its addresses in .lien-site. */
 function hrefAncre(id) {
-  const a = $$(".toc-link").find(l => (l.getAttribute("href") || "").endsWith("#" + id));
+  const a = $$(".toc-link, .lien-site").find(l => (l.getAttribute("href") || "").endsWith("#" + id));
   return a ? a.getAttribute("href") : "#" + id;
 }
 

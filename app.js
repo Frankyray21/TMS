@@ -1636,9 +1636,10 @@ function blocContacts() {
   return div;
 }
 
-/* Lien vers une autre partie : on reprend l'adresse du sommaire (bonne page, bonne langue, bon parcours) */
+/* Lien vers une autre partie : on reprend l'adresse du sommaire (bonne page, bonne langue, bon parcours).
+   L'app autonome (evaluation/) n'a pas de sommaire : elle fournit ses adresses dans .lien-site. */
 function hrefAncre(id) {
-  const a = $$(".toc-link").find(l => (l.getAttribute("href") || "").endsWith("#" + id));
+  const a = $$(".toc-link, .lien-site").find(l => (l.getAttribute("href") || "").endsWith("#" + id));
   return a ? a.getAttribute("href") : "#" + id;
 }
 

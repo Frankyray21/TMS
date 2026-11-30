@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js tms-loading">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Application autonome servie sous /evaluation/ : toutes les adresses relatives (images des fiches,
+     app.js, styles.css, service worker) se résolvent depuis la racine du site, comme pour les autres pages. -->
+<base href="../">
+<style id="tms-loader-css">/* ecran de chargement : couvre le bref instant ou le defilement n'est pas encore fluide */
+html.tms-loading{overflow:hidden!important}
+#tmsLoader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:#0a0e17;transition:opacity .35s ease,visibility .35s ease}
+#tmsLoader.gone{opacity:0;visibility:hidden;pointer-events:none}
+#tmsLoader .ld-spin{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.16);border-top-color:#ef5a5c;animation:tmsLd .8s linear infinite}
+#tmsLoader .ld-txt{font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:.85rem;color:#9aa3b2}
+@keyframes tmsLd{to{transform:rotate(360deg)}}</style>
+<noscript><style>html.tms-loading{overflow:auto!important}#tmsLoader{display:none!important}</style></noscript>
+<script>/* langue mémorisée : bascule vers l'autre version de l'app si le visiteur l'a déjà choisie */
+(function(){try{
+  var cur="en";
+  var pref=localStorage.getItem('tms_lang');
+  if(pref&&pref!==cur&&!sessionStorage.getItem('tms_lang_redir')){
+    sessionStorage.setItem('tms_lang_redir','1');
+    location.replace(location.pathname.replace(/[^\/]*$/,'')+(pref==='en'?'index.en.html':'')+location.hash);
+  }
+}catch(e){}})();</script>
+<title>Assess your workstation — MSD prevention | Machines Roger International</title>
+<link rel="alternate" hreflang="fr" href="https://frankyray21.github.io/TMS/evaluation/">
+<link rel="alternate" hreflang="en" href="https://frankyray21.github.io/TMS/evaluation/index.en.html">
+<link rel="alternate" hreflang="x-default" href="https://frankyray21.github.io/TMS/evaluation/">
+<link rel="canonical" href="https://frankyray21.github.io/TMS/evaluation/index.en.html">
+<meta name="description" content="Assess your workstation in 2 minutes: check off the strains present, see your rough MSD risk level and get a report with the body zones to watch and what to do.">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="Assess your workstation — MSD prevention | Machines Roger International">
+<meta property="og:description" content="Assess your workstation in 2 minutes: check off the strains present, see your rough MSD risk level and get a report with the body zones to watch and what to do.">
+<meta property="og:url" content="https://frankyray21.github.io/TMS/evaluation/index.en.html">
+<meta property="og:image" content="https://frankyray21.github.io/TMS/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/eval-icon-192.png" type="image/png">
+<link rel="manifest" href="evaluation/manifest.en.webmanifest">
+<link rel="apple-touch-icon" href="images/eval-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Assess your workstation">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="evaluation/evaluation.css">
+</head>
+<body class="ev-body">
+<div id="tmsLoader" role="status" aria-live="polite">
+  <div class="ld-spin" aria-hidden="true"></div>
+  <div class="ld-txt">Loading…</div>
+</div>
+<script>/* masque l'ecran de chargement + deverrouille le defilement des que la page est utilisable */
+(function(){
+  var ld=document.getElementById('tmsLoader');if(!ld)return;
+  var de=document.documentElement,done=false;
+  function hide(){if(done)return;done=true;de.classList.remove('tms-loading');ld.classList.add('gone');setTimeout(function(){if(ld.parentNode)ld.parentNode.removeChild(ld);},400);}
+  function ready(){requestAnimationFrame(function(){requestAnimationFrame(hide);});}   // laisse passer le 1er rendu
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(ready);}
+  if(document.readyState!=='loading'){ready();}else{document.addEventListener('DOMContentLoaded',ready);}
+  setTimeout(hide,3500);   // filet de securite : ne jamais rester bloque
+})();
+</script>
+<a class="skip" href="#evaluation" data-local>Skip to the assessment</a>
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<div class="layout ev-app">
+  <header class="ev-bar">
+    <a class="ev-marque" href="index.en.html" aria-label="Back to the MSD prevention site">
+      <img src="images/logo_roger.png" alt="" width="120" height="40">
+    </a>
+    <div class="ev-nom">
+      <span class="ev-nom-t">Assess your workstation</span>
+      <span class="ev-nom-s">MSD prevention</span>
+    </div>
+    <div class="ev-actions">
+      <button type="button" class="ev-btn" id="evPartager" aria-haspopup="dialog" aria-label="Share the app: QR code and link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+        <span class="ev-btn-t">Share</span>
+      </button>
+      <nav class="ev-lang" aria-label="Langue / Language">
+        <a href="evaluation/" lang="fr" hreflang="fr">FR</a>
+        <a class="on" aria-current="true" href="evaluation/index.en.html" lang="en" hreflang="en">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ev-main">
+    <section id="evaluation" tabindex="-1">
+      <div class="wrap">
+        <div class="eyebrow">Tool &middot; 2 minutes</div>
+        <h1 class="title ev-h1">Assess your workstation</h1>
+        <p class="lead">Check off the strains present at your workstation: the gauge shows a <strong>rough risk level</strong> and your detailed report appears below the checkboxes.</p>
+        <div class="panneau-sim sim-page">
+<section class="bloc ireveal" id="simulateur" aria-label="Assess your workstation">
+    <div class="sim-resultat sim-resultat--haut">
+      <h3>Rough risk level</h3>
+      <svg id="jauge" viewBox="0 0 220 130" aria-hidden="true">
+        <defs>
+          <linearGradient id="grad-jauge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6fc24a"/>
+            <stop offset="45%" stop-color="#e3c54a"/>
+            <stop offset="75%" stop-color="#f08a2e"/>
+            <stop offset="100%" stop-color="#e8404a"/>
+          </linearGradient>
+        </defs>
+        <path id="arc-fond" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke-width="16" stroke-linecap="round"/>
+        <path id="arc-niveau" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke="url(#grad-jauge)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        <g id="aiguille">
+          <line x1="110" y1="112" x2="110" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="112" r="8" fill="#fff"/>
+        </g>
+      </svg>
+      <div id="score-valeur">0</div>
+      <div id="score-niveau">Check off factors below</div>
+      <p id="sim-combo"></p>
+      <div class="sim-zones" id="sim-zones" hidden></div>
+      <div class="sim-boutons">
+        <button type="button" id="sim-voir-bilan" hidden>See my detailed report ↓</button>
+        <button type="button" id="sim-raz">↺ Clear all</button>
+      </div>
+    </div>
+
+    <div class="sim-flex">
+      <form class="sim-form" id="form-sim"></form>
+    </div>
+    <div class="sim-bilan" id="sim-bilan" tabindex="-1" hidden></div>
+  </section>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot ev-foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-qr">
+            <h5>On your phone</h5>
+            <svg class="foot-qr-img" viewBox="-2 -2 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code to the Assess your workstation app"><rect x="-2" y="-2" width="37" height="37" fill="#fff"/><path fill="#000" d="M0 0h7v1h-7zM10 0h1v1h-1zM12 0h1v1h-1zM18 0h3v1h-3zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM15 1h2v1h-2zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h6v1h-6zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM18 3h1v1h-1zM21 3h1v1h-1zM23 3h2v1h-2zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h5v1h-5zM20 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h2v1h-2zM18 5h2v1h-2zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h5v1h-5zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h5v1h-5zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h3v1h-3zM26 8h5v1h-5zM2 9h2v1h-2zM7 9h2v1h-2zM10 9h1v1h-1zM12 9h3v1h-3zM16 9h2v1h-2zM19 9h2v1h-2zM22 9h2v1h-2zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM13 10h5v1h-5zM22 10h1v1h-1zM24 10h2v1h-2zM28 10h1v1h-1zM30 10h1v1h-1zM3 11h2v1h-2zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h2v1h-2zM15 11h1v1h-1zM17 11h4v1h-4zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h5v1h-5zM0 12h1v1h-1zM2 12h1v1h-1zM5 12h2v1h-2zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h7v1h-7zM28 12h2v1h-2zM1 13h3v1h-3zM5 13h1v1h-1zM9 13h5v1h-5zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM0 14h4v1h-4zM6 14h4v1h-4zM11 14h6v1h-6zM20 14h1v1h-1zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM1 15h1v1h-1zM3 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h2v1h-2zM28 15h3v1h-3zM0 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM8 16h3v1h-3zM14 16h2v1h-2zM17 16h1v1h-1zM22 16h4v1h-4zM27 16h2v1h-2zM32 16h1v1h-1zM2 17h3v1h-3zM10 17h1v1h-1zM12 17h2v1h-2zM16 17h1v1h-1zM18 17h2v1h-2zM21 17h1v1h-1zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h3v1h-3zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h5v1h-5zM15 18h1v1h-1zM18 18h1v1h-1zM20 18h2v1h-2zM27 18h2v1h-2zM30 18h2v1h-2zM1 19h2v1h-2zM4 19h2v1h-2zM7 19h2v1h-2zM10 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM21 19h2v1h-2zM24 19h2v1h-2zM27 19h5v1h-5zM5 20h3v1h-3zM9 20h1v1h-1zM12 20h3v1h-3zM18 20h1v1h-1zM21 20h1v1h-1zM24 20h2v1h-2zM27 20h3v1h-3zM31 20h2v1h-2zM0 21h3v1h-3zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM15 21h3v1h-3zM20 21h4v1h-4zM25 21h2v1h-2zM29 21h2v1h-2zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h4v1h-4zM9 22h3v1h-3zM13 22h1v1h-1zM18 22h2v1h-2zM21 22h1v1h-1zM25 22h1v1h-1zM29 22h3v1h-3zM0 23h1v1h-1zM3 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h5v1h-5zM24 23h1v1h-1zM26 23h2v1h-2zM29 23h3v1h-3zM0 24h1v1h-1zM2 24h6v1h-6zM9 24h3v1h-3zM13 24h1v1h-1zM17 24h1v1h-1zM19 24h2v1h-2zM22 24h8v1h-8zM31 24h2v1h-2zM8 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM0 26h7v1h-7zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM17 27h3v1h-3zM23 27h2v1h-2zM28 27h3v1h-3zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h3v1h-3zM15 28h2v1h-2zM20 28h3v1h-3zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h2v1h-2zM13 29h3v1h-3zM18 29h1v1h-1zM25 29h1v1h-1zM28 29h3v1h-3zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h2v1h-2zM20 30h2v1h-2zM24 30h4v1h-4zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h3v1h-3zM13 31h3v1h-3zM21 31h2v1h-2zM25 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h4v1h-4zM15 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM23 32h2v1h-2zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+            <p>Scan to open the assessment on your phone, then install it: it also works offline.</p>
+            <div class="foot-app">
+              <button type="button" class="foot-app-btn" data-pwa-install>📲 Install the app</button>
+            </div>
+          </div>
+          <div>
+            <h5>About this tool</h5>
+            <p>A <strong>rough</strong> risk level, calculated from the strains you check. It is not a diagnosis: if you are in pain, talk to your supervisor or the OHS committee.</p>
+          </div>
+          <div>
+            <h5>Go further</h5>
+            <ul>
+              <li><a href="index.en.html">MSD knowledge base &rarr;</a></li>
+              <li><a href="formation-guidee.en.html">Guided training (quiz + certificate) &rarr;</a></li>
+              <li><a href="partie-5.en.html#quiz">MSD prevention quiz &rarr;</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-bar">
+          <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
+          <span>Updated: November 2026</span>
+          <span>Awareness document. Does not replace medical advice.</span>
+          <span class="foot-ver" id="footVer" title="Site version">v2.08</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Adresses des parties du site, lues par le bilan (« Pour aller plus loin ») : l'app n'a pas de sommaire -->
+  <nav class="ancres-site" hidden aria-hidden="true">
+    <a class="lien-site" href="partie-2.en.html#charge" tabindex="-1">charge</a>
+    <a class="lien-site" href="partie-2.en.html#borg" tabindex="-1">borg</a>
+    <a class="lien-site" href="partie-2.en.html#fatigue" tabindex="-1">fatigue</a>
+    <a class="lien-site" href="partie-2.en.html#assis" tabindex="-1">assis</a>
+    <a class="lien-site" href="partie-3.en.html#sommeil" tabindex="-1">sommeil</a>
+    <a class="lien-site" href="partie-3.en.html#quarts" tabindex="-1">quarts</a>
+    <a class="lien-site" href="partie-4.en.html#hygiene" tabindex="-1">hygiene</a>
+    <a class="lien-site" href="partie-5.en.html#reflexes" tabindex="-1">reflexes</a>
+    <a class="lien-site" href="partie-5.en.html#postures" tabindex="-1">postures</a>
+    <a class="lien-site" href="partie-5.en.html#signaler" tabindex="-1">signaler</a>
+    <a class="lien-site" href="partie-5.en.html#quiz" tabindex="-1">quiz</a>
+    <a class="lien-site" href="index.en.html#comprendre" tabindex="-1">comprendre</a>
+    <a class="lien-site" href="index.en.html#corps" tabindex="-1">corps</a>
+    <a class="lien-site" href="index.en.html#facteurs" tabindex="-1">facteurs</a>
+    <a class="lien-site" href="index.en.html#types" tabindex="-1">types</a>
+  </nav>
+</div>
+
+<button class="totop" id="toTop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+<div class="pwa-install" id="pwaInstall" role="dialog" aria-label="Install the application">
+  <button type="button" class="pwa-go" id="pwaGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg> Install the app</button>
+  <button type="button" class="pwa-x" id="pwaX" aria-label="Close">&times;</button>
+</div>
+
+<!-- PARTAGE : code QR + lien de l'app -->
+<div class="ev-partage" id="evPartage" role="dialog" aria-modal="true" aria-labelledby="evPartageT" hidden>
+  <div class="ev-partage-box">
+    <button type="button" class="mclose ev-partage-x" id="evPartageX" aria-label="Close">&times;</button>
+    <h2 class="ev-partage-t" id="evPartageT">Open the app on another phone</h2>
+    <p class="ev-partage-p">Have a co-worker scan this code: the assessment opens directly, without going through the site.</p>
+    <svg class="ev-partage-qr" viewBox="-4 -4 41 41" shape-rendering="crispEdges" role="img" aria-label="QR code to the Assess your workstation app"><rect x="-4" y="-4" width="41" height="41" fill="#fff"/><path fill="#000" d="M0 0h7v1h-7zM10 0h1v1h-1zM12 0h1v1h-1zM18 0h3v1h-3zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM15 1h2v1h-2zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h6v1h-6zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM12 3h1v1h-1zM18 3h1v1h-1zM21 3h1v1h-1zM23 3h2v1h-2zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h5v1h-5zM20 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h2v1h-2zM18 5h2v1h-2zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h5v1h-5zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h5v1h-5zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM22 8h3v1h-3zM26 8h5v1h-5zM2 9h2v1h-2zM7 9h2v1h-2zM10 9h1v1h-1zM12 9h3v1h-3zM16 9h2v1h-2zM19 9h2v1h-2zM22 9h2v1h-2zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM13 10h5v1h-5zM22 10h1v1h-1zM24 10h2v1h-2zM28 10h1v1h-1zM30 10h1v1h-1zM3 11h2v1h-2zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h2v1h-2zM15 11h1v1h-1zM17 11h4v1h-4zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h5v1h-5zM0 12h1v1h-1zM2 12h1v1h-1zM5 12h2v1h-2zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h7v1h-7zM28 12h2v1h-2zM1 13h3v1h-3zM5 13h1v1h-1zM9 13h5v1h-5zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM0 14h4v1h-4zM6 14h4v1h-4zM11 14h6v1h-6zM20 14h1v1h-1zM25 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM1 15h1v1h-1zM3 15h2v1h-2zM10 15h4v1h-4zM15 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h2v1h-2zM28 15h3v1h-3zM0 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM8 16h3v1h-3zM14 16h2v1h-2zM17 16h1v1h-1zM22 16h4v1h-4zM27 16h2v1h-2zM32 16h1v1h-1zM2 17h3v1h-3zM10 17h1v1h-1zM12 17h2v1h-2zM16 17h1v1h-1zM18 17h2v1h-2zM21 17h1v1h-1zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h3v1h-3zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h5v1h-5zM15 18h1v1h-1zM18 18h1v1h-1zM20 18h2v1h-2zM27 18h2v1h-2zM30 18h2v1h-2zM1 19h2v1h-2zM4 19h2v1h-2zM7 19h2v1h-2zM10 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM21 19h2v1h-2zM24 19h2v1h-2zM27 19h5v1h-5zM5 20h3v1h-3zM9 20h1v1h-1zM12 20h3v1h-3zM18 20h1v1h-1zM21 20h1v1h-1zM24 20h2v1h-2zM27 20h3v1h-3zM31 20h2v1h-2zM0 21h3v1h-3zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM15 21h3v1h-3zM20 21h4v1h-4zM25 21h2v1h-2zM29 21h2v1h-2zM32 21h1v1h-1zM0 22h1v1h-1zM4 22h4v1h-4zM9 22h3v1h-3zM13 22h1v1h-1zM18 22h2v1h-2zM21 22h1v1h-1zM25 22h1v1h-1zM29 22h3v1h-3zM0 23h1v1h-1zM3 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h5v1h-5zM24 23h1v1h-1zM26 23h2v1h-2zM29 23h3v1h-3zM0 24h1v1h-1zM2 24h6v1h-6zM9 24h3v1h-3zM13 24h1v1h-1zM17 24h1v1h-1zM19 24h2v1h-2zM22 24h8v1h-8zM31 24h2v1h-2zM8 25h2v1h-2zM11 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM0 26h7v1h-7zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM17 27h3v1h-3zM23 27h2v1h-2zM28 27h3v1h-3zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h3v1h-3zM15 28h2v1h-2zM20 28h3v1h-3zM24 28h6v1h-6zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h2v1h-2zM13 29h3v1h-3zM18 29h1v1h-1zM25 29h1v1h-1zM28 29h3v1h-3zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h2v1h-2zM20 30h2v1h-2zM24 30h4v1h-4zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h3v1h-3zM13 31h3v1h-3zM21 31h2v1h-2zM25 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h4v1h-4zM15 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM23 32h2v1h-2zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+    <p class="ev-partage-url" id="evUrl">frankyray21.github.io/TMS/evaluation</p>
+    <div class="ev-partage-btns">
+      <button type="button" class="ev-btn ev-btn-plein" id="evCopier" data-ok="Link copied">Copy link</button>
+      <button type="button" class="ev-btn" id="evNatif" hidden>Share…</button>
+      <a class="ev-btn" href="evaluation/affiche.html" target="_blank" rel="noopener">Print the poster</a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mDesc">
+    <button class="mclose" id="mclose" aria-label="Close">&times;</button>
+    <div class="mimg"><img id="mImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+    <div class="mbody">
+      <span class="tag" id="mTag"></span>
+      <h3 id="mTitle"></h3>
+      <p class="desc" id="mDesc"></p>
+      <div class="sec risk"><h5>&#9888; Risk factors</h5><ul id="mRisk"></ul></div>
+      <div class="sec prev"><h5>&#10003; Prevention</h5><ul id="mPrev"></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button class="lbclose" id="lbclose" aria-label="Close">&times;</button><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+
+<!-- Vidéo en surimpression -->
+<div class="voile-sim" id="voile-video" role="dialog" aria-modal="true" aria-label="Video: take care of your body">
+  <div class="panneau-sim panneau-video">
+    <button class="fermer-sim" id="fermer-video" aria-label="Close the video">✕</button>
+    <h3 class="refl-titre">On video: take care of your body</h3>
+    <p class="nuance-p">Your body is your number-one work tool: this short video (2 min) shows how to maintain it day to day (sleep, physical activity, recovery) so you can better handle the demands of the job.</p>
+    <div class="video-cadre" style="margin-top:1rem">
+      <video id="lecteur-video" controls preload="metadata" poster="videos/preserver-son-corps-affiche.jpg">
+        <source src="videos/preserver-son-corps.mp4" type="video/mp4">
+        Your browser does not support video playback.
+        <a href="videos/preserver-son-corps.mp4">Download the video</a>.
+      </video>
+      <div class="video-legende">
+        <span class="video-titre">🎬 Take care of your body · 1 min 54</span>
+        <div class="video-puces">
+          <span class="video-pour">To go further:</span>
+          <button class="puce" data-cle="sommeil">🌙 Sleep</button>
+          <button class="puce" data-cle="condition-physique">🏃 Physical condition</button>
+          <button class="puce" data-cle="recuperation">😴 Recovery</button>
+          <button class="puce" data-cle="agir-tot">💡 Act early</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sommeil : détails en surimpression -->
+<div class="voile-sim" id="voile-sommeil" role="dialog" aria-modal="true" aria-label="Sleep detail">
+  <div class="panneau-sim panneau-sommeil">
+    <button class="fermer-sim" id="fermer-sommeil" aria-label="Close">✕</button>
+    <h3 class="refl-titre" id="slTitre">Detail</h3>
+    <div class="sl-body" id="slBody"></div>
+  </div>
+</div>
+
+<!-- Bons réflexes en surimpression -->
+<div class="voile-sim" id="voile-reflexes" role="dialog" aria-modal="true" aria-label="Good habits at the workstation">
+  <div class="panneau-sim panneau-reflexes">
+    <button class="fermer-sim" id="fermer-reflexes" aria-label="Close">✕</button>
+    <h3 class="refl-titre">Good habits at the workstation</h3>
+    <p class="nuance-p">A few simple moves that protect your back, your shoulders and your joints, especially when you're sitting for a long stretch.</p>
+    <div class="refl-grid">
+      <div class="refl-card ok">
+        <span class="refl-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="13" height="8" rx="1.5"/><path d="M16 13h3l2 3v1h-5"/><path d="M12 9V5h4"/></svg></span>
+        <div><h5>Load close to your body</h5><p>Keep the load right up against you, back in a natural position, and pivot with your feet rather than twisting your trunk.</p></div>
+      </div>
+      <div class="refl-card ok">
+        <span class="refl-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23,4 23,10 17,10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></span>
+        <div><h5>Switch up your postures</h5><p>Alternate between sitting, standing and moving. No position is good for too long, even the best one.</p></div>
+      </div>
+      <div class="refl-card ok">
+        <span class="refl-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></span>
+        <div><h5>Micro-breaks</h5><p>Stand up for a few seconds regularly: it gets your circulation going again and rehydrates the discs before they tense up.</p></div>
+      </div>
+      <div class="refl-card ok">
+        <span class="refl-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+        <div><h5>Short stretches</h5><p>A few targeted stretches through your shift keep your muscles loose and ease your lower back.</p></div>
+      </div>
+      <div class="refl-card">
+        <span class="refl-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 002.5 2.5z"/></svg></span>
+        <div><h5>Warm up before your shift</h5><p>A cold muscle gets hurt faster: 5 minutes of loosening up beats weeks off work.</p></div>
+      </div>
+      <div class="refl-card">
+        <span class="refl-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7v18L3 13v-2z"/><path d="M11.6 16.8a3 3 0 11-5.8-1.6"/></svg></span>
+        <div><h5>Report early</h5><p>A discomfort that keeps coming back isn't a weakness to hide: caught early, an MSD gets sorted out fast. Talk to your supervisor about it.</p></div>
+      </div>
+    </div>
+    <p class="refl-foot">You'll find all these habits in detail (the 4 rules, the postures to avoid, reporting) in the <strong>"Good habits at the workstation"</strong> part, further down the page.</p>
+  </div>
+</div>
+
+<!-- Bas du dos en surimpression -->
+<div class="voile-sim" id="voile-assis" role="dialog" aria-modal="true" aria-label="What happens in your lower back">
+  <div class="panneau-sim panneau-assis">
+    <button class="fermer-sim" id="fermer-assis" aria-label="Close">✕</button>
+    <h3 class="assis-modal-titre">What happens in your lower back</h3>
+    <p class="nuance-p">Sitting at the controls for hours, your lower back takes it silently. Click each point to see the details.</p>
+    <div class="ax-grid">
+      <div class="ax-list">
+        <button type="button" class="ax-item" aria-expanded="false"><span class="ax-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="5" r="2.2"/><path d="M10 8v5h6l3 6"/><path d="M6 10v8h9"/></svg></span><span class="ax-t">Less movement</span><span class="ax-plus" aria-hidden="true">+</span></button>
+        <div class="ax-d"><p>The trunk barely moves anymore. Without changes in pressure, the disc no longer gets "pumped": water, nutrients and oxygen get in less (look back at the animated comparison in the section).</p></div>
+        <button type="button" class="ax-item" aria-expanded="false"><span class="ax-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M13 3c-4 3-4 6.5 0 9s4 6.5 0 9"/></svg></span><span class="ax-t">Less lumbar lordosis</span><span class="ax-plus" aria-hidden="true">+</span></button>
+        <div class="ax-d"><p>When you sit, your lower back loses its natural curve (the lumbar lordosis). The pressure spreads out poorly and loads the front of the discs more.</p></div>
+        <button type="button" class="ax-item" aria-expanded="false"><span class="ax-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c3.2 4.2 5.5 7 5.5 9.8a5.5 5.5 0 11-11 0C6.5 10 8.8 7.2 12 3z"/></svg></span><span class="ax-t">Less disc hydration</span><span class="ax-plus" aria-hidden="true">+</span></button>
+        <div class="ax-d"><p>Compressed nonstop, the disc loses its water through your shift. Less hydrated, it absorbs the machine's shocks and vibrations less well.</p></div>
+        <button type="button" class="ax-item" aria-expanded="false"><span class="ax-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="ax-t">Long-term: more risk of degeneration</span><span class="ax-plus" aria-hidden="true">+</span></button>
+        <div class="ax-d"><p>The discs at the bottom of your spine, especially L4-L5, take the most pressure when you're sitting. Year after year, the wear adds up: that's disc degeneration.</p></div>
+      </div>
+      <figure class="ax-photo">
+        <img src="images/assis_basdudos.jpg" alt="Operator sitting at the controls of a machine, lumbar spine highlighted at the L4-L5 level" loading="lazy" decoding="async">
+        <figcaption>The L4-L5 area, right at the bottom of the spine, is the most loaded when sitting.</figcaption>
+      </figure>
+    </div>
+    <p class="sd-ref" style="text-align:left;margin-top:1rem">Ref.: Kastelic, Kozinc et Sarabon, 2018; Billy, Lemieux et Chow, 2014.</p>
+  </div>
+</div>
+
+<!-- Microlésions en surimpression -->
+<div class="voile-sim" id="voile-micro" role="dialog" aria-modal="true" aria-label="Micro-injuries and recovery">
+  <div class="panneau-sim panneau-micro">
+    <button class="fermer-sim" id="fermer-micro" aria-label="Close">✕</button>
+    <div class="nuance-lbl" style="margin-bottom:.8rem">A closer look at the "discomfort" stage</div>
+    <h3 class="micro-modal-titre">As soon as there's discomfort, micro-injuries are already forming</h3>
+    <p class="nuance-p">Repeated muscle contractions create micro-injuries in your muscle and tendon fibres. These micro-injuries trigger an <strong style="color:var(--accent-l)">inflammatory response</strong>: that's often what you feel as discomfort. At this stage, the damage is still reversible, and it all comes down to <strong>recovery time</strong>.</p>
+    <figure class="micro-photo" style="margin:1.2rem 0">
+      <div class="mp-imgs"><div class="mp-col"><span class="mp-tag">Before / After</span><img src="images/info_micro_ab.jpg" alt="Muscle fibres before and after effort: micro-injuries and inflammation appearing in red" loading="lazy" decoding="async"></div></div>
+      <figcaption>Before / After: micro-injuries and inflammation (in red) appearing in the muscle fibres.</figcaption>
+    </figure>
+    <p class="nuance-p" style="margin-top:.8rem">Pick a scenario:</p>
+    <div class="micro-choice">
+      <button type="button" class="mc-btn ok active" id="recOk" aria-pressed="true">
+        <span class="mc-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <span class="mc-t">Enough rest time</span>
+        <span class="mc-d">&uarr; in muscle strength and tendon resistance</span>
+      </button>
+      <button type="button" class="mc-btn no" id="recNo" aria-pressed="false">
+        <span class="mc-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+        <span class="mc-t">Not enough rest time</span>
+        <span class="mc-d">Chronic tissue degeneration</span>
+      </button>
+    </div>
+    <div class="micro-out" id="microOut"></div>
+    <p class="nuance-foot"><strong>Recovery time decides whether your tissues adapt or break down</strong> <span style="color:var(--dim)">· Docking et Cook, 2019</span>. That's why acting as soon as there's discomfort, by letting your body recover, keeps the micro-injuries from building up toward pain and then injury.</p>
+  </div>
+</div>
+
+<!-- Échelle de Borg en surimpression -->
+<div class="voile-sim" id="voile-borg" role="dialog" aria-modal="true" aria-label="Rating of perceived exertion (Borg)">
+  <div class="panneau-sim panneau-borg">
+    <button class="fermer-sim" id="fermer-borg" aria-label="Close the scale">✕</button>
+    <h3 class="borg-modal-titre">Rating of perceived exertion <span>· (Borg scale)</span></h3>
+    <p class="borg-modal-sous">Click a level: what it means at work and what to do show up right below.</p>
+    <div class="borg-modal-flex">
+      <div class="borg-axe"><span>Low intensity</span><span class="borg-axe-bar" aria-hidden="true"></span><span>High intensity</span></div>
+      <div class="borg-rows" id="borgRows"></div>
+    </div>
+    <div class="borg-detail" id="borgDetail" hidden>
+      <div class="bd-head"><span class="bd-n" id="bdN">0</span><div><div class="bd-l" id="bdL">No effort</div><div class="bd-e" id="bdE">No effort.</div></div></div>
+      <div class="bd-zone" id="bdZone">Zone you can sustain for a long time</div>
+      <p class="bd-conseil" id="bdConseil">You can keep up this pace for a long time.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Fenêtre de détails -->
+<div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+  <div class="modale" id="modale">
+    <div class="modale-entete">
+      <span class="picto" id="modale-picto"></span>
+      <h2>
+        <span class="categorie" id="modale-categorie"></span>
+        <span id="modale-titre"></span>
+      </h2>
+      <div class="modale-actions">
+        <button id="btn-lecture" title="Listen to the card" aria-label="Read the card out loud">🔊</button>
+        <button id="btn-imprimer" title="Print the card" aria-label="Print the card">🖨️</button>
+        <button class="fermer" id="fermer" aria-label="Close the window">✕</button>
+      </div>
+    </div>
+    <div class="modale-corps" id="modale-corps"></div>
+    <div class="modale-pied" id="modale-pied">
+      <button id="btn-prec">← Previous</button>
+      <span id="modale-position"></span>
+      <button id="btn-suiv">Next →</button>
+    </div>
+  </div>
+</div>
+
+<div id="infobulle" aria-hidden="true"></div>
+<div id="toasts" aria-live="polite"></div>
+<canvas id="confettis"></canvas>
+<script src="app.en.js" defer></script>
+<script src="evaluation/evaluation.js" defer></script>
+</body>
+</html>

@@ -134,15 +134,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frankyray21.github.io/TMS/formation-5.html"/>
   </url>
   <url>
-    <loc>https://frankyray21.github.io/TMS/evaluation-poste.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://frankyray21.github.io/TMS/evaluation-poste.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://frankyray21.github.io/TMS/evaluation-poste.en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankyray21.github.io/TMS/evaluation-poste.html"/>
+    <loc>https://frankyray21.github.io/TMS/evaluation/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frankyray21.github.io/TMS/evaluation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankyray21.github.io/TMS/evaluation/index.en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankyray21.github.io/TMS/evaluation/"/>
   </url>
   <url>
-    <loc>https://frankyray21.github.io/TMS/evaluation-poste.en.html</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://frankyray21.github.io/TMS/evaluation-poste.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://frankyray21.github.io/TMS/evaluation-poste.en.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankyray21.github.io/TMS/evaluation-poste.html"/>
+    <loc>https://frankyray21.github.io/TMS/evaluation/index.en.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://frankyray21.github.io/TMS/evaluation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frankyray21.github.io/TMS/evaluation/index.en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frankyray21.github.io/TMS/evaluation/"/>
   </url>
 </urlset>
