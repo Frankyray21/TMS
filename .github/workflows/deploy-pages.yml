@@ -43,7 +43,7 @@ jobs:
         run: |
           rsync -a --delete \
             --exclude='.git' --exclude='.github' --exclude='.claude' \
-            --exclude='worker' \
+            --exclude='worker' --exclude='partage-qr' \
             --exclude='tests' \
             --exclude='PLANNING_7_niveaux.md' \
             --exclude='formation-guidee-design.html' --exclude='support.js' \
