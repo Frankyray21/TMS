@@ -14,6 +14,11 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     intro: "Built from the strains you checked. Start with your 3 priorities.",
+    chrono: { sur: "Progression", t: "How pain becomes chronic",
+      etapes: [["discomfort", "pain that comes and goes"], ["constant", "there every day"], ["chronic", "over 12 weeks (3 months)"]],
+      axe: "How long the pain has lasted (weeks)",
+      points: ["Discomfort can settle in, then become constant pain.", "Pain lasting more than 3 months is called chronic.", "Caught early, it is easy to manage."],
+      retenirT: "Remember", retenir: "The earlier you act, the simpler the recovery." },
     cadran: function (n, t) { return "Risk level: " + n + " out of 100. " + t; },
     resume: "In short", priorites: "Your priorities", zones: "Areas to watch",
     onglets: ["What to do", "My advice", "My body", "Go further"],
@@ -27,6 +32,11 @@
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
     intro: "Établi à partir des contraintes que tu as cochées. Commence par tes 3 priorités.",
+    chrono: { sur: "Évolution", t: "Chronicisation de la douleur",
+      etapes: [["inconfort", "douleur passagère"], ["constante", "présente au quotidien"], ["chronique", "plus de 12 semaines (3 mois)"]],
+      axe: "Durée de la douleur (semaines)",
+      points: ["Un inconfort peut s'installer puis devenir une douleur constante.", "Une douleur de plus de 3 mois est dite chronique.", "Repérée tôt, elle se gère bien."],
+      retenirT: "À retenir", retenir: "Plus tôt on agit, plus la récupération est simple." },
     cadran: function (n, t) { return "Niveau de risque : " + n + " sur 100. " + t; },
     resume: "En bref", priorites: "Tes priorités", zones: "Zones à surveiller",
     onglets: ["Quoi faire", "Mes conseils", "Mon corps", "Aller plus loin"],
@@ -192,6 +202,33 @@
 
     /* Quoi faire : action selon le niveau + combinaisons */
     panneaux[0].appendChild(blocAction);
+    /* diapo « Chronicisation de la douleur » : pourquoi agir dès les premiers signaux */
+    var C = T.chrono, ch = el("section", "bl-chrono");
+    ch.setAttribute("aria-label", C.t);
+    ch.appendChild(el("span", "bl-chrono-sur", C.sur));
+    ch.appendChild(el("h4", "bl-chrono-t", C.t));
+    var fl = el("ol", "bl-chrono-etapes");
+    C.etapes.forEach(function (e, i) {
+      var li = el("li", "bl-chrono-etape e" + (i + 1));
+      li.appendChild(el("span", "bl-chrono-n", String(i + 1)));
+      var tx = el("span", "bl-chrono-tx");
+      tx.appendChild(el("strong", null, e[0])); tx.appendChild(el("span", null, e[1]));
+      li.appendChild(tx); fl.appendChild(li);
+    });
+    ch.appendChild(fl);
+    var axe = el("div", "bl-chrono-axe"); axe.setAttribute("aria-hidden", "true");
+    ["0", "4–6", "6", "9", "12", "18", "21+"].forEach(function (v) { axe.appendChild(el("span", null, v)); });
+    ch.appendChild(axe);
+    ch.appendChild(el("p", "bl-chrono-axe-l", C.axe));
+    var bas = el("div", "bl-chrono-bas"), ul = el("ul", "bl-chrono-points");
+    C.points.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+    bas.appendChild(ul);
+    var ret = el("div", "bl-chrono-retenir");
+    ret.appendChild(el("span", "bl-chrono-retenir-t", C.retenirT));
+    ret.appendChild(el("p", null, "💡 " + C.retenir));
+    bas.appendChild(ret);
+    ch.appendChild(bas);
+    panneaux[0].appendChild(ch);
     if (blocCombos) panneaux[0].appendChild(blocCombos);
 
     /* ---- 3 et 5. Mes conseils : par priorité, un seul déplié, « Ajouter à mon plan » ---- */
