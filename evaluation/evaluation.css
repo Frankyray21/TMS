@@ -130,6 +130,9 @@
 .pl-reessayer{background:none;border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;font-size:.85rem;font-weight:700;min-height:40px;padding:.3rem .8rem;cursor:pointer}
 .pl-reessayer:hover{border-color:var(--accent-l)}
 .pl-note{margin:.8rem 0 0;font-size:.85rem;color:var(--muted)}
+.pl-fini{margin-top:.35rem}
+.pl-avis{margin:0 0 1rem;padding:.75rem 1rem;border:1px solid rgba(110,231,183,.4);border-radius:12px;background:rgba(16,185,129,.08);color:#a7f3d0;font-size:.92rem;font-weight:600;line-height:1.45}
+.pl-avis[hidden]{display:none}
 .pl-app.pl-inactif .pl-resume,.pl-app.pl-inactif .pl-astuce{display:none}
 
 @media (max-width:560px){
