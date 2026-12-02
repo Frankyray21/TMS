@@ -455,9 +455,11 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 .pl-fin-t{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.6rem;letter-spacing:.03em;text-transform:uppercase;color:#6ee7b7}
 .pl-fin .pl-fini{width:100%;min-height:56px;justify-content:center;margin-top:.5rem;background:#10b981;border-color:#10b981;color:#06140d;font-size:1.05rem}
 @media (max-width:520px){
-  .ev-pas-b{font-size:.78rem;gap:.3rem;letter-spacing:.03em}
+  .ev-pas ol{grid-template-columns:1.4fr 1fr 1fr;gap:.2rem}
+  .ev-pas-b{font-size:.76rem;gap:.28rem;letter-spacing:.02em;padding:.2rem .15rem}
   .ev-suite-b{font-size:.95rem}
 }
 @media (prefers-reduced-motion:reduce){.ev-pas-b,.ev-suite-b,.bl-plus>summary::after{transition:none}}
 @media print{.ev-pas,.ev-suite{display:none!important}}
 .ev-suite[hidden]{display:none}
+@media (max-width:400px){.pl-cta{font-size:.95rem;letter-spacing:.03em;padding-left:.8rem;padding-right:.8rem}}
