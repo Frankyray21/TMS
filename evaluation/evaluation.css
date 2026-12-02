@@ -251,3 +251,13 @@
 .ev-comment ol{margin:0;padding-left:1.3rem;display:grid;gap:.4rem;color:#cbd5e1;line-height:1.55}
 .ev-comment strong{color:#fff}
 .ev-intro-h1 .hl{color:var(--accent-l)}
+/* Ampleur du problème (chiffres du site) et carte du corps en ouverture */
+.ev-ampleur{margin-top:2.6rem;padding-top:2.6rem;border-top:1px solid var(--border);position:relative;overflow:hidden}
+.ev-ampleur .ghost{display:none}
+@media (min-width:900px){.ev-ampleur .stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){
+  .ev-ampleur .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .ev-ampleur .stat{padding:1rem .7rem}
+  .ev-ampleur .stat .v{font-size:1.7rem}
+  .ev-ampleur .stat .l{font-size:.8rem}
+}

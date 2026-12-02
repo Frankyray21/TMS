@@ -131,7 +131,7 @@
     a.className = "ev-voir-corps";
     a.href = "#carte-corps";
     a.setAttribute("data-local", "");
-    a.textContent = EN ? "See them on the 3D body ↓" : "Les voir sur le corps 3D ↓";
+    a.textContent = EN ? "See them on the 3D body ↑" : "Les voir sur le corps 3D ↑";
     bloc.appendChild(a);
   }
 
