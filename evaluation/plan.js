@@ -179,6 +179,13 @@
       sauver();
       if (zoneCartes) rendre();
       return !deja;
+    },
+    /* depuis une priorité du bilan : aller au plan et déplier cette contrainte */
+    ouvrir: function (cle) {
+      carteOuverte = cle;
+      if (zoneCartes) rendre(cle, undefined, false, true);
+      var a = document.getElementById("pl-" + cle) || document.getElementById("plan");
+      if (a) a.scrollIntoView({ block: "center" });
     }
   };
 

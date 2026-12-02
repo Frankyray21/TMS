@@ -106,6 +106,8 @@
 
   /* Ouvre un conseil précis dans l'onglet « Mes conseils » (depuis le résumé ou l'onglet « Mon corps ») */
   function allerAuConseil(cle) {
+    /* plus d'onglet « Mes conseils » : la priorité ouvre sa contrainte dans le plan d'action */
+    if (window.TMS_PLAN && window.TMS_PLAN.ouvrir) { window.TMS_PLAN.ouvrir(cle); return; }
     var det = detParCle[cle];
     if (!det) return;
     montrerOnglet(1);
@@ -205,6 +207,7 @@
       b.type = "button"; b.id = "bl-tab-" + i;
       b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "bl-pan-" + i);
       b.addEventListener("click", function () { montrerOnglet(i); });
+      if (i === 1) b.hidden = true;   /* « Mes conseils » retiré : les priorités mènent droit au plan d'action */
       barre.appendChild(b);
       var p = el("div", "bl-panneau");
       p.id = "bl-pan-" + i; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "bl-tab-" + i);
@@ -214,7 +217,9 @@
       var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (!d) return;
       e.preventDefault();
-      montrerOnglet((onglet + d + panneaux.length) % panneaux.length, true);
+      var n = (onglet + d + panneaux.length) % panneaux.length;
+      if (n === 1) n = (n + d + panneaux.length) % panneaux.length;
+      montrerOnglet(n, true);
     });
 
     /* Quoi faire : action selon le niveau + combinaisons */
@@ -246,6 +251,7 @@
     bas.appendChild(ret);
     ch.appendChild(bas);
     panneaux[0].appendChild(ch);
+    if (ev.coches.some(function (c) { return c.cle === "s-postures"; })) panneaux[0].appendChild(blocPostures());
     if (blocCombos) panneaux[0].appendChild(blocCombos);
 
     /* ---- 3 et 5. Mes conseils : par priorité, un seul déplié, « Ajouter à mon plan » ---- */
@@ -281,7 +287,6 @@
         if (det.open) { det.open = false; ouvert = null; } else ouvrirSeul(det, c.cle);
       });
       var corps = det.querySelector(".sbc-corps") || det;
-      if (c.cle === "s-postures") corps.insertBefore(blocPostures(), corps.querySelector(".puces"));
       var b = el("button", "bl-plan-btn");
       b.type = "button";
       b.addEventListener("click", function () { if (window.TMS_PLAN) { window.TMS_PLAN.basculer(c.cle, c.conseil); majPlan(); } });
