@@ -1,5 +1,5 @@
 /* App « Autoévaluation TMS » : le parcours guidé.
-   - barre d'étapes toujours visible sous l'en-tête : 1. Je coche, 2. Mon bilan, 3. Mon plan ;
+   - barre d'étapes toujours visible sous l'en-tête : 1. Autoévaluation, 2. Mon bilan, 3. Mon plan ;
    - bouton fixe en bas de l'écran, qui propose la suite selon l'étape.
    Rien ici ne calcule l'évaluation ni le plan : on lit window.TMS_EVAL (app.js) et window.TMS_PLAN (plan.js).
    Sans ce script, l'app marche comme avant (rien ne casse). */
@@ -10,13 +10,13 @@
   if (!barre || !coquille || !secEval || !secPlan) return;
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
-    nav: "Steps of the self-assessment", pas: ["I check", "My report", "My plan"],
+    nav: "Steps of the self-assessment", pas: ["Self-assessment", "My report", "My plan"],
     debut: "Start my self-assessment ↓", coche: "Check what applies to your workstation",
     bilan: function (n) { return "See my report · " + n + " checked ↓"; },
     plan: "Go to my action plan ↓", mesure: "Choose at least one measure ↑",
     nom: "Write your name ↓", signe: "Sign my plan ↓", enreg: "💾 Save my plan (PDF)", fini: "✓ I'm done: clear the screen"
   } : {
-    nav: "Étapes de l'autoévaluation", pas: ["Je coche", "Mon bilan", "Mon plan"],
+    nav: "Étapes de l'autoévaluation", pas: ["Autoévaluation", "Mon bilan", "Mon plan"],
     debut: "Commencer mon autoévaluation ↓", coche: "Coche ce qui s'applique à ton poste",
     bilan: function (n) { return "Voir mon bilan · " + n + " cochée" + (n > 1 ? "s" : "") + " ↓"; },
     plan: "Passer à mon plan d'action ↓", mesure: "Choisis au moins une mesure ↑",
