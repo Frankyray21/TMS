@@ -87,7 +87,7 @@
   }
 })();
 
-/* ---- Ton corps : récit au défilement + carte du corps 3D reliés à l'évaluation ----
+/* ---- Ton corps : récit au défilement (3D) + carte du corps (2D) reliés à l'évaluation ----
    Le corps 3D (anatomy-hero-model, mode section) et la carte interactive (app.js) viennent du site ;
    ici : étape du récit en cours, et zones du travailleur (window.TMS_EVAL.zones) mises en avant. */
 (function () {
@@ -119,8 +119,9 @@
   majEtape();
 
   function nomZone(z) {
-    var b = carte && carte.querySelector('.hotspot3d[data-zone="' + z + '"] .h3-card b');
-    return b ? b.textContent : z;
+    // nom lu sur la planche 2D (« Bas du dos : ouvrir la fiche »), dans la langue de la page
+    var b = carte && carte.querySelector('.cp-box[data-zone="' + z + '"]');
+    return b ? (b.getAttribute("aria-label") || "").split(":")[0].trim() || z : z;
   }
 
   /* Lien « Voir sur le corps » sous les zones sollicitées de la jauge */
@@ -131,7 +132,7 @@
     a.className = "ev-voir-corps";
     a.href = "#carte-corps";
     a.setAttribute("data-local", "");
-    a.textContent = EN ? "See them on the 3D body ↑" : "Les voir sur le corps 3D ↑";
+    a.textContent = EN ? "See them on the body ↑" : "Les voir sur le corps ↑";
     bloc.appendChild(a);
   }
 
