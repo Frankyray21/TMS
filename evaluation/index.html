@@ -124,17 +124,16 @@ html.tms-loading{overflow:hidden!important}
       <div class="wrap">
         <div class="eyebrow">Autoévaluation TMS &middot; Mine souterraine</div>
         <h2 class="title ev-intro-h1">Ton corps, c'est ton <span class="hl">premier outil</span> de travail.</h2>
-        <p class="lead">Un TMS touche les muscles, les tendons, les nerfs ou les articulations. Défile : voici, couche par couche, ce qui travaille quand tu travailles, jusqu'aux zones à surveiller.</p>
+        <p class="lead">Un TMS touche les muscles, les tendons, les nerfs ou les articulations. Défile : voici, couche par couche, ce qui travaille quand tu travailles.</p>
         <div class="ev-recit" id="evRecit">
           <div class="ev-recit-scene" aria-hidden="true">
-            <anatomy-hero-model data-src="models/corps-anatomie-mobile.glb" data-poster="images/hero-systems.webp" data-systems="Muscles,Os,Nerfs,Articulations" data-labels="Muscles|Squelette|Système nerveux|Articulations|Tes zones à surveiller" data-scroll-root=".ev-recit"></anatomy-hero-model>
+            <anatomy-hero-model data-src="models/corps-anatomie-mobile.glb" data-poster="images/hero-systems.webp" data-systems="Muscles,Os,Nerfs,Articulations" data-labels="Muscles|Squelette|Système nerveux|Articulations" data-steps="4" data-scroll-root=".ev-recit"></anatomy-hero-model>
           </div>
           <ol class="ev-etapes">
           <li class="ev-etape" data-etape="0"><div class="ev-etape-c"><span class="ev-etape-n">01 · Muscles</span><h4>Les muscles font le travail</h4><p>Ils tirent, portent et serrent. Un effort trop long ou trop répété les fatigue plus vite qu'ils ne récupèrent : c'est là que les microlésions commencent.</p></div></li>
           <li class="ev-etape" data-etape="1"><div class="ev-etape-c"><span class="ev-etape-n">02 · Squelette</span><h4>Les os encaissent la charge</h4><p>La colonne porte tout le haut du corps. Penché, tordu ou secoué par les vibrations, le bas du dos (L4-L5) prend la plus grosse part.</p></div></li>
           <li class="ev-etape" data-etape="2"><div class="ev-etape-c"><span class="ev-etape-n">03 · Système nerveux</span><h4>Les nerfs passent dans des couloirs étroits</h4><p>Au cou, au coude, au poignet. Un poignet plié ou une prise serrée les écrase : engourdissements, picotements, perte de force.</p></div></li>
           <li class="ev-etape" data-etape="3"><div class="ev-etape-c"><span class="ev-etape-n">04 · Articulations</span><h4>Les articulations guident chaque geste</h4><p>Tendons et bourses glissent autour des épaules, des coudes et des genoux. Bras levés ou appui sur les genoux : ça frotte et ça s'enflamme (tendinite, bursite).</p></div></li>
-          <li class="ev-etape" data-etape="4"><div class="ev-etape-c"><span class="ev-etape-n">05 · Zones à surveiller</span><h4>Où ça frappe le plus</h4><p class="ev-mine-txt" id="evMineTxt">Huit zones reviennent le plus souvent chez les travailleurs. Coche les contraintes de ton poste juste en dessous : tes zones à surveiller s'allument sur le corps.</p><div class="sim-zones" id="sim-zones-page" hidden></div></div></li>
           </ol>
         </div>
         <a class="pl-cta ev-intro-cta" href="#evaluation" data-local>Commencer mon autoévaluation ↓</a>
@@ -233,7 +232,7 @@ html.tms-loading{overflow:hidden!important}
       <div class="wrap">
         <div class="eyebrow">Passe à l’action</div>
         <h3 class="sub-h" id="planTitre">Mon plan d’action</h3>
-        <p class="lead">Une évaluation ne protège personne tant que rien ne change au poste. Pour chaque contrainte cochée, <strong>choisis au moins une mesure que tu vas mettre en place</strong>. Ajoute les tiennes : tu connais ton poste mieux que personne.</p>
+        <p class="lead">Une évaluation ne protège personne tant que rien ne change au poste. Chaque contrainte cochée <strong>ajoute d'elle-même sa mesure recommandée à ton plan</strong>. Garde-la, change-la ou ajoute les tiennes : tu connais ton poste mieux que personne.</p>
         <div id="planApp" class="pl-app"></div>
       </div>
     </section>
@@ -390,7 +389,7 @@ html.tms-loading{overflow:hidden!important}
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Mise à jour : décembre 2026</span>
           <span>Document de sensibilisation. Ne remplace pas un avis médical.</span>
-          <span class="foot-ver" id="footVer" title="Version du site">v2.25</span>
+          <span class="foot-ver" id="footVer" title="Version du site">v2.26</span>
         </div>
       </div>
     </footer>
