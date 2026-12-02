@@ -13,7 +13,7 @@
   if (!bilan) return;
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
-    intro: "Built from the strains you checked. Start with your 3 priorities.",
+    intro: "Built from the strains you checked. Your priorities are marked in your action plan.",
     plus: ["Learn more: how pain becomes chronic", "Learn more: awkward positions"],
     sections: ["", "", "My body: the areas to watch", "Go further"],
     postures: { t: "Awkward positions", aide: "Swipe sideways to see the whole slide (in French).",
@@ -35,7 +35,7 @@
     fiche: "Open the area details", pour: function (z) { return "Tips for: " + z; },
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
-    intro: "Établi à partir des contraintes que tu as cochées. Commence par tes 3 priorités.",
+    intro: "Établi à partir des contraintes que tu as cochées. Tes priorités sont indiquées dans ton plan d'action.",
     plus: ["En savoir plus : comment la douleur devient chronique", "En savoir plus : les positions contraignantes"],
     sections: ["", "", "Mon corps : les zones à surveiller", "Aller plus loin"],
     postures: { t: "Positions contraignantes", aide: "Glisse de côté pour voir toute la diapo.",
@@ -167,22 +167,15 @@
       '<path class="bl-cadran-fond" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke-width="16" stroke-linecap="round"/>' +
       '<path d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke="url(#bl-grad)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' +
       '<g transform="rotate(' + (-90 + pct * 1.8) + ' 110 112)"><line x1="110" y1="112" x2="110" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="112" r="8" fill="#fff"/></g></svg>';
-    var cadTxt = el("div", "bl-cadran-txt");
-    var cadV = el("b", "bl-cadran-v", String(pct)); cadV.style.color = coul; cadTxt.appendChild(cadV);
-    var cadN = el("span", "bl-cadran-n", ev.niveauTexte || ""); cadN.style.color = coul; cadTxt.appendChild(cadN);
-    cad.appendChild(cadTxt);
+    /* même présentation que la jauge du haut : titre, grand cadran, score, niveau, message sur les familles */
+    var titreHaut = document.querySelector(".sim-resultat--haut h3");
+    cad.insertBefore(el("span", "bl-cadran-titre", titreHaut ? titreHaut.textContent : ""), cad.firstChild);
+    var cadV = el("b", "bl-cadran-v", String(pct)); cadV.style.color = coul; cad.appendChild(cadV);
+    var cadN = el("span", "bl-cadran-n", ev.niveauTexte || ""); cadN.style.color = coul; cad.appendChild(cadN);
+    var combo = document.getElementById("sim-combo");
+    if (combo && combo.textContent) cad.appendChild(el("span", "bl-cadran-combo", combo.textContent));
     resume.appendChild(cad);
-    resume.appendChild(el("p", "bl-sous", T.priorites));
-    var ol = el("ol", "bl-priorites");
-    top.forEach(function (c) {
-      var li = el("li"), b = el("button", "bl-prio c-" + c.cat);
-      b.type = "button";
-      b.appendChild(el("strong", null, c.conseil));
-      b.appendChild(el("span", null, c.libelle));
-      b.addEventListener("click", function () { allerAuConseil(c.cle); });
-      li.appendChild(b); ol.appendChild(li);
-    });
-    resume.appendChild(ol);
+    /* les priorités ne sont plus listées ici : elles sont indiquées dans le plan d'action (plan.js) */
     var zi = ev.zonesInfo || [];
     if (zi.length) {
       resume.appendChild(el("p", "bl-sous", T.zones));

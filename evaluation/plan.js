@@ -19,7 +19,7 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     vide: "First check the strains at your workstation above: the possible measures will appear here.",
-    aChoisir: "To choose",
+    aChoisir: "To choose", priorite: "Priority",
     nMesures: function (n) { return n + (n > 1 ? " measures chosen" : " measure chosen"); },
     conseil: "Recommended",
     ajoutPh: "Another measure you have in mind…",
@@ -83,7 +83,7 @@
     date: function (d) { return d.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" }); }
   } : {
     vide: "Coche d'abord les contraintes de ton poste plus haut : les mesures possibles apparaîtront ici.",
-    aChoisir: "À choisir",
+    aChoisir: "À choisir", priorite: "Priorité",
     nMesures: function (n) { return n + (n > 1 ? " mesures choisies" : " mesure choisie"); },
     conseil: "Recommandé",
     ajoutPh: "Une autre mesure à laquelle tu penses…",
@@ -253,6 +253,8 @@
     tete.setAttribute("aria-expanded", ouverte ? "true" : "false");
     tete.setAttribute("aria-controls", "pl-corps-" + c.cle);
     var bloc = el("span", "pl-tete-txt");
+    var rg = rangPriorite(c.cle);
+    if (rg) { art.classList.add("pl-prioritaire"); bloc.appendChild(el("span", "pl-prio", T.priorite + " " + rg)); }
     bloc.appendChild(el("span", "pl-libelle", c.libelle));
     tete.appendChild(bloc);
     tete.appendChild(el("span", "pl-etat", n ? T.nMesures(n) : T.aChoisir));
@@ -460,6 +462,12 @@
   function trier(coches) {
     return (coches || []).slice().sort(function (a, b) { return rangFamille(a) - rangFamille(b) || b.poids - a.poids; });
   }
+  /* Les 3 contraintes les plus lourdes sont marquées « Priorité 1, 2, 3 » dans le plan (elles ne sont plus listées dans le bilan) */
+  function rangPriorite(cle) {
+    var top = (evalEnCours.coches || []).slice().sort(function (a, b) { return b.poids - a.poids; }).slice(0, 3);
+    for (var i = 0; i < top.length; i++) if (top[i].cle === cle) return i + 1;
+    return 0;
+  }
   function planActuel() {
     return trier(evalEnCours.coches).map(function (c) { return { c: c, m: choix(c.cle) }; });
   }
@@ -490,7 +498,8 @@
           num++;
           var li = el("li");
           li.appendChild(el("strong", null, m.t));
-          li.appendChild(el("span", "pl-resume-meta", x.c.libelle));
+          var rg = rangPriorite(x.c.cle);
+          li.appendChild(el("span", "pl-resume-meta", (rg ? T.priorite + " " + rg + " · " : "") + x.c.libelle));
           ol.appendChild(li);
         });
       });
@@ -739,6 +748,7 @@
     /* mêmes familles et mêmes teintes qu'à l'écran, foncées pour rester lisibles sur papier blanc */
     var TEINTE = { bio: [[29, 111, 165], [230, 242, 250]], ind: [[180, 95, 6], [253, 240, 224]], env: [[77, 124, 15], [236, 246, 222]] };
     var catPDF = null;
+    function libPDF(c) { var rg = rangPriorite(c.cle); return (rg ? T.priorite + " " + rg + " : " : "") + c.libelle; }
     function bandeFamille(c) {
       var t = TEINTE[c.cat] || [GRIS, [238, 241, 245]];
       doc.setFillColor.apply(doc, t[1]); doc.setDrawColor.apply(doc, TRAIT); doc.setLineWidth(0.6);
@@ -759,7 +769,7 @@
         doc.setFont("helvetica", "normal");
         var mes = doc.splitTextToSize(m.t + (m.perso ? " " + T.docPerso : ""), COL[1].w - 10);
         doc.setFont("helvetica", "bold");
-        var con = i === 0 ? doc.splitTextToSize(x.c.libelle, COL[0].w - 10) : [];
+        var con = i === 0 ? doc.splitTextToSize(libPDF(x.c), COL[0].w - 10) : [];
         doc.setFont("helvetica", "normal"); doc.setFontSize(7);
         var cat = [];   /* la famille est dans la bande de couleur au-dessus */
         doc.setFontSize(9);
@@ -767,7 +777,7 @@
         var h = Math.max(mes.length, lignesCon, 1) * LH + 2 * PAD;
         if (y + h > H - 120) {
           doc.addPage(); entete(); y = 48; enteteTableau(); bandeFamille(x.c);
-          if (i > 0) { doc.setFont("helvetica", "bold"); con = doc.splitTextToSize(x.c.libelle, COL[0].w - 10); doc.setFont("helvetica", "normal"); }
+          if (i > 0) { doc.setFont("helvetica", "bold"); con = doc.splitTextToSize(libPDF(x.c), COL[0].w - 10); doc.setFont("helvetica", "normal"); }
         }
         doc.setDrawColor.apply(doc, TRAIT); doc.setLineWidth(0.6);
         var xx = M;
