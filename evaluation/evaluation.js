@@ -88,7 +88,7 @@
 })();
 
 /* ---- Ton corps : récit au défilement (3D) + carte du corps (2D) reliés à l'évaluation ----
-   L'image du corps et la carte du corps 2D (app.js) viennent du site ;
+   Le corps 3D (anatomy-hero-model, mode section) et la carte interactive (app.js) viennent du site ;
    ici : étape du récit en cours, et zones du travailleur (window.TMS_EVAL.zones) mises en avant. */
 (function () {
   "use strict";
@@ -96,11 +96,12 @@
   var recit = document.getElementById("evRecit");
   if (!recit) return;
   var etapes = recit.querySelectorAll(".ev-etape");
+  var corps3d = recit.querySelector("anatomy-hero-model");
   var carte = document.getElementById("corps");
   var mineTxt = document.getElementById("evMineTxt");
   var txtDefaut = mineTxt ? mineTxt.textContent : "";
 
-  /* Étape au milieu de l'écran (chaque étape = 1/N de la section) */
+  /* Étape au milieu de l'écran (même calcul que le corps 3D : chaque étape = 1/N de la section) */
   var courante = -1, attente = false;
   function majEtape() {
     attente = false;
@@ -137,6 +138,10 @@
 
   function majZones(ev) {
     var zones = (ev && ev.zones) || [];
+    if (corps3d) {
+      if (zones.length) corps3d.setAttribute("data-mine", zones.join(","));
+      else corps3d.removeAttribute("data-mine");
+    }
     if (carte) {
       carte.classList.toggle("a-mes-zones", zones.length > 0);
       carte.querySelectorAll(".hotspot3d[data-zone], .cp-spot[data-zone]").forEach(function (el) {
@@ -147,7 +152,7 @@
       mineTxt.textContent = zones.length
         ? (EN ? "Based on your answers, watch these first: " : "Selon tes réponses, surveille d'abord : ") +
           zones.map(nomZone).join(", ") +
-          (EN ? ". They're circled on the body map. Tap one to open its details." : ". Elles sont entourées sur la carte du corps. Touche-en une pour ouvrir sa fiche.")
+          (EN ? ". They light up on the body. Tap one to open its details." : ". Elles s'allument sur le corps. Touche-en une pour ouvrir sa fiche.")
         : txtDefaut;
     }
     lienCorps();

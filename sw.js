@@ -41,6 +41,11 @@ const CORE = [
   "vendor/model-viewer.min.js",
   "vendor/modern-screenshot.umd.js",
   "vendor/jspdf.umd.min.js",
+  /* Corps 3D de l'app (récit au défilement + carte interactive) : modèle léger + décodeur Draco,
+     préchargés pour que l'app marche sous terre dès la première visite (~2,8 Mo). */
+  "models/corps-anatomie-mobile.glb",
+  "vendor/draco/draco_wasm_wrapper.js",
+  "vendor/draco/draco_decoder.wasm",
   "images/assis_basdudos.jpg",
   "images/icon-180.png",
   "images/icon-192.png",
