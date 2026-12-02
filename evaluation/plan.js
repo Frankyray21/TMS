@@ -1035,6 +1035,16 @@
     ecrire(CLE_AUTO, garde);
     if (change) sauver();
   }
+  /* « Tout effacer » de l'autoévaluation efface aussi le plan d'action (mesures, nom, signatures) */
+  var effacementEnCours = false;
+  (function () {
+    var raz = document.getElementById("sim-raz");
+    if (raz) raz.addEventListener("click", function () {
+      if (effacementEnCours) return;
+      effacementEnCours = true;
+      try { toutEffacer(); } finally { effacementEnCours = false; }
+    });
+  })();
   function toutEffacer(avis) {
     plan = {};
     padsSig.forEach(function (vider) { if (vider) vider(); });
@@ -1047,7 +1057,8 @@
     if (zoneEnvoi) delete zoneEnvoi.dataset.enreg;
     /* décocher l'évaluation : app.js recalcule et publie une évaluation vide (tms:evaluation) */
     var raz = document.getElementById("sim-raz"), f = formEval();
-    if (raz) raz.click();
+    if (raz && effacementEnCours) { /* on vient de « Tout effacer » : les cases sont déjà décochées */ }
+    else if (raz) { effacementEnCours = true; try { raz.click(); } finally { effacementEnCours = false; } }
     else if (f) { f.querySelectorAll("input:checked").forEach(function (i) { i.checked = false; }); f.dispatchEvent(new Event("change")); }
     evalEnCours = window.TMS_EVAL && window.TMS_EVAL.coches && !window.TMS_EVAL.coches.length ? window.TMS_EVAL : { coches: [] };
     rendre();
