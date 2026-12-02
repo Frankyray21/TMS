@@ -937,12 +937,27 @@
     if (n - activiteEcrite > 10000) { activiteEcrite = n; ecrire(CLE_ACTIVITE, n); }
   }
 
+  /* Cocher une contrainte met tout de suite sa mesure recommandée au plan (une seule fois par contrainte :
+     si le travailleur la retire ensuite, elle ne revient pas tant que la case reste cochée). */
+  var CLE_AUTO = "tms-plan-auto-" + (EN ? "en" : "fr");
+  function ajoutAuto() {
+    var vus = lire(CLE_AUTO, []), cles = evalEnCours.coches.map(function (c) { return c.cle; }), change = false;
+    if (!Array.isArray(vus)) vus = [];
+    var garde = vus.filter(function (k) { return cles.indexOf(k) !== -1; });   /* case décochée : oubliée */
+    evalEnCours.coches.forEach(function (c) {
+      if (garde.indexOf(c.cle) !== -1) return;
+      garde.push(c.cle);
+      if (!choix(c.cle).length && c.conseil) { plan[c.cle] = [{ t: c.conseil, qui: 0, quand: 0, perso: false }]; change = true; }
+    });
+    ecrire(CLE_AUTO, garde);
+    if (change) sauver();
+  }
   function toutEffacer(avis) {
     plan = {};
     padsSig.forEach(function (vider) { if (vider) vider(); });
     carteOuverte = undefined; plusOuvert = {};
     /* les deux langues : le travailleur suivant peut ouvrir l'autre version */
-    ["tms-plan-fr", "tms-plan-en", CLE_COCHES, CLE_REF].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    ["tms-plan-fr", "tms-plan-en", "tms-plan-auto-fr", "tms-plan-auto-en", CLE_COCHES, CLE_REF].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
     identite = { name: "", empId: "", manual: false }; ecrire(CLE_IDENT, identite);
     if (champNom) champNom.value = "";
     majAideNom();
@@ -976,6 +991,7 @@
     evalEnCours = e.detail || { coches: [] };
     ecrire(CLE_COCHES, evalEnCours.coches.map(function (c) { return c.cle; }));
     if (evalEnCours.coches.length && zoneAvis) zoneAvis.hidden = true;   /* le travailleur suivant commence */
+    ajoutAuto();
     rendre();
   });
   /* Ouverture après une longue absence (ou première visite depuis cette version) : rien du travailleur précédent */

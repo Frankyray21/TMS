@@ -128,6 +128,8 @@
     this._root = rootSel && this.closest ? this.closest(rootSel) : null;
     this._hold = this._root ? 0.5 : SYS_HOLD;
     this._mine = this.readMine();
+    var st = parseInt(this.getAttribute("data-steps"), 10);
+    this._steps = st > 0 && st < SYS_SCENES.length ? st : 0;
     // Libellés affichés (localisés) : data-labels="Muscles|Squelette|Système nerveux|Articulations".
     var lbl = this.getAttribute("data-labels");
     this._labels = lbl ? lbl.split("|") : (this._systems || []);
@@ -436,9 +438,10 @@
   // Étape k (0..N-1) au milieu de l'écran ; le fondu vers l'étape suivante occupe la 2e moitié
   // de l'étape. La dernière (zones à risque) ne reboucle pas : ses pastilles s'allument en descendant.
   AnatomyHeroModel.prototype.sectionPos = function (p) {
-    var N = SYS_SCENES.length;
+    var L = SYS_SCENES.length, N = this._steps || L;   // data-steps="4" : récit sans la finale des zones
     var seg = p * N, k = Math.min(N - 1, Math.floor(seg)), f = Math.min(Math.max(seg - k, 0), 1);
-    return k < N - 1 ? k + f : k + f * this._hold * 0.999;
+    if (k < N - 1) return k + f;
+    return N === L ? k + f * this._hold * 0.999 : k;
   };
   // Mouvement réduit : changement de couche net à chaque étape, sans rotation animée.
   AnatomyHeroModel.prototype.setupStepsStill = function () {
