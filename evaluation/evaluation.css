@@ -321,7 +321,7 @@
 .bl-cadran-titre{font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#ccc}
 .bl-cadran svg{display:block;width:100%;max-width:300px;height:auto;margin-top:10px}
 .bl-cadran-fond{stroke:#2a2a2a}
-.bl-cadran-v{font-size:2.4rem;font-weight:900;line-height:1.2;margin-top:-38px}
+.bl-cadran-v{font-size:2.4rem;font-weight:900;line-height:1.2;margin-top:4px}
 .bl-cadran-n{font-weight:800;font-size:1.05rem;margin-top:2px}
 .bl-cadran-combo{margin-top:12px;font-size:.82rem;color:#ffb3b8;line-height:1.45;max-width:46ch}
 .sim-bilan .bl-chrono{margin:14px 0 0;padding:1.1rem 1.1rem 1.2rem;border:1px solid var(--border);border-radius:14px;background:#0b0d12;border-top:1px solid var(--border)}
