@@ -95,11 +95,38 @@ html.tms-loading{overflow:hidden!important}
   </header>
 
   <main class="ev-main">
+    <!-- EN OUVERTURE — TON CORPS : récit au défilement (même corps 3D que l'accueil du site, composant anatomy-hero-model,
+         mode section) puis carte du corps 3D interactive (même balisage que l'accueil ; comportement dans app.js).
+         Les zones du travailleur (window.TMS_EVAL.zones) y sont mises en avant par evaluation/evaluation.js. -->
+    <section class="ev-corps ev-intro" id="corps-app" tabindex="-1">
+      <div class="wrap">
+        <div class="eyebrow">MSD self-assessment &middot; Underground mining</div>
+        <h1 class="title ev-intro-h1">Your body is your <span class="hl">first tool</span> at work.</h1>
+        <p class="lead">An MSD affects the muscles, tendons, nerves or joints. Scroll: layer by layer, here's what works when you work, down to the areas to watch.</p>
+        <div class="ev-recit" id="evRecit">
+          <div class="ev-recit-scene" aria-hidden="true">
+            <anatomy-hero-model data-src="models/corps-anatomie-mobile.glb" data-poster="images/hero-systems.webp" data-systems="Muscles,Os,Nerfs,Articulations" data-labels="Muscles|Skeleton|Nervous system|Joints|Your areas to watch" data-scroll-root=".ev-recit"></anatomy-hero-model>
+          </div>
+          <ol class="ev-etapes">
+          <li class="ev-etape" data-etape="0"><div class="ev-etape-c"><span class="ev-etape-n">01 · Muscles</span><h4>Muscles do the work</h4><p>They pull, carry and grip. Effort that lasts too long or repeats too often tires them faster than they recover: that's where micro-injuries start.</p></div></li>
+          <li class="ev-etape" data-etape="1"><div class="ev-etape-c"><span class="ev-etape-n">02 · Skeleton</span><h4>Bones take the load</h4><p>The spine carries the whole upper body. Bent, twisted or shaken by vibration, the lower back (L4-L5) takes the biggest share.</p></div></li>
+          <li class="ev-etape" data-etape="2"><div class="ev-etape-c"><span class="ev-etape-n">03 · Nervous system</span><h4>Nerves run through tight passages</h4><p>At the neck, elbow and wrist. A bent wrist or a tight grip squeezes them: numbness, tingling, loss of strength.</p></div></li>
+          <li class="ev-etape" data-etape="3"><div class="ev-etape-c"><span class="ev-etape-n">04 · Joints</span><h4>Joints guide every move</h4><p>Tendons and bursae glide around the shoulders, elbows and knees. Arms raised or kneeling: they rub and get inflamed (tendinitis, bursitis).</p></div></li>
+          <li class="ev-etape" data-etape="4"><div class="ev-etape-c"><span class="ev-etape-n">05 · Areas to watch</span><h4>Where it hits the most</h4><p class="ev-mine-txt" id="evMineTxt">Eight areas come up most often in workers. Check the constraints of your job just below: your areas to watch light up on the body.</p><div class="sim-zones" id="sim-zones-page" hidden></div></div></li>
+          </ol>
+        </div>
+        <a class="pl-cta ev-intro-cta" href="#evaluation" data-local>Start my self-assessment ↓</a>
+      </div>
+    </section>
     <section id="evaluation" tabindex="-1">
       <div class="wrap">
         <div class="eyebrow">Tool &middot; 2 minutes</div>
-        <h1 class="title ev-h1">Assess your workstation</h1>
+        <h2 class="title ev-h1">Assess your workstation</h2>
         <p class="lead">Check off the strains present at your workstation: the gauge shows a <strong>rough risk level</strong> and your detailed report appears below the checkboxes.</p>
+        <div class="ev-comment">
+          <h3 class="ev-comment-t">How the self-assessment works</h3>
+          <ol><li><strong>Check</strong>: the strains present at your workstation: effort, posture, pace, cold, vibration, fatigue… It takes 2 minutes.</li><li><strong>Read your result</strong>: the gauge gives a rough risk level from 0 to 100, and your report shows the body areas under strain and what to do.</li><li><strong>Make your plan</strong>: pick at least one measure per strain, with who and when. Save it as a PDF: it's sent to the company as soon as the network is back.</li><li><strong>It's not a diagnosis</strong>: if you have pain, talk to your supervisor or the H&amp;S committee.</li></ol>
+        </div>
         <div class="panneau-sim sim-page">
 <section class="bloc ireveal" id="simulateur" aria-label="Assess your workstation">
     <div class="sim-resultat sim-resultat--haut">
@@ -149,27 +176,11 @@ html.tms-loading{overflow:hidden!important}
       </div>
     </section>
 
-    <!-- TON CORPS : récit au défilement (même corps 3D que l'accueil du site, composant anatomy-hero-model,
-         mode section) puis carte du corps 3D interactive (même balisage que l'accueil ; comportement dans app.js).
-         Les zones du travailleur (window.TMS_EVAL.zones) y sont mises en avant par evaluation/evaluation.js. -->
-    <section class="ev-corps" id="corps-app" tabindex="-1" aria-labelledby="corpsTitre">
+    <!-- OÙ ÇA FRAPPE LE PLUS : carte du corps 3D interactive (même balisage que l'accueil ; comportement dans app.js),
+         zones du travailleur mises en avant par evaluation/evaluation.js -->
+    <section class="ev-corps ev-carte" id="carte-corps" tabindex="-1">
       <div class="wrap">
-        <div class="eyebrow">Under the skin</div>
-        <h3 class="sub-h" id="corpsTitre">Your body, layer by layer</h3>
-        <p class="lead">An MSD affects the muscles, tendons, nerves or joints. Layer by layer, here's what works when you work, down to the areas to watch.</p>
-        <div class="ev-recit" id="evRecit">
-          <div class="ev-recit-scene" aria-hidden="true">
-            <anatomy-hero-model data-src="models/corps-anatomie-mobile.glb" data-poster="images/hero-systems.webp" data-systems="Muscles,Os,Nerfs,Articulations" data-labels="Muscles|Skeleton|Nervous system|Joints|Your areas to watch" data-scroll-root=".ev-recit"></anatomy-hero-model>
-          </div>
-          <ol class="ev-etapes">
-          <li class="ev-etape" data-etape="0"><div class="ev-etape-c"><span class="ev-etape-n">01 · Muscles</span><h4>Muscles do the work</h4><p>They pull, carry and grip. Effort that lasts too long or repeats too often tires them faster than they recover: that's where micro-injuries start.</p></div></li>
-          <li class="ev-etape" data-etape="1"><div class="ev-etape-c"><span class="ev-etape-n">02 · Skeleton</span><h4>Bones take the load</h4><p>The spine carries the whole upper body. Bent, twisted or shaken by vibration, the lower back (L4-L5) takes the biggest share.</p></div></li>
-          <li class="ev-etape" data-etape="2"><div class="ev-etape-c"><span class="ev-etape-n">03 · Nervous system</span><h4>Nerves run through tight passages</h4><p>At the neck, elbow and wrist. A bent wrist or a tight grip squeezes them: numbness, tingling, loss of strength.</p></div></li>
-          <li class="ev-etape" data-etape="3"><div class="ev-etape-c"><span class="ev-etape-n">04 · Joints</span><h4>Joints guide every move</h4><p>Tendons and bursae glide around the shoulders, elbows and knees. Arms raised or kneeling: they rub and get inflamed (tendinitis, bursitis).</p></div></li>
-          <li class="ev-etape" data-etape="4"><div class="ev-etape-c"><span class="ev-etape-n">05 · Areas to watch</span><h4>Where it hits the most</h4><p class="ev-mine-txt" id="evMineTxt">Eight areas come up most often in workers. Check the constraints of your job above: your areas to watch light up on the body.</p><div class="sim-zones" id="sim-zones-page" hidden></div></div></li>
-          </ol>
-        </div>
-        <h3 class="sub-h ev-corps-h">Where it hits the most <span class="ev-corps-hint">: click an area</span></h3>
+        <h3 class="sub-h ev-corps-h" id="corpsTitre">Where it hits the most <span class="ev-corps-hint">: click an area</span></h3>
         <div class="corps-insitu" id="corps">
           <p class="corps-aide">Rotate the body in 3D, display the structures (muscles, bones, joints, nerves) and click an area to see the common MSDs, the factors behind them and the good habits.</p>
           <div class="corps-vue" role="group" aria-label="Body display choice" hidden>
@@ -387,7 +398,7 @@ html.tms-loading{overflow:hidden!important}
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Updated: December 2026</span>
           <span>Awareness document. Does not replace medical advice.</span>
-          <span class="foot-ver" id="footVer" title="Site version">v2.09</span>
+          <span class="foot-ver" id="footVer" title="Site version">v2.10</span>
         </div>
       </div>
     </footer>

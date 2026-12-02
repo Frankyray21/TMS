@@ -240,3 +240,14 @@
 #corps .cp-spot.mine{box-shadow:0 0 0 3px rgba(255,90,92,.9),0 0 24px 6px rgba(255,60,62,.6)}
 .ev-voir-corps{display:inline-block;margin-top:.7rem;font-weight:700;font-size:.9rem;color:var(--accent-l);text-decoration:underline;text-underline-offset:3px}
 .ev-voir-corps:hover{color:#fff}
+/* Ouverture : le corps 3D d'abord, puis l'autoévaluation expliquée */
+.ev-intro{margin-top:0;padding-top:2.4rem;border-top:none}
+.ev-intro-h1{max-width:18ch}
+.ev-intro .ev-recit{margin-bottom:1.6rem}
+.ev-intro-cta{margin-bottom:.4rem}
+#evaluation{margin-top:2.6rem;border-top:1px solid var(--border)}
+.ev-comment{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:14px;padding:1rem 1.2rem;margin:0 0 1.6rem}
+.ev-comment-t{font-family:var(--font-display);font-weight:800;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text);margin:0 0 .5rem}
+.ev-comment ol{margin:0;padding-left:1.3rem;display:grid;gap:.4rem;color:#cbd5e1;line-height:1.55}
+.ev-comment strong{color:#fff}
+.ev-intro-h1 .hl{color:var(--accent-l)}
