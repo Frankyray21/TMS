@@ -121,9 +121,14 @@ async function precacheFonts(cache) {
   } catch (_) { /* hors ligne à l'installation : les polices se mettront en cache au fil des visites */ }
 }
 
-async function offlineMissing(cache) {
+/* App « Autoévaluation TMS » : tout ce qui est préchargé à l'installation (pages + CORE, dont son corps 3D).
+   À l'installation, les fichiers de CORE sont pris « au mieux » : sur un réseau faible, il peut en manquer.
+   L'app redemande donc cette liste à chaque ouverture (« app-download ») et affiche le résultat. */
+const APP_ALL = Array.from(new Set(PAGES.concat(CORE)));
+
+async function offlineMissing(cache, liste) {
   const out = [];
-  for (const u of OFFLINE_ALL) if (!(await cache.match(u, { ignoreSearch: true }))) out.push(u);
+  for (const u of (liste || OFFLINE_ALL)) if (!(await cache.match(u, { ignoreSearch: true }))) out.push(u);
   return out;
 }
 
@@ -148,6 +153,22 @@ self.addEventListener("message", (e) => {
         reply({ type: "offline-progress", done, total });
       }
       reply({ type: "offline-done", failed });
+    })());
+  } else if (type === "app-download") {
+    /* vérifie que tout ce qu'il faut à l'app est en cache et télécharge ce qui manque */
+    e.waitUntil((async () => {
+      const cache = await caches.open(VERSION);
+      const missing = await offlineMissing(cache, APP_ALL);
+      const total = APP_ALL.length;
+      let done = total - missing.length, failed = 0;
+      if (missing.length) reply({ type: "app-progress", done, total });
+      for (const u of missing) {
+        try { await cache.add(u); } catch (_) { failed++; }
+        done++;
+        reply({ type: "app-progress", done, total });
+      }
+      if (!(await cache.match(FONT_CSS))) await precacheFonts(cache);
+      reply({ type: "app-done", failed, total, fetched: missing.length });
     })());
   }
 });
