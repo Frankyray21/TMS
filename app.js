@@ -459,7 +459,7 @@ const DETAILS = {
     ],
     prevention: [
       "Fais une rotation des tâches entre collègues.",
-      "Introduis des micro-pauses régulières.",
+      "Introduis des micro-pauses régulières : 30 à 60 secondes, toutes les 20 à 30 minutes, pour relâcher les muscles, changer de position et bouger un peu.",
       "Mécanise les gestes les plus répétitifs quand c'est possible."
     ],
     zones: ["poignets-mains", "coudes", "epaules"],

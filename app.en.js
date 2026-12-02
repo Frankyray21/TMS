@@ -459,7 +459,7 @@ const DETAILS = {
     ],
     prevention: [
       "Rotate tasks among coworkers.",
-      "Build in regular micro-breaks.",
+      "Build in regular micro-breaks: 30 to 60 seconds, every 20 to 30 minutes, to relax your muscles, change position and move a little.",
       "Mechanize the most repetitive movements when you can."
     ],
     zones: ["poignets-mains", "coudes", "epaules"],
