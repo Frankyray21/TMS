@@ -30,7 +30,7 @@
     priorite: "Priority", autres: function (n) { return "See the " + n + " other tip" + (n > 1 ? "s" : ""); },
     ajouter: "＋ Add to my plan", dans: "✓ In my plan", retirer: "Remove from my plan",
     plan: function (n, t) { return n + " of " + t + " in your plan"; }, voirPlan: "Go to my action plan ↓",
-    corpsIntro: "Pick an area: here are the tips that protect it.",
+    corpsIntro: "Tap an area to open its details.",
     corpsVide: "Check the strains at your workstation: the areas to watch will show here.",
     fiche: "Open the area details", pour: function (z) { return "Tips for: " + z; },
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
@@ -52,7 +52,7 @@
     priorite: "Priorité", autres: function (n) { return "Voir " + (n > 1 ? "les " + n + " autres conseils" : "l'autre conseil"); },
     ajouter: "＋ Ajouter à mon plan", dans: "✓ Dans mon plan", retirer: "Retirer de mon plan",
     plan: function (n, t) { return n + " sur " + t + " dans ton plan"; }, voirPlan: "Aller à mon plan d'action ↓",
-    corpsIntro: "Choisis une zone : voici les conseils qui la protègent.",
+    corpsIntro: "Touche une zone pour ouvrir sa fiche.",
     corpsVide: "Coche les contraintes de ton poste : les zones à surveiller s'afficheront ici.",
     fiche: "Ouvrir la fiche de la zone", pour: function (z) { return "Conseils pour : " + z; },
     aucun: "Aucun conseil de tes réponses ne vise directement cette zone.", voir: "Voir le conseil"
@@ -78,6 +78,23 @@
         .forEach(function (c) { out.push(c); });
     });
     return out;
+  }
+  /* La fiche d'une zone : on rejoue le clic sur la carte du corps (même fiche que le site).
+     À la fermeture, la fiche rend le focus à la carte (plus haut dans la page) :
+     on revient au bouton touché, sans que la page saute. */
+  function ouvrirFiche(cle, bouton) {
+    var cible = document.querySelector('#corps .cp-box[data-zone="' + cle + '"]');
+    if (!cible) return;
+    var y = window.scrollY, voile = document.getElementById("voile");
+    cible.click();
+    if (!voile || !voile.classList.contains("ouvert") || !window.MutationObserver) return;
+    var obs = new MutationObserver(function () {
+      if (voile.classList.contains("ouvert")) return;
+      obs.disconnect();
+      window.scrollTo({ top: y, behavior: "instant" });
+      if (bouton && document.contains(bouton)) bouton.focus({ preventScroll: true });
+    });
+    obs.observe(voile, { attributes: true, attributeFilter: ["class"] });
   }
   function parPriorite(coches) { return coches.slice().sort(function (a, b) { return b.poids - a.poids; }); }
 
@@ -183,7 +200,8 @@
       zi.forEach(function (z) {
         var b = el("button", "puce", z.icone + " " + z.nom);
         b.type = "button";
-        b.addEventListener("click", function () { zoneChoisie = z.cle; rendreCorps(); montrerOnglet(2); panCorps.scrollIntoView({ block: "nearest" }); });
+        b.setAttribute("aria-haspopup", "dialog");
+        b.addEventListener("click", function () { ouvrirFiche(z.cle, b); });
         pz.appendChild(b);
       });
       resume.appendChild(pz);
@@ -308,38 +326,16 @@
       bloc.appendChild(el("h4", null, T.zones));
       if (!zi.length) { bloc.appendChild(el("p", "sb-texte", T.corpsVide)); panCorps.appendChild(bloc); return; }
       bloc.appendChild(el("p", "sb-texte", T.corpsIntro));
-      if (!zoneChoisie || !zi.some(function (z) { return z.cle === zoneChoisie; })) zoneChoisie = zi[0].cle;
       var choix = el("div", "bl-zones");
       choix.setAttribute("role", "group"); choix.setAttribute("aria-label", T.zones);
       zi.forEach(function (z) {
-        var b = el("button", "bl-zone" + (z.cle === zoneChoisie ? " on" : ""), z.icone + " " + z.nom);
+        var b = el("button", "bl-zone", z.icone + " " + z.nom);
         b.type = "button";
-        b.setAttribute("aria-pressed", z.cle === zoneChoisie ? "true" : "false");
-        b.addEventListener("click", function () { zoneChoisie = z.cle; rendreCorps(); });
+        b.setAttribute("aria-haspopup", "dialog");
+        b.addEventListener("click", function () { ouvrirFiche(z.cle, b); });
         choix.appendChild(b);
       });
       bloc.appendChild(choix);
-      /* la fiche de la zone : on rejoue le clic sur la carte du corps (même fiche que le site) */
-      var cible = document.querySelector('#corps .cp-box[data-zone="' + zoneChoisie + '"]');
-      if (cible) {
-        var f = el("button", "puce", "📖 " + T.fiche);
-        f.type = "button";
-        f.addEventListener("click", function () {
-          /* à la fermeture, la fiche rend le focus à la carte du corps (plus haut dans la page) :
-             on revient ici, au bouton, sans que la page saute */
-          var y = window.scrollY, voile = document.getElementById("voile");
-          cible.click();
-          if (!voile || !voile.classList.contains("ouvert") || !window.MutationObserver) return;
-          var obs = new MutationObserver(function () {
-            if (voile.classList.contains("ouvert")) return;
-            obs.disconnect();
-            window.scrollTo({ top: y, behavior: "instant" });
-            if (document.contains(f)) f.focus({ preventScroll: true });
-          });
-          obs.observe(voile, { attributes: true, attributeFilter: ["class"] });
-        });
-        bloc.appendChild(f);
-      }
       panCorps.appendChild(bloc);
     }
     rendreCorps();
