@@ -65,7 +65,6 @@
     fini: "✓ I'm done: clear the screen",
     avisFini: "🔒 Cleared. The next worker won't see anything from your plan. If it hasn't been sent yet, it will be sent automatically.",
     avisInactif: "🔒 Screen cleared after 30 minutes without activity, to protect the previous worker's information. A saved plan will still be sent.",
-    note: "Saving creates a PDF on this device and sends your plan to Machines Roger (Airtable) as soon as there is a connection. Talk about it with your supervisor: some measures need their agreement or resources. To protect your information, everything is cleared from the screen after 30 minutes without activity; a saved plan is still sent.",
     docT: "My action plan",
     docApp: "MSD self-assessment · Machines Roger International",
     docNiveau: "Rough risk level",
@@ -123,7 +122,6 @@
     fini: "✓ J'ai fini : effacer l'écran",
     avisFini: "🔒 C'est effacé. Le prochain travailleur ne verra rien de ton plan. S'il n'est pas encore parti, il sera transmis automatiquement.",
     avisInactif: "🔒 Écran effacé après 30 minutes sans activité, pour protéger les infos du travailleur précédent. Un plan déjà enregistré sera quand même transmis.",
-    note: "L'enregistrement crée un PDF sur cet appareil et transmet ton plan à Machines Roger (Airtable) dès qu'il y a du réseau. Parles-en à ton superviseur : certaines mesures demandent son accord ou des moyens. Pour protéger tes infos, tout s'efface de l'écran après 30 minutes sans activité ; un plan enregistré part quand même.",
     docT: "Mon plan d'action",
     docApp: "Autoévaluation TMS · Machines Roger International",
     docNiveau: "Niveau de risque indicatif",
@@ -281,7 +279,6 @@
     res.appendChild(act);
     zoneEnvoi = el("div", "pl-envoi"); zoneEnvoi.setAttribute("role", "status"); zoneEnvoi.setAttribute("aria-live", "polite");
     res.appendChild(zoneEnvoi);
-    res.appendChild(el("p", "pl-note", T.note));
     racine.appendChild(res);
 
     boutons.enregistrer.addEventListener("click", enregistrer);
