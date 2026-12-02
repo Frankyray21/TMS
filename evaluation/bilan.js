@@ -14,17 +14,8 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     intro: "Built from the strains you checked. Start with your 3 priorities.",
-    postures: { t: "Awkward positions", sous: "Shoulders, wrists and hands",
-      zones: ["0° to 20°: comfort / neutral zone", "20° to 45°: zone to watch", ">45°: straining zone"],
-      et: ["0° to 20°", "20° to 45°", ">45°"], po: " in.", mains: ["Spread", "Neutral"],
-      cartes: [
-        { t: "Arm too far out", p: "An arm stretched far from the body increases the strain on the shoulder.", l: "Equivalent to a load held at 8 in.", l2: "Horizontal distance from the shoulder",
-          lignes: [["8 in.", "10 lb"], ["16 in.", "20 lb"], ["24 in.", "30 lb"]], nb: "Real load of 10 lb", n: "Load alone, held still" },
-        { t: "Raised arm", p: "Working with the arm up puts more demand on the shoulder and neck.", l: "Arm relative to the body", nb: "Sustained work >60°:", n: "the risk rises sharply." },
-        { t: "Bent trunk", p: "A bent trunk increases the strain on the back and muscles.", l: "Forward bend of the body (flexion)", n: "The risk rises further when the bend nears or passes 60°." },
-        { t: "Fingers spread wide", p: "A grip with the fingers spread wide takes more effort.", nb: "Neutral grip =", n: "fingers closer together" }],
-      regle: "The further the position is from neutral, the greater the strain.",
-      source: "Simplified guides (inspired by RULA and NIOSH):" },
+    postures: { t: "Awkward positions", aide: "Swipe sideways to see the whole slide (in French).",
+      alt: "Slide “Awkward positions – shoulders, wrists and hands”: 1. arm too far out, 2. raised arm, 3. bent trunk, 4. fingers spread wide. 0° to 20°: comfort zone; 20° to 45°: zone to watch; over 45°: straining zone. The further the position is from neutral, the greater the strain." },
     chrono: { sur: "Progression", t: "How pain becomes chronic",
       etapes: [["discomfort", "pain that comes and goes"], ["constant", "there every day"], ["chronic", "over 12 weeks (3 months)"]],
       axe: "How long the pain has lasted (weeks)",
@@ -43,17 +34,8 @@
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
     intro: "Établi à partir des contraintes que tu as cochées. Commence par tes 3 priorités.",
-    postures: { t: "Positions contraignantes", sous: "Épaules, poignets et mains",
-      zones: ["0° à 20° : zone de confort / neutre", "20° à 45° : zone à surveiller", ">45° : zone contraignante"],
-      et: ["0° à 20°", "20° à 45°", ">45°"], po: " po", mains: ["Écartés", "Neutre"],
-      cartes: [
-        { t: "Bras trop loin", p: "Le bras tendu loin du corps augmente la contrainte sur l'épaule.", l: "Équivalents tenus à 8 po", l2: "Distance horizontale à l'épaule",
-          lignes: [["8 po", "10 lb"], ["16 po", "20 lb"], ["24 po", "30 lb"]], nb: "Charge réelle de 10 lb", n: "Charge seule, en position statique" },
-        { t: "Bras élevé", p: "Travailler avec le bras haut sollicite davantage l'épaule et le cou.", l: "Bras par rapport au corps", nb: "Travail soutenu >60° :", n: "le risque augmente fortement." },
-        { t: "Tronc incliné", p: "Un tronc incliné augmente la contrainte sur le dos et les muscles.", l: "Inclinaison du corps (flexion)", n: "Le risque augmente davantage quand la flexion approche ou dépasse 60°." },
-        { t: "Doigts écartés", p: "Une prise avec les doigts très écartés demande plus d'effort.", nb: "Prise neutre =", n: "doigts plus rapprochés" }],
-      regle: "Plus la position s'éloigne de la position neutre, plus la contrainte augmente.",
-      source: "Repères simplifiés (inspirés de RULA et NIOSH) :" },
+    postures: { t: "Positions contraignantes", aide: "Glisse de côté pour voir toute la diapo.",
+      alt: "Diapo « Positions contraignantes – épaules, poignets et mains » : 1. bras trop loin, 2. bras élevé, 3. tronc incliné, 4. doigts écartés. 0° à 20° : zone de confort ; 20° à 45° : zone à surveiller ; plus de 45° : zone contraignante. Plus la position s'éloigne de la position neutre, plus la contrainte augmente." },
     chrono: { sur: "Évolution", t: "Chronicisation de la douleur",
       etapes: [["inconfort", "douleur passagère"], ["constante", "présente au quotidien"], ["chronique", "plus de 12 semaines (3 mois)"]],
       axe: "Durée de la douleur (semaines)",
@@ -134,107 +116,17 @@
     var s = det.querySelector("summary");
     if (s) s.focus({ preventScroll: true });
   }
-  /* Diapo « Positions contraignantes » : les 4 cartes de la diapo (dessins, zones verte, jaune et rouge, repères)
-     redessinées en SVG pour rester nettes, bilingues et légères hors ligne. */
-  var COUL = ["#4caf50", "#e3c54a", "#e8404a"], PEAU = "#d7dde6";
-  function txt(x, y, t, coul, ancre, taille) {
-    return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (ancre || "start") + '" font-size="' + (taille || 12) + '" font-weight="800" fill="' + (coul || "#fff") + '">' + t + "</text>";
-  }
-  /* éventail d'angles : sens = 1 (bras, 0° vers le bas) ou -1 (tronc, 0° vers le haut) */
-  function secteurs(cx, cy, r, sens, bornes) {
-    function pt(a) { var t = a * Math.PI / 180; return (cx + r * Math.sin(t)).toFixed(1) + " " + (cy + sens * r * Math.cos(t)).toFixed(1); }
-    var h = "";
-    for (var i = 0; i < 3; i++) h += '<path d="M ' + cx + " " + cy + " L " + pt(bornes[i]) + " A " + r + " " + r + " 0 0 " + (sens < 0 ? 1 : 0) + " " + pt(bornes[i + 1]) + ' Z" fill="' + COUL[i] + '" stroke="#0b0d12" stroke-width="1.5"/>';
-    return h;
-  }
-  function pol(cx, cy, r, sens, a) { var t = a * Math.PI / 180; return [cx + r * Math.sin(t), cy + sens * r * Math.cos(t)]; }
-  function trait(x1, y1, x2, y2, w, coul) { return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + (coul || PEAU) + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
-  function figBrasLoin(P) {
-    var h = '<svg viewBox="0 0 260 132" aria-hidden="true"><circle cx="34" cy="22" r="13" fill="' + PEAU + '"/><rect x="21" y="38" width="26" height="94" rx="11" fill="' + PEAU + '"/>' + trait(38, 52, 232, 52, 9);
-    [[92, 0], [154, 1], [216, 2]].forEach(function (b) {
-      h += trait(b[0], 56, b[0], 70, 2, "#94a3b8") + '<rect x="' + (b[0] - 24) + '" y="70" width="48" height="30" rx="4" fill="' + COUL[b[1]] + '"/>' +
-        txt(b[0], 90, P.cartes[0].lignes[b[1]][1], "#0b0d12", "middle", 13) + txt(b[0], 118, P.cartes[0].lignes[b[1]][0], "#fff", "middle", 12);
-    });
-    return h + "</svg>";
-  }
-  function figBrasEleve(P) {
-    var cx = 62, cy = 54, r = 92, q;
-    var h = '<svg viewBox="0 0 260 172" aria-hidden="true">' + secteurs(cx, cy, r, 1, [0, 20, 45, 112]) +
-      '<circle cx="56" cy="22" r="14" fill="' + PEAU + '"/><rect x="42" y="40" width="28" height="132" rx="12" fill="' + PEAU + '"/>';
-    q = pol(cx, cy, 80, 1, 68); h += trait(cx, cy, q[0], q[1], 10, "#f8fafc") + '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#0b0d12"/>';
-    q = pol(cx, cy, r + 8, 1, 10); h += txt(q[0] + 2, q[1] + 6, P.et[0], COUL[0]);
-    q = pol(cx, cy, r + 8, 1, 33); h += txt(q[0] + 2, q[1] + 6, P.et[1], COUL[1]);
-    q = pol(cx, cy, r + 8, 1, 80); h += txt(q[0] + 2, q[1] + 4, P.et[2], COUL[2], "start", 14);
-    q = pol(cx, cy, r + 8, 1, 0); h += txt(q[0] - 30, q[1] + 2, "0°", "#fff");
-    return h + "</svg>";
-  }
-  function figTronc(P) {
-    var cx = 64, cy = 150, r = 100, q, t;
-    var h = '<svg viewBox="0 0 260 180" aria-hidden="true">' + secteurs(cx, cy, r, -1, [0, 20, 45, 90]) + trait(cx, cy, cx, 178, 16);
-    t = pol(cx, cy, 78, -1, 42); h += trait(cx, cy, t[0], t[1], 18);
-    q = pol(cx, cy, 98, -1, 42); h += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="13" fill="' + PEAU + '"/>';
-    h += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#0b0d12"/>';
-    h += txt(cx, cy - r - 8, "0°", "#fff", "middle");
-    q = pol(cx, cy, r + 8, -1, 11); h += txt(q[0], q[1], P.et[0], COUL[0]);
-    q = pol(cx, cy, r + 8, -1, 33); h += txt(q[0], q[1] + 2, P.et[1], COUL[1]);
-    q = pol(cx, cy, r + 8, -1, 66); h += txt(q[0], q[1] + 4, P.et[2], COUL[2], "start", 14);
-    h += txt(cx + r + 8, cy + 5, "90°", "#fff");
-    return h + "</svg>";
-  }
-  function figDoigts(P) {
-    function main(cx, angles, pouce, coul, nom) {
-      var h = "", q;
-      angles.forEach(function (a) { q = pol(cx, 96, 62, -1, a); h += trait(cx + a * 0.32, 92, q[0], q[1], 12); });
-      q = pol(cx, 104, 46, -1, pouce); h += trait(cx + 14, 108, q[0], q[1], 13);
-      return h + '<ellipse cx="' + cx + '" cy="108" rx="30" ry="26" fill="' + PEAU + '"/>' +
-        '<rect x="' + (cx - 54) + '" y="8" width="108" height="140" rx="10" fill="none" stroke="' + coul + '" stroke-width="2" stroke-dasharray="5 5"/>' + txt(cx, 168, nom, coul, "middle", 13);
-    }
-    return '<svg viewBox="0 0 260 174" aria-hidden="true">' + main(66, [-46, -16, 14, 44], 88, COUL[2], P.mains[0]) + main(194, [-18, -6, 6, 18], 52, COUL[0], P.mains[1]) + "</svg>";
-  }
-  function legendeZones(P, cls) {
-    var leg = el("ul", cls);
-    P.zones.forEach(function (z, k) { var l = el("li"); var pc = el("i"); pc.style.background = COUL[k]; l.appendChild(pc); l.appendChild(document.createTextNode(z)); leg.appendChild(l); });
-    return leg;
-  }
+  /* Diapo « Positions contraignantes » : l'image originale de la formation, telle quelle (images/positions-contraignantes.webp,
+     en cache hors ligne). Sur téléphone, elle défile de côté pour rester lisible. */
   function blocPostures() {
-    var P = T.postures, b = el("section", "bl-postures");
-    b.setAttribute("aria-label", P.t);
-    b.appendChild(el("h5", "bl-postures-t", P.t));
-    b.appendChild(el("p", "bl-postures-sous", P.sous));
-    var g = el("ol", "bl-postures-cartes"), FIG = [figBrasLoin, figBrasEleve, figTronc, figDoigts];
-    P.cartes.forEach(function (c, i) {
-      var li = el("li", "bl-posture");
-      var tete = el("div", "bl-posture-tete");
-      tete.appendChild(el("span", "bl-posture-n", String(i + 1)));
-      tete.appendChild(el("strong", null, c.t));
-      li.appendChild(tete);
-      li.appendChild(el("p", "bl-posture-p", c.p));
-      var d = el("div", "bl-posture-fig"); d.innerHTML = FIG[i](P); li.appendChild(d);
-      if (c.l) li.appendChild(el("p", "bl-posture-l", c.l));
-      if (c.l2) li.appendChild(el("p", "bl-posture-l2", c.l2));
-      if (c.lignes) {
-        var ul = el("ul", "bl-posture-eq");
-        c.lignes.forEach(function (x, k) {
-          var l = el("li"); var pc = el("i"); pc.style.background = COUL[k]; l.appendChild(pc);
-          var v = el("b", null, x[0]); v.style.color = COUL[k]; l.appendChild(v);
-          l.appendChild(el("span", null, "→"));
-          var w = el("b", null, x[1]); w.style.color = COUL[k]; l.appendChild(w);
-          ul.appendChild(l);
-        });
-        li.appendChild(ul);
-      } else if (i === 1 || i === 2) li.appendChild(legendeZones(P, "bl-posture-eq zones"));
-      var note = el("p", "bl-posture-note" + (i === 3 ? " neutre" : ""));
-      if (c.nb) { note.appendChild(el("strong", i === 0 ? "bloc" : null, c.nb)); note.appendChild(document.createTextNode(" ")); }
-      note.appendChild(document.createTextNode(c.n));
-      li.appendChild(note);
-      g.appendChild(li);
-    });
-    b.appendChild(g);
-    b.appendChild(el("p", "bl-postures-regle", P.regle));
-    var pied = el("div", "bl-postures-pied");
-    var src = el("p", "bl-postures-source"); src.appendChild(el("span", "bl-postures-i", "i")); src.appendChild(document.createTextNode(P.source));
-    pied.appendChild(src); pied.appendChild(legendeZones(P, "bl-postures-zones"));
-    b.appendChild(pied);
+    var P = T.postures, b = el("figure", "bl-postures");
+    var cadre = el("div", "bl-postures-cadre"); cadre.tabIndex = 0;
+    cadre.setAttribute("role", "group"); cadre.setAttribute("aria-label", P.t);
+    var img = document.createElement("img");
+    img.src = "images/positions-contraignantes.webp"; img.alt = P.alt;
+    img.width = 786; img.height = 473; img.loading = "lazy"; img.decoding = "async";
+    cadre.appendChild(img); b.appendChild(cadre);
+    b.appendChild(el("figcaption", "bl-postures-aide", P.aide));
     return b;
   }
   function ouvrirSeul(det, cle) {
