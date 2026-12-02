@@ -1868,6 +1868,7 @@ function calculerSim() {
 
   /* App autonome (evaluation/) : le plan d'action lit l'évaluation en cours (evaluation/plan.js) */
   window.TMS_EVAL = {
+    zones: zones,
     score: pct, niveau: etat.niveau, niveauTexte: coches.length ? txt : "", couleur: coul,
     coches: coches.map(i => ({
       cle: i.cle, cat: i.cat, catNom: SIM_CATS[i.cat], libelle: i.libelle, poids: i.poids, conseil: i.conseil,
@@ -2391,7 +2392,8 @@ if ("serviceWorker" in navigator) {
     // Modèle anatomique Z-Anatomy : version légère sur mobile, version détaillée ailleurs.
     var small = Math.min(screen.width, screen.height) <= 768 ||
                 (window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
-    mv.setAttribute("src", small ? "models/corps-anatomie-mobile.glb" : "models/corps-anatomie-web.glb");
+    // data-src sur <model-viewer> impose un modèle (app autonome : le léger partout, déjà en cache hors ligne).
+    mv.setAttribute("src", mv.getAttribute("data-src") || (small ? "models/corps-anatomie-mobile.glb" : "models/corps-anatomie-web.glb"));
     var s = document.createElement("script");
     s.type = "module";
     s.src = "vendor/model-viewer.min.js";
