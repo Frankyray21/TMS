@@ -319,27 +319,25 @@
         choix.appendChild(b);
       });
       bloc.appendChild(choix);
-      var z0 = zi.filter(function (z) { return z.cle === zoneChoisie; })[0];
-      bloc.appendChild(el("p", "bl-sous", T.pour(z0.nom)));
-      var lies = priorites.filter(function (c) { return (c.zones || []).indexOf(zoneChoisie) !== -1; });
-      if (!lies.length) bloc.appendChild(el("p", "sb-texte", T.aucun));
-      var ul = el("ul", "bl-lies");
-      lies.forEach(function (c) {
-        var li = el("li"), b = el("button", "bl-lie c-" + c.cat);
-        b.type = "button";
-        b.appendChild(el("strong", null, c.conseil));
-        b.appendChild(el("span", null, c.libelle));
-        b.setAttribute("aria-label", T.voir + " : " + c.conseil);
-        b.addEventListener("click", function () { allerAuConseil(c.cle); });
-        li.appendChild(b); ul.appendChild(li);
-      });
-      bloc.appendChild(ul);
       /* la fiche de la zone : on rejoue le clic sur la carte du corps (même fiche que le site) */
       var cible = document.querySelector('#corps .cp-box[data-zone="' + zoneChoisie + '"]');
       if (cible) {
         var f = el("button", "puce", "📖 " + T.fiche);
         f.type = "button";
-        f.addEventListener("click", function () { cible.click(); });
+        f.addEventListener("click", function () {
+          /* à la fermeture, la fiche rend le focus à la carte du corps (plus haut dans la page) :
+             on revient ici, au bouton, sans que la page saute */
+          var y = window.scrollY, voile = document.getElementById("voile");
+          cible.click();
+          if (!voile || !voile.classList.contains("ouvert") || !window.MutationObserver) return;
+          var obs = new MutationObserver(function () {
+            if (voile.classList.contains("ouvert")) return;
+            obs.disconnect();
+            window.scrollTo({ top: y, behavior: "instant" });
+            if (document.contains(f)) f.focus({ preventScroll: true });
+          });
+          obs.observe(voile, { attributes: true, attributeFilter: ["class"] });
+        });
         bloc.appendChild(f);
       }
       panCorps.appendChild(bloc);
