@@ -14,6 +14,7 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     intro: "Built from the strains you checked. Start with your 3 priorities.",
+    cadran: function (n, t) { return "Risk level: " + n + " out of 100. " + t; },
     resume: "In short", priorites: "Your priorities", zones: "Areas to watch",
     onglets: ["What to do", "My advice", "My body", "Go further"],
     ongletsLabel: "Sections of your report",
@@ -26,6 +27,7 @@
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
     intro: "Établi à partir des contraintes que tu as cochées. Commence par tes 3 priorités.",
+    cadran: function (n, t) { return "Niveau de risque : " + n + " sur 100. " + t; },
     resume: "En bref", priorites: "Tes priorités", zones: "Zones à surveiller",
     onglets: ["Quoi faire", "Mes conseils", "Mon corps", "Aller plus loin"],
     ongletsLabel: "Sections de ton bilan",
@@ -126,12 +128,22 @@
     var resume = el("div", "bl-resume");
     var tete = el("div", "bl-resume-tete");
     tete.appendChild(el("h4", null, T.resume));
-    var niv = el("span", "bl-niveau");
-    niv.style.setProperty("--niv", ev.couleur || "#e3c54a");
-    niv.appendChild(el("b", null, String(ev.score)));
-    niv.appendChild(document.createTextNode(" " + (ev.niveauTexte || "").split(":")[0].trim()));
-    tete.appendChild(niv);
     resume.appendChild(tete);
+    /* le même cadran que la jauge du haut : le niveau de risque se lit d'un coup d'œil */
+    var pct = Math.max(0, Math.min(100, Number(ev.score) || 0)), coul = ev.couleur || "#e3c54a";
+    var cad = el("div", "bl-cadran");
+    cad.setAttribute("role", "img");
+    cad.setAttribute("aria-label", T.cadran(pct, ev.niveauTexte || ""));
+    cad.innerHTML = '<svg viewBox="0 0 220 130" aria-hidden="true"><defs><linearGradient id="bl-grad" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0%" stop-color="#6fc24a"/><stop offset="45%" stop-color="#e3c54a"/><stop offset="75%" stop-color="#f08a2e"/><stop offset="100%" stop-color="#e8404a"/></linearGradient></defs>' +
+      '<path class="bl-cadran-fond" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke-width="16" stroke-linecap="round"/>' +
+      '<path d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke="url(#bl-grad)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' +
+      '<g transform="rotate(' + (-90 + pct * 1.8) + ' 110 112)"><line x1="110" y1="112" x2="110" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="112" r="8" fill="#fff"/></g></svg>';
+    var cadTxt = el("div", "bl-cadran-txt");
+    var cadV = el("b", "bl-cadran-v", String(pct)); cadV.style.color = coul; cadTxt.appendChild(cadV);
+    var cadN = el("span", "bl-cadran-n", ev.niveauTexte || ""); cadN.style.color = coul; cadTxt.appendChild(cadN);
+    cad.appendChild(cadTxt);
+    resume.appendChild(cad);
     resume.appendChild(el("p", "bl-sous", T.priorites));
     var ol = el("ol", "bl-priorites");
     top.forEach(function (c) {
