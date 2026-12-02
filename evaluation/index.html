@@ -118,64 +118,22 @@ html.tms-loading{overflow:hidden!important}
         <a class="pl-cta ev-intro-cta" href="#evaluation" data-local>Commencer mon autoévaluation ↓</a>
       </div>
     </section>
-    <section id="evaluation" tabindex="-1">
+    <!-- AMPLEUR DU PROBLÈME : mêmes chiffres que l'accueil du site (compteurs animés par app.js) -->
+    <section class="ev-ampleur" id="ampleur" tabindex="-1">
+      <span class="ghost" aria-hidden="true">!</span>
       <div class="wrap">
-        <div class="eyebrow">Outil &middot; 2 minutes</div>
-        <h2 class="title ev-h1">Évalue ton poste de travail</h2>
-        <p class="lead">Coche les contraintes présentes à ton poste : la jauge affiche un <strong>niveau de risque indicatif</strong> et ton bilan détaillé s'affiche sous les cases.</p>
-        <div class="ev-comment">
-          <h3 class="ev-comment-t">Comment marche l'autoévaluation</h3>
-          <ol><li><strong>Coche</strong> : les contraintes présentes à ton poste : effort, posture, cadence, froid, vibrations, fatigue… Ça prend 2 minutes.</li><li><strong>Lis ton résultat</strong> : la jauge donne un niveau de risque indicatif de 0 à 100, et ton bilan montre les zones du corps sollicitées et quoi faire.</li><li><strong>Fais ton plan</strong> : choisis au moins une mesure par contrainte, avec qui et quand. Enregistre-le en PDF : il est envoyé à l'entreprise dès que le réseau revient.</li><li><strong>Ce n'est pas un diagnostic</strong> : si tu as de la douleur, parles-en à ton superviseur ou au comité SST.</li></ol>
+        <div class="eyebrow reveal">L'ampleur du problème</div>
+        <h2 class="title reveal d1">Les TMS au Québec, <span class="hl">en chiffres</span></h2>
+        <p class="lead reveal d2">Les troubles musculosquelettiques ne sont pas un détail : ils touchent une grande partie des travailleurs et pèsent lourd, chaque année, sur la santé et le travail.</p>
+        <div class="stats">
+          <div class="stat reveal"><div class="v" data-count>1 / 4</div><div class="l">Travailleur québécois touché par un TMS d'origine non traumatique lié au travail</div></div>
+          <div class="stat reveal d1"><div class="v" data-count>~26 600</div><div class="l">Lésions de type TMS acceptées par la CNESST en 2023</div></div>
+          <div class="stat reveal d2"><div class="v" data-count>23,3%</div><div class="l">Des lésions professionnelles 2023 sont des TMS</div></div>
+          <div class="stat reveal d3"><div class="v" data-count>Top 3</div><div class="l">Des causes d'absence et de réaffectation en milieu de travail</div></div>
         </div>
-        <div class="panneau-sim sim-page">
-<section class="bloc ireveal" id="simulateur" aria-label="Évalue ton poste de travail">
-    <div class="sim-resultat sim-resultat--haut">
-      <h3>Niveau de risque indicatif</h3>
-      <svg id="jauge" viewBox="0 0 220 130" aria-hidden="true">
-        <defs>
-          <linearGradient id="grad-jauge" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#6fc24a"/>
-            <stop offset="45%" stop-color="#e3c54a"/>
-            <stop offset="75%" stop-color="#f08a2e"/>
-            <stop offset="100%" stop-color="#e8404a"/>
-          </linearGradient>
-        </defs>
-        <path id="arc-fond" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke-width="16" stroke-linecap="round"/>
-        <path id="arc-niveau" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke="url(#grad-jauge)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
-        <g id="aiguille">
-          <line x1="110" y1="112" x2="110" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="110" cy="112" r="8" fill="#fff"/>
-        </g>
-      </svg>
-      <div id="score-valeur">0</div>
-      <div id="score-niveau">Coche des facteurs ci-dessous</div>
-      <p id="sim-combo"></p>
-      <div class="sim-zones" id="sim-zones" hidden></div>
-      <div class="sim-boutons">
-        <button type="button" id="sim-voir-bilan" hidden>Voir mon bilan détaillé ↓</button>
-        <button type="button" id="sim-raz">↺ Tout effacer</button>
-      </div>
-    </div>
-
-    <div class="sim-flex">
-      <form class="sim-form" id="form-sim"></form>
-    </div>
-    <div class="sim-bilan" id="sim-bilan" tabindex="-1" hidden></div>
-  </section>
-        </div>
+        <p class="cap reveal" style="margin-top:1rem">Sources : CNESST, statistiques annuelles 2023 &middot; INSPQ</p>
       </div>
     </section>
-
-    <!-- MON PLAN D'ACTION : le travailleur choisit ses mesures pour réduire le risque (evaluation/plan.js) -->
-    <section class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
-      <div class="wrap">
-        <div class="eyebrow">Passe à l’action</div>
-        <h3 class="sub-h" id="planTitre">Mon plan d’action</h3>
-        <p class="lead">Une évaluation ne protège personne tant que rien ne change au poste. Pour chaque contrainte cochée, <strong>choisis au moins une mesure que tu vas mettre en place</strong>, avec qui et quand. Ajoute les tiennes : tu connais ton poste mieux que personne.</p>
-        <div id="planApp" class="pl-app"></div>
-      </div>
-    </section>
-
     <!-- OÙ ÇA FRAPPE LE PLUS : carte du corps 3D interactive (même balisage que l'accueil ; comportement dans app.js),
          zones du travailleur mises en avant par evaluation/evaluation.js -->
     <section class="ev-corps ev-carte" id="carte-corps" tabindex="-1">
@@ -239,6 +197,64 @@ html.tms-loading{overflow:hidden!important}
         </div>
       </div>
     </section>
+    <section id="evaluation" tabindex="-1">
+      <div class="wrap">
+        <div class="eyebrow">Outil &middot; 2 minutes</div>
+        <h2 class="title ev-h1">Évalue ton poste de travail</h2>
+        <p class="lead">Coche les contraintes présentes à ton poste : la jauge affiche un <strong>niveau de risque indicatif</strong> et ton bilan détaillé s'affiche sous les cases.</p>
+        <div class="ev-comment">
+          <h3 class="ev-comment-t">Comment marche l'autoévaluation</h3>
+          <ol><li><strong>Coche</strong> : les contraintes présentes à ton poste : effort, posture, cadence, froid, vibrations, fatigue… Ça prend 2 minutes.</li><li><strong>Lis ton résultat</strong> : la jauge donne un niveau de risque indicatif de 0 à 100, et ton bilan montre les zones du corps sollicitées et quoi faire.</li><li><strong>Fais ton plan</strong> : choisis au moins une mesure par contrainte, avec qui et quand. Enregistre-le en PDF : il est envoyé à l'entreprise dès que le réseau revient.</li><li><strong>Ce n'est pas un diagnostic</strong> : si tu as de la douleur, parles-en à ton superviseur ou au comité SST.</li></ol>
+        </div>
+        <div class="panneau-sim sim-page">
+<section class="bloc ireveal" id="simulateur" aria-label="Évalue ton poste de travail">
+    <div class="sim-resultat sim-resultat--haut">
+      <h3>Niveau de risque indicatif</h3>
+      <svg id="jauge" viewBox="0 0 220 130" aria-hidden="true">
+        <defs>
+          <linearGradient id="grad-jauge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6fc24a"/>
+            <stop offset="45%" stop-color="#e3c54a"/>
+            <stop offset="75%" stop-color="#f08a2e"/>
+            <stop offset="100%" stop-color="#e8404a"/>
+          </linearGradient>
+        </defs>
+        <path id="arc-fond" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke-width="16" stroke-linecap="round"/>
+        <path id="arc-niveau" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke="url(#grad-jauge)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        <g id="aiguille">
+          <line x1="110" y1="112" x2="110" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="112" r="8" fill="#fff"/>
+        </g>
+      </svg>
+      <div id="score-valeur">0</div>
+      <div id="score-niveau">Coche des facteurs ci-dessous</div>
+      <p id="sim-combo"></p>
+      <div class="sim-zones" id="sim-zones" hidden></div>
+      <div class="sim-boutons">
+        <button type="button" id="sim-voir-bilan" hidden>Voir mon bilan détaillé ↓</button>
+        <button type="button" id="sim-raz">↺ Tout effacer</button>
+      </div>
+    </div>
+
+    <div class="sim-flex">
+      <form class="sim-form" id="form-sim"></form>
+    </div>
+    <div class="sim-bilan" id="sim-bilan" tabindex="-1" hidden></div>
+  </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- MON PLAN D'ACTION : le travailleur choisit ses mesures pour réduire le risque (evaluation/plan.js) -->
+    <section class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
+      <div class="wrap">
+        <div class="eyebrow">Passe à l’action</div>
+        <h3 class="sub-h" id="planTitre">Mon plan d’action</h3>
+        <p class="lead">Une évaluation ne protège personne tant que rien ne change au poste. Pour chaque contrainte cochée, <strong>choisis au moins une mesure que tu vas mettre en place</strong>, avec qui et quand. Ajoute les tiennes : tu connais ton poste mieux que personne.</p>
+        <div id="planApp" class="pl-app"></div>
+      </div>
+    </section>
+
     <!-- SCHÉMA INTERACTIF DES FACTEURS DE RISQUE (même balisage que l'accueil du site ;
          son comportement — fiches, liaisons, éléments consultés — vient de app.js) -->
     <section class="ev-facteurs" aria-labelledby="facteurs">
@@ -398,7 +414,7 @@ html.tms-loading{overflow:hidden!important}
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Mise à jour : décembre 2026</span>
           <span>Document de sensibilisation. Ne remplace pas un avis médical.</span>
-          <span class="foot-ver" id="footVer" title="Version du site">v2.10</span>
+          <span class="foot-ver" id="footVer" title="Version du site">v2.11</span>
         </div>
       </div>
     </footer>

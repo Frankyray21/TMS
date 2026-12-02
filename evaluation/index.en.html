@@ -118,64 +118,22 @@ html.tms-loading{overflow:hidden!important}
         <a class="pl-cta ev-intro-cta" href="#evaluation" data-local>Start my self-assessment ↓</a>
       </div>
     </section>
-    <section id="evaluation" tabindex="-1">
+    <!-- AMPLEUR DU PROBLÈME : mêmes chiffres que l'accueil du site (compteurs animés par app.js) -->
+    <section class="ev-ampleur" id="ampleur" tabindex="-1">
+      <span class="ghost" aria-hidden="true">!</span>
       <div class="wrap">
-        <div class="eyebrow">Tool &middot; 2 minutes</div>
-        <h2 class="title ev-h1">Assess your workstation</h2>
-        <p class="lead">Check off the strains present at your workstation: the gauge shows a <strong>rough risk level</strong> and your detailed report appears below the checkboxes.</p>
-        <div class="ev-comment">
-          <h3 class="ev-comment-t">How the self-assessment works</h3>
-          <ol><li><strong>Check</strong>: the strains present at your workstation: effort, posture, pace, cold, vibration, fatigue… It takes 2 minutes.</li><li><strong>Read your result</strong>: the gauge gives a rough risk level from 0 to 100, and your report shows the body areas under strain and what to do.</li><li><strong>Make your plan</strong>: pick at least one measure per strain, with who and when. Save it as a PDF: it's sent to the company as soon as the network is back.</li><li><strong>It's not a diagnosis</strong>: if you have pain, talk to your supervisor or the H&amp;S committee.</li></ol>
+        <div class="eyebrow reveal">The scale of the problem</div>
+        <h2 class="title reveal d1">MSDs in Québec, <span class="hl">by the numbers</span></h2>
+        <p class="lead reveal d2">Musculoskeletal disorders are no small thing: they affect a big share of workers and weigh heavily, every year, on health and work.</p>
+        <div class="stats">
+          <div class="stat reveal"><div class="v" data-count>1 / 4</div><div class="l">Québec workers affected by a non-traumatic, work-related MSD</div></div>
+          <div class="stat reveal d1"><div class="v" data-count>~26 600</div><div class="l">MSD-type injuries accepted by the CNESST in 2023</div></div>
+          <div class="stat reveal d2"><div class="v" data-count>23,3%</div><div class="l">Of 2023 work injuries are MSDs</div></div>
+          <div class="stat reveal d3"><div class="v" data-count>Top 3</div><div class="l">Causes of absence and reassignment in the workplace</div></div>
         </div>
-        <div class="panneau-sim sim-page">
-<section class="bloc ireveal" id="simulateur" aria-label="Assess your workstation">
-    <div class="sim-resultat sim-resultat--haut">
-      <h3>Rough risk level</h3>
-      <svg id="jauge" viewBox="0 0 220 130" aria-hidden="true">
-        <defs>
-          <linearGradient id="grad-jauge" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#6fc24a"/>
-            <stop offset="45%" stop-color="#e3c54a"/>
-            <stop offset="75%" stop-color="#f08a2e"/>
-            <stop offset="100%" stop-color="#e8404a"/>
-          </linearGradient>
-        </defs>
-        <path id="arc-fond" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke-width="16" stroke-linecap="round"/>
-        <path id="arc-niveau" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke="url(#grad-jauge)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
-        <g id="aiguille">
-          <line x1="110" y1="112" x2="110" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="110" cy="112" r="8" fill="#fff"/>
-        </g>
-      </svg>
-      <div id="score-valeur">0</div>
-      <div id="score-niveau">Check off factors below</div>
-      <p id="sim-combo"></p>
-      <div class="sim-zones" id="sim-zones" hidden></div>
-      <div class="sim-boutons">
-        <button type="button" id="sim-voir-bilan" hidden>See my detailed report ↓</button>
-        <button type="button" id="sim-raz">↺ Clear all</button>
-      </div>
-    </div>
-
-    <div class="sim-flex">
-      <form class="sim-form" id="form-sim"></form>
-    </div>
-    <div class="sim-bilan" id="sim-bilan" tabindex="-1" hidden></div>
-  </section>
-        </div>
+        <p class="cap reveal" style="margin-top:1rem">Sources: CNESST, 2023 annual statistics &middot; INSPQ</p>
       </div>
     </section>
-
-    <!-- MON PLAN D'ACTION : le travailleur choisit ses mesures pour réduire le risque (evaluation/plan.js) -->
-    <section class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
-      <div class="wrap">
-        <div class="eyebrow">Take action</div>
-        <h3 class="sub-h" id="planTitre">My action plan</h3>
-        <p class="lead">An assessment protects no one until something changes at the workstation. For each strain you checked, <strong>choose at least one measure you will put in place</strong>, with whom and when. Add your own: you know your workstation better than anyone.</p>
-        <div id="planApp" class="pl-app"></div>
-      </div>
-    </section>
-
     <!-- OÙ ÇA FRAPPE LE PLUS : carte du corps 3D interactive (même balisage que l'accueil ; comportement dans app.js),
          zones du travailleur mises en avant par evaluation/evaluation.js -->
     <section class="ev-corps ev-carte" id="carte-corps" tabindex="-1">
@@ -239,6 +197,64 @@ html.tms-loading{overflow:hidden!important}
         </div>
       </div>
     </section>
+    <section id="evaluation" tabindex="-1">
+      <div class="wrap">
+        <div class="eyebrow">Tool &middot; 2 minutes</div>
+        <h2 class="title ev-h1">Assess your workstation</h2>
+        <p class="lead">Check off the strains present at your workstation: the gauge shows a <strong>rough risk level</strong> and your detailed report appears below the checkboxes.</p>
+        <div class="ev-comment">
+          <h3 class="ev-comment-t">How the self-assessment works</h3>
+          <ol><li><strong>Check</strong>: the strains present at your workstation: effort, posture, pace, cold, vibration, fatigue… It takes 2 minutes.</li><li><strong>Read your result</strong>: the gauge gives a rough risk level from 0 to 100, and your report shows the body areas under strain and what to do.</li><li><strong>Make your plan</strong>: pick at least one measure per strain, with who and when. Save it as a PDF: it's sent to the company as soon as the network is back.</li><li><strong>It's not a diagnosis</strong>: if you have pain, talk to your supervisor or the H&amp;S committee.</li></ol>
+        </div>
+        <div class="panneau-sim sim-page">
+<section class="bloc ireveal" id="simulateur" aria-label="Assess your workstation">
+    <div class="sim-resultat sim-resultat--haut">
+      <h3>Rough risk level</h3>
+      <svg id="jauge" viewBox="0 0 220 130" aria-hidden="true">
+        <defs>
+          <linearGradient id="grad-jauge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6fc24a"/>
+            <stop offset="45%" stop-color="#e3c54a"/>
+            <stop offset="75%" stop-color="#f08a2e"/>
+            <stop offset="100%" stop-color="#e8404a"/>
+          </linearGradient>
+        </defs>
+        <path id="arc-fond" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke-width="16" stroke-linecap="round"/>
+        <path id="arc-niveau" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke="url(#grad-jauge)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        <g id="aiguille">
+          <line x1="110" y1="112" x2="110" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="112" r="8" fill="#fff"/>
+        </g>
+      </svg>
+      <div id="score-valeur">0</div>
+      <div id="score-niveau">Check off factors below</div>
+      <p id="sim-combo"></p>
+      <div class="sim-zones" id="sim-zones" hidden></div>
+      <div class="sim-boutons">
+        <button type="button" id="sim-voir-bilan" hidden>See my detailed report ↓</button>
+        <button type="button" id="sim-raz">↺ Clear all</button>
+      </div>
+    </div>
+
+    <div class="sim-flex">
+      <form class="sim-form" id="form-sim"></form>
+    </div>
+    <div class="sim-bilan" id="sim-bilan" tabindex="-1" hidden></div>
+  </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- MON PLAN D'ACTION : le travailleur choisit ses mesures pour réduire le risque (evaluation/plan.js) -->
+    <section class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
+      <div class="wrap">
+        <div class="eyebrow">Take action</div>
+        <h3 class="sub-h" id="planTitre">My action plan</h3>
+        <p class="lead">An assessment protects no one until something changes at the workstation. For each strain you checked, <strong>choose at least one measure you will put in place</strong>, with whom and when. Add your own: you know your workstation better than anyone.</p>
+        <div id="planApp" class="pl-app"></div>
+      </div>
+    </section>
+
     <!-- SCHÉMA INTERACTIF DES FACTEURS DE RISQUE (même balisage que l'accueil du site ;
          son comportement — fiches, liaisons, éléments consultés — vient de app.js) -->
     <section class="ev-facteurs" aria-labelledby="facteurs">
@@ -398,7 +414,7 @@ html.tms-loading{overflow:hidden!important}
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Updated: December 2026</span>
           <span>Awareness document. Does not replace medical advice.</span>
-          <span class="foot-ver" id="footVer" title="Site version">v2.10</span>
+          <span class="foot-ver" id="footVer" title="Site version">v2.11</span>
         </div>
       </div>
     </footer>
