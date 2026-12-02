@@ -18,6 +18,74 @@
     cible.focus({ preventScroll: true });
   });
 
+  /* ---- Hors ligne : téléchargement forcé et vérifié ----
+     L'app sert sous terre. À chaque ouverture avec du réseau, à l'installation et au retour du réseau,
+     on demande au service worker de vérifier que TOUT ce qu'il faut à l'app est sur l'appareil et de
+     télécharger ce qui manque. L'état est affiché au bas de la page, à côté de « Installer l'app ». */
+  (function () {
+    var zone = document.querySelector(".foot-app");
+    if (!zone) return;
+    var TH = EN ? {
+      verif: "Checking the offline download…", prog: function (a, b) { return "Downloading for offline use: " + a + " / " + b; },
+      ok: "✓ Ready offline: the whole app is saved on this device.",
+      echec: function (n) { return "⚠ Offline download incomplete (" + n + " file" + (n > 1 ? "s" : "") + " missing). Stay connected."; },
+      reessayer: "Try again", non: "This browser cannot use the app offline.",
+      horsLigne: "⚠ Offline and the app is incomplete: reconnect to finish the download.",
+      toast: "<b>✓ Ready offline.</b> The app now works without a network."
+    } : {
+      verif: "Vérification du téléchargement hors ligne…", prog: function (a, b) { return "Téléchargement hors ligne : " + a + " / " + b; },
+      ok: "✓ Prête hors ligne : toute l'app est enregistrée sur cet appareil.",
+      echec: function (n) { return "⚠ Téléchargement hors ligne incomplet (" + n + " fichier" + (n > 1 ? "s" : "") + " manquant" + (n > 1 ? "s" : "") + "). Reste connecté."; },
+      reessayer: "Réessayer", non: "Ce navigateur ne permet pas l'usage hors ligne.",
+      horsLigne: "⚠ Hors ligne et app incomplète : reconnecte-toi pour finir le téléchargement.",
+      toast: "<b>✓ Prête hors ligne.</b> L'app fonctionne maintenant sans réseau."
+    };
+    var etat = document.createElement("p"); etat.className = "foot-app-note ev-horsligne"; etat.id = "evHorsLigne"; etat.setAttribute("role", "status");
+    var barre = document.createElement("span"); barre.className = "foot-app-bar"; barre.hidden = true; barre.appendChild(document.createElement("i"));
+    var encore = document.createElement("button"); encore.type = "button"; encore.className = "foot-app-btn ev-horsligne-b"; encore.textContent = TH.reessayer; encore.hidden = true;
+    zone.appendChild(etat); zone.appendChild(barre); zone.appendChild(encore);
+    if (!("serviceWorker" in navigator) || !("caches" in window)) { etat.textContent = TH.non; return; }
+    var enCours = false;
+    function toast(msg) {
+      var t = document.getElementById("pwaToast");
+      if (!t) { t = document.createElement("div"); t.id = "pwaToast"; t.className = "pwa-toast"; t.addEventListener("click", function () { t.classList.remove("show"); }); document.body.appendChild(t); }
+      t.innerHTML = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 6000);
+    }
+    function verifier() {
+      if (enCours) return;
+      enCours = true; encore.hidden = true;
+      if (!etat.classList.contains("ok")) etat.textContent = TH.verif;
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});   /* demander au navigateur de ne pas vider le cache */
+      navigator.serviceWorker.ready.then(function (reg) {
+        if (reg.active) reg.active.postMessage({ type: "app-download" }); else enCours = false;
+      }).catch(function () { enCours = false; });
+    }
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      var d = e.data || {};
+      if (d.type === "app-progress") {
+        etat.classList.remove("ok"); barre.hidden = false; barre.firstChild.style.width = Math.round(100 * d.done / d.total) + "%";
+        etat.textContent = TH.prog(d.done, d.total);
+      } else if (d.type === "app-done") {
+        enCours = false; barre.hidden = true;
+        if (d.failed) { etat.classList.remove("ok"); etat.textContent = navigator.onLine === false ? TH.horsLigne : TH.echec(d.failed); encore.hidden = false; }
+        else {
+          var deja = etat.classList.contains("ok");
+          etat.classList.add("ok"); etat.textContent = TH.ok;
+          var vu = false; try { vu = localStorage.getItem("tms-eval-horsligne") === "1"; localStorage.setItem("tms-eval-horsligne", "1"); } catch (err) {}
+          if (!deja && (d.fetched || !vu)) toast(TH.toast);
+        }
+      }
+    });
+    encore.addEventListener("click", verifier);
+    window.addEventListener("online", verifier);
+    window.addEventListener("appinstalled", verifier);
+    /* le bouton « Installer l'app » relance aussi la vérification */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pwa-install], #pwaGo"), function (b) { b.addEventListener("click", verifier); });
+    /* un nouveau service worker (mise à jour) repart d'un cache neuf : revérifier */
+    navigator.serviceWorker.addEventListener("controllerchange", function () { etat.classList.remove("ok"); verifier(); });
+    if (document.readyState === "complete") verifier(); else window.addEventListener("load", function () { setTimeout(verifier, 400); });
+  })();
+
   /* ---- Fenêtre de partage ---- */
   var dlg = document.getElementById("evPartage");
   var ouvrir = document.getElementById("evPartager");

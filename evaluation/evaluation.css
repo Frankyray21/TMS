@@ -467,3 +467,9 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 @media (max-width:400px){.pl-cta{font-size:.95rem;letter-spacing:.03em;padding-left:.8rem;padding-right:.8rem}}
 .bl-section>.bl-panneau{padding:0 .7rem .8rem}
 .bl-section>summary{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase}
+
+/* ---- État du téléchargement hors ligne (evaluation.js), au bas de la page ---- */
+.ev-horsligne{max-width:34ch;font-size:.85rem;line-height:1.4}
+.ev-horsligne.ok{color:#34d399;font-weight:700}
+.foot-app-bar i{display:block;height:100%;width:0;background:#34d399;transition:width .2s}
+.ev-horsligne-b[hidden]{display:none}
