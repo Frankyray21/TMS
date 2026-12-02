@@ -64,8 +64,11 @@
     copier: "📋 Copy my plan",
     copie: "✓ Plan copied",
     effacer: "Clear my plan",
-    effacerQ: "Clear all the measures in your plan on this device?",
-    note: "Saving creates a PDF on this device and sends your plan to Machines Roger (Airtable) as soon as there is a connection. Talk about it with your supervisor: some measures need their agreement or resources.",
+    effacerQ: "Clear your plan, your answers and your name on this device? A saved plan will still be sent.",
+    fini: "✓ I'm done: clear the screen",
+    avisFini: "🔒 Cleared. The next worker won't see anything from your plan. If it hasn't been sent yet, it will be sent automatically.",
+    avisInactif: "🔒 Screen cleared after 30 minutes without activity, to protect the previous worker's information. A saved plan will still be sent.",
+    note: "Saving creates a PDF on this device and sends your plan to Machines Roger (Airtable) as soon as there is a connection. Talk about it with your supervisor: some measures need their agreement or resources. To protect your information, everything is cleared from the screen after 30 minutes without activity; a saved plan is still sent.",
     docT: "My action plan",
     docApp: "MSD self-assessment · Machines Roger International",
     docNiveau: "Rough risk level",
@@ -122,8 +125,11 @@
     copier: "📋 Copier mon plan",
     copie: "✓ Plan copié",
     effacer: "Effacer mon plan",
-    effacerQ: "Effacer toutes les mesures de ton plan sur cet appareil ?",
-    note: "L'enregistrement crée un PDF sur cet appareil et transmet ton plan à Machines Roger (Airtable) dès qu'il y a du réseau. Parles-en à ton superviseur : certaines mesures demandent son accord ou des moyens.",
+    effacerQ: "Effacer ton plan, tes réponses et ton nom sur cet appareil ? Un plan déjà enregistré sera quand même transmis.",
+    fini: "✓ J'ai fini : effacer l'écran",
+    avisFini: "🔒 C'est effacé. Le prochain travailleur ne verra rien de ton plan. S'il n'est pas encore parti, il sera transmis automatiquement.",
+    avisInactif: "🔒 Écran effacé après 30 minutes sans activité, pour protéger les infos du travailleur précédent. Un plan déjà enregistré sera quand même transmis.",
+    note: "L'enregistrement crée un PDF sur cet appareil et transmet ton plan à Machines Roger (Airtable) dès qu'il y a du réseau. Parles-en à ton superviseur : certaines mesures demandent son accord ou des moyens. Pour protéger tes infos, tout s'efface de l'écran après 30 minutes sans activité ; un plan enregistré part quand même.",
     docT: "Mon plan d'action",
     docApp: "Autoévaluation TMS · Machines Roger International",
     docNiveau: "Niveau de risque indicatif",
@@ -252,7 +258,7 @@
     return art;
   }
 
-  var zoneCartes, zoneProgres, zoneResume, zoneEnvoi, boutons = {};
+  var zoneCartes, zoneProgres, zoneResume, zoneEnvoi, zoneAvis, boutons = {};
 
   function construire() {
     racine.innerHTML = "";
@@ -261,6 +267,8 @@
       ? "💡 <strong>Aim at the source first:</strong> changing the workstation, the tool or how the work is organized protects better than extra vigilance or protective equipment alone."
       : "💡 <strong>Vise d'abord la source :</strong> changer le poste, l'outil ou l'organisation du travail protège mieux qu'un simple effort de vigilance ou un équipement de protection.";
     racine.appendChild(astuce);
+    zoneAvis = el("p", "pl-avis"); zoneAvis.setAttribute("role", "status"); zoneAvis.setAttribute("aria-live", "polite"); zoneAvis.hidden = true;
+    racine.appendChild(zoneAvis);
     zoneProgres = el("div", "pl-progres"); zoneProgres.setAttribute("role", "status"); zoneProgres.setAttribute("aria-live", "polite");
     racine.appendChild(zoneProgres);
     zoneCartes = el("div", "pl-cartes");
@@ -286,11 +294,7 @@
     boutons.partager.addEventListener("click", partager);
     boutons.effacer.addEventListener("click", function () {
       if (!window.confirm(T.effacerQ)) return;
-      plan = {}; sauver();
-      /* plan suivant = nouvelle ligne dans Airtable ; un envoi encore en attente reste dans la file */
-      try { localStorage.removeItem(CLE_REF); } catch (e) {}
-      if (zoneEnvoi) delete zoneEnvoi.dataset.enreg;
-      rendre();
+      toutEffacer(T.avisFini);
     });
   }
 
@@ -391,7 +395,7 @@
   var CLE_ENVOI = "tms-plan-envois";        /* file d'envoi : { ref: { ref, payload, etat, empreinte, maj, envoyeLe, id } } */
 
   var identite = lire(CLE_IDENT, null);
-  if (!identite || !identite.name) {
+  if (!identite) {
     /* même appareil que le site : reprendre l'identité déjà choisie dans la formation */
     var sess = lire("tms_session", null);
     identite = sess && sess.name ? { name: String(sess.name), empId: sess.empId || "", manual: !sess.empId } : { name: "", empId: "", manual: false };
@@ -722,6 +726,12 @@
       zoneEnvoi.appendChild(p);
     }
     if (autres) zoneEnvoi.appendChild(el("p", "pl-envoi-t attente", T.ENV.autres(autres)));
+    /* appareil partagé : une fois le plan enregistré, le travailleur libère l'écran pour le suivant */
+    if (zoneEnvoi.dataset.enreg && f && f.empreinte === empreinte()) {
+      var fin = el("button", "ev-btn pl-fini", T.fini); fin.type = "button";
+      fin.addEventListener("click", function () { toutEffacer(T.avisFini); });
+      zoneEnvoi.appendChild(fin);
+    }
     if (!envoiEnCours && aEnvoyer(file).length && enLigne()) {
       var b = el("button", "pl-reessayer", T.ENV.reessayer); b.type = "button";
       b.addEventListener("click", envoyer);
@@ -745,13 +755,77 @@
     bilan.parentNode.insertBefore(cta, bilan.nextSibling);
   }
 
+  /* ================================================================
+     APPAREIL PARTAGÉ : le plan contient des infos de santé. Le travailleur
+     suivant ne doit pas voir celui du précédent. L'écran (plan, cases
+     cochées, nom) s'efface sur « J'ai fini », sur « Effacer mon plan » et
+     après 30 minutes sans activité (mesuré aussi d'une visite à l'autre).
+     La file d'envoi n'est jamais touchée : un plan enregistré part quand même.
+     ================================================================ */
+  var CLE_ACTIVITE = "tms-eval-activite";
+  var DELAI_INACTIF = 30 * 60 * 1000;
+  var derniereActivite = 0, activiteEcrite = 0;
+
+  function formEval() { return document.getElementById("form-sim"); }
+  function aDesDonnees() {
+    var f = formEval();
+    return Object.keys(plan).length > 0 || !!(identite && identite.name) ||
+      (evalEnCours.coches || []).length > 0 || !!(f && f.querySelector("input:checked")) ||
+      lire(CLE_COCHES, []).length > 0 ||
+      Object.keys(lire("tms-plan-fr", {}) || {}).length > 0 || Object.keys(lire("tms-plan-en", {}) || {}).length > 0;
+  }
+  function inactif() {
+    var t = Math.max(derniereActivite, +lire(CLE_ACTIVITE, 0) || 0);
+    return Date.now() - t > DELAI_INACTIF;
+  }
+  function noterActivite() {
+    var n = Date.now();
+    derniereActivite = n;
+    if (n - activiteEcrite > 10000) { activiteEcrite = n; ecrire(CLE_ACTIVITE, n); }
+  }
+
+  function toutEffacer(avis) {
+    plan = {};
+    /* les deux langues : le travailleur suivant peut ouvrir l'autre version */
+    ["tms-plan-fr", "tms-plan-en", CLE_COCHES, CLE_REF].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    identite = { name: "", empId: "", manual: false }; ecrire(CLE_IDENT, identite);
+    if (champNom) champNom.value = "";
+    majAideNom();
+    if (zoneEnvoi) delete zoneEnvoi.dataset.enreg;
+    /* décocher l'évaluation : app.js recalcule et publie une évaluation vide (tms:evaluation) */
+    var raz = document.getElementById("sim-raz"), f = formEval();
+    if (raz) raz.click();
+    else if (f) { f.querySelectorAll("input:checked").forEach(function (i) { i.checked = false; }); f.dispatchEvent(new Event("change")); }
+    evalEnCours = window.TMS_EVAL && window.TMS_EVAL.coches && !window.TMS_EVAL.coches.length ? window.TMS_EVAL : { coches: [] };
+    rendre();
+    if (zoneAvis) { zoneAvis.textContent = avis || ""; zoneAvis.hidden = !avis; }
+    noterActivite();
+  }
+  function verifierInactivite() {
+    if (inactif() && aDesDonnees()) { toutEffacer(T.avisInactif); window.scrollTo(0, 0); return true; }
+    return false;
+  }
+
+  ["pointerdown", "keydown", "input", "touchstart", "wheel"].forEach(function (t) {
+    document.addEventListener(t, function () { if (!verifierInactivite()) noterActivite(); }, { capture: true, passive: true });
+  });
+  window.addEventListener("scroll", function () { if (Date.now() - derniereActivite > 10000) noterActivite(); }, { passive: true });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") verifierInactivite(); else ecrire(CLE_ACTIVITE, derniereActivite || Date.now()); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) verifierInactivite(); });
+  window.addEventListener("pagehide", function () { if (derniereActivite) ecrire(CLE_ACTIVITE, derniereActivite); });
+  setInterval(verifierInactivite, 30000);
+
   /* ---- Branchement sur l'évaluation ---- */
   construire();
   document.addEventListener("tms:evaluation", function (e) {
     evalEnCours = e.detail || { coches: [] };
     ecrire(CLE_COCHES, evalEnCours.coches.map(function (c) { return c.cle; }));
+    if (evalEnCours.coches.length && zoneAvis) zoneAvis.hidden = true;   /* le travailleur suivant commence */
     rendre();
   });
+  /* Ouverture après une longue absence (ou première visite depuis cette version) : rien du travailleur précédent */
+  verifierInactivite();
+  noterActivite(); ecrire(CLE_ACTIVITE, derniereActivite);
   rendre();
 
   /* Reprendre l'évaluation là où le travailleur l'avait laissée (cases cochées mémorisées sur l'appareil) */
