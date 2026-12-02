@@ -122,7 +122,7 @@ toutes les minutes tant qu'elle est ouverte). Plusieurs plans peuvent attendre.
 |---|---|
 | Nom | nom choisi dans la liste (ou saisi à la main) |
 | Employé | lien vers la liste ; sinon correspondance exacte du nom |
-| Statut | `Reçu` si relié, `À relier` sinon ; `Suivi fait` à poser à la main |
+| Statut | `Reçu` si relié, `À relier` sinon, `Anonyme` si le plan est enregistré sans nom ; `Suivi fait` à poser à la main |
 | Score de risque / Niveau de risque | jauge de l'évaluation (0-100, 4 niveaux) |
 | Contraintes | contraintes qui ont au moins une mesure |
 | Mesures | mesure (contrainte) ; « — avec qui, quand » seulement pour les anciens plans |

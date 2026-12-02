@@ -105,13 +105,28 @@ test('nom absent de la liste : « À relier » et « Nom saisi manuellement »',
   } finally { globalThis.fetch = avant; }
 });
 
-test('requêtes refusées : référence invalide, nom manquant, aucune mesure', async () => {
+test('requêtes refusées : référence invalide, aucune mesure', async () => {
   const at = fauxAirtable(); const avant = globalThis.fetch; globalThis.fetch = at.fetch;
   try {
-    for (const corps of [{ ...PLAN, ref: 'x"), 1=1' }, { ...PLAN, name: ' ' }, { ...PLAN, mesures: [] }]) {
+    for (const corps of [{ ...PLAN, ref: 'x"), 1=1' }, { ...PLAN, mesures: [] }]) {
       const r = await worker.fetch(requete('/plan', corps), ENV);
       assert.equal(r.status, 400);
     }
     assert.equal(at.appels.length, 0);
+  } finally { globalThis.fetch = avant; }
+});
+
+test('plan sans nom : accepté, gardé sous « Anonyme », sans lien à un employé', async () => {
+  const at = fauxAirtable(); const avant = globalThis.fetch; globalThis.fetch = at.fetch;
+  try {
+    for (const [ref, corps] of [['pa-anon-0000-1a', { name: ' ', employeeId: '' }], ['pa-anon-0000-2b', { name: 'Jean Tremblay', anonymous: true }]]) {
+      const r = await worker.fetch(requete('/plan', { ...PLAN, ...corps, ref, manualName: true }), ENV);
+      const d = await r.json();
+      assert.equal(r.status, 200); assert.equal(d.ok, true); assert.equal(d.linked, false);
+      const ligne = at.lignes.get(d.id);
+      assert.equal(ligne['Nom'], 'Anonyme'); assert.equal(ligne['Statut'], 'Anonyme');
+      assert.equal(ligne['Nom saisi manuellement'], false);
+      assert.deepEqual(ligne['Employé'], []);
+    }
   } finally { globalThis.fetch = avant; }
 });

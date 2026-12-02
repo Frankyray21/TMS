@@ -33,13 +33,12 @@
     resumeT: "My plan",
     resumeVide: "No measure chosen yet. Pick at least one per strain above.",
     enregistrer: "💾 Save my plan (PDF)",
-    nomL: "Your name",
+    nomL: "Your name (optional)", anonyme: "Anonymous",
     nomPh: "Start typing your name…",
-    nomAide: "Pick your name from the list: your plan will be linked to your file.",
+    nomAide: "Pick your name from the list: your plan will be linked to your file. You can also save without a name.",
     nomHorsLigne: "Offline: type your full name. It will be matched to the list when the plan is sent.",
     nomManuel: "Not in the list? Type your full name: it will be checked.",
     nomRelie: "✓ Linked to the employee list",
-    nomRequis: "Type your name to save your plan.",
     enreg: "✓ PDF saved on this device.",
     pdfErreur: "The PDF could not be created on this device. Try again, or use Share.",
     ENV: {
@@ -97,13 +96,12 @@
     resumeT: "Mon plan",
     resumeVide: "Aucune mesure choisie pour l'instant. Choisis-en au moins une par contrainte ci-dessus.",
     enregistrer: "💾 Enregistrer mon plan (PDF)",
-    nomL: "Ton nom",
+    nomL: "Ton nom (facultatif)", anonyme: "Anonyme",
     nomPh: "Commence à taper ton nom…",
-    nomAide: "Choisis ton nom dans la liste : ton plan sera relié à ton dossier.",
+    nomAide: "Choisis ton nom dans la liste : ton plan sera relié à ton dossier. Tu peux aussi enregistrer sans nom.",
     nomHorsLigne: "Hors ligne : écris ton nom complet. Il sera relié à la liste à l'envoi.",
     nomManuel: "Pas dans la liste ? Écris ton nom complet : il sera vérifié.",
     nomRelie: "✓ Relié à la liste des employés",
-    nomRequis: "Écris ton nom pour enregistrer ton plan.",
     enreg: "✓ PDF enregistré sur l'appareil.",
     pdfErreur: "Le PDF n'a pas pu être créé sur cet appareil. Réessaie, ou utilise Partager.",
     ENV: {
@@ -852,17 +850,20 @@
 
   function enregistrer() {
     var nom = (champNom && champNom.value || "").replace(/\s+/g, " ").trim();
-    if (!nom) { aideNom.textContent = T.nomRequis; aideNom.className = "pl-nom-aide erreur"; champNom.focus(); return; }
-    identite.name = nom; ecrire(CLE_IDENT, identite);
+    /* le nom est facultatif : sans nom, le plan est enregistré et envoyé comme « Anonyme », sans lien à un dossier */
+    var anonyme = !nom;
+    if (anonyme) identite = { name: "", empId: "", manual: false };
+    else identite.name = nom;
+    ecrire(CLE_IDENT, identite);
     var b = boutons.enregistrer; b.disabled = true;
     chargerJsPDF().then(function (JsPDF) {
-      var doc = construirePDF(JsPDF, nom);
+      var doc = construirePDF(JsPDF, nom || T.anonyme);
       var buf = doc.output("arraybuffer");
       var nomFichier = T.fichier + "-" + dateISO(new Date()) + ".pdf";
       telecharger(new Blob([buf], { type: "application/pdf" }), nomFichier);
       var c = contenuPlan();
       var payload = {
-        ref: refPlan(), name: nom, employeeId: identite.empId || "", manualName: !identite.empId,
+        ref: refPlan(), name: nom || "Anonyme", anonymous: anonyme, employeeId: anonyme ? "" : (identite.empId || ""), manualName: !anonyme && !identite.empId,
         lang: EN ? "EN" : "FR", date: dateISO(new Date()), score: c.score, niveau: c.niveau,
         contraintes: c.contraintes.filter(function (l, i) { return planActuel()[i].m.length; }),
         mesures: c.mesures, pdf: "data:application/pdf;base64," + base64(buf), filename: nomFichier
