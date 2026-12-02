@@ -195,3 +195,48 @@
 @media print{
   .ev-bar,.ev-foot,.totop,.pwa-install,.ev-partage,.progress,.sim-boutons{display:none!important}
 }
+
+/* ---- Ton corps : récit au défilement (corps 3D du site, mode section) + carte du corps 3D ---- */
+.ev-corps{margin-top:3rem;padding-top:2.6rem;border-top:1px solid var(--border);scroll-margin-top:70px}
+.ev-corps:focus{outline:none}
+.ev-corps h3.sub-h{margin-top:.2rem;padding-top:0;border-top:none}
+.ev-recit{position:relative;margin:1.4rem 0 2.6rem}
+.ev-recit-scene{position:relative;height:min(58vh,440px);border:1px solid var(--border);border-radius:18px;overflow:hidden;
+  background:radial-gradient(58% 50% at 50% 38%,rgba(92,116,156,.13),transparent 70%),
+    radial-gradient(46% 26% at 50% 100%,rgba(214,40,42,.17),transparent 72%),
+    linear-gradient(180deg,#0b1320,#04060c 80%)}
+.ev-etapes{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.75rem}
+.ev-etape-c{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem}
+.ev-etape-n{display:block;font-family:var(--font-display);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-l);margin-bottom:.25rem}
+.ev-etape h4{font-family:var(--font-display);font-weight:800;font-size:1.3rem;letter-spacing:.02em;text-transform:uppercase;color:var(--text);margin:0 0 .4rem;line-height:1.15}
+.ev-etape p{margin:0;color:#cbd5e1;line-height:1.6}
+.ev-etape .sim-zones{text-align:left;border-top-color:var(--border)}
+.ev-etape .sim-zones .puces{justify-content:flex-start}
+/* Tablette et ordinateur : le corps reste épinglé à droite pendant que les étapes défilent à gauche */
+@media (min-width:768px){
+  .ev-recit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:2rem;align-items:start}
+  .ev-recit-scene{order:2;position:sticky;top:78px;height:calc(100vh - 100px);max-height:780px;min-height:420px}
+  .ev-etapes{order:1;margin:0;gap:0}
+  .ev-etape{min-height:80vh;display:flex;align-items:center}
+  .ev-etape-c{width:100%;opacity:.38;transform:translateY(8px);border-left:3px solid var(--border);
+    transition:opacity .45s var(--ease-mech),transform .45s var(--ease-mech),border-color .45s}
+  .ev-etape.on .ev-etape-c{opacity:1;transform:none;border-left-color:var(--brand)}
+}
+@media (prefers-reduced-motion:reduce){.ev-etape-c{transition:none!important;transform:none!important}}
+/* Le libellé du système en cours : en haut à droite de la scène (pas au milieu du corps) */
+.ev-recit .ahm-sys-label{top:16px;right:16px;bottom:auto;transform:translateY(-6px)}
+.ev-recit .ahm-ready .ahm-sys-label.in{transform:none}
+/* Finale : les zones du travailleur brillent, les autres restent en retrait */
+.ahm-zone.on.dim{opacity:.22;animation:none;transform:scale(.7)}
+.ahm-zone.on.mine{width:22px;height:22px}
+
+.ev-corps-h{margin-top:.4rem}
+.ev-corps-hint{font-weight:400;font-size:.85rem;color:var(--dim);text-transform:none;letter-spacing:0}
+.ev-corps .corps-insitu{margin-top:.6rem}
+/* Zones du travailleur sur la carte 3D et la planche 2D */
+#corps.a-mes-zones .hotspot3d:not(.mine):not(:hover):not(:focus-visible){opacity:.55;animation:none}
+#corps .hotspot3d.mine{--d:20px;border-width:3px;background:radial-gradient(circle at 50% 40%,#ffd2d2,#ef3b3d 60%)}
+@media (max-width:1023px){#corps .hotspot3d.mine{--d:26px}}
+#corps .cp-spot.mine{box-shadow:0 0 0 3px rgba(255,90,92,.9),0 0 24px 6px rgba(255,60,62,.6)}
+.ev-voir-corps{display:inline-block;margin-top:.7rem;font-weight:700;font-size:.9rem;color:var(--accent-l);text-decoration:underline;text-underline-offset:3px}
+.ev-voir-corps:hover{color:#fff}

@@ -86,3 +86,76 @@
     });
   }
 })();
+
+/* ---- Ton corps : récit au défilement + carte du corps 3D reliés à l'évaluation ----
+   Le corps 3D (anatomy-hero-model, mode section) et la carte interactive (app.js) viennent du site ;
+   ici : étape du récit en cours, et zones du travailleur (window.TMS_EVAL.zones) mises en avant. */
+(function () {
+  "use strict";
+  var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
+  var recit = document.getElementById("evRecit");
+  if (!recit) return;
+  var etapes = recit.querySelectorAll(".ev-etape");
+  var corps3d = recit.querySelector("anatomy-hero-model");
+  var carte = document.getElementById("corps");
+  var mineTxt = document.getElementById("evMineTxt");
+  var txtDefaut = mineTxt ? mineTxt.textContent : "";
+
+  /* Étape au milieu de l'écran (même calcul que le corps 3D : chaque étape = 1/N de la section) */
+  var courante = -1, attente = false;
+  function majEtape() {
+    attente = false;
+    var r = recit.getBoundingClientRect();
+    var vh = window.innerHeight || 1;
+    var p = (vh / 2 - r.top) / Math.max(r.height - vh / 2, 1);
+    var k = Math.max(0, Math.min(etapes.length - 1, Math.floor(p * etapes.length)));
+    if (k === courante) return;
+    courante = k;
+    for (var i = 0; i < etapes.length; i++) etapes[i].classList.toggle("on", i === k);
+  }
+  function demande() { if (!attente) { attente = true; requestAnimationFrame(majEtape); } }
+  window.addEventListener("scroll", demande, { passive: true });
+  window.addEventListener("resize", demande, { passive: true });
+  majEtape();
+
+  function nomZone(z) {
+    var b = carte && carte.querySelector('.hotspot3d[data-zone="' + z + '"] .h3-card b');
+    return b ? b.textContent : z;
+  }
+
+  /* Lien « Voir sur le corps » sous les zones sollicitées de la jauge */
+  function lienCorps() {
+    var bloc = document.getElementById("sim-zones");
+    if (!bloc || bloc.hidden || bloc.querySelector(".ev-voir-corps")) return;
+    var a = document.createElement("a");
+    a.className = "ev-voir-corps";
+    a.href = "#corps-app";
+    a.setAttribute("data-local", "");
+    a.textContent = EN ? "See them on the 3D body ↓" : "Les voir sur le corps 3D ↓";
+    bloc.appendChild(a);
+  }
+
+  function majZones(ev) {
+    var zones = (ev && ev.zones) || [];
+    if (corps3d) {
+      if (zones.length) corps3d.setAttribute("data-mine", zones.join(","));
+      else corps3d.removeAttribute("data-mine");
+    }
+    if (carte) {
+      carte.classList.toggle("a-mes-zones", zones.length > 0);
+      carte.querySelectorAll(".hotspot3d[data-zone], .cp-spot[data-zone]").forEach(function (el) {
+        el.classList.toggle("mine", zones.indexOf(el.getAttribute("data-zone")) !== -1);
+      });
+    }
+    if (mineTxt) {
+      mineTxt.textContent = zones.length
+        ? (EN ? "Based on your answers, watch these first: " : "Selon tes réponses, surveille d'abord : ") +
+          zones.map(nomZone).join(", ") +
+          (EN ? ". They light up on the body. Tap one to open its details." : ". Elles s'allument sur le corps. Touche-en une pour ouvrir sa fiche.")
+        : txtDefaut;
+    }
+    lienCorps();
+  }
+  document.addEventListener("tms:evaluation", function (e) { majZones(e.detail); });
+  majZones(window.TMS_EVAL);
+})();

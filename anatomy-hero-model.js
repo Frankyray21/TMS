@@ -76,6 +76,8 @@
     { theta: 378, zones: true,  alphas: { Muscles: 1, Os: 0, Nerfs: 0, Articulations: 0 } }
   ];
   // Finale : les 8 zones TMS (positions calibrées sur ce modèle — mêmes repères que la carte du corps).
+  // Clés des zones (même ordre que ZONE_DOTS) : l'app d'autoévaluation met en avant celles du travailleur (data-mine).
+  var ZONE_KEYS = ["cou", "epaules", "haut-dos", "bas-dos", "coudes", "poignets-mains", "genoux", "chevilles-pieds"];
   var ZONE_DOTS = [
     "0 1.45 0.08", "-0.18 1.37 0.05", "0 1.20 -0.10", "0 0.97 -0.12",
     "-0.21 1.02 0", "-0.22 0.80 0.02", "0.10 0.46 0.10", "0.10 0.08 0.08"
@@ -90,8 +92,9 @@
   function orbit(theta, phi, r) { return theta + "deg " + phi + "deg " + r + "m"; }
 
   // Repli image fixe : petits écrans, appareils peu dotés ou économiseur de données.
-  function prefersStatic() {
-    if (!(window.matchMedia && window.matchMedia("(min-width: 981px)").matches)) return true;
+  // minW : largeur minimale pour la 3D (981 px pour le hero ; 768 px — tablettes — en mode section).
+  function prefersStatic(minW) {
+    if (!(window.matchMedia && window.matchMedia("(min-width: " + (minW || 981) + "px)").matches)) return true;
     var c = navigator.connection;
     if (c && c.saveData) return true;
     if (navigator.deviceMemory && navigator.deviceMemory < 4) return true;
@@ -118,6 +121,13 @@
     var sysAttr = this.getAttribute("data-systems");
     this._systems = sysAttr ? sysAttr.split(",").map(function (s) { return s.trim(); }).filter(Boolean) : null;
     this.cfg = this._systems ? CORPS : ECORCHE;
+    // Mode SECTION (data-scroll-root="<sélecteur d'un ancêtre>") : la révélation suit la position
+    // de cette section dans l'écran (récit au défilement, une étape par couche) au lieu du haut de page,
+    // sans lecture automatique au repos (le texte des étapes doit rester synchrone avec le corps).
+    var rootSel = this.getAttribute("data-scroll-root");
+    this._root = rootSel && this.closest ? this.closest(rootSel) : null;
+    this._hold = this._root ? 0.5 : SYS_HOLD;
+    this._mine = this.readMine();
     // Libellés affichés (localisés) : data-labels="Muscles|Squelette|Système nerveux|Articulations".
     var lbl = this.getAttribute("data-labels");
     this._labels = lbl ? lbl.split("|") : (this._systems || []);
@@ -132,7 +142,7 @@
       this.appendChild(img);
     }
 
-    if (prefersStatic()) return; // on s'arrête à l'image fixe
+    if (prefersStatic(this._root ? 768 : 981)) return; // on s'arrête à l'image fixe
 
     // Chargement différé : on n'amorce la 3D qu'à l'approche du hero.
     var self = this;
@@ -197,12 +207,14 @@
         var dot = document.createElement("span");
         dot.className = "ahm-zone";
         dot.setAttribute("slot", "hotspot-z" + z);
+        dot.setAttribute("data-zone", ZONE_KEYS[z]);
         dot.setAttribute("data-position", ZONE_DOTS[z]);
         dot.setAttribute("data-normal", "0 0 1");
         dot.setAttribute("aria-hidden", "true");
         mv.appendChild(dot);
         this._dots.push(dot);
       }
+      this.markMine();
     }
 
     var self = this;
@@ -261,7 +273,8 @@
     var frac = pos - base;
     // Fondu LINÉAIRE (et non smoothstep) : le morphing avance à vitesse constante,
     // donc lentement et de façon bien visible, sans « claquer » au milieu de la transition.
-    var ef = frac <= SYS_HOLD ? 0 : (frac - SYS_HOLD) / (1 - SYS_HOLD);
+    var hold = this._hold || SYS_HOLD;
+    var ef = frac <= hold ? 0 : (frac - hold) / (1 - hold);
     var i0 = ((base % N) + N) % N;
     var i1 = (i0 + 1) % N;
     var s0 = SYS_SCENES[i0], s1 = SYS_SCENES[i1];
@@ -287,7 +300,7 @@
     // s'allument une à une (extinction en douceur au début du fondu de sortie).
     if (this._dots) {
       for (var d = 0; d < this._dots.length; d++) {
-        var jalon = SYS_HOLD * (d + 1) / (this._dots.length + 1);
+        var jalon = hold * (d + 1) / (this._dots.length + 1);
         this._dots[d].classList.toggle("on", !!s0.zones && frac >= jalon && ef < 0.55);
       }
     }
@@ -307,6 +320,7 @@
     var self = this, c = this.cfg;
     if (RM) { // pose fixe : gros plan, sans mouvement (et 1er système en mode systèmes)
       if (this.mv) { this.mv.cameraOrbit = orbit(c.theta, c.phi, c.rClose); this.mv.cameraTarget = this.targetStr(c.tyClose); }
+      if (this._root && this._systems) this.setupStepsStill();
       return;
     }
 
@@ -320,7 +334,8 @@
     function readScroll() {
       ticking = false;
       var vh = window.innerHeight || 1;
-      self._scrollP = Math.min(Math.max(window.scrollY / (vh * SCROLL_SPAN), 0), 1);
+      self._scrollP = self._root ? self.sectionProgress()
+        : Math.min(Math.max(window.scrollY / (vh * SCROLL_SPAN), 0), 1);
       self._h = self.clientHeight || 600; // hauteur mise en cache pour la ligne de scan (pas de lecture de layout par frame)
     }
     this._onScroll = function () {
@@ -364,7 +379,7 @@
       var t = ms / BOB_PERIOD * Math.PI * 2;
       var phi = c.phi + c.phiAmp * Math.sin(t * 0.6);
       var p = self._scrollP || 0;
-      var e = p * p * (3 - 2 * p);                 // lissage (smoothstep)
+      var e = self._root ? 1 : p * p * (3 - 2 * p); // lissage (smoothstep) ; mode section : corps entier
       var r = c.rClose + (c.rFull - c.rClose) * e; // zoom piloté par le scroll : gros plan → corps entier
       var ty = c.tyClose + (c.tyFull - c.tyClose) * e;
 
@@ -375,7 +390,9 @@
         // avec un léger balancement pour garder le corps vivant pendant les maintiens.
         var scrollPos = p * (SYS_SCENES.length - 1);
         var revPos;
-        if (now - self._lastScrollTs < IDLE_MS) {   // scroll récent → scrub
+        if (self._root) {                           // mode section : la position dans la section décide seule
+          revPos = self.sectionPos(p);
+        } else if (now - self._lastScrollTs < IDLE_MS) {   // scroll récent → scrub
           revPos = scrollPos;
           self._autoAnchor = scrollPos; self._autoClock = self._clock; // mémorise le point de reprise auto
         } else {                                    // au repos → lecture automatique en boucle
@@ -405,6 +422,67 @@
       self._raf = requestAnimationFrame(frame);
     }
     this._raf = requestAnimationFrame(frame);
+  };
+
+  // ── Mode section ──
+  // Progression 0 → 1 : du haut de la section au milieu de l'écran jusqu'à son bas en bas de l'écran
+  // (chaque étape du récit occupe 1/N de la hauteur de la section).
+  AnatomyHeroModel.prototype.sectionProgress = function () {
+    var r = this._root.getBoundingClientRect();
+    var vh = window.innerHeight || 1;
+    // fin (1) quand le bas de la section atteint le bas de l'écran : le corps épinglé reste entier jusqu'au bout
+    return Math.min(Math.max((vh / 2 - r.top) / Math.max(r.height - vh / 2, 1), 0), 0.9999);
+  };
+  // Étape k (0..N-1) au milieu de l'écran ; le fondu vers l'étape suivante occupe la 2e moitié
+  // de l'étape. La dernière (zones à risque) ne reboucle pas : ses pastilles s'allument en descendant.
+  AnatomyHeroModel.prototype.sectionPos = function (p) {
+    var N = SYS_SCENES.length;
+    var seg = p * N, k = Math.min(N - 1, Math.floor(seg)), f = Math.min(Math.max(seg - k, 0), 1);
+    return k < N - 1 ? k + f : k + f * this._hold * 0.999;
+  };
+  // Mouvement réduit : changement de couche net à chaque étape, sans rotation animée.
+  AnatomyHeroModel.prototype.setupStepsStill = function () {
+    var self = this, last = -1, ticking = false;
+    function upd() {
+      ticking = false;
+      var pos = self.sectionPos(self.sectionProgress());
+      var k = Math.floor(pos);
+      var still = k < SYS_SCENES.length - 1 ? k : k + self._hold * 0.999; // dernière étape : toutes les pastilles
+      if (still === last) return;
+      last = still;
+      var th = self.applyReveal(still);
+      if (self.mv) {
+        self.mv.cameraOrbit = orbit(th, self.cfg.phi, self.cfg.rFull);
+        self.mv.cameraTarget = self.targetStr(self.cfg.tyFull);
+        if (self.mv.jumpCameraToGoal) self.mv.jumpCameraToGoal();
+      }
+    }
+    this._onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    window.addEventListener("resize", this._onScroll, { passive: true });
+    upd();
+  };
+
+  // Zones du travailleur (data-mine="cou,bas-dos") : à la finale, ses zones brillent,
+  // les autres restent en retrait.
+  AnatomyHeroModel.prototype.readMine = function () {
+    var v = this.getAttribute("data-mine");
+    return v ? v.split(",").map(function (s) { return s.trim(); }).filter(Boolean) : [];
+  };
+  AnatomyHeroModel.prototype.markMine = function () {
+    if (!this._dots) return;
+    var mine = this._mine || [];
+    for (var d = 0; d < this._dots.length; d++) {
+      var on = mine.indexOf(ZONE_KEYS[d]) !== -1;
+      this._dots[d].classList.toggle("mine", on);
+      this._dots[d].classList.toggle("dim", mine.length > 0 && !on);
+    }
+  };
+  AnatomyHeroModel.observedAttributes = ["data-mine"];
+  AnatomyHeroModel.prototype.attributeChangedCallback = function () {
+    if (!this._init) return;
+    this._mine = this.readMine();
+    this.markMine();
   };
 
   AnatomyHeroModel.prototype.stop = function () {
