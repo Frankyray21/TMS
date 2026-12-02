@@ -93,12 +93,35 @@ html.tms-loading{overflow:hidden!important}
   </header>
 
   <main class="ev-main">
+    <!-- TOUT AU DÉBUT : la définition d'un TMS (même texte que l'accueil du site), puis les chiffres du Québec -->
+    <section class="ev-definition" id="definition" tabindex="-1">
+      <div class="wrap">
+        <div class="eyebrow">C'est quoi, un TMS ?</div>
+        <h1 class="title ev-intro-h1">Un TMS, <span class="hl">c'est quoi ?</span></h1>
+        <p class="lead">Un trouble musculosquelettique (TMS), c'est une atteinte des <strong>muscles</strong>, des <strong>tendons</strong>, des <strong>nerfs</strong>, des <strong>ligaments</strong> ou des <strong>articulations</strong>, causée ou aggravée par le travail. Rarement le résultat d'un seul accident : il <strong style="color:var(--accent-l)">s'installe progressivement</strong>, quand les gestes répétés, les efforts et les postures dépassent la <strong>capacité du corps à récupérer</strong>. Ça commence par un simple <strong style="color:var(--accent-l)">inconfort</strong> et ça peut finir en <strong style="color:var(--accent-l)">lésion durable</strong>, d'où l'importance d'<strong style="color:var(--accent-l)">agir tôt</strong>.</p>
+      </div>
+    </section>
+    <section class="ev-ampleur" id="ampleur" tabindex="-1">
+      <span class="ghost" aria-hidden="true">!</span>
+      <div class="wrap">
+        <div class="eyebrow reveal">L'ampleur du problème</div>
+        <h2 class="title reveal d1">Les TMS au Québec, <span class="hl">en chiffres</span></h2>
+        <p class="lead reveal d2">Les troubles musculosquelettiques ne sont pas un détail : ils touchent une grande partie des travailleurs et pèsent lourd, chaque année, sur la santé et le travail.</p>
+        <div class="stats">
+          <div class="stat reveal"><div class="v" data-count>1 / 4</div><div class="l">Travailleur québécois touché par un TMS d'origine non traumatique lié au travail</div></div>
+          <div class="stat reveal d1"><div class="v" data-count>~26 600</div><div class="l">Lésions de type TMS acceptées par la CNESST en 2023</div></div>
+          <div class="stat reveal d2"><div class="v" data-count>23,3%</div><div class="l">Des lésions professionnelles 2023 sont des TMS</div></div>
+          <div class="stat reveal d3"><div class="v" data-count>Top 3</div><div class="l">Des causes d'absence et de réaffectation en milieu de travail</div></div>
+        </div>
+        <p class="cap reveal" style="margin-top:1rem">Sources : CNESST, statistiques annuelles 2023 &middot; INSPQ</p>
+      </div>
+    </section>
     <!-- EN OUVERTURE — TON CORPS : récit au défilement (image fixe du corps, légère et hors ligne) ; la carte du corps (2D, plus légère) est plus bas (même planche que l'accueil ; comportement dans app.js).
          Les zones du travailleur (window.TMS_EVAL.zones) y sont mises en avant par evaluation/evaluation.js. -->
     <section class="ev-corps ev-intro" id="corps-app" tabindex="-1">
       <div class="wrap">
         <div class="eyebrow">Autoévaluation TMS &middot; Mine souterraine</div>
-        <h1 class="title ev-intro-h1">Ton corps, c'est ton <span class="hl">premier outil</span> de travail.</h1>
+        <h2 class="title ev-intro-h1">Ton corps, c'est ton <span class="hl">premier outil</span> de travail.</h2>
         <p class="lead">Un TMS touche les muscles, les tendons, les nerfs ou les articulations. Défile : voici, couche par couche, ce qui travaille quand tu travailles, jusqu'aux zones à surveiller.</p>
         <div class="ev-recit" id="evRecit">
           <div class="ev-recit-scene" aria-hidden="true">
@@ -116,21 +139,6 @@ html.tms-loading{overflow:hidden!important}
       </div>
     </section>
     <!-- AMPLEUR DU PROBLÈME : mêmes chiffres que l'accueil du site (compteurs animés par app.js) -->
-    <section class="ev-ampleur" id="ampleur" tabindex="-1">
-      <span class="ghost" aria-hidden="true">!</span>
-      <div class="wrap">
-        <div class="eyebrow reveal">L'ampleur du problème</div>
-        <h2 class="title reveal d1">Les TMS au Québec, <span class="hl">en chiffres</span></h2>
-        <p class="lead reveal d2">Les troubles musculosquelettiques ne sont pas un détail : ils touchent une grande partie des travailleurs et pèsent lourd, chaque année, sur la santé et le travail.</p>
-        <div class="stats">
-          <div class="stat reveal"><div class="v" data-count>1 / 4</div><div class="l">Travailleur québécois touché par un TMS d'origine non traumatique lié au travail</div></div>
-          <div class="stat reveal d1"><div class="v" data-count>~26 600</div><div class="l">Lésions de type TMS acceptées par la CNESST en 2023</div></div>
-          <div class="stat reveal d2"><div class="v" data-count>23,3%</div><div class="l">Des lésions professionnelles 2023 sont des TMS</div></div>
-          <div class="stat reveal d3"><div class="v" data-count>Top 3</div><div class="l">Des causes d'absence et de réaffectation en milieu de travail</div></div>
-        </div>
-        <p class="cap reveal" style="margin-top:1rem">Sources : CNESST, statistiques annuelles 2023 &middot; INSPQ</p>
-      </div>
-    </section>
     <!-- OÙ ÇA FRAPPE LE PLUS : carte du corps en 2D, plus légère sur téléphone (même planche que l'accueil ; comportement dans app.js),
          zones du travailleur mises en avant par evaluation/evaluation.js -->
     <section class="ev-corps ev-carte" id="carte-corps" tabindex="-1">
@@ -387,7 +395,7 @@ html.tms-loading{overflow:hidden!important}
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Mise à jour : décembre 2026</span>
           <span>Document de sensibilisation. Ne remplace pas un avis médical.</span>
-          <span class="foot-ver" id="footVer" title="Version du site">v2.17</span>
+          <span class="foot-ver" id="footVer" title="Version du site">v2.18</span>
         </div>
       </div>
     </footer>
