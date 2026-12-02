@@ -30,7 +30,7 @@
                          recevoir les plans avant d'en envoyer un.
    • POST /plan        → plan d'action de l'app « Autoévaluation TMS »,
                          table « Plans d'action TMS (web) ». Corps JSON :
-       { "ref":"pa-…(identifiant du plan sur l'appareil)", "name":"...", "employeeId":"rec…(opt)",
+       { "ref":"pa-…(identifiant du plan sur l'appareil)", "name":"...(opt : sans nom → « Anonyme »)", "employeeId":"rec…(opt)",
          "manualName":true(opt), "lang":"FR"|"EN", "date":"AAAA-MM-JJ", "score":42,
          "niveau":"faible"|"modere"|"eleve"|"tres-eleve", "contraintes":["…"],
          "mesures":[{ "t":"…", "contrainte":"…", "perso":false }],   (« qui » / « quand » acceptés : anciens plans)
@@ -300,15 +300,17 @@ async function recordPlan(request, env, cors) {
   }
   const ref = clean(body.ref, 80);
   if (!/^pa-[A-Za-z0-9-]{6,76}$/.test(ref)) return json({ ok: false, error: "Référence de plan invalide." }, 400, cors);
-  const name = clean(body.name, 120);
-  if (!name) return json({ ok: false, error: "Nom manquant." }, 400, cors);
+  // Le nom est facultatif : sans nom (ou « anonymous »:true), le plan est gardé sous « Anonyme », sans lien à un employé.
+  const anonyme = body.anonymous === true || !clean(body.name, 120);
+  const name = anonyme ? "Anonyme" : clean(body.name, 120);
   const mesures = Array.isArray(body.mesures) ? body.mesures.slice(0, 120) : [];
   if (!mesures.length) return json({ ok: false, error: "Aucune mesure." }, 400, cors);
   if (!env.AIRTABLE_TOKEN) return json({ ok: false, error: "AIRTABLE_TOKEN non configuré sur le Worker." }, 500, cors);
 
   let empId = validRecId(body.employeeId);
-  if (!empId) empId = await findEmployeeByName(name, env);
-  const manualName = body.manualName === true;
+  if (anonyme) empId = "";
+  else if (!empId) empId = await findEmployeeByName(name, env);
+  const manualName = !anonyme && body.manualName === true;
   const contraintes = (Array.isArray(body.contraintes) ? body.contraintes : []).slice(0, 40).map((c) => clean(c, 200)).filter(Boolean);
   // « qui » et « quand » ne sont plus demandés dans l'app ; un plan resté en file sur un appareil peut encore les porter.
   const quiQuand = (m) => { const q = [clean(m.qui, 60), clean(m.quand, 60)].filter(Boolean).join(", "); return q ? " — " + q : ""; };
@@ -319,7 +321,7 @@ async function recordPlan(request, env, cors) {
   const fields = {
     "Nom": name,
     "Date": isoDate(body.date),
-    "Statut": empId ? "Reçu" : "À relier",
+    "Statut": anonyme ? "Anonyme" : empId ? "Reçu" : "À relier",
     "Score de risque": score,
     "Contraintes": contraintes.map((c) => "• " + c).join("\n"),
     "Mesures": mesures.map(ligne).join("\n").slice(0, 90000),

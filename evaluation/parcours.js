@@ -14,13 +14,13 @@
     debut: "Start my self-assessment ↓", coche: "Check what applies to your workstation",
     bilan: function () { return "See my self-assessment report ↓"; },
     plan: "Go to my action plan ↓", mesure: "Choose at least one measure ↑",
-    nom: "Write your name ↓", signe: "Sign my plan ↓", enreg: "💾 Save my plan (PDF)", fini: "✓ I'm done: clear the screen"
+    signe: "Sign my plan ↓", enreg: "💾 Save my plan (PDF)", fini: "✓ I'm done: clear the screen"
   } : {
     nav: "Étapes de l'autoévaluation", pas: ["Autoévaluation", "Mon bilan", "Mon plan"],
     debut: "Commencer mon autoévaluation ↓", coche: "Coche ce qui s'applique à ton poste",
     bilan: function () { return "Voir le bilan de mon autoévaluation ↓"; },
     plan: "Passer à mon plan d'action ↓", mesure: "Choisis au moins une mesure ↑",
-    nom: "Écris ton nom ↓", signe: "Signer mon plan ↓", enreg: "💾 Enregistrer mon plan (PDF)", fini: "✓ J'ai fini : effacer l'écran"
+    signe: "Signer mon plan ↓", enreg: "💾 Enregistrer mon plan (PDF)", fini: "✓ J'ai fini : effacer l'écran"
   };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function aller(cible, focus) {
@@ -77,7 +77,6 @@
     else if (e === 1) { txt = T.plan; action = function () { aller(secPlan); }; }
     else if (p.enregistre) { txt = T.fini; action = function () { var f = secPlan.querySelector(".pl-fini"); if (f) f.click(); }; }
     else if (!p.mesures) { txt = T.mesure; action = function () { aller(secPlan); }; }
-    else if (!p.nom) { txt = T.nom; action = function () { var c = document.getElementById("plNom"); if (c) { c.scrollIntoView({ block: "center" }); c.focus({ preventScroll: true }); } }; }
     else if (!p.signe && !sigVu) { txt = T.signe; action = function () { sigVu = true; var s = secPlan.querySelector(".pl-sigs"); if (s) s.scrollIntoView({ block: "center" }); demande(); }; }
     else { txt = T.enreg; action = function () { var s = secPlan.querySelector(".pl-enregistrer"); if (s && !s.disabled) s.click(); }; }
     /* tout en haut, le bouton « Commencer » de la page est déjà à l'écran : pas de doublon */
