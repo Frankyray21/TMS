@@ -129,7 +129,7 @@
     if (!bloc || bloc.hidden || bloc.querySelector(".ev-voir-corps")) return;
     var a = document.createElement("a");
     a.className = "ev-voir-corps";
-    a.href = "#corps-app";
+    a.href = "#carte-corps";
     a.setAttribute("data-local", "");
     a.textContent = EN ? "See them on the 3D body ↓" : "Les voir sur le corps 3D ↓";
     bloc.appendChild(a);

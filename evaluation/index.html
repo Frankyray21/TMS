@@ -95,11 +95,38 @@ html.tms-loading{overflow:hidden!important}
   </header>
 
   <main class="ev-main">
+    <!-- EN OUVERTURE — TON CORPS : récit au défilement (même corps 3D que l'accueil du site, composant anatomy-hero-model,
+         mode section) puis carte du corps 3D interactive (même balisage que l'accueil ; comportement dans app.js).
+         Les zones du travailleur (window.TMS_EVAL.zones) y sont mises en avant par evaluation/evaluation.js. -->
+    <section class="ev-corps ev-intro" id="corps-app" tabindex="-1">
+      <div class="wrap">
+        <div class="eyebrow">Autoévaluation TMS &middot; Mine souterraine</div>
+        <h1 class="title ev-intro-h1">Ton corps, c'est ton <span class="hl">premier outil</span> de travail.</h1>
+        <p class="lead">Un TMS touche les muscles, les tendons, les nerfs ou les articulations. Défile : voici, couche par couche, ce qui travaille quand tu travailles, jusqu'aux zones à surveiller.</p>
+        <div class="ev-recit" id="evRecit">
+          <div class="ev-recit-scene" aria-hidden="true">
+            <anatomy-hero-model data-src="models/corps-anatomie-mobile.glb" data-poster="images/hero-systems.webp" data-systems="Muscles,Os,Nerfs,Articulations" data-labels="Muscles|Squelette|Système nerveux|Articulations|Tes zones à surveiller" data-scroll-root=".ev-recit"></anatomy-hero-model>
+          </div>
+          <ol class="ev-etapes">
+          <li class="ev-etape" data-etape="0"><div class="ev-etape-c"><span class="ev-etape-n">01 · Muscles</span><h4>Les muscles font le travail</h4><p>Ils tirent, portent et serrent. Un effort trop long ou trop répété les fatigue plus vite qu'ils ne récupèrent : c'est là que les microlésions commencent.</p></div></li>
+          <li class="ev-etape" data-etape="1"><div class="ev-etape-c"><span class="ev-etape-n">02 · Squelette</span><h4>Les os encaissent la charge</h4><p>La colonne porte tout le haut du corps. Penché, tordu ou secoué par les vibrations, le bas du dos (L4-L5) prend la plus grosse part.</p></div></li>
+          <li class="ev-etape" data-etape="2"><div class="ev-etape-c"><span class="ev-etape-n">03 · Système nerveux</span><h4>Les nerfs passent dans des couloirs étroits</h4><p>Au cou, au coude, au poignet. Un poignet plié ou une prise serrée les écrase : engourdissements, picotements, perte de force.</p></div></li>
+          <li class="ev-etape" data-etape="3"><div class="ev-etape-c"><span class="ev-etape-n">04 · Articulations</span><h4>Les articulations guident chaque geste</h4><p>Tendons et bourses glissent autour des épaules, des coudes et des genoux. Bras levés ou appui sur les genoux : ça frotte et ça s'enflamme (tendinite, bursite).</p></div></li>
+          <li class="ev-etape" data-etape="4"><div class="ev-etape-c"><span class="ev-etape-n">05 · Zones à surveiller</span><h4>Où ça frappe le plus</h4><p class="ev-mine-txt" id="evMineTxt">Huit zones reviennent le plus souvent chez les travailleurs. Coche les contraintes de ton poste juste en dessous : tes zones à surveiller s'allument sur le corps.</p><div class="sim-zones" id="sim-zones-page" hidden></div></div></li>
+          </ol>
+        </div>
+        <a class="pl-cta ev-intro-cta" href="#evaluation" data-local>Commencer mon autoévaluation ↓</a>
+      </div>
+    </section>
     <section id="evaluation" tabindex="-1">
       <div class="wrap">
         <div class="eyebrow">Outil &middot; 2 minutes</div>
-        <h1 class="title ev-h1">Évalue ton poste de travail</h1>
+        <h2 class="title ev-h1">Évalue ton poste de travail</h2>
         <p class="lead">Coche les contraintes présentes à ton poste : la jauge affiche un <strong>niveau de risque indicatif</strong> et ton bilan détaillé s'affiche sous les cases.</p>
+        <div class="ev-comment">
+          <h3 class="ev-comment-t">Comment marche l'autoévaluation</h3>
+          <ol><li><strong>Coche</strong> : les contraintes présentes à ton poste : effort, posture, cadence, froid, vibrations, fatigue… Ça prend 2 minutes.</li><li><strong>Lis ton résultat</strong> : la jauge donne un niveau de risque indicatif de 0 à 100, et ton bilan montre les zones du corps sollicitées et quoi faire.</li><li><strong>Fais ton plan</strong> : choisis au moins une mesure par contrainte, avec qui et quand. Enregistre-le en PDF : il est envoyé à l'entreprise dès que le réseau revient.</li><li><strong>Ce n'est pas un diagnostic</strong> : si tu as de la douleur, parles-en à ton superviseur ou au comité SST.</li></ol>
+        </div>
         <div class="panneau-sim sim-page">
 <section class="bloc ireveal" id="simulateur" aria-label="Évalue ton poste de travail">
     <div class="sim-resultat sim-resultat--haut">
@@ -149,27 +176,11 @@ html.tms-loading{overflow:hidden!important}
       </div>
     </section>
 
-    <!-- TON CORPS : récit au défilement (même corps 3D que l'accueil du site, composant anatomy-hero-model,
-         mode section) puis carte du corps 3D interactive (même balisage que l'accueil ; comportement dans app.js).
-         Les zones du travailleur (window.TMS_EVAL.zones) y sont mises en avant par evaluation/evaluation.js. -->
-    <section class="ev-corps" id="corps-app" tabindex="-1" aria-labelledby="corpsTitre">
+    <!-- OÙ ÇA FRAPPE LE PLUS : carte du corps 3D interactive (même balisage que l'accueil ; comportement dans app.js),
+         zones du travailleur mises en avant par evaluation/evaluation.js -->
+    <section class="ev-corps ev-carte" id="carte-corps" tabindex="-1">
       <div class="wrap">
-        <div class="eyebrow">Sous la peau</div>
-        <h3 class="sub-h" id="corpsTitre">Ton corps, couche par couche</h3>
-        <p class="lead">Un TMS touche les muscles, les tendons, les nerfs ou les articulations. Couche par couche, voici ce qui travaille quand tu travailles, jusqu'aux zones à surveiller.</p>
-        <div class="ev-recit" id="evRecit">
-          <div class="ev-recit-scene" aria-hidden="true">
-            <anatomy-hero-model data-src="models/corps-anatomie-mobile.glb" data-poster="images/hero-systems.webp" data-systems="Muscles,Os,Nerfs,Articulations" data-labels="Muscles|Squelette|Système nerveux|Articulations|Tes zones à surveiller" data-scroll-root=".ev-recit"></anatomy-hero-model>
-          </div>
-          <ol class="ev-etapes">
-          <li class="ev-etape" data-etape="0"><div class="ev-etape-c"><span class="ev-etape-n">01 · Muscles</span><h4>Les muscles font le travail</h4><p>Ils tirent, portent et serrent. Un effort trop long ou trop répété les fatigue plus vite qu'ils ne récupèrent : c'est là que les microlésions commencent.</p></div></li>
-          <li class="ev-etape" data-etape="1"><div class="ev-etape-c"><span class="ev-etape-n">02 · Squelette</span><h4>Les os encaissent la charge</h4><p>La colonne porte tout le haut du corps. Penché, tordu ou secoué par les vibrations, le bas du dos (L4-L5) prend la plus grosse part.</p></div></li>
-          <li class="ev-etape" data-etape="2"><div class="ev-etape-c"><span class="ev-etape-n">03 · Système nerveux</span><h4>Les nerfs passent dans des couloirs étroits</h4><p>Au cou, au coude, au poignet. Un poignet plié ou une prise serrée les écrase : engourdissements, picotements, perte de force.</p></div></li>
-          <li class="ev-etape" data-etape="3"><div class="ev-etape-c"><span class="ev-etape-n">04 · Articulations</span><h4>Les articulations guident chaque geste</h4><p>Tendons et bourses glissent autour des épaules, des coudes et des genoux. Bras levés ou appui sur les genoux : ça frotte et ça s'enflamme (tendinite, bursite).</p></div></li>
-          <li class="ev-etape" data-etape="4"><div class="ev-etape-c"><span class="ev-etape-n">05 · Zones à surveiller</span><h4>Où ça frappe le plus</h4><p class="ev-mine-txt" id="evMineTxt">Huit zones reviennent le plus souvent chez les travailleurs. Coche les contraintes de ton poste plus haut : tes zones à surveiller s'allument sur le corps.</p><div class="sim-zones" id="sim-zones-page" hidden></div></div></li>
-          </ol>
-        </div>
-        <h3 class="sub-h ev-corps-h">Où ça frappe le plus <span class="ev-corps-hint">: clique une zone</span></h3>
+        <h3 class="sub-h ev-corps-h" id="corpsTitre">Où ça frappe le plus <span class="ev-corps-hint">: clique une zone</span></h3>
         <div class="corps-insitu" id="corps">
           <p class="corps-aide">Tourne le corps en 3D, affiche les structures (muscles, os, articulations, nerfs) et clique une zone pour voir les TMS fréquents, les facteurs en cause et les bons réflexes.</p>
           <div class="corps-vue" role="group" aria-label="Choix de l'affichage du corps" hidden>
@@ -387,7 +398,7 @@ html.tms-loading{overflow:hidden!important}
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Mise à jour : décembre 2026</span>
           <span>Document de sensibilisation. Ne remplace pas un avis médical.</span>
-          <span class="foot-ver" id="footVer" title="Version du site">v2.09</span>
+          <span class="foot-ver" id="footVer" title="Version du site">v2.10</span>
         </div>
       </div>
     </footer>
