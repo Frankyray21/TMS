@@ -160,7 +160,23 @@
   }
   function choix(cle) { return plan[cle] || []; }
   function trouve(cle, t) { var l = choix(cle); for (var i = 0; i < l.length; i++) if (l[i].t === t) return l[i]; return null; }
-  function sauver() { ecrire(CLE_PLAN, plan); }
+  function sauver() { ecrire(CLE_PLAN, plan); signaler(); }
+  /* Le bilan (evaluation/bilan.js) affiche « Dans mon plan » sur ses conseils : il écoute cet événement */
+  function signaler() { try { document.dispatchEvent(new CustomEvent("tms:plan")); } catch (e) {} }
+  /* Pont pour le bilan : ajouter ou retirer une mesure proposée (le conseil d'une contrainte) sans passer par le plan */
+  window.TMS_PLAN = {
+    contient: function (cle, t) { return !!trouve(cle, t); },
+    basculer: function (cle, t) {
+      var l = plan[cle] = choix(cle).slice();
+      var deja = !!trouve(cle, t);
+      if (deja) plan[cle] = l.filter(function (m) { return m.t !== t; });
+      else l.push({ t: t, qui: 0, quand: 0, perso: false });
+      if (!plan[cle].length) delete plan[cle];
+      sauver();
+      if (zoneCartes) rendre();
+      return !deja;
+    }
+  };
 
   /* Mesures proposées pour une contrainte : son conseil d'abord, puis les pistes de ses fiches (sans doublon) */
   function propositions(c) {
