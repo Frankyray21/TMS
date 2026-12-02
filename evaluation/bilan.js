@@ -14,6 +14,16 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     intro: "Built from the strains you checked. Start with your 3 priorities.",
+    postures: { t: "Awkward positions", sous: "Shoulders, wrists and hands",
+      zones: ["0° to 20°: comfort / neutral zone", "20° to 45°: zone to watch", "Over 45°: straining zone"],
+      cartes: [
+        { t: "Arm too far out", p: "An arm stretched far from the body increases the strain on the shoulder.", l: "A real 10 lb load feels like (held at 8 in.)",
+          lignes: [["8 in.", "10 lb"], ["16 in.", "20 lb"], ["24 in.", "30 lb"]], n: "Horizontal distance from the shoulder. Load alone, held still." },
+        { t: "Raised arm", p: "Working with the arm up puts more demand on the shoulder and neck.", l: "Arm relative to the body", n: "Sustained work above 60°: the risk rises sharply." },
+        { t: "Bent trunk", p: "A bent trunk increases the strain on the back and muscles.", l: "Forward bend of the body", n: "The risk rises further when the bend nears or passes 60°." },
+        { t: "Fingers spread wide", p: "A grip with the fingers spread wide takes more effort.", n: "Neutral grip = fingers closer together" }],
+      regle: "The further the position is from neutral, the greater the strain.",
+      source: "Simplified guides (inspired by RULA and NIOSH)" },
     chrono: { sur: "Progression", t: "How pain becomes chronic",
       etapes: [["discomfort", "pain that comes and goes"], ["constant", "there every day"], ["chronic", "over 12 weeks (3 months)"]],
       axe: "How long the pain has lasted (weeks)",
@@ -32,6 +42,16 @@
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
     intro: "Établi à partir des contraintes que tu as cochées. Commence par tes 3 priorités.",
+    postures: { t: "Positions contraignantes", sous: "Épaules, poignets et mains",
+      zones: ["0° à 20° : zone de confort / neutre", "20° à 45° : zone à surveiller", "Plus de 45° : zone contraignante"],
+      cartes: [
+        { t: "Bras trop loin", p: "Le bras tendu loin du corps augmente la contrainte sur l'épaule.", l: "Une charge réelle de 10 lb équivaut à (tenue à 8 po)",
+          lignes: [["8 po", "10 lb"], ["16 po", "20 lb"], ["24 po", "30 lb"]], n: "Distance horizontale à l'épaule. Charge seule, en position statique." },
+        { t: "Bras élevé", p: "Travailler avec le bras haut sollicite davantage l'épaule et le cou.", l: "Bras par rapport au corps", n: "Travail soutenu à plus de 60° : le risque augmente fortement." },
+        { t: "Tronc incliné", p: "Un tronc incliné augmente la contrainte sur le dos et les muscles.", l: "Inclinaison du corps (flexion)", n: "Le risque augmente davantage quand la flexion approche ou dépasse 60°." },
+        { t: "Doigts écartés", p: "Une prise avec les doigts très écartés demande plus d'effort.", n: "Prise neutre = doigts plus rapprochés" }],
+      regle: "Plus la position s'éloigne de la position neutre, plus la contrainte augmente.",
+      source: "Repères simplifiés (inspirés de RULA et NIOSH)" },
     chrono: { sur: "Évolution", t: "Chronicisation de la douleur",
       etapes: [["inconfort", "douleur passagère"], ["constante", "présente au quotidien"], ["chronique", "plus de 12 semaines (3 mois)"]],
       axe: "Durée de la douleur (semaines)",
@@ -111,6 +131,56 @@
     det.scrollIntoView({ block: "center" });
     var s = det.querySelector("summary");
     if (s) s.focus({ preventScroll: true });
+  }
+  /* Diapo « Positions contraignantes » : repères d'angles (vert, jaune, rouge) dans le conseil sur les postures */
+  var COUL = ["#4caf50", "#e3c54a", "#e8404a"];
+  function eventail(tronc) {
+    var cx = tronc ? 46 : 40, cy = tronc ? 106 : 12, r = 78, bornes = [0, 20, 45, tronc ? 90 : 100];
+    function pt(a, rr) { var t = a * Math.PI / 180; return (cx + rr * Math.sin(t)).toFixed(1) + " " + (cy + (tronc ? -1 : 1) * rr * Math.cos(t)).toFixed(1); }
+    var h = '<svg viewBox="0 0 150 120" aria-hidden="true">';
+    for (var i = 0; i < 3; i++) {
+      h += '<path d="M ' + cx + " " + cy + " L " + pt(bornes[i], r) + " A " + r + " " + r + " 0 0 " + (tronc ? 1 : 0) + " " + pt(bornes[i + 1], r) + ' Z" fill="' + COUL[i] + '" stroke="#0b0d12" stroke-width="1.5"/>';
+    }
+    h += '<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#fff"/>';
+    [["0°", 0], ["20°", 20], ["45°", 45]].forEach(function (x) { var q = pt(x[1], r + 12).split(" "); h += '<text x="' + q[0] + '" y="' + (Number(q[1]) + 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">' + x[0] + "</text>"; });
+    return h + "</svg>";
+  }
+  function blocPostures() {
+    var P = T.postures, b = el("section", "bl-postures");
+    b.setAttribute("aria-label", P.t);
+    b.appendChild(el("h5", "bl-postures-t", P.t));
+    b.appendChild(el("p", "bl-postures-sous", P.sous));
+    var g = el("ol", "bl-postures-cartes");
+    P.cartes.forEach(function (c, i) {
+      var li = el("li", "bl-posture");
+      var tete = el("div", "bl-posture-tete");
+      tete.appendChild(el("span", "bl-posture-n", String(i + 1)));
+      tete.appendChild(el("strong", null, c.t));
+      li.appendChild(tete);
+      li.appendChild(el("p", "bl-posture-p", c.p));
+      if (c.l) li.appendChild(el("p", "bl-posture-l", c.l));
+      if (c.lignes) {
+        var ul = el("ul", "bl-posture-eq");
+        c.lignes.forEach(function (x, k) {
+          var l = el("li"); var pc = el("i"); pc.style.background = COUL[k]; l.appendChild(pc);
+          l.appendChild(document.createTextNode(x[0] + " "));
+          l.appendChild(el("span", null, "→")); l.appendChild(el("b", null, " " + x[1]));
+          ul.appendChild(l);
+        });
+        li.appendChild(ul);
+      } else if (i === 1 || i === 2) {
+        var d = el("div", "bl-posture-fig"); d.innerHTML = eventail(i === 2); li.appendChild(d);
+      }
+      li.appendChild(el("p", "bl-posture-note" + (i === 3 ? " neutre" : ""), c.n));
+      g.appendChild(li);
+    });
+    b.appendChild(g);
+    var leg = el("ul", "bl-postures-zones");
+    P.zones.forEach(function (z, k) { var l = el("li"); var pc = el("i"); pc.style.background = COUL[k]; l.appendChild(pc); l.appendChild(document.createTextNode(z)); leg.appendChild(l); });
+    b.appendChild(leg);
+    b.appendChild(el("p", "bl-postures-regle", P.regle));
+    b.appendChild(el("p", "bl-postures-source", P.source));
+    return b;
   }
   function ouvrirSeul(det, cle) {
     Object.keys(detParCle).forEach(function (k) { if (detParCle[k] !== det) detParCle[k].open = false; });
@@ -264,6 +334,7 @@
         if (det.open) { det.open = false; ouvert = null; } else ouvrirSeul(det, c.cle);
       });
       var corps = det.querySelector(".sbc-corps") || det;
+      if (c.cle === "s-postures") corps.insertBefore(blocPostures(), corps.querySelector(".puces"));
       var b = el("button", "bl-plan-btn");
       b.type = "button";
       b.addEventListener("click", function () { if (window.TMS_PLAN) { window.TMS_PLAN.basculer(c.cle, c.conseil); majPlan(); } });
