@@ -223,12 +223,6 @@
   .ev-etape.on .ev-etape-c{opacity:1;transform:none;border-left-color:var(--brand)}
 }
 @media (prefers-reduced-motion:reduce){.ev-etape-c{transition:none!important;transform:none!important}}
-/* Le libellé du système en cours : en haut à droite de la scène (pas au milieu du corps) */
-.ev-recit .ahm-sys-label{top:16px;right:16px;bottom:auto;transform:translateY(-6px)}
-.ev-recit .ahm-ready .ahm-sys-label.in{transform:none}
-/* Finale : les zones du travailleur brillent, les autres restent en retrait */
-.ahm-zone.on.dim{opacity:.22;animation:none;transform:scale(.7)}
-.ahm-zone.on.mine{width:22px;height:22px}
 
 .ev-corps-h{margin-top:.4rem}
 .ev-corps-hint{font-weight:400;font-size:.85rem;color:var(--dim);text-transform:none;letter-spacing:0}
@@ -265,3 +259,5 @@
 .ev-carte .corps-photo{width:100%;margin-left:0;transform:none;margin-top:14px}
 .ev-carte h3.ev-corps-h{flex-wrap:wrap;align-items:baseline;column-gap:.4rem}
 .ev-carte .ev-corps-hint{flex:0 0 auto}
+/* Image fixe du corps (plus de 3D dans l'app : plus léger sur téléphone) */
+.ev-recit-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
