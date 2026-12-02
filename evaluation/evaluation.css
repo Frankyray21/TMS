@@ -261,3 +261,7 @@
   .ev-ampleur .stat .v{font-size:1.7rem}
   .ev-ampleur .stat .l{font-size:.8rem}
 }
+/* Carte du corps 2D (plus légère que la 3D) : dans la colonne de l'app, pas en pleine largeur */
+.ev-carte .corps-photo{width:100%;margin-left:0;transform:none;margin-top:14px}
+.ev-carte h3.ev-corps-h{flex-wrap:wrap;align-items:baseline;column-gap:.4rem}
+.ev-carte .ev-corps-hint{flex:0 0 auto}
