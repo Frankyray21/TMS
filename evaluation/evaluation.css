@@ -402,7 +402,7 @@
 .bl-zone.on{background:var(--brand);border-color:transparent;color:#fff}
 .bl-corps .puce{margin-top:.9rem}
 @media (max-width:520px){
-  .bl-onglets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+  .bl-onglets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
   .bl-onglet{font-size:.8rem;line-height:1.12;padding:.35rem .25rem;white-space:normal;letter-spacing:.03em}
   .bl .sb-conseil .sbc-txt{flex:1 1 calc(100% - 34px)}
   .bl-plan-btn{width:100%}
