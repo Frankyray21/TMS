@@ -12,13 +12,13 @@
   var T = EN ? {
     nav: "Steps of the self-assessment", pas: ["Self-assessment", "My report", "My plan"],
     debut: "Start my self-assessment ↓", coche: "Check what applies to your workstation",
-    bilan: function (n) { return "See my report · " + n + " checked ↓"; },
+    bilan: function () { return "See my self-assessment report ↓"; },
     plan: "Go to my action plan ↓", mesure: "Choose at least one measure ↑",
     nom: "Write your name ↓", signe: "Sign my plan ↓", enreg: "💾 Save my plan (PDF)", fini: "✓ I'm done: clear the screen"
   } : {
     nav: "Étapes de l'autoévaluation", pas: ["Autoévaluation", "Mon bilan", "Mon plan"],
     debut: "Commencer mon autoévaluation ↓", coche: "Coche ce qui s'applique à ton poste",
-    bilan: function (n) { return "Voir mon bilan · " + n + " cochée" + (n > 1 ? "s" : "") + " ↓"; },
+    bilan: function () { return "Voir le bilan de mon autoévaluation ↓"; },
     plan: "Passer à mon plan d'action ↓", mesure: "Choisis au moins une mesure ↑",
     nom: "Écris ton nom ↓", signe: "Signer mon plan ↓", enreg: "💾 Enregistrer mon plan (PDF)", fini: "✓ J'ai fini : effacer l'écran"
   };

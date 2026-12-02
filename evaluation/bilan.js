@@ -13,7 +13,7 @@
   if (!bilan) return;
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
-    intro: "Built from the strains you checked. Your priorities are marked in your action plan.",
+    intro: "Built from your self-assessment. Your priorities are marked in your action plan.",
     plus: ["Learn more: how pain becomes chronic", "Learn more: awkward positions"],
     sections: ["", "", "My body: the areas to watch", "Go further"],
     postures: { t: "Awkward positions", aide: "Swipe sideways to see the whole slide (in French).",
@@ -35,7 +35,7 @@
     fiche: "Open the area details", pour: function (z) { return "Tips for: " + z; },
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
-    intro: "Établi à partir des contraintes que tu as cochées. Tes priorités sont indiquées dans ton plan d'action.",
+    intro: "Établi à partir de ton autoévaluation. Tes priorités sont indiquées dans ton plan d'action.",
     plus: ["En savoir plus : comment la douleur devient chronique", "En savoir plus : les positions contraignantes"],
     sections: ["", "", "Mon corps : les zones à surveiller", "Aller plus loin"],
     postures: { t: "Positions contraignantes", aide: "Glisse de côté pour voir toute la diapo.",
