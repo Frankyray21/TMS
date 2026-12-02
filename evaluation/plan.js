@@ -67,7 +67,7 @@
     avisInactif: "🔒 Screen cleared after 30 minutes without activity, to protect the previous worker's information. A saved plan will still be sent.",
     docT: "My action plan",
     docApp: "MSD self-assessment · Machines Roger International",
-    docNiveau: "Rough risk level",
+    docNiveau: "Risk level",
     docContrainte: "Strain",
     docMesure: "Measure I will put in place",
     docSign: ["Worker", "Supervisor", "Follow-up date"],
@@ -77,7 +77,7 @@
     sigT: ["Worker's signature", "Supervisor's signature"],
     sigAide: "Sign with your finger or the mouse. The supervisor can sign now or later on the printed PDF.",
     sigEffacer: "Clear", sigLabel: function (q) { return q + ": signing area"; }, sigSigne: "✓ Signed",
-    docPied: "Rough risk level calculated from the strains checked. Not a diagnosis. If you are in pain, report it to your supervisor.",
+    docPied: "Risk level calculated from the strains checked. Not a diagnosis. If you are in pain, report it to your supervisor.",
     partageTitre: "My MSD action plan",
     date: function (d) { return d.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" }); }
   } : {
@@ -130,7 +130,7 @@
     avisInactif: "🔒 Écran effacé après 30 minutes sans activité, pour protéger les infos du travailleur précédent. Un plan déjà enregistré sera quand même transmis.",
     docT: "Mon plan d'action",
     docApp: "Autoévaluation TMS · Machines Roger International",
-    docNiveau: "Niveau de risque indicatif",
+    docNiveau: "Niveau de risque",
     docContrainte: "Contrainte",
     docMesure: "Mesure que je mets en place",
     docSign: ["Travailleur", "Superviseur", "Date de suivi"],
@@ -140,7 +140,7 @@
     sigT: ["Signature du travailleur", "Signature du superviseur"],
     sigAide: "Signe avec ton doigt ou la souris. Le superviseur peut signer maintenant, ou plus tard sur le PDF imprimé.",
     sigEffacer: "Effacer", sigLabel: function (q) { return q + " : zone de signature"; }, sigSigne: "✓ Signé",
-    docPied: "Niveau de risque indicatif calculé à partir des contraintes cochées. Ce n'est pas un diagnostic. Une douleur ? Signale-la à ton superviseur.",
+    docPied: "Niveau de risque calculé à partir des contraintes cochées. Ce n'est pas un diagnostic. Une douleur ? Signale-la à ton superviseur.",
     partageTitre: "Mon plan d'action TMS",
     date: function (d) { return d.toLocaleDateString("fr-CA", { year: "numeric", month: "long", day: "numeric" }); }
   };
@@ -646,6 +646,25 @@
     meta(T.docNom, nom);
     meta(T.docDate, T.date(new Date()));
     if (evalEnCours.niveauTexte) meta(T.docNiveau, evalEnCours.score + "/100 · " + evalEnCours.niveauTexte);
+    /* le cadran de l'app, redessiné pour le papier (en haut à droite) */
+    if (evalEnCours.niveauTexte) {
+      try {
+        var cv = document.createElement("canvas"); cv.width = 440; cv.height = 280;
+        var g = cv.getContext("2d"), pc = Math.max(0, Math.min(100, Number(evalEnCours.score) || 0));
+        var gr = g.createLinearGradient(44, 0, 396, 0);
+        gr.addColorStop(0, "#6fc24a"); gr.addColorStop(0.45, "#e3c54a"); gr.addColorStop(0.75, "#f08a2e"); gr.addColorStop(1, "#e8404a");
+        g.lineWidth = 32; g.lineCap = "round";
+        g.strokeStyle = "#e2e6ec"; g.beginPath(); g.arc(220, 224, 176, Math.PI, 2 * Math.PI); g.stroke();
+        if (pc > 0) { g.strokeStyle = gr; g.beginPath(); g.arc(220, 224, 176, Math.PI, Math.PI * (1 + pc / 100)); g.stroke(); }
+        var an = Math.PI * (1 + pc / 100);
+        g.strokeStyle = "#0a0e17"; g.lineWidth = 8; g.beginPath(); g.moveTo(220, 224); g.lineTo(220 + 148 * Math.cos(an), 224 + 148 * Math.sin(an)); g.stroke();
+        g.fillStyle = "#0a0e17"; g.beginPath(); g.arc(220, 224, 16, 0, 2 * Math.PI); g.fill();
+        doc.addImage(cv.toDataURL("image/png"), "PNG", W - M - 110, 28, 110, 70);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor.apply(doc, NOIR);
+        doc.text(String(pc) + " / 100", W - M - 55, 112, { align: "center" });
+        doc.setFontSize(10.5);
+      } catch (e) {}
+    }
     y += 8;
     enteteTableau();
 
