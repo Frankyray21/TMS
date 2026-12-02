@@ -463,3 +463,5 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 @media print{.ev-pas,.ev-suite{display:none!important}}
 .ev-suite[hidden]{display:none}
 @media (max-width:400px){.pl-cta{font-size:.95rem;letter-spacing:.03em;padding-left:.8rem;padding-right:.8rem}}
+.bl-section>.bl-panneau{padding:0 .7rem .8rem}
+.bl-section>summary{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase}

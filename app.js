@@ -1028,7 +1028,7 @@ const SIM_ITEMS = [
   { cle: "s-froid", libelle: "Froid, courants d'air ou chaleur excessive", poids: 1, cat: "env", conseil: "Adapter les vêtements et prévoir des pauses en local tempéré.", fiches: ["froid", "temperature"] },
   { cle: "s-vibrations", libelle: "Outils vibrants utilisés régulièrement", poids: 2, cat: "env", conseil: "Choisir des outils antivibratiles et limiter la durée d'exposition.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Espace de travail restreint ou encombré", poids: 1, cat: "env", conseil: "Dégager et réorganiser l'espace de travail.", fiches: ["espace-travail", "passage-etroit"] },
-  { cle: "s-sol", libelle: "Sol inégal, glissant ou encombré", poids: 1, cat: "env", conseil: "Entretenir les sols et porter des chaussures adaptées.", fiches: ["sol-inegal", "surface-appui"] },
+  { cle: "s-sol", libelle: "Sol inégal, glissant ou encombré", poids: 1, cat: "env", conseil: "Entretenir et dégager les sols.", fiches: ["sol-inegal", "surface-appui"] },
   { cle: "s-outils", libelle: "Outils mal adaptés ou mal entretenus", poids: 2, cat: "env", conseil: "Choisir des outils ergonomiques et les entretenir régulièrement.", fiches: ["outils", "prise-serree"] }
 ];
 const SIM_CATS = { bio: "Contraintes de la tâche (biomécanique)", ind: "La personne (individuel)", env: "Le poste de travail et le milieu (environnement)" };
