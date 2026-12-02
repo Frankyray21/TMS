@@ -370,7 +370,7 @@
 .bl-prio span,.bl-lie span{grid-column:2;font-size:.8rem;color:var(--muted);line-height:1.35}
 .bl-prio:hover,.bl-lie:hover{background:rgba(210,35,37,.1);border-color:rgba(210,35,37,.5);border-left-color:var(--fam)}
 
-.bl-onglets{position:sticky;top:62px;z-index:20;display:flex;gap:.3rem;margin:14px -2px 0;padding:.35rem;background:rgba(10,14,23,.94);border:1px solid var(--border);border-radius:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bl-onglets{display:flex;gap:.3rem;margin:14px -2px 0;padding:.35rem;background:rgba(10,14,23,.94);border:1px solid var(--border);border-radius:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .bl-onglets::-webkit-scrollbar{display:none}
 .bl-onglet{flex:1 0 auto;min-height:48px;padding:.5rem .9rem;border:none;border-radius:10px;background:none;color:var(--muted);font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
 .bl-onglet:hover{color:#fff}
@@ -408,3 +408,56 @@
   .bl-plan-btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){.bl-plan-btn,.bl-onglet,.bl-prio,.bl-lie{transition:none}}
+
+/* ---- Parcours guidé (evaluation/parcours.js) : barre d'étapes sous l'en-tête, bouton fixe en bas ---- */
+.ev-bar{flex-wrap:wrap}
+.ev-pas{flex:0 0 100%;order:9;margin:.1rem 0 -.1rem}
+.ev-pas ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;max-width:560px}
+.ev-pas-b{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;min-height:44px;padding:.2rem .4rem;border:0;border-bottom:3px solid var(--border);border-radius:0;background:none;color:var(--muted);font-family:var(--font-display);font-weight:700;font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s}
+.ev-pas-b:hover:not(:disabled){color:#fff}
+.ev-pas-b:disabled{opacity:.45;cursor:default}
+.ev-pas-b:focus-visible{outline:2px solid var(--accent-l);outline-offset:-2px}
+.ev-pas-n{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:1.45rem;height:1.45rem;border-radius:50%;border:1.5px solid currentColor;font-size:.8rem;letter-spacing:0}
+.ev-pas-b.on{color:#fff;border-bottom-color:var(--brand)}
+.ev-pas-b.on .ev-pas-n{background:var(--brand);border-color:var(--brand)}
+.ev-pas-b.fait .ev-pas-n{background:#10b981;border-color:#10b981;color:#06140d;font-size:0}
+.ev-pas-b.fait .ev-pas-n::after{content:"✓";font-size:.85rem;font-weight:800}
+.ev-suite{position:fixed;left:0;right:0;bottom:0;z-index:155;display:flex;justify-content:center;padding:.6rem max(.8rem,env(safe-area-inset-right)) calc(.6rem + env(safe-area-inset-bottom)) max(.8rem,env(safe-area-inset-left));background:linear-gradient(180deg,rgba(10,14,23,0),rgba(10,14,23,.94) 38%);pointer-events:none}
+.ev-suite-b{pointer-events:auto;width:100%;max-width:460px;min-height:54px;padding:.6rem 1.1rem;border:0;border-radius:14px;background:var(--g-red);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 10px 28px rgba(0,0,0,.5);cursor:pointer;transition:transform .2s}
+.ev-suite-b:hover{transform:translateY(-1px)}
+.ev-suite-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ev-suite-b.inactif{background:var(--card-2,#1a2332);color:var(--muted);border:1px solid var(--border);box-shadow:none;cursor:default;font-size:.92rem;transform:none}
+body.a-suite .ev-foot{padding-bottom:5.5rem}
+body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
+.ev-debut-cta{margin:.2rem 0 1.4rem;max-width:420px}
+#evaluation,.ev-plan,.ev-corps,.ev-facteurs{scroll-margin-top:118px}
+.ev-main .sim-page .sim-bilan{scroll-margin-top:124px}
+.pl-facteur{scroll-margin-top:130px}
+/* bilan court : diapos repliées */
+.bl-plus{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:rgba(10,14,23,.5)}
+.bl-plus>summary{display:flex;align-items:center;gap:.6rem;min-height:50px;padding:.5rem 1rem;font-weight:700;color:var(--text);cursor:pointer;list-style:none}
+.bl-plus>summary::-webkit-details-marker{display:none}
+.bl-plus>summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--muted);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s;flex-shrink:0}
+.bl-plus[open]>summary::after{transform:rotate(-135deg)}
+.bl-plus>summary:focus-visible{outline:2px solid var(--accent-l);outline-offset:2px;border-radius:12px}
+.bl-plus>.bl-chrono,.bl-plus>.bl-postures{margin:0 .7rem .8rem}
+.sim-bilan .bl-plus>.bl-chrono{margin-top:0}
+/* signature en plein écran (téléphone) */
+.pl-sigplein{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:max(.8rem,env(safe-area-inset-top)) .8rem max(.8rem,env(safe-area-inset-bottom));background:rgba(5,8,14,.94)}
+.pl-sigplein-b{width:100%;max-width:640px;display:grid;gap:.6rem}
+.pl-sigplein-t{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.3rem;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.pl-sigplein-aide{margin:0;color:var(--muted);font-size:.92rem}
+.pl-sigplein-zone{display:block;width:100%;height:auto;aspect-ratio:800/520;max-height:62vh;border-radius:12px;border:1px solid #94a3b8;background:#f8fafc linear-gradient(#94a3b8,#94a3b8) no-repeat 50% 80%/88% 1px;touch-action:none}
+.pl-sigplein-act{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:.5rem}
+.pl-sigplein-act .ev-btn{min-height:52px;justify-content:center}
+/* écran de fin */
+.pl-envoi.pl-fin{margin-top:1rem;padding:1.1rem 1.1rem 1.2rem;border:1px solid rgba(52,211,153,.5);border-radius:14px;background:rgba(52,211,153,.08);display:grid;gap:.45rem;justify-items:start}
+.pl-fin-t{margin:0;font-family:var(--font-display);font-weight:800;font-size:1.6rem;letter-spacing:.03em;text-transform:uppercase;color:#6ee7b7}
+.pl-fin .pl-fini{width:100%;min-height:56px;justify-content:center;margin-top:.5rem;background:#10b981;border-color:#10b981;color:#06140d;font-size:1.05rem}
+@media (max-width:520px){
+  .ev-pas-b{font-size:.78rem;gap:.3rem;letter-spacing:.03em}
+  .ev-suite-b{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){.ev-pas-b,.ev-suite-b,.bl-plus>summary::after{transition:none}}
+@media print{.ev-pas,.ev-suite{display:none!important}}
+.ev-suite[hidden]{display:none}

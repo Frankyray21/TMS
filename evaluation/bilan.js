@@ -14,6 +14,7 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     intro: "Built from the strains you checked. Start with your 3 priorities.",
+    plus: ["Learn more: how pain becomes chronic", "Learn more: awkward positions"],
     postures: { t: "Awkward positions", aide: "Swipe sideways to see the whole slide (in French).",
       alt: "Slide “Awkward positions – shoulders, wrists and hands”: 1. arm too far out, 2. raised arm, 3. bent trunk, 4. fingers spread wide. 0° to 20°: comfort zone; 20° to 45°: zone to watch; over 45°: straining zone. The further the position is from neutral, the greater the strain." },
     chrono: { sur: "Progression", t: "How pain becomes chronic",
@@ -34,6 +35,7 @@
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
     intro: "Établi à partir des contraintes que tu as cochées. Commence par tes 3 priorités.",
+    plus: ["En savoir plus : comment la douleur devient chronique", "En savoir plus : les positions contraignantes"],
     postures: { t: "Positions contraignantes", aide: "Glisse de côté pour voir toute la diapo.",
       alt: "Diapo « Positions contraignantes – épaules, poignets et mains » : 1. bras trop loin, 2. bras élevé, 3. tronc incliné, 4. doigts écartés. 0° à 20° : zone de confort ; 20° à 45° : zone à surveiller ; plus de 45° : zone contraignante. Plus la position s'éloigne de la position neutre, plus la contrainte augmente." },
     chrono: { sur: "Évolution", t: "Chronicisation de la douleur",
@@ -55,7 +57,7 @@
   };
 
   /* État gardé d'un rendu à l'autre (le bilan est redessiné à chaque case cochée) */
-  var onglet = 0, zoneChoisie = null, ouvert, autresOuverts = false;
+  var onglet = 0, zoneChoisie = null, ouvert, autresOuverts = false, plusOuverts = {};
   var detParCle = {}, boutonsPlan = [], compteur = null, evalCourante = null;
 
   function el(tag, classe, texte) {
@@ -250,8 +252,16 @@
     ret.appendChild(el("p", null, "💡 " + C.retenir));
     bas.appendChild(ret);
     ch.appendChild(bas);
-    panneaux[0].appendChild(ch);
-    if (ev.coches.some(function (c) { return c.cle === "s-postures"; })) panneaux[0].appendChild(blocPostures());
+    /* bilan court : les diapos sont repliées sous « En savoir plus » (l'état ouvert survit aux recalculs) */
+    function replie(i, contenu) {
+      var d = el("details", "bl-plus"); d.open = !!plusOuverts[i];
+      d.appendChild(el("summary", null, T.plus[i]));
+      d.appendChild(contenu);
+      d.addEventListener("toggle", function () { plusOuverts[i] = d.open; });
+      panneaux[0].appendChild(d);
+    }
+    replie(0, ch);
+    if (ev.coches.some(function (c) { return c.cle === "s-postures"; })) replie(1, blocPostures());
     if (blocCombos) panneaux[0].appendChild(blocCombos);
 
     /* ---- 3 et 5. Mes conseils : par priorité, un seul déplié, « Ajouter à mon plan » ---- */
