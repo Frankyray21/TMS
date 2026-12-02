@@ -1,7 +1,7 @@
 /* ================================================================
    Autoévaluation TMS : « Mon plan d'action »
    Pour chaque contrainte cochée, le travailleur choisit les mesures qu'il va
-   mettre en place (avec qui, quand), ajoute les siennes, puis imprime ou
+   mettre en place, ajoute les siennes, puis imprime ou
    partage son plan pour en parler avec son superviseur.
 
    Données : l'évaluation en cours est publiée par app.js / app.en.js
@@ -25,9 +25,6 @@
     ajoutPh: "Another measure you have in mind…",
     ajout: "Add",
     ajoutLabel: function (l) { return "Add your own measure for: " + l; },
-    qui: "With whom", quand: "When",
-    QUI: ["Myself", "With my supervisor", "With the OHS committee"],
-    QUAND: ["From my next shift", "This week", "This month"],
     fiches: "Learn more:",
     progres: function (a, t) { return "Strains with a measure: " + a + " of " + t; },
     sep: ": ",
@@ -86,9 +83,6 @@
     ajoutPh: "Une autre mesure à laquelle tu penses…",
     ajout: "Ajouter",
     ajoutLabel: function (l) { return "Ajouter ta propre mesure pour : " + l; },
-    qui: "Avec qui", quand: "Quand",
-    QUI: ["Moi", "Avec mon superviseur", "Avec le comité SST"],
-    QUAND: ["Dès mon prochain quart", "Cette semaine", "Ce mois-ci"],
     fiches: "Pour en savoir plus :",
     progres: function (a, t) { return "Contraintes avec une mesure : " + a + " sur " + t; },
     sep: " : ",
@@ -190,18 +184,8 @@
     return out.slice(0, 6);
   }
 
-  function selectEl(libelle, options, valeur, onChange) {
-    var lab = el("label", "pl-champ");
-    lab.appendChild(el("span", "pl-champ-l", libelle));
-    var s = el("select");
-    options.forEach(function (o, i) { var op = el("option", null, o); op.value = i; s.appendChild(op); });
-    s.value = String(valeur || 0);
-    s.addEventListener("change", function () { onChange(+s.value); });
-    lab.appendChild(s);
-    return lab;
-  }
 
-  /* Une mesure : case à cocher + (si choisie) avec qui / quand + retrait des mesures personnelles */
+  /* Une mesure : case à cocher (une mesure personnelle décochée disparaît) */
   function ligneMesure(c, t, perso, recommande) {
     var li = el("li", "pl-mesure");
     var choisi = trouve(c.cle, t);
@@ -221,12 +205,6 @@
       if (!plan[c.cle].length) delete plan[c.cle];
       sauver(); rendre(c.cle, t);
     });
-    if (choisi) {
-      var det = el("div", "pl-details");
-      det.appendChild(selectEl(T.qui, T.QUI, choisi.qui, function (v) { choisi.qui = v; sauver(); rendreResume(); }));
-      det.appendChild(selectEl(T.quand, T.QUAND, choisi.quand, function (v) { choisi.quand = v; sauver(); rendreResume(); }));
-      li.appendChild(det);
-    }
     return li;
   }
 
@@ -338,7 +316,7 @@
         x.m.forEach(function (m) {
           var li = el("li");
           li.appendChild(el("strong", null, m.t));
-          li.appendChild(el("span", "pl-resume-meta", T.QUI[m.qui || 0] + " · " + T.QUAND[m.quand || 0] + " · " + x.c.libelle));
+          li.appendChild(el("span", "pl-resume-meta", x.c.libelle));
           ol.appendChild(li);
         });
       });
@@ -384,7 +362,7 @@
     planActuel().forEach(function (x) {
       if (!x.m.length) return;
       l.push("", "• " + x.c.libelle);
-      x.m.forEach(function (m) { l.push("   → " + m.t + " (" + T.QUI[m.qui || 0] + ", " + T.QUAND[m.quand || 0].toLowerCase() + ")"); });
+      x.m.forEach(function (m) { l.push("   → " + m.t); });
     });
     l.push("", "frankyray21.github.io/TMS/evaluation");
     return l.join("\n");
@@ -518,7 +496,7 @@
     var doc = new JsPDF({ unit: "pt", format: "letter" });
     var W = 612, H = 792, M = 40, y;
     var ROUGE = [210, 35, 37], NOIR = [10, 14, 23], GRIS = [75, 85, 99], TRAIT = [154, 163, 178];
-    var COL = [{ l: T.docContrainte, w: 150 }, { l: T.docMesure, w: 196 }, { l: T.qui, w: 84 }, { l: T.quand, w: 84 }, { l: "", w: 18 }];
+    var COL = [{ l: T.docContrainte, w: 190 }, { l: T.docMesure, w: 324 }, { l: "", w: 18 }];
     function entete() {
       doc.setFillColor.apply(doc, ROUGE); doc.rect(0, 0, W, 6, "F");
       doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor.apply(doc, ROUGE);
@@ -555,15 +533,13 @@
       x.m.forEach(function (m, i) {
         doc.setFont("helvetica", "normal");
         var mes = doc.splitTextToSize(m.t + (m.perso ? " " + T.docPerso : ""), COL[1].w - 10);
-        var qui = doc.splitTextToSize(T.QUI[m.qui || 0], COL[2].w - 10);
-        var quand = doc.splitTextToSize(T.QUAND[m.quand || 0], COL[3].w - 10);
         doc.setFont("helvetica", "bold");
         var con = i === 0 ? doc.splitTextToSize(x.c.libelle, COL[0].w - 10) : [];
         doc.setFont("helvetica", "normal"); doc.setFontSize(7);
         var cat = i === 0 ? doc.splitTextToSize(x.c.catNom.toUpperCase(), COL[0].w - 10) : [];
         doc.setFontSize(9);
         var lignesCon = con.length + cat.length * 0.8;
-        var h = Math.max(mes.length, qui.length, quand.length, lignesCon, 1) * LH + 2 * PAD;
+        var h = Math.max(mes.length, lignesCon, 1) * LH + 2 * PAD;
         if (y + h > H - 120) {
           doc.addPage(); entete(); y = 48; enteteTableau();
           if (i > 0) { doc.setFont("helvetica", "bold"); con = doc.splitTextToSize(x.c.libelle, COL[0].w - 10); doc.setFont("helvetica", "normal"); }
@@ -577,9 +553,7 @@
         if (con.length) { doc.setFont("helvetica", "bold"); doc.text(con, M + 5, ty, { lineHeightFactor: 1.28 }); }
         doc.setFont("helvetica", "normal");
         doc.text(mes, M + COL[0].w + 5, y + PAD + 8, { lineHeightFactor: 1.28 });
-        doc.text(qui, M + COL[0].w + COL[1].w + 5, y + PAD + 8, { lineHeightFactor: 1.28 });
-        doc.text(quand, M + COL[0].w + COL[1].w + COL[2].w + 5, y + PAD + 8, { lineHeightFactor: 1.28 });
-        doc.rect(M + W - 2 * M - COL[4].w + 4, y + PAD, 10, 10);   /* case à cocher « fait » */
+        doc.rect(M + W - 2 * M - COL[2].w + 4, y + PAD, 10, 10);   /* case à cocher « fait » */
         y += h;
       });
     });
@@ -620,7 +594,7 @@
     var mesures = [], contraintes = [];
     planActuel().forEach(function (x) {
       contraintes.push(x.c.libelle);
-      x.m.forEach(function (m) { mesures.push({ t: m.t, qui: T.QUI[m.qui || 0], quand: T.QUAND[m.quand || 0], contrainte: x.c.libelle, perso: !!m.perso }); });
+      x.m.forEach(function (m) { mesures.push({ t: m.t, contrainte: x.c.libelle, perso: !!m.perso }); });
     });
     return { name: identite.name, employeeId: identite.empId || "", contraintes: contraintes, mesures: mesures, score: evalEnCours.score || 0, niveau: evalEnCours.niveau || "" };
   }

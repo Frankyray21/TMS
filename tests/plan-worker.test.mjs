@@ -44,7 +44,7 @@ const PLAN = {
   contraintes: ['Charges lourdes', 'Pauses écourtées'],
   mesures: [
     { t: 'Fractionner les charges', qui: 'Moi', quand: 'Cette semaine', contrainte: 'Charges lourdes', perso: false },
-    { t: 'Demander un chariot', qui: 'Avec mon superviseur', quand: 'Ce mois-ci', contrainte: 'Charges lourdes', perso: true },
+    { t: 'Demander un chariot', contrainte: 'Charges lourdes', perso: true },
   ],
   pdf: PDF, filename: 'plan-action-tms-2026-11-30.pdf',
 };
@@ -67,6 +67,8 @@ test('un nouveau plan crée une ligne reliée à l\'employé, avec son PDF', asy
     assert.equal(ligne['Niveau de risque'], 'Modéré');
     assert.equal(ligne['Nombre de mesures'], 2);
     assert.match(ligne['Mesures'], /Fractionner les charges — Moi, Cette semaine \(Charges lourdes\)/);
+    /* l'app n'envoie plus « qui » ni « quand » : la ligne reste propre */
+    assert.match(ligne['Mesures'], /• Demander un chariot \(Charges lourdes\)/);
     assert.match(ligne['Mesures ajoutées par le travailleur'], /Demander un chariot/);
     assert.doesNotMatch(ligne['Mesures ajoutées par le travailleur'], /Fractionner/);
     const envoi = at.appels.find((a) => a.chemin.endsWith('/uploadAttachment'));

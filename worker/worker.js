@@ -33,7 +33,7 @@
        { "ref":"pa-…(identifiant du plan sur l'appareil)", "name":"...", "employeeId":"rec…(opt)",
          "manualName":true(opt), "lang":"FR"|"EN", "date":"AAAA-MM-JJ", "score":42,
          "niveau":"faible"|"modere"|"eleve"|"tres-eleve", "contraintes":["…"],
-         "mesures":[{ "t":"…", "qui":"…", "quand":"…", "contrainte":"…", "perso":false }],
+         "mesures":[{ "t":"…", "contrainte":"…", "perso":false }],   (« qui » / « quand » acceptés : anciens plans)
          "pdf":"data:application/pdf;base64,…", "filename":"plan-….pdf" }
        Même « ref » renvoyée → la ligne existante est MISE À JOUR (pas de doublon) :
        l'app peut réessayer sans risque après une coupure.
@@ -310,7 +310,9 @@ async function recordPlan(request, env, cors) {
   if (!empId) empId = await findEmployeeByName(name, env);
   const manualName = body.manualName === true;
   const contraintes = (Array.isArray(body.contraintes) ? body.contraintes : []).slice(0, 40).map((c) => clean(c, 200)).filter(Boolean);
-  const ligne = (m) => "• " + clean(m.t, 300) + " — " + clean(m.qui, 60) + ", " + clean(m.quand, 60) + (m.contrainte ? " (" + clean(m.contrainte, 200) + ")" : "");
+  // « qui » et « quand » ne sont plus demandés dans l'app ; un plan resté en file sur un appareil peut encore les porter.
+  const quiQuand = (m) => { const q = [clean(m.qui, 60), clean(m.quand, 60)].filter(Boolean).join(", "); return q ? " — " + q : ""; };
+  const ligne = (m) => "• " + clean(m.t, 300) + quiQuand(m) + (m.contrainte ? " (" + clean(m.contrainte, 200) + ")" : "");
   const perso = mesures.filter((m) => m && m.perso === true);
   const score = Math.max(0, Math.min(100, parseInt(body.score, 10) || 0));
 
