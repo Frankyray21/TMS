@@ -1045,10 +1045,10 @@ const SIM_COMBOS = [
 const SIM_ACTIONS = {
   "faible": { etiquette: "Low risk", titre: "Watch for the first signals: discomfort, stiffness, tingling.", texte: "An MSD sets in by stages: caught early, it's easily fixed.", fiche: "agir-tot" },
   "modere": { etiquette: "Moderate risk", titre: "Adjust your workstation or your pace quickly.", texte: "Vary your movements, rotate tasks and take real breaks before you're worn out.", ouvrir: "reflexes" },
-  "eleve": { etiquette: "High risk", titre: "Talk to your supervisor or the health and safety committee.", texte: "Your factors combine and multiply: reported early, the workstation or the task can be adjusted.", contacts: true, fiche: "agir-tot" },
+  "eleve": { etiquette: "High risk", titre: "Talk to your supervisor.", texte: "Your factors combine and multiply: reported early, the workstation or the task can be adjusted.", contacts: true, fiche: "agir-tot" },
   "tres-eleve": { etiquette: "Very high risk", titre: "Don't wait for it to get worse.", texte: "Report your situation now: the workstation or the task can be adjusted, and your report protects your co-workers too.", contacts: true, fiche: "agir-tot" }
 };
-const SIM_CONTACTS = ["Your immediate supervisor", "The health and safety advisor or committee", "The on-site first-aiders if needed"];
+const SIM_CONTACTS = ["Your immediate supervisor"];
 /* Going further: an overlay on this page (ouvrir / sommeil) or another part of the site (ancre) */
 const SIM_SUITES = [
   { si: ["s-efforts", "s-charges"], ouvrir: "borg", icone: "📊", titre: "Rating of perceived exertion", texte: "Rate your effort from 0 to 10 and see when to slow down or recover." },

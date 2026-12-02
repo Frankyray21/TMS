@@ -1045,10 +1045,10 @@ const SIM_COMBOS = [
 const SIM_ACTIONS = {
   "faible": { etiquette: "Risque faible", titre: "Surveille les premiers signaux : gêne, raideur, fourmillements.", texte: "Un TMS s'installe par étapes : pris tôt, tout se corrige facilement.", fiche: "agir-tot" },
   "modere": { etiquette: "Risque modéré", titre: "Ajuste vite ton poste ou ton rythme.", texte: "Varie tes gestes, alterne les tâches et prends de vraies pauses avant l'épuisement.", ouvrir: "reflexes" },
-  "eleve": { etiquette: "Risque élevé", titre: "Parles-en à ton superviseur ou au comité santé-sécurité.", texte: "Tes facteurs se combinent et se multiplient : signalé tôt, on peut ajuster le poste ou la tâche.", contacts: true, fiche: "agir-tot" },
+  "eleve": { etiquette: "Risque élevé", titre: "Parles-en à ton superviseur.", texte: "Tes facteurs se combinent et se multiplient : signalé tôt, on peut ajuster le poste ou la tâche.", contacts: true, fiche: "agir-tot" },
   "tres-eleve": { etiquette: "Risque très élevé", titre: "N'attends pas que ça empire.", texte: "Signale ta situation maintenant : on peut ajuster le poste ou la tâche, et ton signalement protège aussi tes collègues.", contacts: true, fiche: "agir-tot" }
 };
-const SIM_CONTACTS = ["Ton superviseur immédiat", "Le conseiller ou le comité santé-sécurité", "Les secouristes du site au besoin"];
+const SIM_CONTACTS = ["Ton superviseur immédiat"];
 /* Pour aller plus loin : surcouche de la page (ouvrir / sommeil) ou autre partie du site (ancre) */
 const SIM_SUITES = [
   { si: ["s-efforts", "s-charges"], ouvrir: "borg", icone: "📊", titre: "Échelle de l'effort perçu", texte: "Situe ton effort de 0 à 10 et vois quand ralentir ou récupérer." },
