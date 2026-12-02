@@ -1869,9 +1869,11 @@ function calculerSim() {
   /* Standalone app (evaluation/): the action plan reads the current assessment (evaluation/plan.js) */
   window.TMS_EVAL = {
     zones: zones,
+    zonesInfo: zones.map(z => ({ cle: z, nom: ZONES[z].nom, icone: ZONES[z].icone })),
     score: pct, niveau: etat.niveau, niveauTexte: coches.length ? txt : "", couleur: coul,
     coches: coches.map(i => ({
       cle: i.cle, cat: i.cat, catNom: SIM_CATS[i.cat], libelle: i.libelle, poids: i.poids, conseil: i.conseil,
+      zones: Array.from(new Set(i.fiches.flatMap(f => (DETAILS[f] && DETAILS[f].zones) || []))),
       pistes: i.fiches.flatMap(f => (DETAILS[f] && DETAILS[f].prevention) || []),
       fiches: i.fiches.filter(f => DETAILS[f]).map(f => ({ cle: f, titre: DETAILS[f].titre, icone: DETAILS[f].icone }))
     }))

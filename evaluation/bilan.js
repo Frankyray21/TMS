@@ -1,0 +1,294 @@
+/* App autonome « Autoévaluation TMS » : bilan plus facile à consulter.
+   Le contenu du bilan reste produit par app.js / app.en.js (rendreBilan, une seule source avec le site).
+   Ici, on le RÉORGANISE dans l'app seulement, après chaque évaluation (événement « tms:evaluation ») :
+     1. un résumé en tête (niveau, 3 priorités, zones du corps) ;
+     2. des onglets (Quoi faire / Mes conseils / Mon corps / Aller plus loin) ;
+     3. les conseils triés par priorité, le reste replié, avec « Ajouter à mon plan » (pont window.TMS_PLAN de plan.js) ;
+     4. les conseils par zone du corps ;
+     5. un seul conseil déplié à la fois.
+   Sans ce script, le bilan s'affiche tel que le site le produit (rien ne casse). */
+(function () {
+  "use strict";
+  var bilan = document.getElementById("sim-bilan");
+  if (!bilan) return;
+  var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
+  var T = EN ? {
+    intro: "Built from the strains you checked. Start with your 3 priorities.",
+    resume: "In short", priorites: "Your priorities", zones: "Areas to watch",
+    onglets: ["What to do", "My advice", "My body", "Go further"],
+    ongletsLabel: "Sections of your report",
+    priorite: "Priority", autres: function (n) { return "See the " + n + " other tip" + (n > 1 ? "s" : ""); },
+    ajouter: "＋ Add to my plan", dans: "✓ In my plan", retirer: "Remove from my plan",
+    plan: function (n, t) { return n + " of " + t + " in your plan"; }, voirPlan: "Go to my action plan ↓",
+    corpsIntro: "Pick an area: here are the tips that protect it.",
+    corpsVide: "Check the strains at your workstation: the areas to watch will show here.",
+    fiche: "Open the area details", pour: function (z) { return "Tips for: " + z; },
+    aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
+  } : {
+    intro: "Établi à partir des contraintes que tu as cochées. Commence par tes 3 priorités.",
+    resume: "En bref", priorites: "Tes priorités", zones: "Zones à surveiller",
+    onglets: ["Quoi faire", "Mes conseils", "Mon corps", "Aller plus loin"],
+    ongletsLabel: "Sections de ton bilan",
+    priorite: "Priorité", autres: function (n) { return "Voir " + (n > 1 ? "les " + n + " autres conseils" : "l'autre conseil"); },
+    ajouter: "＋ Ajouter à mon plan", dans: "✓ Dans mon plan", retirer: "Retirer de mon plan",
+    plan: function (n, t) { return n + " sur " + t + " dans ton plan"; }, voirPlan: "Aller à mon plan d'action ↓",
+    corpsIntro: "Choisis une zone : voici les conseils qui la protègent.",
+    corpsVide: "Coche les contraintes de ton poste : les zones à surveiller s'afficheront ici.",
+    fiche: "Ouvrir la fiche de la zone", pour: function (z) { return "Conseils pour : " + z; },
+    aucun: "Aucun conseil de tes réponses ne vise directement cette zone.", voir: "Voir le conseil"
+  };
+
+  /* État gardé d'un rendu à l'autre (le bilan est redessiné à chaque case cochée) */
+  var onglet = 0, zoneChoisie = null, ouvert, autresOuverts = false;
+  var detParCle = {}, boutonsPlan = [], compteur = null, evalCourante = null;
+
+  function el(tag, classe, texte) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texte != null) e.textContent = texte;
+    return e;
+  }
+
+  /* Même ordre que app.js : par famille (bio, ind, env), puis poids décroissant (tri stable) */
+  function ordreDuSite(coches) {
+    var out = [];
+    ["bio", "ind", "env"].forEach(function (cat) {
+      coches.filter(function (c) { return c.cat === cat; })
+        .sort(function (a, b) { return b.poids - a.poids; })
+        .forEach(function (c) { out.push(c); });
+    });
+    return out;
+  }
+  function parPriorite(coches) { return coches.slice().sort(function (a, b) { return b.poids - a.poids; }); }
+
+  function majPlan() {
+    var P = window.TMS_PLAN, n = 0;
+    boutonsPlan.forEach(function (x) {
+      var on = !!(P && P.contient(x.c.cle, x.c.conseil));
+      if (on) n++;
+      x.b.textContent = on ? T.dans : T.ajouter;
+      x.b.classList.toggle("on", on);
+      x.b.setAttribute("aria-pressed", on ? "true" : "false");
+      x.b.title = on ? T.retirer : "";
+      if (x.det) x.det.classList.toggle("au-plan", on);
+    });
+    if (compteur) compteur.textContent = boutonsPlan.length ? T.plan(n, boutonsPlan.length) : "";
+  }
+
+  function montrerOnglet(i, focus) {
+    onglet = i;
+    var tabs = bilan.querySelectorAll(".bl-onglet"), pans = bilan.querySelectorAll(".bl-panneau");
+    for (var k = 0; k < tabs.length; k++) {
+      var on = k === i;
+      tabs[k].classList.toggle("on", on);
+      tabs[k].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[k].tabIndex = on ? 0 : -1;
+      pans[k].hidden = !on;
+    }
+    if (focus && tabs[i]) tabs[i].focus({ preventScroll: true });
+  }
+
+  /* Ouvre un conseil précis dans l'onglet « Mes conseils » (depuis le résumé ou l'onglet « Mon corps ») */
+  function allerAuConseil(cle) {
+    var det = detParCle[cle];
+    if (!det) return;
+    montrerOnglet(1);
+    var repli = det.closest(".bl-autres");
+    if (repli) { repli.open = true; autresOuverts = true; }
+    ouvrirSeul(det, cle);
+    det.scrollIntoView({ block: "center" });
+    var s = det.querySelector("summary");
+    if (s) s.focus({ preventScroll: true });
+  }
+  function ouvrirSeul(det, cle) {
+    Object.keys(detParCle).forEach(function (k) { if (detParCle[k] !== det) detParCle[k].open = false; });
+    det.open = true;
+    ouvert = cle;
+  }
+
+  function construire(ev) {
+    evalCourante = ev;
+    detParCle = {}; boutonsPlan = []; compteur = null;
+    if (!ev || !ev.coches || !ev.coches.length || bilan.hidden) return;
+    if (bilan.querySelector(".bl-onglets")) return; /* déjà réorganisé (aucun nouveau rendu d'app.js) */
+
+    var blocAction = bilan.querySelector(".sb-action"), blocCombos = bilan.querySelector(".sb-combos");
+    var blocConseils = bilan.querySelector(".sb-conseils"), blocSuites = bilan.querySelector(".sb-suites");
+    if (!blocAction || !blocConseils) return;
+    var intro = bilan.querySelector(".sb-intro");
+    if (intro) intro.textContent = T.intro;
+    bilan.classList.add("bl");
+
+    var priorites = parPriorite(ev.coches);
+    var top = priorites.slice(0, 3);
+
+    /* ---- 1. Résumé ---- */
+    var resume = el("div", "bl-resume");
+    var tete = el("div", "bl-resume-tete");
+    tete.appendChild(el("h4", null, T.resume));
+    var niv = el("span", "bl-niveau");
+    niv.style.setProperty("--niv", ev.couleur || "#e3c54a");
+    niv.appendChild(el("b", null, String(ev.score)));
+    niv.appendChild(document.createTextNode(" " + (ev.niveauTexte || "").split(":")[0].trim()));
+    tete.appendChild(niv);
+    resume.appendChild(tete);
+    resume.appendChild(el("p", "bl-sous", T.priorites));
+    var ol = el("ol", "bl-priorites");
+    top.forEach(function (c) {
+      var li = el("li"), b = el("button", "bl-prio c-" + c.cat);
+      b.type = "button";
+      b.appendChild(el("strong", null, c.conseil));
+      b.appendChild(el("span", null, c.libelle));
+      b.addEventListener("click", function () { allerAuConseil(c.cle); });
+      li.appendChild(b); ol.appendChild(li);
+    });
+    resume.appendChild(ol);
+    var zi = ev.zonesInfo || [];
+    if (zi.length) {
+      resume.appendChild(el("p", "bl-sous", T.zones));
+      var pz = el("div", "puces");
+      zi.forEach(function (z) {
+        var b = el("button", "puce", z.icone + " " + z.nom);
+        b.type = "button";
+        b.addEventListener("click", function () { zoneChoisie = z.cle; rendreCorps(); montrerOnglet(2); panCorps.scrollIntoView({ block: "nearest" }); });
+        pz.appendChild(b);
+      });
+      resume.appendChild(pz);
+    }
+
+    /* ---- 2. Onglets ---- */
+    var barre = el("div", "bl-onglets");
+    barre.setAttribute("role", "tablist");
+    barre.setAttribute("aria-label", T.ongletsLabel);
+    var panneaux = [];
+    T.onglets.forEach(function (nom, i) {
+      var b = el("button", "bl-onglet", nom);
+      b.type = "button"; b.id = "bl-tab-" + i;
+      b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "bl-pan-" + i);
+      b.addEventListener("click", function () { montrerOnglet(i); });
+      barre.appendChild(b);
+      var p = el("div", "bl-panneau");
+      p.id = "bl-pan-" + i; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "bl-tab-" + i);
+      panneaux.push(p);
+    });
+    barre.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      montrerOnglet((onglet + d + panneaux.length) % panneaux.length, true);
+    });
+
+    /* Quoi faire : action selon le niveau + combinaisons */
+    panneaux[0].appendChild(blocAction);
+    if (blocCombos) panneaux[0].appendChild(blocCombos);
+
+    /* ---- 3 et 5. Mes conseils : par priorité, un seul déplié, « Ajouter à mon plan » ---- */
+    var dets = blocConseils.querySelectorAll("details.sb-conseil");
+    ordreDuSite(ev.coches).forEach(function (c, i) { if (dets[i]) detParCle[c.cle] = dets[i]; });
+    blocConseils.querySelectorAll(".sb-groupe").forEach(function (g) { g.remove(); });
+    var enTete = el("div", "bl-conseils-tete");
+    var h = blocConseils.querySelector("h4");
+    if (h) { h.textContent = T.onglets[1]; enTete.appendChild(h); }
+    compteur = el("span", "bl-compteur");
+    enTete.appendChild(compteur);
+    blocConseils.insertBefore(enTete, blocConseils.firstChild);
+    var repli = null;
+    if (priorites.length > 3) {
+      repli = el("details", "bl-autres");
+      repli.open = autresOuverts;
+      repli.appendChild(el("summary", null, T.autres(priorites.length - 3)));
+      repli.addEventListener("toggle", function () { autresOuverts = repli.open; });
+    }
+    if (ouvert === undefined || (ouvert && !detParCle[ouvert])) ouvert = top[0].cle;
+    priorites.forEach(function (c, rang) {
+      var det = detParCle[c.cle];
+      if (!det) return;
+      det.open = ouvert === c.cle;
+      var sum = det.querySelector("summary");
+      if (rang < 3) {
+        det.classList.add("bl-top");
+        sum.insertBefore(el("span", "bl-badge", T.priorite + " " + (rang + 1)), sum.firstChild);
+      }
+      /* on gère nous-mêmes l'ouverture : un seul conseil déplié à la fois */
+      sum.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (det.open) { det.open = false; ouvert = null; } else ouvrirSeul(det, c.cle);
+      });
+      var corps = det.querySelector(".sbc-corps") || det;
+      var b = el("button", "bl-plan-btn");
+      b.type = "button";
+      b.addEventListener("click", function () { if (window.TMS_PLAN) { window.TMS_PLAN.basculer(c.cle, c.conseil); majPlan(); } });
+      corps.appendChild(b);
+      boutonsPlan.push({ b: b, c: c, det: det });
+      (rang < 3 || !repli ? blocConseils : repli).appendChild(det);
+    });
+    if (repli) blocConseils.appendChild(repli);
+    var lienPlan = el("a", "bl-vers-plan", T.voirPlan);
+    lienPlan.href = "#plan"; lienPlan.setAttribute("data-local", "");
+    blocConseils.appendChild(lienPlan);
+    panneaux[1].appendChild(blocConseils);
+
+    /* ---- 4. Mon corps ---- */
+    var panCorps = panneaux[2];
+    function rendreCorps() {
+      panCorps.innerHTML = "";
+      var bloc = el("div", "sb-bloc bl-corps");
+      bloc.appendChild(el("h4", null, T.zones));
+      if (!zi.length) { bloc.appendChild(el("p", "sb-texte", T.corpsVide)); panCorps.appendChild(bloc); return; }
+      bloc.appendChild(el("p", "sb-texte", T.corpsIntro));
+      if (!zoneChoisie || !zi.some(function (z) { return z.cle === zoneChoisie; })) zoneChoisie = zi[0].cle;
+      var choix = el("div", "bl-zones");
+      choix.setAttribute("role", "group"); choix.setAttribute("aria-label", T.zones);
+      zi.forEach(function (z) {
+        var b = el("button", "bl-zone" + (z.cle === zoneChoisie ? " on" : ""), z.icone + " " + z.nom);
+        b.type = "button";
+        b.setAttribute("aria-pressed", z.cle === zoneChoisie ? "true" : "false");
+        b.addEventListener("click", function () { zoneChoisie = z.cle; rendreCorps(); });
+        choix.appendChild(b);
+      });
+      bloc.appendChild(choix);
+      var z0 = zi.filter(function (z) { return z.cle === zoneChoisie; })[0];
+      bloc.appendChild(el("p", "bl-sous", T.pour(z0.nom)));
+      var lies = priorites.filter(function (c) { return (c.zones || []).indexOf(zoneChoisie) !== -1; });
+      if (!lies.length) bloc.appendChild(el("p", "sb-texte", T.aucun));
+      var ul = el("ul", "bl-lies");
+      lies.forEach(function (c) {
+        var li = el("li"), b = el("button", "bl-lie c-" + c.cat);
+        b.type = "button";
+        b.appendChild(el("strong", null, c.conseil));
+        b.appendChild(el("span", null, c.libelle));
+        b.setAttribute("aria-label", T.voir + " : " + c.conseil);
+        b.addEventListener("click", function () { allerAuConseil(c.cle); });
+        li.appendChild(b); ul.appendChild(li);
+      });
+      bloc.appendChild(ul);
+      /* la fiche de la zone : on rejoue le clic sur la carte du corps (même fiche que le site) */
+      var cible = document.querySelector('#corps .cp-box[data-zone="' + zoneChoisie + '"]');
+      if (cible) {
+        var f = el("button", "puce", "📖 " + T.fiche);
+        f.type = "button";
+        f.addEventListener("click", function () { cible.click(); });
+        bloc.appendChild(f);
+      }
+      panCorps.appendChild(bloc);
+    }
+    rendreCorps();
+
+    /* Aller plus loin */
+    if (blocSuites) panneaux[3].appendChild(blocSuites);
+
+    var ancre = intro || bilan.querySelector(".sb-titre");
+    var apres = ancre ? ancre.nextSibling : bilan.firstChild;
+    bilan.insertBefore(resume, apres);
+    bilan.insertBefore(barre, apres);
+    panneaux.forEach(function (p) { bilan.insertBefore(p, apres); });
+    var tabs = barre.querySelectorAll(".bl-onglet");
+    if (!blocSuites) { tabs[3].hidden = true; if (onglet === 3) onglet = 0; }
+    montrerOnglet(onglet);
+    majPlan();
+  }
+
+  document.addEventListener("tms:evaluation", function (e) { construire(e.detail); });
+  document.addEventListener("tms:plan", majPlan);
+  construire(window.TMS_EVAL);
+})();
