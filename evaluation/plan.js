@@ -76,6 +76,7 @@
     ouvrirCarte: "Show the measures", suivante: "Next strain →",
     sigT: ["Worker's signature", "Supervisor's signature"],
     sigAide: "Sign with your finger or the mouse. The supervisor can sign now or later on the printed PDF.",
+    sigOk: "OK", sigAnnuler: "Cancel", sigGrand: "Sign here with your finger.", finT: "✓ All done!",
     sigEffacer: "Clear", sigLabel: function (q) { return q + ": signing area"; }, sigSigne: "✓ Signed",
     docPied: "Risk level calculated from the strains checked. Not a diagnosis. If you are in pain, report it to your supervisor.",
     partageTitre: "My MSD action plan",
@@ -139,6 +140,7 @@
     ouvrirCarte: "Afficher les mesures", suivante: "Contrainte suivante →",
     sigT: ["Signature du travailleur", "Signature du superviseur"],
     sigAide: "Signe avec ton doigt ou la souris. Le superviseur peut signer maintenant, ou plus tard sur le PDF imprimé.",
+    sigOk: "OK", sigAnnuler: "Annuler", sigGrand: "Signe ici avec ton doigt.", finT: "✓ C'est fait !",
     sigEffacer: "Effacer", sigLabel: function (q) { return q + " : zone de signature"; }, sigSigne: "✓ Signé",
     docPied: "Niveau de risque calculé à partir des contraintes cochées. Ce n'est pas un diagnostic. Une douleur ? Signale-la à ton superviseur.",
     partageTitre: "Mon plan d'action TMS",
@@ -179,6 +181,16 @@
       sauver();
       if (zoneCartes) rendre();
       return !deja;
+    },
+    /* pour le parcours guidé (evaluation/parcours.js) : où en est le plan */
+    etat: function () {
+      var f = lireFile()[lire(CLE_REF, "")];
+      return {
+        mesures: planActuel().some(function (x) { return x.m.length; }),
+        nom: !!(champNom && champNom.value.trim()),
+        signe: !!signatures[0],
+        enregistre: !!(zoneEnvoi && zoneEnvoi.dataset.enreg && f && f.empreinte === empreinte())
+      };
     },
     /* depuis une priorité du bilan : aller au plan et déplier cette contrainte */
     ouvrir: function (cle) {
@@ -319,7 +331,55 @@
     function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / (r.width || 1), y: (e.clientY - r.top) * cv.height / (r.height || 1) }; }
     function maj() { etat.textContent = encre ? T.sigSigne : ""; raz.hidden = !encre; signatures[k] = encre ? cv.toDataURL("image/png") : null; }
     function vider() { ctx.clearRect(0, 0, cv.width, cv.height); encre = false; maj(); }
+    /* Téléphone : la zone est petite pour un doigt, on signe dans une grande fenêtre puis on reporte ici */
+    function petitEcran() { return !!(window.matchMedia && window.matchMedia("(max-width: 700px)").matches); }
+    function grand() {
+      var ov = el("div", "pl-sigplein"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", T.sigT[k]);
+      var boite = el("div", "pl-sigplein-b");
+      boite.appendChild(el("h4", "pl-sigplein-t", T.sigT[k]));
+      boite.appendChild(el("p", "pl-sigplein-aide", T.sigGrand));
+      var g = document.createElement("canvas"); g.className = "pl-sigplein-zone"; g.width = 800; g.height = 520;
+      boite.appendChild(g);
+      var act = el("div", "pl-sigplein-act");
+      var bRaz = el("button", "ev-btn", T.sigEffacer), bNon = el("button", "ev-btn", T.sigAnnuler), bOk = el("button", "ev-btn ev-btn-plein", T.sigOk);
+      [bRaz, bNon, bOk].forEach(function (b) { b.type = "button"; act.appendChild(b); });
+      boite.appendChild(act); ov.appendChild(boite);
+      var c2 = g.getContext("2d"), tr = false, bx = null;
+      function q(e) { var r = g.getBoundingClientRect(); return { x: (e.clientX - r.left) * g.width / (r.width || 1), y: (e.clientY - r.top) * g.height / (r.height || 1) }; }
+      function note(p) { if (!bx) bx = { x0: p.x, y0: p.y, x1: p.x, y1: p.y }; bx.x0 = Math.min(bx.x0, p.x); bx.y0 = Math.min(bx.y0, p.y); bx.x1 = Math.max(bx.x1, p.x); bx.y1 = Math.max(bx.y1, p.y); }
+      g.addEventListener("pointerdown", function (e) {
+        e.preventDefault(); tr = true; try { g.setPointerCapture(e.pointerId); } catch (x) {}
+        var p = q(e); note(p);
+        c2.lineWidth = 5; c2.lineCap = "round"; c2.lineJoin = "round"; c2.strokeStyle = "#0f172a";
+        c2.beginPath(); c2.moveTo(p.x, p.y); c2.lineTo(p.x + 0.1, p.y + 0.1); c2.stroke();
+      });
+      g.addEventListener("pointermove", function (e) { if (!tr) return; e.preventDefault(); var p = q(e); note(p); c2.lineTo(p.x, p.y); c2.stroke(); });
+      function stop() { tr = false; noterActivite(); }
+      g.addEventListener("pointerup", stop); g.addEventListener("pointercancel", stop);
+      var coquille = document.querySelector(".layout");
+      function fermer() {
+        ov.remove(); if (coquille) coquille.removeAttribute("inert"); document.body.style.overflow = "";
+      }
+      bRaz.addEventListener("click", function () { c2.clearRect(0, 0, g.width, g.height); bx = null; });
+      bNon.addEventListener("click", fermer);
+      bOk.addEventListener("click", function () {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        if (bx) {
+          var m = 14, sx = Math.max(0, bx.x0 - m), sy = Math.max(0, bx.y0 - m);
+          var sw = Math.min(g.width, bx.x1 + m) - sx, sh = Math.min(g.height, bx.y1 + m) - sy;
+          var ech = Math.min((cv.width - 16) / sw, (cv.height - 16) / sh);
+          ctx.drawImage(g, sx, sy, sw, sh, (cv.width - sw * ech) / 2, (cv.height - sh * ech) / 2, sw * ech, sh * ech);
+        }
+        encre = !!bx; maj(); fermer();
+      });
+      ov.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); fermer(); } });
+      document.body.appendChild(ov);
+      if (coquille) coquille.setAttribute("inert", "");
+      document.body.style.overflow = "hidden";
+      bOk.focus();
+    }
     cv.addEventListener("pointerdown", function (e) {
+      if (petitEcran()) { e.preventDefault(); grand(); return; }
       e.preventDefault(); trace = true;
       try { cv.setPointerCapture(e.pointerId); } catch (x) {}
       var p = pt(e);
@@ -376,7 +436,7 @@
     res.appendChild(blocSignatures());
     res.appendChild(etape(3));
     var act = el("div", "pl-actions");
-    boutons.enregistrer = el("button", "ev-btn ev-btn-plein", T.enregistrer);
+    boutons.enregistrer = el("button", "ev-btn ev-btn-plein pl-enregistrer", T.enregistrer);
     boutons.partager = el("button", "ev-btn", navigator.share ? T.partager : T.copier);
     boutons.effacer = el("button", "pl-effacer", T.effacer);
     [boutons.enregistrer, boutons.partager, boutons.effacer].forEach(function (b) { b.type = "button"; act.appendChild(b); });
@@ -806,6 +866,8 @@
       b.disabled = false;
       zoneEnvoi.dataset.enreg = "1";
       envoyer();
+      rendreEnvoi();
+      try { zoneEnvoi.scrollIntoView({ block: "center" }); } catch (e) {}
     }).catch(function () {
       b.disabled = false;
       zoneEnvoi.innerHTML = ""; zoneEnvoi.appendChild(el("p", "pl-envoi-t erreur", T.pdfErreur));
@@ -872,6 +934,9 @@
     var f = file[refCourante] || null;
     var autres = aEnvoyer(file).filter(function (x) { return x.ref !== refCourante; }).length;
     zoneEnvoi.innerHTML = "";
+    var termine = !!(zoneEnvoi.dataset.enreg && f && f.empreinte === empreinte());
+    zoneEnvoi.classList.toggle("pl-fin", termine);   /* écran de fin : « C'est fait », état de l'envoi, un seul gros bouton */
+    if (termine) zoneEnvoi.appendChild(el("p", "pl-fin-t", T.finT));
     if (zoneEnvoi.dataset.enreg) zoneEnvoi.appendChild(el("p", "pl-envoi-t ok", T.enreg));
     if (f && f.payload) {
       var p = el("p", "pl-envoi-t");
