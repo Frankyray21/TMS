@@ -155,7 +155,6 @@
           (EN ? ". They light up on the body. Tap one to open its details." : ". Elles s'allument sur le corps. Touche-en une pour ouvrir sa fiche.")
         : txtDefaut;
     }
-    lienCorps();
   }
   document.addEventListener("tms:evaluation", function (e) { majZones(e.detail); });
   majZones(window.TMS_EVAL);

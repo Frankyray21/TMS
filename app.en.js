@@ -1028,7 +1028,7 @@ const SIM_ITEMS = [
   { cle: "s-froid", libelle: "Cold, drafts or excessive heat", poids: 1, cat: "env", conseil: "Dress for it and plan breaks in a temperate area.", fiches: ["froid", "temperature"] },
   { cle: "s-vibrations", libelle: "Vibrating tools used regularly", poids: 2, cat: "env", conseil: "Choose anti-vibration tools and limit how long you're exposed.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Cramped or cluttered work space", poids: 1, cat: "env", conseil: "Clear out and reorganize the work space.", fiches: ["espace-travail", "passage-etroit"] },
-  { cle: "s-sol", libelle: "Uneven, slippery or cluttered floor", poids: 1, cat: "env", conseil: "Maintain the floors and wear proper footwear.", fiches: ["sol-inegal", "surface-appui"] },
+  { cle: "s-sol", libelle: "Uneven, slippery or cluttered floor", poids: 1, cat: "env", conseil: "Maintain the floors and keep them clear.", fiches: ["sol-inegal", "surface-appui"] },
   { cle: "s-outils", libelle: "Poorly suited or poorly maintained tools", poids: 2, cat: "env", conseil: "Choose ergonomic tools and maintain them regularly.", fiches: ["outils", "prise-serree"] }
 ];
 const SIM_CATS = { bio: "Task demands (biomechanical)", ind: "The person (individual)", env: "The workstation and surroundings (environmental)" };

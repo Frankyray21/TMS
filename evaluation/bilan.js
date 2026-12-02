@@ -15,6 +15,7 @@
   var T = EN ? {
     intro: "Built from the strains you checked. Start with your 3 priorities.",
     plus: ["Learn more: how pain becomes chronic", "Learn more: awkward positions"],
+    sections: ["", "", "My body: the areas to watch", "Go further"],
     postures: { t: "Awkward positions", aide: "Swipe sideways to see the whole slide (in French).",
       alt: "Slide “Awkward positions – shoulders, wrists and hands”: 1. arm too far out, 2. raised arm, 3. bent trunk, 4. fingers spread wide. 0° to 20°: comfort zone; 20° to 45°: zone to watch; over 45°: straining zone. The further the position is from neutral, the greater the strain." },
     chrono: { sur: "Progression", t: "How pain becomes chronic",
@@ -36,6 +37,7 @@
   } : {
     intro: "Établi à partir des contraintes que tu as cochées. Commence par tes 3 priorités.",
     plus: ["En savoir plus : comment la douleur devient chronique", "En savoir plus : les positions contraignantes"],
+    sections: ["", "", "Mon corps : les zones à surveiller", "Aller plus loin"],
     postures: { t: "Positions contraignantes", aide: "Glisse de côté pour voir toute la diapo.",
       alt: "Diapo « Positions contraignantes – épaules, poignets et mains » : 1. bras trop loin, 2. bras élevé, 3. tronc incliné, 4. doigts écartés. 0° à 20° : zone de confort ; 20° à 45° : zone à surveiller ; plus de 45° : zone contraignante. Plus la position s'éloigne de la position neutre, plus la contrainte augmente." },
     chrono: { sur: "Évolution", t: "Chronicisation de la douleur",
@@ -93,17 +95,12 @@
     if (compteur) compteur.textContent = boutonsPlan.length ? T.plan(n, boutonsPlan.length) : "";
   }
 
-  function montrerOnglet(i, focus) {
+  /* Plus d'onglets : le bilan se lit d'un trait (résumé, quoi faire, puis des sections repliées).
+     « Montrer » une section, c'est déplier son repli. */
+  var replis = {};
+  function montrerOnglet(i) {
     onglet = i;
-    var tabs = bilan.querySelectorAll(".bl-onglet"), pans = bilan.querySelectorAll(".bl-panneau");
-    for (var k = 0; k < tabs.length; k++) {
-      var on = k === i;
-      tabs[k].classList.toggle("on", on);
-      tabs[k].setAttribute("aria-selected", on ? "true" : "false");
-      tabs[k].tabIndex = on ? 0 : -1;
-      pans[k].hidden = !on;
-    }
-    if (focus && tabs[i]) tabs[i].focus({ preventScroll: true });
+    if (replis[i]) { replis[i].open = true; plusOuverts["o" + i] = true; }
   }
 
   /* Ouvre un conseil précis dans l'onglet « Mes conseils » (depuis le résumé ou l'onglet « Mon corps ») */
@@ -362,11 +359,18 @@
     var ancre = intro || bilan.querySelector(".sb-titre");
     var apres = ancre ? ancre.nextSibling : bilan.firstChild;
     bilan.insertBefore(resume, apres);
-    bilan.insertBefore(barre, apres);
-    panneaux.forEach(function (p) { bilan.insertBefore(p, apres); });
-    var tabs = barre.querySelectorAll(".bl-onglet");
-    if (!blocSuites) { tabs[3].hidden = true; if (onglet === 3) onglet = 0; }
-    montrerOnglet(onglet);
+    replis = {};
+    panneaux.forEach(function (p, i) {
+      p.removeAttribute("role"); p.removeAttribute("aria-labelledby");
+      if (i === 1 || (i === 3 && !blocSuites)) return;
+      if (i === 0) { bilan.insertBefore(p, apres); return; }
+      var d = el("details", "bl-plus bl-section"); d.open = !!plusOuverts["o" + i];
+      d.appendChild(el("summary", null, T.sections[i]));
+      d.appendChild(p);
+      d.addEventListener("toggle", function () { plusOuverts["o" + i] = d.open; });
+      bilan.insertBefore(d, apres);
+      replis[i] = d;
+    });
     majPlan();
   }
 
