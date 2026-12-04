@@ -247,17 +247,17 @@ html.tms-loading{overflow:hidden!important}
     </div>
     <div class="sim-bilan" id="sim-bilan" tabindex="-1" hidden></div>
   </section>
+    <!-- MON PLAN D'ACTION : suit directement le bilan, dans le même panneau (evaluation/plan.js) -->
+    <div class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
+      <h3 class="sub-h" id="planTitre">Mes moyens de contrôle</h3>
+      <p class="lead">Pour chaque contrainte de ton bilan, un moyen de contrôle est <strong>déjà prêt dans ton plan d'action</strong>. Garde-le, change-le ou ajoute le tien : tu connais ton poste mieux que personne.</p>
+      <div id="planApp" class="pl-app"></div>
+    </div>
+    <!-- POUR MIEUX COMPRENDRE TON BILAN : quoi faire, combinaisons, zones du corps, aller plus loin (déplacés ici par evaluation/bilan.js) -->
+    <div class="bl-suite" id="bilan-suite" tabindex="-1" aria-labelledby="bilanSuiteTitre" hidden>
+      <h3 class="sub-h" id="bilanSuiteTitre">Pour mieux comprendre ton bilan</h3>
+    </div>
         </div>
-      </div>
-    </section>
-
-    <!-- MON PLAN D'ACTION : le travailleur choisit ses mesures pour réduire le risque (evaluation/plan.js) -->
-    <section class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
-      <div class="wrap">
-        <div class="eyebrow">Passe à l’action</div>
-        <h3 class="sub-h" id="planTitre">Mon plan d’action</h3>
-        <p class="lead">Une évaluation ne protège personne tant que rien ne change au poste. Chaque contrainte cochée <strong>ajoute d'elle-même sa mesure recommandée à ton plan</strong>. Garde-la, change-la ou ajoute les tiennes : tu connais ton poste mieux que personne.</p>
-        <div id="planApp" class="pl-app"></div>
       </div>
     </section>
 
