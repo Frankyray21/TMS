@@ -426,8 +426,8 @@
     racine.innerHTML = "";
     var astuce = el("p", "pl-astuce");
     astuce.innerHTML = EN
-      ? "💡 <strong>Aim at the source first:</strong> changing the workstation, the tool or how the work is organized protects better than extra vigilance or protective equipment alone."
-      : "💡 <strong>Vise d'abord la source :</strong> changer le poste, l'outil ou l'organisation du travail protège mieux qu'un simple effort de vigilance ou un équipement de protection.";
+      ? "💡 <strong>Aim at the source first:</strong> the workstation, the tool, the way work is organized."
+      : "💡 <strong>Vise d'abord la source :</strong> le poste, l'outil, l'organisation du travail.";
     racine.appendChild(astuce);
     zoneAvis = el("p", "pl-avis"); zoneAvis.setAttribute("role", "status"); zoneAvis.setAttribute("aria-live", "polite"); zoneAvis.hidden = true;
     racine.appendChild(zoneAvis);

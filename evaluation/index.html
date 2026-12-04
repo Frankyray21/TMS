@@ -218,10 +218,10 @@ c.setAttribute("data-mode",m);})();</script>
         <div class="eyebrow">Outil &middot; 2 minutes</div>
         <h2 class="title ev-h1">Évalue ton poste de travail</h2>
         <p class="lead">Coche les contraintes présentes à ton poste : la jauge affiche un <strong>niveau de risque</strong> et ton bilan détaillé s'affiche sous les cases.</p>
-        <div class="ev-comment">
-          <h3 class="ev-comment-t">Comment marche l'autoévaluation</h3>
-          <ol><li><strong>Coche</strong> : les contraintes présentes à ton poste : effort, posture, cadence, froid, vibrations, fatigue… Ça prend 2 minutes.</li><li><strong>Lis ton résultat</strong> : la jauge donne un niveau de risque de 0 à 100, et ton bilan montre les zones du corps sollicitées et quoi faire.</li><li><strong>Fais ton plan</strong> : une mesure s'ajoute pour chaque contrainte cochée. Ajuste-le, signe-le et enregistre-le en PDF : il est envoyé à l'entreprise dès que le réseau revient.</li><li><strong>Ce n'est pas un diagnostic</strong> : si tu as de la douleur, parles-en à ton superviseur ou au comité SST.</li></ol>
-        </div>
+        <details class="ev-comment">
+          <summary class="ev-comment-t">Comment marche l'autoévaluation</summary>
+          <ol><li><strong>Coche</strong> : les contraintes présentes à ton poste : effort, posture, cadence, froid, vibrations, fatigue… Ça prend 2 minutes.</li><li><strong>Lis ton résultat</strong> : la jauge donne un niveau de risque de 0 à 100, et ton bilan montre les zones du corps sollicitées et quoi faire.</li><li><strong>Fais ton plan</strong> : une mesure s'ajoute pour chaque contrainte de ton poste. Ajuste-le, signe-le et enregistre-le en PDF : il est envoyé à l'entreprise dès que le réseau revient.</li><li><strong>Ce n'est pas un diagnostic</strong> : si tu as de la douleur, parles-en à ton superviseur ou au comité SST.</li></ol>
+        </details>
         <div class="panneau-sim sim-page">
 <section class="bloc ireveal" id="simulateur" aria-label="Évalue ton poste de travail">
     <div class="sim-resultat sim-resultat--haut">
@@ -260,7 +260,8 @@ c.setAttribute("data-mode",m);})();</script>
     <!-- MON PLAN D'ACTION : suit directement le bilan, dans le même panneau (evaluation/plan.js) -->
     <div class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
       <h3 class="sub-h" id="planTitre">Mes moyens de contrôle</h3>
-      <p class="lead">Pour chaque contrainte de ton bilan, un moyen de contrôle est <strong>déjà prêt</strong>. Garde-le, change-le ou ajoute le tien.</p>
+      <p class="pl-intro-court">Une mesure est <strong>déjà prête</strong> pour chaque contrainte :</p>
+      <ul class="pl-gestes" aria-label="Ce que tu peux faire"><li class="g-ok"><span aria-hidden="true">✓</span> Garde-la</li><li class="g-mod"><span aria-hidden="true">✎</span> Change-la</li><li class="g-add"><span aria-hidden="true">＋</span> Ajoute la tienne</li></ul>
       <div id="planApp" class="pl-app"></div>
     </div>
     <!-- POUR MIEUX COMPRENDRE TON BILAN : quoi faire, combinaisons, zones du corps, aller plus loin (déplacés ici par evaluation/bilan.js) -->
@@ -428,7 +429,7 @@ c.setAttribute("data-mode",m);})();</script>
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Mise à jour : décembre 2026</span>
           <span>Document de sensibilisation. Ne remplace pas un avis médical.</span>
-          <span class="foot-ver" id="footVer" title="Version du site">v2.44</span>
+          <span class="foot-ver" id="footVer" title="Version du site">v2.45</span>
         </div>
       </div>
     </footer>
