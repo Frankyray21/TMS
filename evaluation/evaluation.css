@@ -473,3 +473,25 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 .ev-horsligne.ok{color:#34d399;font-weight:700}
 .foot-app-bar i{display:block;height:100%;width:0;background:#34d399;transition:width .2s}
 .ev-horsligne-b[hidden]{display:none}
+/* Accueil : deux choix (autoévaluation / s'informer) tout en haut de l'app */
+.ev-accueil{padding-top:2.2rem}
+.ev-accueil-h1{max-width:none;margin-bottom:1.3rem}
+.ev-accueil-h1 .hl{color:var(--accent-l)}
+.ev-choix{display:grid;grid-template-columns:1fr;gap:.9rem}
+@media (min-width:660px){.ev-choix{grid-template-columns:1fr 1fr;gap:1.1rem}}
+.ev-choix-c{position:relative;display:flex;flex-direction:column;gap:.45rem;padding:1.3rem 1.3rem 1.15rem;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--text);text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .2s cubic-bezier(.22,.61,.36,1),border-color .2s,box-shadow .2s}
+.ev-choix-c:hover{transform:translateY(-2px);border-color:rgba(239,90,92,.6);box-shadow:0 14px 32px rgba(0,0,0,.36)}
+.ev-choix-c:focus-visible{outline:3px solid var(--accent-l);outline-offset:3px}
+.ev-choix-eval{background:linear-gradient(160deg,rgba(226,58,60,.22),rgba(168,26,28,.1) 60%),var(--card);border-color:rgba(210,35,37,.55)}
+.ev-choix-ico{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:rgba(210,35,37,.14);color:var(--accent-l)}
+.ev-choix-eval .ev-choix-ico{background:var(--g-red);color:#fff}
+.ev-choix-t{font-family:var(--font-display);font-weight:800;font-size:1.45rem;line-height:1.1;letter-spacing:.03em;text-transform:uppercase;color:#fff;margin-top:.2rem}
+.ev-choix-d{color:#cbd5e1;line-height:1.5;font-size:1rem}
+.ev-choix-m{color:var(--dim);font-size:.88rem}
+.ev-choix-go{margin-top:auto;padding-top:.5rem;font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-l)}
+.ev-choix-eval .ev-choix-go{color:#fff}
+.ev-choix-go b{display:inline-block;transition:transform .2s}
+.ev-choix-c:hover .ev-choix-go b{transform:translateY(3px)}
+.ev-accueil + .ev-definition{margin-top:2.6rem;border-top:1px solid var(--border)}
+@media (max-width:659px){.ev-choix-c{padding:1.05rem 1.1rem}.ev-choix-ico{width:44px;height:44px}.ev-choix-t{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){.ev-choix-c,.ev-choix-go b{transition:none}.ev-choix-c:hover{transform:none}.ev-choix-c:hover .ev-choix-go b{transform:none}}

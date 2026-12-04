@@ -16,6 +16,16 @@
     e.preventDefault();
     cible.scrollIntoView({ block: "start" });
     cible.focus({ preventScroll: true });
+    /* Pendant le défilement doux, des sections plus haut changent de hauteur (images, corps 3D) :
+       la cible bouge. À la fin du défilement, on recale une fois, sans animation. */
+    var t0 = Date.now(), fait = false;
+    function recaler() {
+      if (fait) return; fait = true;
+      window.removeEventListener("scrollend", recaler);
+      if (Date.now() - t0 < 2500) cible.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    window.addEventListener("scrollend", recaler);
+    setTimeout(recaler, 1600);
   });
 
   /* ---- Hors ligne : téléchargement forcé et vérifié ----
