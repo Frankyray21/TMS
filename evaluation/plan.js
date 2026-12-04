@@ -19,7 +19,7 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     vide: "First check the strains at your workstation above: the possible measures will appear here.",
-    aChoisir: "To choose", modifier: "Change ›", priorite: "Priority",
+    aChoisir: "To choose", modifier: "Change ›", optsLabel: function (l) { return "Corrective measures for: " + l; }, priorite: "Priority",
     nMesures: function (n) { return n + (n > 1 ? " measures chosen" : " measure chosen"); },
     conseil: "Recommended",
     ajoutPh: "Another measure you have in mind…",
@@ -82,7 +82,7 @@
     date: function (d) { return d.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" }); }
   } : {
     vide: "Coche d'abord les contraintes de ton poste plus haut : les mesures possibles apparaîtront ici.",
-    aChoisir: "À choisir", modifier: "Modifier ›", priorite: "Priorité",
+    aChoisir: "À choisir", modifier: "Modifier ›", optsLabel: function (l) { return "Mesures correctives pour : " + l; }, priorite: "Priorité",
     nMesures: function (n) { return n + (n > 1 ? " mesures choisies" : " mesure choisie"); },
     conseil: "Recommandé",
     ajoutPh: "Une autre mesure à laquelle tu penses…",
@@ -266,13 +266,36 @@
     corps.hidden = !ouverte;
     art.appendChild(corps);
     if (!ouverte) {
-      if (n) {
-        var vues = el("ul", "pl-choisies");
-        vues.setAttribute("aria-label", T.nMesures(n));
-        choix(c.cle).forEach(function (m) { vues.appendChild(el("li", null, m.t)); });
-        vues.addEventListener("click", function () { tete.click(); });
-        art.insertBefore(vues, corps);
+      /* v2.46 : carte repliée = toutes les mesures correctives proposées, en pastilles à toucher
+         (✓ choisie, ＋ à ajouter) ; « Modifier › » ouvre la carte pour écrire sa propre mesure */
+      var props0 = propositions(c), montrees = props0.slice(0, 3);
+      choix(c.cle).forEach(function (m) { if (montrees.indexOf(m.t) < 0) montrees.push(m.t); });
+      var opts = el("ul", "pl-opts");
+      opts.setAttribute("aria-label", T.optsLabel(c.libelle));
+      montrees.forEach(function (t) {
+        var on = !!trouve(c.cle, t), li = el("li"), bt = el("button", "pl-opt" + (on ? " on" : ""));
+        bt.type = "button"; bt.setAttribute("aria-pressed", on ? "true" : "false");
+        var ic = el("span", "pl-opt-i", on ? "✓" : "＋"); ic.setAttribute("aria-hidden", "true"); bt.appendChild(ic);
+        bt.appendChild(el("span", "pl-opt-t", t));
+        bt.addEventListener("click", function () {
+          var l = plan[c.cle] = choix(c.cle).slice();
+          if (!trouve(c.cle, t)) l.push({ t: t, qui: 0, quand: 0, perso: props0.indexOf(t) < 0 });
+          else plan[c.cle] = l.filter(function (m) { return m.t !== t; });
+          if (!plan[c.cle].length) delete plan[c.cle];
+          var y = window.scrollY;
+          sauver(); rendre(); window.scrollTo(0, y);
+          var a = document.getElementById("pl-" + c.cle);
+          if (a) a.querySelectorAll(".pl-opt").forEach(function (b) { if (b.querySelector(".pl-opt-t").textContent === t) b.focus({ preventScroll: true }); });
+        });
+        li.appendChild(bt); opts.appendChild(li);
+      });
+      var reste = props0.length - props0.slice(0, 3).length;
+      if (reste > 0) {
+        var pl = el("button", "pl-opt-plus", T.plus(reste)); pl.type = "button";
+        pl.addEventListener("click", function () { plusOuvert[c.cle] = true; tete.click(); });
+        var lp = el("li"); lp.appendChild(pl); opts.appendChild(lp);
       }
+      art.insertBefore(opts, corps);
       return art;
     }
 
