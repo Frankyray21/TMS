@@ -513,3 +513,19 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 .ev-suite-part .pl-cta{margin:0;width:100%}
 @media (max-width:720px){.ev-retour{padding:.8rem 1.1rem 0}.ev-retour-b,.ev-retour-autre{font-size:.85rem;padding:.4rem .7rem}}
 .ev-app[data-mode] .ev-debut-cta{display:none}
+/* v2.43 : le plan d'action suit le bilan dans le même panneau, sans section entre les deux ;
+   « Pour mieux comprendre ton bilan » vient après le plan */
+.panneau-sim .ev-plan{margin-top:2rem;padding-top:0;border-top:none}
+.panneau-sim .ev-plan .lead{margin-top:.4rem}
+.bl-suite{margin-top:2.4rem;padding-top:1.6rem;border-top:1px dashed var(--border);scroll-margin-top:118px}
+.bl-suite[hidden]{display:none}
+.bl-suite:focus{outline:none}
+.bl-suite h3.sub-h{margin-top:0;padding-top:0;border-top:none}
+.bl-suite>*+*{margin-top:.9rem}
+/* message « + 1 moyen de contrôle dans ton plan » au-dessus du bouton du bas */
+.ev-ajout{position:absolute;left:50%;bottom:calc(100% - .3rem);transform:translate(-50%,6px);margin:0;padding:.38rem .85rem;border-radius:99px;background:#18261a;border:1px solid rgba(111,194,74,.6);color:#c6ecb2;font-weight:600;font-size:.9rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ev-ajout:empty{display:none}
+.ev-ajout.on{opacity:1;transform:translate(-50%,0)}
+/* « Prête hors ligne » : petit bandeau sous l'en-tête, il ne couvre plus les cases */
+.ev-body .pwa-toast{top:calc(122px + env(safe-area-inset-top));transform:translateX(-50%);max-width:340px;padding:.5rem .9rem;font-size:.85rem;line-height:1.4}
+@media (prefers-reduced-motion:reduce){.ev-ajout{transition:none;transform:translate(-50%,0)}}

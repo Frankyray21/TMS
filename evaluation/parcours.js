@@ -13,13 +13,13 @@
     nav: "Steps of the self-assessment", pas: ["Self-assessment", "My report", "My plan"],
     debut: "Start my self-assessment ↓", coche: "Check what applies to your workstation",
     bilan: function () { return "See my self-assessment report ↓"; },
-    plan: "Go to my action plan ↓", mesure: "Choose at least one measure ↑",
+    plan: "See my control measures ↓", ajout: "+ 1 control measure in your plan", mesure: "Choose at least one measure ↑",
     signe: "Sign my plan ↓", enreg: "💾 Save my plan (PDF)", fini: "✓ I'm done: clear the screen"
   } : {
     nav: "Étapes de l'autoévaluation", pas: ["Autoévaluation", "Mon bilan", "Mon plan"],
     debut: "Commencer mon autoévaluation ↓", coche: "Coche ce qui s'applique à ton poste",
     bilan: function () { return "Voir le bilan de mon autoévaluation ↓"; },
-    plan: "Passer à mon plan d'action ↓", mesure: "Choisis au moins une mesure ↑",
+    plan: "Voir mes moyens de contrôle ↓", ajout: "+ 1 moyen de contrôle dans ton plan", mesure: "Choisis au moins une mesure ↑",
     signe: "Signer mon plan ↓", enreg: "💾 Enregistrer mon plan (PDF)", fini: "✓ J'ai fini : effacer l'écran"
   };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -46,7 +46,18 @@
 
   /* ---- bouton fixe du bas ---- */
   var bas = el("div", "ev-suite"), bouton = el("button", "ev-suite-b"); bouton.type = "button";
+  /* à chaque case : un court message montre que la case vient d'ajouter un moyen de contrôle au plan */
+  var ajout = el("p", "ev-ajout"); ajout.setAttribute("role", "status"); ajout.setAttribute("aria-live", "polite");
+  bas.appendChild(ajout);
   bas.appendChild(bouton); coquille.appendChild(bas);
+  var form = document.getElementById("form-sim"), tAjout = null;
+  if (form) form.addEventListener("change", function (e) {
+    var c = e.target;
+    if (!c || c.type !== "checkbox" || !c.checked) return;
+    ajout.textContent = T.ajout;
+    ajout.classList.remove("on"); void ajout.offsetWidth; ajout.classList.add("on");
+    clearTimeout(tAjout); tAjout = setTimeout(function () { ajout.classList.remove("on"); ajout.textContent = ""; }, 2200);
+  });
   document.body.classList.add("a-suite");
   var action = null, sigVu = false;
   bouton.addEventListener("click", function () { if (action) action(); });

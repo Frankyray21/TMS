@@ -13,7 +13,7 @@
   if (!bilan) return;
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
-    intro: "Built from your self-assessment. Your priorities are marked in your action plan.",
+    intro: "Built from your self-assessment. Your control measures follow right below.",
     plus: ["Learn more: how pain becomes chronic", "Learn more: awkward positions"],
     sections: ["", "", "My body: the areas to watch", "Go further"],
     postures: { t: "Awkward positions", aide: "Swipe sideways to see the whole slide (in French).",
@@ -35,7 +35,7 @@
     fiche: "Open the area details", pour: function (z) { return "Tips for: " + z; },
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
-    intro: "Établi à partir de ton autoévaluation. Tes priorités sont indiquées dans ton plan d'action.",
+    intro: "Établi à partir de ton autoévaluation. Tes moyens de contrôle suivent juste en dessous.",
     plus: ["En savoir plus : comment la douleur devient chronique", "En savoir plus : les positions contraignantes"],
     sections: ["", "", "Mon corps : les zones à surveiller", "Aller plus loin"],
     postures: { t: "Positions contraignantes", aide: "Glisse de côté pour voir toute la diapo.",
@@ -153,10 +153,21 @@
     ouvert = cle;
   }
 
+  /* v2.43 : le bilan ne garde que le résumé (cadran, zones) ; le plan d'action (moyens de contrôle) suit tout de suite.
+     Quoi faire, combinaisons, diapos, « Mon corps » et « Aller plus loin » vont après le plan, dans #bilan-suite. */
+  var suite = document.getElementById("bilan-suite");
+  function viderSuite() {
+    if (!suite) return;
+    Array.prototype.slice.call(suite.children).forEach(function (n) { if (n.tagName !== "H3") n.remove(); });
+  }
   function construire(ev) {
     evalCourante = ev;
+    if (!ev || !ev.coches || !ev.coches.length || bilan.hidden) {
+      detParCle = {}; boutonsPlan = []; compteur = null;
+      if (suite) { viderSuite(); suite.hidden = true; }
+      return;
+    }
     detParCle = {}; boutonsPlan = []; compteur = null;
-    if (!ev || !ev.coches || !ev.coches.length || bilan.hidden) return;
     if (bilan.querySelector(".bl-onglets")) return; /* déjà réorganisé (aucun nouveau rendu d'app.js) */
 
     var blocAction = bilan.querySelector(".sb-action"), blocCombos = bilan.querySelector(".sb-combos");
@@ -346,16 +357,19 @@
     var ancre = intro || bilan.querySelector(".sb-titre");
     var apres = ancre ? ancre.nextSibling : bilan.firstChild;
     bilan.insertBefore(resume, apres);
+    /* le reste du bilan part après le plan d'action ; sans #bilan-suite, il reste dans le bilan comme avant */
+    var dest = bilan;
+    if (suite) { viderSuite(); dest = suite; apres = null; suite.hidden = false; }
     replis = {};
     panneaux.forEach(function (p, i) {
       p.removeAttribute("role"); p.removeAttribute("aria-labelledby");
       if (i === 1 || (i === 3 && !blocSuites)) return;
-      if (i === 0) { bilan.insertBefore(p, apres); return; }
+      if (i === 0) { dest.insertBefore(p, apres); return; }
       var d = el("details", "bl-plus bl-section"); d.open = !!plusOuverts["o" + i];
       d.appendChild(el("summary", null, T.sections[i]));
       d.appendChild(p);
       d.addEventListener("toggle", function () { plusOuverts["o" + i] = d.open; });
-      bilan.insertBefore(d, apres);
+      dest.insertBefore(d, apres);
       replis[i] = d;
     });
     majPlan();
