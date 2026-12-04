@@ -74,6 +74,10 @@ html.tms-loading{overflow:hidden!important}
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 
 <div class="layout ev-app">
+<script>/* écran de départ : l'accueil, sauf si l'adresse vise une partie (#autoevaluation, #informer, #plan…) */
+(function(){var c=document.currentScript.parentNode,h=(location.hash||"").slice(1),m="accueil";
+if(/^(autoevaluation|evaluation|simulateur|plan)$/.test(h))m="eval";else if(/^(informer|definition|ampleur|corps-app|carte-corps|corps|facteurs|schema)$/.test(h))m="info";
+c.setAttribute("data-mode",m);})();</script>
   <header class="ev-bar">
     <a class="ev-marque" href="index.html" aria-label="Retour au site Prévention des TMS">
       <img src="images/logo_roger.png" alt="" width="120" height="40">
@@ -96,19 +100,19 @@ html.tms-loading{overflow:hidden!important}
 
   <main class="ev-main">
     <!-- ACCUEIL : deux choix, l'autoévaluation (parcours guidé) ou l'information sur les TMS (définition, chiffres, corps, facteurs) -->
-    <section class="ev-accueil" id="accueil" tabindex="-1" aria-labelledby="accueilT">
+    <section class="ev-accueil" id="accueil" data-part="accueil" tabindex="-1" aria-labelledby="accueilT">
       <div class="wrap">
         <div class="eyebrow">Bienvenue</div>
         <h1 class="title ev-accueil-h1" id="accueilT">Qu’est-ce que tu <span class="hl">veux faire ?</span></h1>
         <nav class="ev-choix" aria-label="Choisis ton parcours">
-          <a class="ev-choix-c ev-choix-eval" href="#evaluation" data-local>
+          <a class="ev-choix-c ev-choix-eval" href="#autoevaluation" data-mode-aller="eval">
             <span class="ev-choix-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 12.5l2.2 2.2 4.8-4.8"/></svg></span>
             <span class="ev-choix-t">Faire mon autoévaluation</span>
             <span class="ev-choix-d">Coche les contraintes de ton poste, vois ton niveau de risque et bâtis ton plan d’action.</span>
             <span class="ev-choix-m">3 étapes · environ 10 min</span>
             <span class="ev-choix-go" aria-hidden="true">Commencer <b>↓</b></span>
           </a>
-          <a class="ev-choix-c ev-choix-info" href="#definition" data-local>
+          <a class="ev-choix-c ev-choix-info" href="#informer" data-mode-aller="info">
             <span class="ev-choix-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg></span>
             <span class="ev-choix-t">M’informer sur les TMS</span>
             <span class="ev-choix-d">C’est quoi un TMS, les chiffres au Québec, ton corps et les facteurs de risque.</span>
@@ -118,8 +122,14 @@ html.tms-loading{overflow:hidden!important}
         </nav>
       </div>
     </section>
+    <!-- Navigation entre les parties : les deux choix de l'accueil ouvrent une seule partie à la fois (evaluation/evaluation.js, data-mode) -->
+    <nav class="ev-retour" data-part="parts" aria-label="Changer de partie">
+      <a class="ev-retour-b" href="#accueil" data-mode-aller="accueil">← Accueil</a>
+      <a class="ev-retour-autre" href="#informer" data-mode-aller="info" data-part="eval">M’informer sur les TMS →</a>
+      <a class="ev-retour-autre" href="#autoevaluation" data-mode-aller="eval" data-part="info">Faire mon autoévaluation →</a>
+    </nav>
     <!-- TOUT AU DÉBUT : la définition d'un TMS (même texte que l'accueil du site), puis les chiffres du Québec -->
-    <section class="ev-definition" id="definition" tabindex="-1">
+    <section class="ev-definition" id="definition" data-part="info" tabindex="-1">
       <div class="wrap">
         <div class="eyebrow">C'est quoi, un TMS ?</div>
         <h2 class="title ev-intro-h1">Un TMS, <span class="hl">c'est quoi ?</span></h2>
@@ -127,7 +137,7 @@ html.tms-loading{overflow:hidden!important}
         <p class="lead">Un trouble musculosquelettique (TMS), c'est une atteinte des <strong>muscles</strong>, des <strong>tendons</strong>, des <strong>nerfs</strong>, des <strong>ligaments</strong> ou des <strong>articulations</strong>, causée ou aggravée par le travail. Rarement le résultat d'un seul accident : il <strong style="color:var(--accent-l)">s'installe progressivement</strong>, quand les gestes répétés, les efforts et les postures dépassent la <strong>capacité du corps à récupérer</strong>. Ça commence par un simple <strong style="color:var(--accent-l)">inconfort</strong> et ça peut finir en <strong style="color:var(--accent-l)">lésion durable</strong>, d'où l'importance d'<strong style="color:var(--accent-l)">agir tôt</strong>.</p>
       </div>
     </section>
-    <section class="ev-ampleur" id="ampleur" tabindex="-1">
+    <section class="ev-ampleur" id="ampleur" data-part="info" tabindex="-1">
       <span class="ghost" aria-hidden="true">!</span>
       <div class="wrap">
         <div class="eyebrow reveal">L'ampleur du problème</div>
@@ -144,7 +154,7 @@ html.tms-loading{overflow:hidden!important}
     </section>
     <!-- EN OUVERTURE — TON CORPS : récit au défilement (même corps 3D animé que l'accueil du site, composant anatomy-hero-model, mode section) ; la carte du corps (2D, plus légère) est plus bas (même planche que l'accueil ; comportement dans app.js).
          Les zones du travailleur (window.TMS_EVAL.zones) y sont mises en avant par evaluation/evaluation.js. -->
-    <section class="ev-corps ev-intro" id="corps-app" tabindex="-1">
+    <section class="ev-corps ev-intro" id="corps-app" data-part="info" tabindex="-1">
       <div class="wrap">
         <div class="eyebrow">Autoévaluation TMS &middot; Mine souterraine</div>
         <h2 class="title ev-intro-h1">Ton corps, c'est ton <span class="hl">premier outil</span> de travail.</h2>
@@ -166,7 +176,7 @@ html.tms-loading{overflow:hidden!important}
     <!-- AMPLEUR DU PROBLÈME : mêmes chiffres que l'accueil du site (compteurs animés par app.js) -->
     <!-- OÙ ÇA FRAPPE LE PLUS : carte du corps en 2D, plus légère sur téléphone (même planche que l'accueil ; comportement dans app.js),
          zones du travailleur mises en avant par evaluation/evaluation.js -->
-    <section class="ev-corps ev-carte" id="carte-corps" tabindex="-1">
+    <section class="ev-corps ev-carte" id="carte-corps" data-part="info" tabindex="-1">
       <div class="wrap">
         <h3 class="sub-h ev-corps-h" id="corpsTitre">Où ça frappe le plus <span class="ev-corps-hint">: clique une zone</span></h3>
         <div class="corps-insitu" id="corps">
@@ -203,7 +213,7 @@ html.tms-loading{overflow:hidden!important}
         </div>
       </div>
     </section>
-    <section id="evaluation" tabindex="-1">
+    <section id="evaluation" data-part="eval" tabindex="-1">
       <div class="wrap">
         <div class="eyebrow">Outil &middot; 2 minutes</div>
         <h2 class="title ev-h1">Évalue ton poste de travail</h2>
@@ -252,7 +262,7 @@ html.tms-loading{overflow:hidden!important}
     </section>
 
     <!-- MON PLAN D'ACTION : le travailleur choisit ses mesures pour réduire le risque (evaluation/plan.js) -->
-    <section class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
+    <section class="ev-plan" id="plan" data-part="eval" tabindex="-1" aria-labelledby="planTitre">
       <div class="wrap">
         <div class="eyebrow">Passe à l’action</div>
         <h3 class="sub-h" id="planTitre">Mon plan d’action</h3>
@@ -263,7 +273,7 @@ html.tms-loading{overflow:hidden!important}
 
     <!-- SCHÉMA INTERACTIF DES FACTEURS DE RISQUE (même balisage que l'accueil du site ;
          son comportement — fiches, liaisons, éléments consultés — vient de app.js) -->
-    <section class="ev-facteurs" aria-labelledby="facteurs">
+    <section class="ev-facteurs" data-part="info" aria-labelledby="facteurs">
       <div class="wrap">
         <div class="eyebrow">Comprendre tes résultats</div>
         <h3 id="facteurs" class="sub-h reveal">Les facteurs de risque</h3>
@@ -385,7 +395,12 @@ html.tms-loading{overflow:hidden!important}
       </div>
     </section>
 
-    <footer class="foot ev-foot">
+    <div class="wrap ev-suite-part" data-part="parts">
+      <a class="pl-cta" href="#autoevaluation" data-mode-aller="eval" data-part="info">Prêt ? Passe à ton autoévaluation →</a>
+      <a class="ev-retour-autre ev-fin-autre" href="#informer" data-mode-aller="info" data-part="eval">Tu veux en savoir plus sur les TMS ? →</a>
+      <a class="ev-retour-b ev-fin-acc" href="#accueil" data-mode-aller="accueil">← Accueil</a>
+    </div>
+    <footer class="foot ev-foot" data-part="parts">
       <div class="wrap">
         <div class="foot-grid">
           <div class="foot-qr">
@@ -413,7 +428,7 @@ html.tms-loading{overflow:hidden!important}
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Mise à jour : décembre 2026</span>
           <span>Document de sensibilisation. Ne remplace pas un avis médical.</span>
-          <span class="foot-ver" id="footVer" title="Version du site">v2.41</span>
+          <span class="foot-ver" id="footVer" title="Version du site">v2.42</span>
         </div>
       </div>
     </footer>
