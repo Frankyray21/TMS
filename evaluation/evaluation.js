@@ -8,12 +8,49 @@
 
   /* La page a un <base href="../"> : un lien « #ancre » viserait l'accueil du site.
      Les liens marqués data-local restent dans la page. */
+  /* ---- Une partie à la fois ----
+     L'accueil n'offre que deux choix ; chacun ouvre seulement sa partie : « eval » (cases, bilan, plan)
+     ou « info » (définition, chiffres, corps, facteurs). Le mode initial est posé dans la page (script en ligne)
+     selon l'adresse. L'adresse garde la partie (#autoevaluation, #informer) : le bouton Retour revient à l'accueil. */
+  var coquille = document.querySelector(".layout.ev-app");
+  var ANCRE = { eval: "autoevaluation", info: "informer" };
+  function modeActuel() { return coquille ? coquille.getAttribute("data-mode") : null; }
+  function partieDe(n) { var p = n && n.closest && n.closest("[data-part]"); p = p && p.getAttribute("data-part"); return p === "eval" || p === "info" || p === "accueil" ? p : null; }
+  function poserMode(m, pousser) {
+    if (!coquille || modeActuel() === m) return false;
+    coquille.setAttribute("data-mode", m);
+    if (pousser) { try { history.pushState({ mode: m }, "", location.pathname + location.search + (ANCRE[m] ? "#" + ANCRE[m] : "")); } catch (e) {} }
+    /* les sections qui réapparaissent se remesurent (corps 3D, liaisons du schéma, compteurs) */
+    try { window.dispatchEvent(new Event("resize")); window.dispatchEvent(new Event("scroll")); } catch (e) {}
+    return true;
+  }
+  function ouvrirPartie(m, pousser) {
+    poserMode(m, pousser);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    var t = m === "accueil" ? document.getElementById("accueil") : m === "eval" ? document.getElementById("evaluation") : document.getElementById("definition");
+    if (t && t.focus) t.focus({ preventScroll: true });
+  }
+  window.addEventListener("popstate", function () {
+    var h = (location.hash || "").slice(1), cible = h && document.getElementById(h);
+    var m = h === ANCRE.eval ? "eval" : h === ANCRE.info ? "info" : (partieDe(cible) || "accueil");
+    if (m !== modeActuel()) ouvrirPartie(m, false);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-mode-aller]");
+    if (!b || !coquille) return;
+    e.preventDefault();
+    ouvrirPartie(b.getAttribute("data-mode-aller"), true);
+  });
+
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-local]");
     if (!a) return;
     var cible = document.getElementById((a.getAttribute("href") || "").replace(/^#/, ""));
     if (!cible) return;
     e.preventDefault();
+    /* cible dans l'autre partie (ex. « Les voir sur le corps ») : on ouvre cette partie d'abord */
+    var part = partieDe(cible);
+    if (part && part !== modeActuel()) poserMode(part, true);
     cible.scrollIntoView({ block: "start" });
     cible.focus({ preventScroll: true });
     /* Pendant le défilement doux, des sections plus haut changent de hauteur (images, corps 3D) :
