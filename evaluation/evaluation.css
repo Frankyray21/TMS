@@ -538,3 +538,21 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 .ev-body .pwa-install.visible{transform:translate(-50%,0)}
 /* avec le bouton du bas et la barre d'étapes, le bouton rond « revenir en haut » est inutile et gênait la lecture */
 body.a-suite .totop{display:none!important}
+/* v2.45 : « Comment marche l'autoévaluation » replié par défaut ; on l'ouvre en touchant son titre */
+details.ev-comment{padding:0}
+details.ev-comment>summary.ev-comment-t{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:48px;margin:0;padding:.7rem 1.2rem;cursor:pointer;border-radius:14px}
+details.ev-comment>summary::-webkit-details-marker{display:none}
+details.ev-comment>summary.ev-comment-t::after{content:"";flex:none;width:.6rem;height:.6rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+details.ev-comment[open]>summary.ev-comment-t::after{transform:rotate(225deg) translateY(-2px)}
+details.ev-comment>summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
+@media (prefers-reduced-motion:reduce){details.ev-comment>summary.ev-comment-t::after{transition:none}}
+/* v2.45 : intro des moyens de contrôle courte et visuelle */
+.pl-intro-court{margin:.5rem 0 .55rem;color:#cbd5e1;font-size:1rem;line-height:1.45}
+.pl-intro-court strong{color:#fff}
+.pl-gestes{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.pl-gestes li{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border-radius:99px;font-weight:700;font-size:.86rem;border:1px solid var(--border);background:var(--card);color:var(--text);white-space:nowrap}
+.pl-gestes li span{font-weight:800}
+.pl-gestes .g-ok{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1)}.pl-gestes .g-ok span{color:#6ee7b7}
+.pl-gestes .g-mod{border-color:rgba(227,197,74,.45);background:rgba(227,197,74,.08)}.pl-gestes .g-mod span{color:#f3d96b}
+.pl-gestes .g-add{border-color:rgba(210,35,37,.5);background:rgba(210,35,37,.1)}.pl-gestes .g-add span{color:#fca5a5}

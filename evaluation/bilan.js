@@ -174,7 +174,7 @@
     var blocConseils = bilan.querySelector(".sb-conseils"), blocSuites = bilan.querySelector(".sb-suites");
     if (!blocAction || !blocConseils) return;
     var intro = bilan.querySelector(".sb-intro");
-    if (intro) intro.textContent = T.intro;
+    if (intro) intro.hidden = true;   /* phrase sous le titre du bilan retirée (v2.45, demande de François) */
     bilan.classList.add("bl");
 
     var priorites = parPriorite(ev.coches);
