@@ -80,8 +80,8 @@
     else if (!p.signe && !sigVu) { txt = T.signe; action = function () { sigVu = true; var s = secPlan.querySelector(".pl-sigs"); if (s) s.scrollIntoView({ block: "center" }); demande(); }; }
     else { txt = T.enreg; action = function () { var s = secPlan.querySelector(".pl-enregistrer"); if (s && !s.disabled) s.click(); }; }
     /* tout en haut, le bouton « Commencer » de la page est déjà à l'écran : pas de doublon */
-    var haut = document.querySelector(".ev-debut-cta"), hr = haut ? haut.getBoundingClientRect() : null;
-    bas.hidden = !!(!n && hr && hr.bottom > 0 && hr.top < (window.innerHeight || 0));
+    var vue = function (sel) { var x = document.querySelector(sel), r = x ? x.getBoundingClientRect() : null; return !!(r && r.bottom > 0 && r.top < (window.innerHeight || 0)); };
+    bas.hidden = !n && (vue(".ev-debut-cta") || vue(".ev-choix"));   /* idem pour les deux choix de l'accueil */
     if (bouton.textContent !== txt) bouton.textContent = txt;
     bouton.classList.toggle("inactif", inactif);
     bouton.setAttribute("aria-disabled", inactif ? "true" : "false");

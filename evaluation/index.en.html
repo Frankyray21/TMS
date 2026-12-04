@@ -95,11 +95,34 @@ html.tms-loading{overflow:hidden!important}
   </header>
 
   <main class="ev-main">
+    <!-- HOME: two choices, the self-assessment (guided steps) or information about MSDs (definition, figures, body, factors) -->
+    <section class="ev-accueil" id="accueil" tabindex="-1" aria-labelledby="accueilT">
+      <div class="wrap">
+        <div class="eyebrow">Welcome</div>
+        <h1 class="title ev-accueil-h1" id="accueilT">What do you <span class="hl">want to do?</span></h1>
+        <nav class="ev-choix" aria-label="Choose your path">
+          <a class="ev-choix-c ev-choix-eval" href="#evaluation" data-local>
+            <span class="ev-choix-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M8.5 12.5l2.2 2.2 4.8-4.8"/></svg></span>
+            <span class="ev-choix-t">Do my self-assessment</span>
+            <span class="ev-choix-d">Check the constraints of your workstation, see your risk level and build your action plan.</span>
+            <span class="ev-choix-m">3 steps · about 10 min</span>
+            <span class="ev-choix-go" aria-hidden="true">Start <b>↓</b></span>
+          </a>
+          <a class="ev-choix-c ev-choix-info" href="#definition" data-local>
+            <span class="ev-choix-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg></span>
+            <span class="ev-choix-t">Learn about MSDs</span>
+            <span class="ev-choix-d">What an MSD is, the figures in Québec, your body and the risk factors.</span>
+            <span class="ev-choix-m">Read at my own pace</span>
+            <span class="ev-choix-go" aria-hidden="true">Discover <b>↓</b></span>
+          </a>
+        </nav>
+      </div>
+    </section>
     <!-- TOUT AU DÉBUT : la définition d'un TMS (même texte que l'accueil du site), puis les chiffres du Québec -->
     <section class="ev-definition" id="definition" tabindex="-1">
       <div class="wrap">
         <div class="eyebrow">What is an MSD?</div>
-        <h1 class="title ev-intro-h1">What is <span class="hl">an MSD?</span></h1>
+        <h2 class="title ev-intro-h1">What is <span class="hl">an MSD?</span></h2>
         <a class="pl-cta ev-debut-cta" href="#evaluation" data-local>Start my self-assessment ↓</a>
         <p class="lead">A musculoskeletal disorder (MSD) is damage to your <strong>muscles</strong>, <strong>tendons</strong>, <strong>nerves</strong>, <strong>ligaments</strong> or <strong>joints</strong>, caused or made worse by work. It's rarely the result of a single accident: it <strong style="color:var(--accent-l)">builds up gradually</strong>, when repeated movements, efforts and postures go beyond your <strong>body's ability to recover</strong>. It starts with simple <strong style="color:var(--accent-l)">discomfort</strong> and can end in a <strong style="color:var(--accent-l)">lasting injury</strong>, which is why it's so important to <strong style="color:var(--accent-l)">act early</strong>.</p>
       </div>
@@ -390,7 +413,7 @@ html.tms-loading{overflow:hidden!important}
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Updated: December 2026</span>
           <span>Awareness document. Does not replace medical advice.</span>
-          <span class="foot-ver" id="footVer" title="Site version">v2.40</span>
+          <span class="foot-ver" id="footVer" title="Site version">v2.41</span>
         </div>
       </div>
     </footer>
