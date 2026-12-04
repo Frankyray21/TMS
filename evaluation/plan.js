@@ -980,16 +980,8 @@
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") envoyer(); });
   setInterval(function () { if (aEnvoyer(lireFile()).length && enLigne()) envoyer(); }, 60000);
 
-  /* ---- Sous le bilan : inviter à passer à l'action ---- */
-  var bilan = document.getElementById("sim-bilan");
+  /* Plus de bouton « Passer à mon plan d'action » sous le bilan : le plan suit directement le bilan (v2.43). */
   var cta = null;
-  if (bilan) {
-    cta = el("a", "pl-cta", T.cta);
-    cta.href = "#plan";
-    cta.setAttribute("data-local", "");   /* evaluation.js : défile vers la section sans quitter la page (<base>) */
-    cta.hidden = true;
-    bilan.parentNode.insertBefore(cta, bilan.nextSibling);
-  }
 
   /* ================================================================
      APPAREIL PARTAGÉ : le plan contient des infos de santé. Le travailleur

@@ -257,17 +257,17 @@ c.setAttribute("data-mode",m);})();</script>
     </div>
     <div class="sim-bilan" id="sim-bilan" tabindex="-1" hidden></div>
   </section>
+    <!-- MON PLAN D'ACTION : suit directement le bilan, dans le même panneau (evaluation/plan.js) -->
+    <div class="ev-plan" id="plan" tabindex="-1" aria-labelledby="planTitre">
+      <h3 class="sub-h" id="planTitre">My control measures</h3>
+      <p class="lead">For each strain in your report, a control measure is <strong>already set</strong>. Keep it, change it or add your own.</p>
+      <div id="planApp" class="pl-app"></div>
+    </div>
+    <!-- POUR MIEUX COMPRENDRE TON BILAN : quoi faire, combinaisons, zones du corps, aller plus loin (déplacés ici par evaluation/bilan.js) -->
+    <div class="bl-suite" id="bilan-suite" tabindex="-1" aria-labelledby="bilanSuiteTitre" hidden>
+      <h3 class="sub-h" id="bilanSuiteTitre">To better understand your report</h3>
+    </div>
         </div>
-      </div>
-    </section>
-
-    <!-- MON PLAN D'ACTION : le travailleur choisit ses mesures pour réduire le risque (evaluation/plan.js) -->
-    <section class="ev-plan" id="plan" data-part="eval" tabindex="-1" aria-labelledby="planTitre">
-      <div class="wrap">
-        <div class="eyebrow">Take action</div>
-        <h3 class="sub-h" id="planTitre">My action plan</h3>
-        <p class="lead">An assessment protects no one until something changes at the workstation. Each strain you check <strong>adds its recommended measure to your plan automatically</strong>. Keep it, change it or add your own: you know your workstation better than anyone.</p>
-        <div id="planApp" class="pl-app"></div>
       </div>
     </section>
 
@@ -428,7 +428,7 @@ c.setAttribute("data-mode",m);})();</script>
           <img class="ev-foot-logo" src="images/logo_roger.png" alt="Machines Roger International" width="120" height="40">
           <span>Updated: December 2026</span>
           <span>Awareness document. Does not replace medical advice.</span>
-          <span class="foot-ver" id="footVer" title="Site version">v2.42</span>
+          <span class="foot-ver" id="footVer" title="Site version">v2.43</span>
         </div>
       </div>
     </footer>
