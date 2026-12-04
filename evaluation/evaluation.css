@@ -529,3 +529,12 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 /* « Prête hors ligne » : petit bandeau sous l'en-tête, il ne couvre plus les cases */
 .ev-body .pwa-toast{top:calc(122px + env(safe-area-inset-top));transform:translateX(-50%);max-width:340px;padding:.5rem .9rem;font-size:.85rem;line-height:1.4}
 @media (prefers-reduced-motion:reduce){.ev-ajout{transition:none;transform:translate(-50%,0)}}
+/* v2.44 : contrainte repliée = ses mesures choisies restent visibles */
+.pl-choisies{list-style:none;margin:.55rem 0 0;padding:0;display:grid;gap:.35rem;cursor:pointer}
+.pl-choisies li{position:relative;padding:.45rem .7rem .45rem 2rem;border-radius:10px;background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.28);color:var(--text);font-size:.95rem;line-height:1.4}
+.pl-choisies li::before{content:"✓";position:absolute;left:.7rem;top:.42rem;color:#6ee7b7;font-weight:800}
+/* bulle « Installer l'application » : en bas, au-dessus du bouton, elle ne cache plus le titre */
+.ev-body .pwa-install{top:auto;bottom:calc(8.4rem + env(safe-area-inset-bottom));transform:translate(-50%,14px)}
+.ev-body .pwa-install.visible{transform:translate(-50%,0)}
+/* avec le bouton du bas et la barre d'étapes, le bouton rond « revenir en haut » est inutile et gênait la lecture */
+body.a-suite .totop{display:none!important}
