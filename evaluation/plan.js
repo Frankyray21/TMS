@@ -19,7 +19,7 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     vide: "First check the strains at your workstation above: the possible measures will appear here.",
-    aChoisir: "To choose", priorite: "Priority",
+    aChoisir: "To choose", modifier: "Change ›", priorite: "Priority",
     nMesures: function (n) { return n + (n > 1 ? " measures chosen" : " measure chosen"); },
     conseil: "Recommended",
     ajoutPh: "Another measure you have in mind…",
@@ -82,7 +82,7 @@
     date: function (d) { return d.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" }); }
   } : {
     vide: "Coche d'abord les contraintes de ton poste plus haut : les mesures possibles apparaîtront ici.",
-    aChoisir: "À choisir", priorite: "Priorité",
+    aChoisir: "À choisir", modifier: "Modifier ›", priorite: "Priorité",
     nMesures: function (n) { return n + (n > 1 ? " mesures choisies" : " mesure choisie"); },
     conseil: "Recommandé",
     ajoutPh: "Une autre mesure à laquelle tu penses…",
@@ -255,7 +255,8 @@
     if (rg) { art.classList.add("pl-prioritaire"); bloc.appendChild(el("span", "pl-prio", T.priorite + " " + rg)); }
     bloc.appendChild(el("span", "pl-libelle", c.libelle));
     tete.appendChild(bloc);
-    tete.appendChild(el("span", "pl-etat", n ? T.nMesures(n) : T.aChoisir));
+    /* repliée avec des mesures : les mesures se lisent sous le titre, la pastille invite à les changer (v2.44) */
+    tete.appendChild(el("span", "pl-etat", !n ? T.aChoisir : ouverte ? T.nMesures(n) : T.modifier));
     var chev = el("span", "pl-chev"); chev.setAttribute("aria-hidden", "true"); tete.appendChild(chev);
     tete.addEventListener("click", function () { carteOuverte = ouverte ? null : c.cle; rendre(c.cle, undefined, false, true); });
     var h = el("h6", "pl-tete-h"); h.appendChild(tete);
@@ -264,7 +265,16 @@
     corps.id = "pl-corps-" + c.cle;
     corps.hidden = !ouverte;
     art.appendChild(corps);
-    if (!ouverte) return art;
+    if (!ouverte) {
+      if (n) {
+        var vues = el("ul", "pl-choisies");
+        vues.setAttribute("aria-label", T.nMesures(n));
+        choix(c.cle).forEach(function (m) { vues.appendChild(el("li", null, m.t)); });
+        vues.addEventListener("click", function () { tete.click(); });
+        art.insertBefore(vues, corps);
+      }
+      return art;
+    }
 
     var ul = el("ul", "pl-mesures");
     var props = propositions(c);
