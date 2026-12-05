@@ -158,7 +158,7 @@
   var suite = document.getElementById("bilan-suite");
   function viderSuite() {
     if (!suite) return;
-    Array.prototype.slice.call(suite.children).forEach(function (n) { if (n.tagName !== "H3") n.remove(); });
+    Array.prototype.slice.call(suite.children).forEach(function (n) { if (n.tagName !== "H3" && !n.classList.contains("bl-schema")) n.remove(); });
   }
   function construire(ev) {
     evalCourante = ev;
@@ -375,7 +375,47 @@
     majPlan();
   }
 
+
+  /* v2.48 : le schéma interactif « Les facteurs de risque » s'affiche aussi dans « Pour mieux comprendre ton bilan »,
+     avec en rouge les éléments repérés dans l'autoévaluation. C'est le même schéma (app.js : fiches, liaisons) :
+     on le déplace dans le bilan en mode autoévaluation et on le remet dans la partie « M'informer » sinon. */
+  var SCH = EN ? { aide: "In red: what you identified in your self-assessment. Tap an item to open its sheet." }
+               : { aide: "En rouge : ce que tu as repéré dans ton autoévaluation. Touche un élément pour ouvrir sa fiche." };
+  var ALIAS = { sommeil: "recuperation", fatigue: "recuperation", torsion: "postures", "posture-statique": "postures", outils: "prise-serree" };
+  var FAM = { bio: "biomecanique", ind: "individuel", env: "environnement" };
+  var schemaBloc = document.querySelector(".ev-facteurs .insitu"), schemaMaison = schemaBloc ? schemaBloc.parentNode : null;
+  var coquilleApp = document.querySelector(".layout.ev-app"), slot = null;
+  function marquerSchema(ev) {
+    var cles = {}, fams = {};
+    ((ev && ev.coches) || []).forEach(function (c) {
+      if (FAM[c.cat]) fams[FAM[c.cat]] = 1;
+      (c.fiches || []).forEach(function (f) { var k = f.cle || f; cles[k] = 1; if (ALIAS[k]) cles[ALIAS[k]] = 1; });
+    });
+    document.querySelectorAll("#schema .sous-item, #schema .pastille").forEach(function (b) {
+      var on = !!cles[b.getAttribute("data-cle")];
+      b.classList.toggle("repere", on);
+    });
+    document.querySelectorAll("#schema .cercle").forEach(function (c) { c.classList.toggle("repere", !!fams[c.getAttribute("data-famille")]); });
+  }
+  function placerSchema() {
+    if (!schemaBloc || !suite) return;
+    var dansBilan = (!coquilleApp || coquilleApp.getAttribute("data-mode") === "eval") && !suite.hidden;
+    if (dansBilan) {
+      if (!slot) {
+        slot = el("div", "bl-schema");
+        slot.appendChild(el("p", "bl-schema-aide", SCH.aide));
+      }
+      var h3 = suite.querySelector("h3");
+      if (slot.parentNode !== suite) suite.insertBefore(slot, h3 ? h3.nextSibling : suite.firstChild);
+      if (schemaBloc.parentNode !== slot) { slot.appendChild(schemaBloc); schemaBloc.classList.add("visible", "in"); window.dispatchEvent(new Event("resize")); }
+    } else if (schemaMaison && schemaBloc.parentNode !== schemaMaison) {
+      schemaMaison.appendChild(schemaBloc); window.dispatchEvent(new Event("resize"));
+    }
+  }
+  if (coquilleApp && window.MutationObserver) new MutationObserver(placerSchema).observe(coquilleApp, { attributes: true, attributeFilter: ["data-mode"] });
+  document.addEventListener("tms:evaluation", function (e) { marquerSchema(e.detail); setTimeout(placerSchema, 0); });
   document.addEventListener("tms:evaluation", function (e) { construire(e.detail); });
   document.addEventListener("tms:plan", majPlan);
   construire(window.TMS_EVAL);
+  marquerSchema(window.TMS_EVAL); placerSchema();
 })();

@@ -570,3 +570,13 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 .pl-opt{border-style:solid;border-color:var(--border);background:rgba(255,255,255,.02)}
 .pl-opt-i{width:1.35rem;height:1.35rem;margin-top:.05rem;border:2px solid #94a3b8;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;line-height:1;color:#0b1220}
 .pl-opt.on .pl-opt-i{background:#34d399;border-color:#34d399;color:#0b1220}
+
+/* v2.48 : schéma des facteurs dans le bilan, éléments repérés en rouge */
+.bl-schema { margin: .4rem 0 1.4rem; }
+.bl-schema .insitu { margin: 0; }
+.bl-schema-aide { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; font-size: .92rem; color: var(--texte-doux, #cbd5e1); }
+.bl-schema-aide::before { content: ""; flex: 0 0 auto; width: .8rem; height: .8rem; border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,.7); }
+#schema .sous-item.repere { color: #fecaca; font-weight: 700; background: rgba(239,68,68,.16); box-shadow: inset 0 0 0 1px rgba(239,68,68,.6); border-radius: 6px; }
+#schema .pastille.repere[data-famille] .rond { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.35), 0 0 22px rgba(239,68,68,.6), inset 0 0 12px rgba(239,68,68,.2); }
+#schema .pastille.repere .libelle { color: #fca5a5; font-weight: 800; }
+#schema .cercle.repere { box-shadow: 0 0 0 2px rgba(239,68,68,.55), 0 0 26px rgba(239,68,68,.35); }
