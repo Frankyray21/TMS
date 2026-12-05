@@ -566,3 +566,7 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 .pl-opt:focus-visible,.pl-opt-plus:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pl-opt-plus{min-height:40px;padding:.3rem .2rem;background:none;border:0;color:#fca5a5;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.pl-opt{transition:none}}
+/* v2.47 : vraies cases à cocher, vides au départ */
+.pl-opt{border-style:solid;border-color:var(--border);background:rgba(255,255,255,.02)}
+.pl-opt-i{width:1.35rem;height:1.35rem;margin-top:.05rem;border:2px solid #94a3b8;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;line-height:1;color:#0b1220}
+.pl-opt.on .pl-opt-i{background:#34d399;border-color:#34d399;color:#0b1220}

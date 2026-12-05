@@ -13,13 +13,13 @@
     nav: "Steps of the self-assessment", pas: ["Self-assessment", "My report", "My plan"],
     debut: "Start my self-assessment ↓", coche: "Check what applies to your workstation",
     bilan: function () { return "See my self-assessment report ↓"; },
-    plan: "See my control measures ↓", ajout: "+ 1 control measure in your plan", mesure: "Choose at least one measure ↑",
+    plan: "See my control measures ↓", ajout: "+ 1 strain to address in your plan", mesure: "Choose at least one measure ↑",
     signe: "Sign my plan ↓", enreg: "💾 Save my plan (PDF)", fini: "✓ I'm done: clear the screen"
   } : {
     nav: "Étapes de l'autoévaluation", pas: ["Autoévaluation", "Mon bilan", "Mon plan"],
     debut: "Commencer mon autoévaluation ↓", coche: "Coche ce qui s'applique à ton poste",
     bilan: function () { return "Voir le bilan de mon autoévaluation ↓"; },
-    plan: "Voir mes moyens de contrôle ↓", ajout: "+ 1 moyen de contrôle dans ton plan", mesure: "Choisis au moins une mesure ↑",
+    plan: "Voir mes moyens de contrôle ↓", ajout: "+ 1 contrainte à traiter dans ton plan", mesure: "Choisis au moins une mesure ↑",
     signe: "Signer mon plan ↓", enreg: "💾 Enregistrer mon plan (PDF)", fini: "✓ J'ai fini : effacer l'écran"
   };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
