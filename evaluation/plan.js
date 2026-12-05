@@ -274,8 +274,8 @@
       opts.setAttribute("aria-label", T.optsLabel(c.libelle));
       montrees.forEach(function (t) {
         var on = !!trouve(c.cle, t), li = el("li"), bt = el("button", "pl-opt" + (on ? " on" : ""));
-        bt.type = "button"; bt.setAttribute("aria-pressed", on ? "true" : "false");
-        var ic = el("span", "pl-opt-i", on ? "✓" : "＋"); ic.setAttribute("aria-hidden", "true"); bt.appendChild(ic);
+        bt.type = "button"; bt.setAttribute("role", "checkbox"); bt.setAttribute("aria-checked", on ? "true" : "false");
+        var ic = el("span", "pl-opt-i", on ? "✓" : ""); ic.setAttribute("aria-hidden", "true"); bt.appendChild(ic);
         bt.appendChild(el("span", "pl-opt-t", t));
         bt.addEventListener("click", function () {
           var l = plan[c.cle] = choix(c.cle).slice();
@@ -1049,6 +1049,7 @@
      si le travailleur la retire ensuite, elle ne revient pas tant que la case reste cochée). */
   var CLE_AUTO = "tms-plan-auto-" + (EN ? "en" : "fr");
   function ajoutAuto() {
+    return;   /* v2.47 : à la demande de François, plus aucune mesure cochée d'office ; le travailleur coche lui-même */
     var vus = lire(CLE_AUTO, []), cles = evalEnCours.coches.map(function (c) { return c.cle; }), change = false;
     if (!Array.isArray(vus)) vus = [];
     var garde = vus.filter(function (k) { return cles.indexOf(k) !== -1; });   /* case décochée : oubliée */
