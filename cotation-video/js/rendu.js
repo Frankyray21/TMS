@@ -329,3 +329,72 @@ export function imageALInstant(analyse, t) {
 }
 
 export { ETIQUETTES_SEVERITE };
+
+/* ---------- Étiquettes « manutention » sur la vidéo ----------
+   Comme sur un retour vidéo d'entraînement : l'angle s'affiche à côté de
+   l'articulation, dans une pastille dont la bordure prend le feu du point
+   (vert, jaune, rouge). Le texte porte toujours le nom et le chiffre : la
+   couleur ne voyage jamais seule.
+---------------------------------------------------------------------------- */
+const COUL_FEU = ["#16a34a", "#eab308", "#dc2626"];
+
+export function dessinerEtiquettesManutention(ctx, image, points, { largeur, hauteur } = {}) {
+  if (!image?.ecran || !points?.length) return;
+  const pts = image.ecran;
+  const taille = Math.max(11, Math.min(16, Math.min(largeur, hauteur) * 0.026));
+  ctx.font = `600 ${taille}px "Barlow Condensed", "Barlow", system-ui, sans-serif`;
+  ctx.textBaseline = "middle";
+  const hPast = taille * 1.7, marge = 6;
+
+  /* Position de chaque étiquette : à droite de l'ancre, à gauche si ça déborde. */
+  const etiquettes = [];
+  for (const p of points) {
+    if (!p.mesure || p.feu == null) continue;
+    const visibles = p.ancre.filter(i => (pts[i]?.visibility ?? 1) >= 0.3);
+    if (!visibles.length) continue;
+    const ax = visibles.reduce((s, i) => s + pts[i].x, 0) / visibles.length * largeur;
+    const ay = visibles.reduce((s, i) => s + pts[i].y, 0) / visibles.length * hauteur;
+    const texte = `${p.nom} ${Math.round(p.valeur)}${p.unite}`;
+    const l = ctx.measureText(texte).width + taille * 1.6;
+    let x = ax + taille * 1.4;
+    if (x + l > largeur - marge) x = ax - taille * 1.4 - l;
+    x = Math.max(marge, Math.min(largeur - l - marge, x));
+    etiquettes.push({ p, ax, ay, x, y: ay - hPast / 2, l, texte });
+  }
+  /* Pas de chevauchement : on trie de haut en bas et on pousse vers le bas. */
+  etiquettes.sort((a, b) => a.y - b.y);
+  for (let k = 1; k < etiquettes.length; k++) {
+    const prec = etiquettes[k - 1], e = etiquettes[k];
+    const recouvreX = e.x < prec.x + prec.l && prec.x < e.x + e.l;
+    if (recouvreX && e.y < prec.y + hPast + 3) e.y = prec.y + hPast + 3;
+  }
+
+  for (const e of etiquettes) {
+    const c = COUL_FEU[e.p.feu];
+    const cy = e.y + hPast / 2;
+    /* Filet de rappel vers l'articulation. */
+    ctx.strokeStyle = c; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(e.ax, e.ay);
+    ctx.lineTo(e.x < e.ax ? e.x + e.l : e.x, cy); ctx.stroke();
+    ctx.beginPath(); ctx.arc(e.ax, e.ay, 3, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill();
+    /* Pastille. */
+    ctx.fillStyle = "rgba(10,14,23,.82)";
+    arrondi(ctx, e.x, e.y, e.l, hPast, hPast / 2); ctx.fill();
+    ctx.strokeStyle = c; ctx.lineWidth = 2;
+    arrondi(ctx, e.x, e.y, e.l, hPast, hPast / 2); ctx.stroke();
+    ctx.fillStyle = c;
+    ctx.beginPath(); ctx.arc(e.x + taille * 0.75, cy, taille * 0.28, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillText(e.texte, e.x + taille * 1.25, cy + 0.5);
+  }
+}
+
+function arrondi(ctx, x, y, l, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + l, y, x + l, y + h, r);
+  ctx.arcTo(x + l, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + l, y, r);
+  ctx.closePath();
+}

@@ -167,7 +167,17 @@ export function anglesBras(pts, R, cote /* 'G' | 'D' */) {
 
   /* Bras : flexion sagittale (positive vers l'avant) et abduction latérale. */
   const U = sub(coude, epaule);
-  const flexionBras = angleSigne(U, bas, R.avant);
+  /* La flexion sagittale pure devient indéterminée quand le bras part sur le
+     côté : vers l'avant et vers le bas deviennent tous deux presque nuls, et
+     l'atan2 bascule au hasard entre 0 et 180°. On prend donc l'élévation
+     réelle (angle bras–tronc), signée par la composante avant/arrière ; elle
+     coïncide avec la flexion sagittale quand le bras reste dans ce plan. */
+  const sagittale = angleSigne(U, bas, R.avant);
+  const elevationBras = angleEntre(U, bas);
+  const versAvant = dot(U, R.avant), versCote = Math.abs(dot(U, versExterieur));
+  const flexionBras = versCote > Math.abs(versAvant)
+    ? (versAvant < -0.25 * norme(U) ? -elevationBras : elevationBras)
+    : sagittale;
   const abductionDeg = Math.abs(angleSigne(U, bas, versExterieur));
 
   /* Avant-bras : angle du coude, 180° = tendu → on renvoie la flexion. */

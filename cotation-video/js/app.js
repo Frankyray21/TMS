@@ -18,6 +18,9 @@ import { dessinerSquelette, dessinerJauge, dessinerChronologie,
 import { sourceActive, libererDetecteur } from "./pose.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
+import { lireManutention, bilanManutention, resumeInstant, SEUILS as SEUILS_MANUT,
+         COULEURS_FEU, LIBELLES_FEU, sec } from "./manutention.js";
+import { dessinerEtiquettesManutention } from "./rendu.js";
 
 const $ = s => document.querySelector(s);
 const dateDuJour = () => {
@@ -419,6 +422,7 @@ function redessinerSquelette() {
   const { ctx, largeur, hauteur } = dimensionnerCalque();
   ctx.clearRect(0, 0, largeur, hauteur);
   dessinerSquelette(ctx, image, { largeur, hauteur, selection: etat.osSelectionne });
+  if ($("#voirAngles").checked) dessinerEtiquettesManutention(ctx, image, lireManutention(image), { largeur, hauteur });
 }
 
 /* ---------- Suivi de l'analyse ----------
@@ -600,6 +604,9 @@ function dessinerInstant(t) {
   const { ctx, largeur, hauteur } = dimensionnerCalque();
   ctx.clearRect(0, 0, largeur, hauteur);
   dessinerSquelette(ctx, image, { largeur, hauteur, selection: etat.osSelectionne });
+  const pointsManut = lireManutention(image);
+  if ($("#voirAngles").checked) dessinerEtiquettesManutention(ctx, image, pointsManut, { largeur, hauteur });
+  majManutention(image, pointsManut, t);
   el.tCourant.textContent = t.toFixed(1).replace(".", ",");
   /* Changer d'image invalide la sélection : la fiche décrirait une autre pose. */
   $("#detailSegment").hidden = true;
@@ -654,6 +661,7 @@ function majPanneau(image) {
 }
 
 function majSynthese() {
+  majBilanManut();
   const M = METHODES[etat.methode];
   if (M.levage) return;             // NIOSH a sa propre sortie
   const NIVEAUX = M.niveaux;
@@ -699,6 +707,85 @@ function majSynthese() {
     ? `${s.ignorees} image${s.ignorees > 1 ? "s" : ""} écartée${s.ignorees > 1 ? "s" : ""} faute de repères visibles — marquée${s.ignorees > 1 ? "s" : ""} en bas de la courbe.`
     : "Cliquez la courbe pour vous déplacer dans la séquence.";
 }
+
+
+/* ---------- Manutention : lecture en direct et bilan ----------
+   Les cinq points de terrain (dos, torsion, bras, genoux, charge loin du
+   corps), recalculés à chaque image affichée. Les seuils et leurs sources
+   sont dans manutention.js. */
+const valeurManut = p => p.valeur == null || !p.mesure ? "—" : `${Math.round(p.valeur)}${p.unite}`;
+
+function majManutention(image, points = lireManutention(image), t = etat.t) {
+  const liste = $("#manutListe");
+  liste.innerHTML = points.map(p => {
+    const f = p.feu;
+    const coul = f == null ? "rgba(148,163,184,.6)" : COULEURS_FEU[f];
+    return `<li class="${f == null ? "inconnu" : FEUX_CLASSE[f]}">
+      <i style="background:${coul}"></i>
+      <span class="manut-nom">${p.nom}</span>
+      <span class="manut-texte">${p.texte}</span>
+      <b class="manut-val" style="color:${f == null ? "" : coul}">${valeurManut(p)}</b>
+    </li>`;
+  }).join("");
+  $("#manutTemps").textContent = etat.mode === "image" ? "photo" : `à ${t.toFixed(1).replace(".", ",")} s`;
+  if (!$("#manutSources").children.length) {
+    $("#manutSources").innerHTML = Object.entries(SEUILS_MANUT).map(([k, s]) =>
+      `<li><b>${{ dos: "Dos", torsion: "Torsion", bras: "Bras", genoux: "Genoux", charge: "Charge" }[k]}</b> — ${s.source}</li>`).join("")
+      + `<li>Distances : estimation sur une seule caméra, étalonnée sur la taille déclarée (onglet NIOSH).</li>`;
+  }
+
+  /* Bandeau sur la vidéo, comme un retour d'entraînement : ce qui va, ce qui ne va pas. */
+  const b = $("#bandeauManut");
+  const r = resumeInstant(points);
+  b.hidden = !$("#voirAngles").checked;
+  b.innerHTML =
+    (r.ok.length ? `<p class="ok"><i style="background:${COULEURS_FEU[0]}"></i><b>OK</b> ${r.ok.join(" · ")}</p>` : "")
+    + (r.aCorriger.length ? `<p class="mal"><i style="background:${COULEURS_FEU[Math.max(...r.aCorriger.map(x => x.feu))]}"></i><b>À CORRIGER</b> ${r.aCorriger.map(x => x.texte).join(" · ")}</p>` : "");
+}
+const FEUX_CLASSE = ["ok", "attention", "corriger"];
+
+function majBilanManut() {
+  const zone = $("#bilanManut");
+  const bilan = bilanManutention(etat.analyse);
+  if (!bilan) { zone.innerHTML = ""; return; }
+  const photo = etat.mode === "image";
+  const duree = p => photo ? "" :
+    [p.secondes[2] > 0 ? `<span style="color:${COULEURS_FEU[2]}">${sec(p.secondes[2])} en rouge</span>` : "",
+     p.secondes[1] > 0 ? `<span style="color:${COULEURS_FEU[1]}">${sec(p.secondes[1])} en jaune</span>` : ""]
+      .filter(Boolean).join(" · ");
+  const pire = p => p.pire && p.pire.feu > 0
+    ? `pire : ${Math.round(p.pire.valeur)}${p.unite}${photo ? "" : ` à ${p.pire.t.toFixed(1).replace(".", ",")} s`}` : "";
+  const ligne = p => `<li>
+      <i style="background:${COULEURS_FEU[p.verdict]}"></i>
+      <div><b>${p.nom}</b> — ${p.motif || "OK"}
+        <span class="discret">${[pire(p), duree(p)].filter(Boolean).join(" · ")}</span>
+        ${p.verdict ? `<span class="conseil">→ ${p.conseil}</span>` : ""}
+      </div>
+      ${p.verdict && !photo ? `<button type="button" class="bouton mince" data-aller="${p.pire.t}">Voir</button>` : ""}
+    </li>`;
+  const mal = [...bilan.aCorriger, ...bilan.aSurveiller];
+  const nonMesures = bilan.points.filter(p => p.verdict == null);
+  zone.innerHTML = `
+    <h3>Bilan manutention <span class="discret">${photo ? "· posture de la photo" : `· ${sec(bilan.duree)} observées`}</span></h3>
+    <div class="bilan-colonnes">
+      <div><p class="etiquette">À corriger${bilan.aSurveiller.length ? " ou surveiller" : ""}</p>
+        ${mal.length ? `<ul>${mal.map(ligne).join("")}</ul>` : `<p class="discret">Rien de rouge ni de jaune prolongé sur la séquence.</p>`}</div>
+      <div><p class="etiquette">OK</p>
+        ${bilan.ok.length ? `<ul>${bilan.ok.map(ligne).join("")}</ul>` : `<p class="discret">Aucun point resté au vert.</p>`}
+        ${nonMesures.length ? `<p class="discret">Non mesuré : ${nonMesures.map(p => p.nom.toLowerCase()).join(", ")} (hors cadre).</p>` : ""}</div>
+    </div>
+    <p class="discret note-bilan">Rouge dès qu'un instant franchit le seuil ; jaune si le point reste à surveiller au moins 10 % du temps. Seuils tirés de REBA et du NIOSH (détail dans « Manutention en direct »).</p>`;
+  zone.querySelectorAll("[data-aller]").forEach(b => b.addEventListener("click", () => {
+    const t = Number(b.dataset.aller);
+    etat.t = t;
+    if (etat.mode === "video") el.video.currentTime = t;
+    const pos = $("#positionTemps"); if (pos) pos.value = t;
+    dessinerInstant(t);
+    $("#scene").scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
+}
+
+$("#voirAngles").addEventListener("change", () => etat.analyse && dessinerInstant(etat.t));
 
 /* ---------- Chargement d'un fichier ---------- */
 
@@ -1337,6 +1424,7 @@ async function imageDuPire() {
   ctx.fillStyle = "#0a0e17"; ctx.fillRect(0, 0, l, h);
   if (etat.mode !== "demo" && src) { try { ctx.drawImage(src, 0, 0, l, h); } catch (e) {} }
   dessinerSquelette(ctx, img, { largeur: l, hauteur: h });
+  dessinerEtiquettesManutention(ctx, img, lireManutention(img), { largeur: l, hauteur: h });
   try { return c.toDataURL("image/jpeg", 0.85); } catch (e) { return null; }
 }
 
@@ -1391,6 +1479,18 @@ async function preparerRapport() {
        <span><b style="font-size:9.5pt">${l.n}</b> · ${l.s} — ${l.r.libelle.toLowerCase()}</span>
        <span>${l.r.action}</span>
      </div>`).join("");
+
+  const bm = bilanManutention(a);
+  $("#rapManut").innerHTML = bm ? `
+    <h2>Manutention — points à corriger</h2>
+    <table><thead><tr><th>Point</th><th>Constat</th><th>${photo ? "Valeur" : "Pire · durée"}</th><th>Que faire</th></tr></thead><tbody>
+    ${bm.points.map(p => `<tr>
+      <td><span style="color:${p.verdict == null ? "#64748b" : COULEURS_FEU[p.verdict]}">●</span> ${p.nom}</td>
+      <td>${p.verdict == null ? "non mesuré (hors cadre)" : (p.motif || "OK") + " — " + LIBELLES_FEU[p.verdict].toLowerCase()}</td>
+      <td>${p.pire ? Math.round(p.pire.valeur) + p.unite : "—"}${!photo && p.verdict ? ` à ${p.pire.t.toFixed(1).replace(".", ",")} s · ${sec(p.secondes[2])} rouge, ${sec(p.secondes[1])} jaune` : ""}</td>
+      <td>${p.verdict ? p.conseil : ""}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="rap-legende">Seuils : ${Object.values(bm.sources).join(" · ")}.</p>` : "";
 
   const parNiveau = s.parNiveau.filter(n => n.part > 0.001);
   $("#rapSynthese").innerHTML = `

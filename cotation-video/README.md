@@ -58,6 +58,30 @@ mesure.
 C'est là que l'outil cesse d'être une boîte noire : chaque chiffre affiché se
 remonte jusqu'à sa règle.
 
+
+### Lecture « manutention » (essai)
+
+En plus des cotes, l'outil traduit chaque image en cinq points de terrain,
+affichés **sur la vidéo** (pastille vert/jaune/rouge à côté de l'articulation,
+avec l'angle) et dans le panneau « Manutention en direct » :
+
+| Point | Vert | Jaune | Rouge | Source du seuil |
+|---|---|---|---|---|
+| Dos (flexion du tronc) | ≤ 20° | 20–60° | > 60° | REBA, bandes du tronc |
+| Torsion du tronc | < 10° | 10–20° | ≥ 20° | REBA, majoration torsion (seuil de l'outil) |
+| Bras (le plus levé) | ≤ 45° | 45–90° | > 90° | REBA, bandes du bras |
+| Genoux | fléchis | > 60° (très fléchis) | dos > 45° et genoux < 30° (« dos plié, jambes tendues ») | REBA, jambes |
+| Charge loin du corps (H) | ≤ 25 cm | 25–40 cm | > 40 cm | NIOSH révisée, multiplicateur 25/H |
+
+Un bandeau en haut de la vidéo résume l'instant : « OK : … » et « À corriger : … ».
+La synthèse ajoute un **bilan manutention** : temps passé en jaune et en rouge
+pour chaque point, pire valeur et son instant (bouton « Voir »), et un conseil
+concret par point à corriger. Le bilan est repris dans le rapport PDF.
+
+Ce n'est pas une cote de plus : les seuils viennent de REBA et du NIOSH, et
+REBA, RULA et NIOSH restent les méthodes de référence. Logique dans
+`js/manutention.js`, testée dans `tests/manutention.test.mjs`.
+
 ### Le rapport
 
 Le bouton **Rapport PDF** remplit un document et lance l'impression : le

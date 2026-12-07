@@ -91,6 +91,7 @@
         <video id="video" playsinline muted hidden></video>
         <img id="photo" alt="" hidden>
         <canvas id="calque"></canvas>
+        <div class="bandeau-manut" id="bandeauManut" hidden aria-live="off"></div>
         <div class="detail" id="detailSegment" hidden role="dialog" aria-label="Détail du segment">
           <button class="detail-x" id="detailFermer" aria-label="Fermer">&times;</button>
           <div id="detailCorps"></div>
@@ -117,6 +118,7 @@
         <button class="bouton mince" id="lecture" disabled>Lecture</button>
         <button class="bouton mince" id="allerPire">Instant le plus contraignant</button>
         <button class="bouton mince" id="pleinEcran" hidden>Plein écran</button>
+        <label class="case case-angles"><input type="checkbox" id="voirAngles" checked> Angles sur la vidéo</label>
         <span class="temps"><span id="tCourant">0,0</span> s</span>
       </div>
       <label class="navigation-temps" id="navigationTemps"><span class="sr-only">Position dans la séquence, en secondes</span><input id="positionTemps" type="range" min="0" max="1" step="0.1" value="0"><span id="dureeMedia">0 s</span></label>
@@ -139,6 +141,11 @@
         <button type="button" id="ongletContexte" role="tab" aria-selected="false" aria-controls="vueContexte" tabindex="-1">Contexte de la tâche <span id="pastilleContexte">À vérifier</span></button>
       </div>
       <div id="vueResultats" class="vue-panneau" role="tabpanel" aria-labelledby="ongletResultats">
+        <section class="carte manut" id="carteManut" aria-labelledby="titreManut">
+          <div class="manut-tete"><h2 id="titreManut">Manutention en direct</h2><span class="discret" id="manutTemps"></span></div>
+          <ul class="manut-liste" id="manutListe"></ul>
+          <details class="manut-sources"><summary>D'où viennent les seuils</summary><ul id="manutSources"></ul></details>
+        </section>
         <section class="carte qualite" id="carteQualite" aria-labelledby="titreQualite">
           <div class="qualite-tete"><h2 id="titreQualite">Visibilité des repères</h2><span id="qualiteEtat">En attente</span></div>
           <p id="qualiteDescription">Importez un média pour examiner la détection.</p>
@@ -366,6 +373,7 @@
     <div class="synthese-pied">
       <p id="conclusion" class="conclusion"></p>
     </div>
+    <div class="bilan-manut" id="bilanManut"></div>
   </section>
 
   <section class="export-barre" id="exportBarre" hidden>
@@ -425,6 +433,7 @@
     <figure class="rap-figure"><img id="rapImage" alt=""><figcaption id="rapLegende"></figcaption></figure>
     <div class="rap-lectures" id="rapLectures"></div>
   </div>
+  <div id="rapManut"></div>
   <div id="rapSynthese"></div>
   <div id="rapDetail"></div>
   <footer class="rap-pied" id="rapPied"></footer>
