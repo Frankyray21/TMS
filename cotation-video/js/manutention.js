@@ -51,21 +51,35 @@ export const SEUILS = {
 
 const feu3 = (valeur, { jaune, rouge }) => valeur > rouge ? 2 : valeur > jaune ? 1 : 0;
 
-/** Élévation d'un bras : l'angle entre le bras et l'axe du tronc vers le bas,
-    quelle que soit sa direction (avant, côté). La flexion sagittale seule
-    devient instable quand le bras part sur le côté, d'où la mesure directe
-    sur les repères 3D quand ils sont disponibles. */
+/** Hauteur d'un bras pour la manutention : l'angle entre le bras et la
+    verticale vers le bas (gravité), pas l'axe du tronc. Ce qui compte ici,
+    c'est si la charge monte au-dessus des épaules ; quand on se penche pour
+    saisir au sol, le bras pend à la verticale et ne doit pas passer au rouge
+    (REBA, lui, mesure le bras par rapport au tronc : les deux lectures
+    diffèrent volontairement dans ce cas). */
 function elevation(image, cote) {
-  const a = image.angles, pts = image.monde, haut = a?.repere?.haut;
-  if (pts && haut) {
+  const pts = image.monde;
+  if (pts) {
     const ep = pts[cote === "G" ? P.EPAULE_G : P.EPAULE_D], co = pts[cote === "G" ? P.COUDE_G : P.COUDE_D];
     if (ep && co) {
-      return angleEntre({ x: co.x - ep.x, y: co.y - ep.y, z: (co.z ?? 0) - (ep.z ?? 0) },
-                        { x: -haut.x, y: -haut.y, z: -haut.z });
+      /* Repères MediaPipe : y vers le bas. */
+      return angleEntre({ x: co.x - ep.x, y: co.y - ep.y, z: (co.z ?? 0) - (ep.z ?? 0) }, { x: 0, y: 1, z: 0 });
     }
   }
-  const b = cote === "G" ? a?.brasG : a?.brasD;
+  const b = cote === "G" ? image.angles?.brasG : image.angles?.brasD;
   return b ? Math.max(Math.abs(b.flexionBras ?? 0), b.abductionDeg ?? 0) : 0;
+}
+
+/* Visibilité minimale pour lire un point en manutention : celle du dessin du
+   squelette (0,3). En vue de trois quarts, la jambe du fond est souvent
+   masquée ; on lit alors le côté le mieux vu plutôt que de tout écarter. */
+const VIS_MIN = 0.3;
+const vis = (image, i) => image.ecran?.[i]?.visibility ?? image.monde?.[i]?.visibility ?? 1;
+function coteJambeVu(image) {
+  const cotes = [["G", [P.HANCHE_G, P.GENOU_G, P.CHEVILLE_G]], ["D", [P.HANCHE_D, P.GENOU_D, P.CHEVILLE_D]]]
+    .map(([c, idx]) => [c, Math.min(...idx.map(i => vis(image, i)))])
+    .sort((a, b) => b[1] - a[1]);
+  return cotes[0][1] >= VIS_MIN ? cotes[0][0] : null;
 }
 
 /**
@@ -87,7 +101,7 @@ export function lireManutention(image) {
   points.push({
     cle: "dos", nom: "Dos", valeur: dosVal, unite: "°",
     feu: dosFeu, mesure: true,
-    texte: flex < -SEUILS.dos.jaune ? "dos en extension"
+    texte: flex < -SEUILS.dos.jaune && flex > -SEUILS.dos.rouge ? "dos en extension"
          : dosFeu === 2 ? "dos très penché" : dosFeu === 1 ? "dos penché" : "dos droit",
     ancre: [P.EPAULE_G, P.EPAULE_D, P.HANCHE_G, P.HANCHE_D]
   });
@@ -114,8 +128,11 @@ export function lireManutention(image) {
   });
 
   /* 4. Genoux — c'est leur rapport avec le dos qui compte en levage. */
-  const genou = a.jambes?.flexionGenou ?? 0;
-  const jambesVues = a.jambesObservables !== false;
+  const coteVu = a.jambesObservables !== false ? null : (image.ecran || image.monde ? coteJambeVu(image) : null);
+  const genou = coteVu === "G" ? (a.jambes?.flexionGenouG ?? 0)
+              : coteVu === "D" ? (a.jambes?.flexionGenouD ?? 0)
+              : (a.jambes?.flexionGenou ?? 0);
+  const jambesVues = a.jambesObservables !== false || coteVu !== null;
   let genFeu = 0, genTexte = "genoux libres";
   const S = SEUILS.genoux;
   if (jambesVues) {
@@ -127,13 +144,15 @@ export function lireManutention(image) {
     cle: "genoux", nom: "Genoux", valeur: genou, unite: "°",
     feu: jambesVues ? genFeu : null, mesure: jambesVues,
     texte: genTexte,
-    ancre: [a.jambes?.flexionGenouD >= a.jambes?.flexionGenouG ? P.GENOU_D : P.GENOU_G]
+    ancre: [coteVu ? (coteVu === "D" ? P.GENOU_D : P.GENOU_G)
+                   : a.jambes?.flexionGenouD >= a.jambes?.flexionGenouG ? P.GENOU_D : P.GENOU_G]
   });
 
   /* 5. Charge loin du corps — distance NIOSH, en cm. */
   const m = image.mesures;
   const H = m?.H;
-  const chargeVue = Number.isFinite(H) && m?.fiable !== false;
+  const chargeVue = Number.isFinite(H) && (m?.fiable !== false
+    || (Math.max(m?.visMains ?? 0) >= VIS_MIN && (m?.visPieds ?? 0) >= VIS_MIN));
   const chFeu = chargeVue ? feu3(H, SEUILS.charge) : null;
   points.push({
     cle: "charge", nom: "Charge", valeur: H ?? null, unite: " cm",

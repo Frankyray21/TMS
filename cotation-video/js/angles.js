@@ -97,7 +97,13 @@ export function anglesTronc(pts, R) {
 
   /* Flexion mesurée par rapport à la verticale, dans le plan sagittal. */
   const avantH = unite(projPlan(R.avant, R.vertical));
-  const flexion = angleSigne(T, R.vertical, avantH);
+  let flexion = angleSigne(T, R.vertical, avantH);
+  /* Le sens « avant » vient du visage. Penché très bas, la tête tombe vers le
+     sol et ce sens peut s'inverser : un dos plié à 90° se lirait alors en
+     extension, et REBA le sous-coterait (extension > 20° = 3 au lieu de 4).
+     Une extension du tronc au-delà de 45° n'est pas une posture de travail
+     plausible debout : au-delà, on retient la flexion. */
+  if (flexion < -45) flexion = -flexion;
 
   /* Inclinaison latérale : même mesure, mais dans le plan frontal. */
   const droiteH = unite(projPlan(R.droite, R.vertical));

@@ -110,3 +110,24 @@ test("chaîne complète sur le levage simulé : le dos penché ressort", () => {
   assert.equal(b.points.length, 5);
   assert.equal(b.points.find(p => p.cle === "dos").verdict, 2);
 });
+
+test("bras : mesuré par rapport à la verticale ; penché pour saisir au sol, le bras qui pend reste vert", () => {
+  const img = image({ dos: 90, brasD: 95 });           // REBA : bras à 95° du tronc
+  img.monde = Array.from({ length: 33 }, () => ({ x: 0, y: 0, z: 0, visibility: 1 }));
+  img.monde[12] = { x: 0, y: 0, z: 0, visibility: 1 };     // épaule droite
+  img.monde[14] = { x: 0, y: 0.3, z: 0.02, visibility: 1 }; // coude droit, à la verticale
+  img.monde[11] = { x: 0.3, y: 0, z: 0, visibility: 1 };
+  img.monde[13] = { x: 0.3, y: 0.3, z: 0, visibility: 1 };
+  assert.equal(feu(img, "bras"), 0);
+  img.monde[14] = { x: 0, y: -0.3, z: 0.05, visibility: 1 }; // coude au-dessus de l'épaule
+  assert.equal(feu(img, "bras"), 2);
+});
+
+test("genoux : jambe du fond masquée, on lit le côté le mieux vu", () => {
+  const img = image({ dos: 80, genou: 10, jambesVues: false });
+  img.ecran = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, visibility: 0.9 }));
+  for (const i of [23, 25, 27]) img.ecran[i].visibility = 0.1;   // côté gauche masqué
+  const p = lireManutention(img).find(p => p.cle === "genoux");
+  assert.equal(p.mesure, true);
+  assert.equal(p.feu, 2);
+});
