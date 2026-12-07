@@ -124,7 +124,7 @@ export function lireManutention(image) {
     cle: "bras", nom: "Bras", valeur: brasVal, unite: "°",
     feu: brasFeu, mesure: true,
     texte: brasFeu === 2 ? "bras à hauteur d'épaule ou plus haut" : brasFeu === 1 ? "bras levés" : "bras près du corps",
-    ancre: [eD >= eG ? P.COUDE_D : P.COUDE_G]
+    ancre: eD >= eG ? [P.COUDE_D, P.EPAULE_D] : [P.COUDE_G, P.EPAULE_G]
   });
 
   /* 4. Genoux — c'est leur rapport avec le dos qui compte en levage. */

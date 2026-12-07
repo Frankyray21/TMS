@@ -350,7 +350,10 @@ export function dessinerEtiquettesManutention(ctx, image, points, { largeur, hau
   const etiquettes = [];
   for (const p of points) {
     if (!p.mesure || p.feu == null) continue;
-    const visibles = p.ancre.filter(i => (pts[i]?.visibility ?? 1) >= 0.3);
+    /* Repère peu visible (bras du fond) : la valeur est quand même mesurée,
+       on pose l'étiquette sur la position estimée plutôt que de la taire. */
+    let visibles = p.ancre.filter(i => (pts[i]?.visibility ?? 1) >= 0.3);
+    if (!visibles.length) visibles = p.ancre.filter(i => pts[i]);
     if (!visibles.length) continue;
     const ax = visibles.reduce((s, i) => s + pts[i].x, 0) / visibles.length * largeur;
     const ay = visibles.reduce((s, i) => s + pts[i].y, 0) / visibles.length * hauteur;
