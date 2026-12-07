@@ -29,7 +29,7 @@
     progres: function (a, t) { return "Strains with a measure: " + a + " of " + t; },
     sep: ": ",
     cta: "Go to my action plan ↓",
-    complet: "✓ Every strain has its measure. Well done: now put it into practice!",
+    complet: "✓ Done: every strain has its measure.",
     resumeT: "My plan",
     resumeVide: "No measure chosen yet. Pick at least one per strain above.",
     enregistrer: "💾 Save my plan (PDF)",
@@ -92,7 +92,7 @@
     progres: function (a, t) { return "Contraintes avec une mesure : " + a + " sur " + t; },
     sep: " : ",
     cta: "Passer à mon plan d'action ↓",
-    complet: "✓ Chaque contrainte a sa mesure. Bien joué : il reste à passer à l'action !",
+    complet: "✓ Fait : chaque contrainte a sa mesure.",
     resumeT: "Mon plan",
     resumeVide: "Aucune mesure choisie pour l'instant. Choisis-en au moins une par contrainte ci-dessus.",
     enregistrer: "💾 Enregistrer mon plan (PDF)",
@@ -447,11 +447,7 @@
 
   function construire() {
     racine.innerHTML = "";
-    var astuce = el("p", "pl-astuce");
-    astuce.innerHTML = EN
-      ? "💡 <strong>Aim at the source first:</strong> the workstation, the tool, the way work is organized."
-      : "💡 <strong>Vise d'abord la source :</strong> le poste, l'outil, l'organisation du travail.";
-    racine.appendChild(astuce);
+    /* v2.49 : l'astuce « Vise d'abord la source » est repliée dans le bouton ⓘ de l'en-tête du plan (index.html). */
     zoneAvis = el("p", "pl-avis"); zoneAvis.setAttribute("role", "status"); zoneAvis.setAttribute("aria-live", "polite"); zoneAvis.hidden = true;
     racine.appendChild(zoneAvis);
     zoneProgres = el("div", "pl-progres"); zoneProgres.setAttribute("role", "status"); zoneProgres.setAttribute("aria-live", "polite");
