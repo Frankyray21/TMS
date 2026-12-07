@@ -222,7 +222,7 @@
     lab.appendChild(cb);
     lab.appendChild(el("span", "pl-boite"));
     var txt = el("span", "pl-texte", t);
-    if (recommande) { var tag = el("span", "pl-tag", T.conseil); txt.appendChild(document.createTextNode(" ")); txt.appendChild(tag); }
+    /* v2.50 : pastille « Recommandé » retirée à la demande de François. */
     lab.appendChild(txt);
     li.appendChild(lab);
     cb.addEventListener("change", function () {
