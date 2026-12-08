@@ -527,8 +527,7 @@ const DETAILS = {
     ],
     prevention: [
       "Prends de vraies pauses et fais-en de vraies coupures.",
-      "Alterne tâches exigeantes et tâches légères.",
-      "Limite les heures supplémentaires répétées."
+      "Alterne tâches exigeantes et tâches légères."
     ],
     zones: [],
     voirAussi: ["fatigue", "sommeil", "mouvements-repetes"]

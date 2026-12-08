@@ -202,8 +202,7 @@
   "Keep the demanding tasks for the start of the shift.",
   "Take real breaks before you're worn out.",
   "Alternate demanding tasks with lighter ones.",
-  "Listen to what your body's telling you, and speak up.",
-  "Cut down on repeated overtime."
+  "Listen to what your body's telling you, and speak up."
  ],
  "s-douleur": [
   "Report your pain early to a coworker, a supervisor or the health and safety committee.",
@@ -224,8 +223,7 @@
  "s-pauses": [
   "Plan your breaks as required steps of the job.",
   "Take real breaks before you're worn out.",
-  "Alternate demanding tasks with lighter ones.",
-  "Cut down on repeated overtime."
+  "Alternate demanding tasks with lighter ones."
  ],
  "s-froid": [
   "Match your clothing and gloves to the temperature, and stay dry.",
@@ -309,8 +307,7 @@
   "Garde les tâches exigeantes pour le début du quart.",
   "Prends de vraies pauses avant l'épuisement.",
   "Alterne les tâches exigeantes et légères.",
-  "Écoute les signaux de ton corps et dis-le.",
-  "Limite les heures supplémentaires répétées."
+  "Écoute les signaux de ton corps et dis-le."
  ],
  "s-douleur": [
   "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
@@ -331,8 +328,7 @@
  "s-pauses": [
   "Planifie tes pauses comme des étapes obligatoires du travail.",
   "Prends de vraies pauses avant l'épuisement.",
-  "Alterne les tâches exigeantes et légères.",
-  "Limite les heures supplémentaires répétées."
+  "Alterne les tâches exigeantes et légères."
  ],
  "s-froid": [
   "Adapte tes vêtements et tes gants à la température, et reste au sec.",
@@ -513,6 +509,7 @@
           if (MESURES[cle].indexOf(m.t) < 0) {
             if (cle === "s-repetition" && /poignées adaptées à ta main|handles that fit your hand/i.test(m.t)) return;
             if (cle === "s-genoux" && /genouillères|petit banc|knee pads|small bench/i.test(m.t)) return; /* v2.57 : retirées de cette carte à sa demande */
+            if (/^(limite les heures supplémentaires répétées|cut down on repeated overtime)\.$/i.test(m.t)) return; /* v2.59 : retirée à sa demande */
             if (/^(entretiens tes outils pour réduire la résistance|maintain your tools to cut down on resistance|dégage les obstacles pour te placer au plus près|clear the obstacles so you can get as close as possible)\.$/i.test(m.t)) return; /* v2.55-56 : retirées à sa demande */
             m.perso = true;
           }
