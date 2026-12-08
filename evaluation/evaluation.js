@@ -78,21 +78,43 @@
       echec: function (n) { return "⚠ Offline download incomplete (" + n + " file" + (n > 1 ? "s" : "") + " missing). Stay connected."; },
       reessayer: "Try again", non: "This browser cannot use the app offline.",
       horsLigne: "⚠ Offline and the app is incomplete: reconnect to finish the download.",
-      toast: "<b>✓ Ready offline.</b> The app now works without a network."
+      toast: "<b>✓ Ready offline.</b> The app now works without a network.",
+      bOk: function (n) { return "<b>✓ Ready offline.</b> " + n + " files checked on this device."; },
+      bEchec: function (n) { return "<b>⚠ Not complete.</b> " + n + " file" + (n > 1 ? "s" : "") + " missing: stay connected and tap again."; },
+      bHorsLigne: "<b>⚠ No network.</b> Reconnect, then tap again to finish the download.",
+      bVerif: "Checking the offline download…",
+      lOk: "Ready offline (tap to check again)", lManque: "Offline download incomplete: tap to finish", lVerif: "Checking the offline download…"
     } : {
       verif: "Vérification du téléchargement hors ligne…", prog: function (a, b) { return "Téléchargement hors ligne : " + a + " / " + b; },
       ok: "✓ Prête hors ligne : toute l'app est enregistrée sur cet appareil.",
       echec: function (n) { return "⚠ Téléchargement hors ligne incomplet (" + n + " fichier" + (n > 1 ? "s" : "") + " manquant" + (n > 1 ? "s" : "") + "). Reste connecté."; },
       reessayer: "Réessayer", non: "Ce navigateur ne permet pas l'usage hors ligne.",
       horsLigne: "⚠ Hors ligne et app incomplète : reconnecte-toi pour finir le téléchargement.",
-      toast: "<b>✓ Prête hors ligne.</b> L'app fonctionne maintenant sans réseau."
+      toast: "<b>✓ Prête hors ligne.</b> L'app fonctionne maintenant sans réseau.",
+      bOk: function (n) { return "<b>✓ Prête hors ligne.</b> " + n + " fichiers vérifiés sur cet appareil."; },
+      bEchec: function (n) { return "<b>⚠ Pas complète.</b> " + n + " fichier" + (n > 1 ? "s" : "") + " manquant" + (n > 1 ? "s" : "") + " : reste connecté et touche de nouveau."; },
+      bHorsLigne: "<b>⚠ Pas de réseau.</b> Reconnecte-toi, puis touche de nouveau pour finir le téléchargement.",
+      bVerif: "Vérification du téléchargement hors ligne…",
+      lOk: "Prête hors ligne (toucher pour revérifier)", lManque: "Téléchargement hors ligne incomplet : toucher pour finir", lVerif: "Vérification du téléchargement hors ligne…"
     };
+    /* bouton discret dans l'en-tête : montre l'état (point vert / orange) et relance la vérification */
+    var bouton = document.getElementById("evHorsLigneB"), labelBase = bouton ? bouton.getAttribute("aria-label") : "", manuel = false;
+    function etatBouton(e, label) {
+      if (!bouton) return;
+      bouton.setAttribute("data-etat", e);
+      bouton.setAttribute("aria-label", label || labelBase); bouton.title = label || labelBase;
+    }
     var etat = document.createElement("p"); etat.className = "foot-app-note ev-horsligne"; etat.id = "evHorsLigne"; etat.setAttribute("role", "status");
     var barre = document.createElement("span"); barre.className = "foot-app-bar"; barre.hidden = true; barre.appendChild(document.createElement("i"));
     var encore = document.createElement("button"); encore.type = "button"; encore.className = "foot-app-btn ev-horsligne-b"; encore.textContent = TH.reessayer; encore.hidden = true;
     zone.appendChild(etat); zone.appendChild(barre); zone.appendChild(encore);
-    if (!("serviceWorker" in navigator) || !("caches" in window)) { etat.textContent = TH.non; return; }
+    if (!("serviceWorker" in navigator) || !("caches" in window)) {
+      etat.textContent = TH.non;
+      if (bouton) { etatBouton("manque", TH.non); bouton.addEventListener("click", function () { toastLocal("<b>⚠</b> " + TH.non); }); }
+      return;
+    }
     var enCours = false;
+    function toastLocal(msg) { toast(msg); }
     function toast(msg) {
       var t = document.getElementById("pwaToast");
       if (!t) { t = document.createElement("div"); t.id = "pwaToast"; t.className = "pwa-toast"; t.addEventListener("click", function () { t.classList.remove("show"); }); document.body.appendChild(t); }
@@ -100,12 +122,12 @@
     }
     function verifier() {
       if (enCours) return;
-      enCours = true; encore.hidden = true;
+      enCours = true; encore.hidden = true; etatBouton("verif", TH.lVerif);
       if (!etat.classList.contains("ok")) etat.textContent = TH.verif;
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});   /* demander au navigateur de ne pas vider le cache */
       navigator.serviceWorker.ready.then(function (reg) {
-        if (reg.active) reg.active.postMessage({ type: "app-download" }); else enCours = false;
-      }).catch(function () { enCours = false; });
+        if (reg.active) reg.active.postMessage({ type: "app-download" }); else { enCours = false; etatBouton("manque", TH.lManque); }
+      }).catch(function () { enCours = false; etatBouton("manque", TH.lManque); });
     }
     navigator.serviceWorker.addEventListener("message", function (e) {
       var d = e.data || {};
@@ -114,8 +136,14 @@
         etat.textContent = TH.prog(d.done, d.total);
       } else if (d.type === "app-done") {
         enCours = false; barre.hidden = true;
-        if (d.failed) { etat.classList.remove("ok"); etat.textContent = navigator.onLine === false ? TH.horsLigne : TH.echec(d.failed); encore.hidden = false; }
-        else {
+        var parBouton = manuel; manuel = false;
+        if (d.failed) {
+          etat.classList.remove("ok"); etat.textContent = navigator.onLine === false ? TH.horsLigne : TH.echec(d.failed); encore.hidden = false;
+          etatBouton("manque", TH.lManque);
+          if (parBouton) toast(navigator.onLine === false ? TH.bHorsLigne : TH.bEchec(d.failed));
+        } else {
+          etatBouton("ok", TH.lOk);
+          if (parBouton) { etat.classList.add("ok"); etat.textContent = TH.ok; toast(TH.bOk(d.total)); return; }
           var deja = etat.classList.contains("ok");
           etat.classList.add("ok"); etat.textContent = TH.ok;
           var vu = false; try { vu = localStorage.getItem("tms-eval-horsligne") === "1"; localStorage.setItem("tms-eval-horsligne", "1"); } catch (err) {}
@@ -124,6 +152,11 @@
       }
     });
     encore.addEventListener("click", verifier);
+    if (bouton) bouton.addEventListener("click", function () {
+      manuel = true;
+      if (enCours) { toast(TH.bVerif); return; }
+      verifier();
+    });
     window.addEventListener("online", verifier);
     window.addEventListener("appinstalled", verifier);
     /* le bouton « Installer l'app » relance aussi la vérification */

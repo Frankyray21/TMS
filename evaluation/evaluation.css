@@ -32,6 +32,19 @@
 .ev-btn-plein:hover{background:var(--g-red);box-shadow:0 8px 22px rgba(210,35,37,.35)}
 .ev-btn[hidden]{display:none}
 
+/* bouton discret « hors ligne » (en-tête) : vérifie / termine le téléchargement pour l'usage sans réseau */
+.ev-hl{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;flex-shrink:0;
+  border-radius:50%;border:1px solid transparent;background:transparent;color:var(--dim);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.ev-hl:hover,.ev-hl:focus-visible{color:var(--text);border-color:var(--border);background:rgba(26,35,50,.7)}
+.ev-hl-pt{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--dim);box-shadow:0 0 0 2px var(--bg,#0b101b)}
+.ev-hl[data-etat="ok"] .ev-hl-pt{background:#34d399}
+.ev-hl[data-etat="manque"]{color:#fbbf24}
+.ev-hl[data-etat="manque"] .ev-hl-pt{background:#fbbf24}
+.ev-hl[data-etat="verif"] .ev-hl-ico{animation:evHlDescend 1s ease-in-out infinite}
+.ev-hl[data-etat="verif"] .ev-hl-pt{background:#60a5fa}
+@keyframes evHlDescend{0%,100%{transform:translateY(-1px)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.ev-hl[data-etat="verif"] .ev-hl-ico{animation:none}}
+
 .ev-lang{display:flex;gap:.1rem;background:rgba(13,19,32,.72);border:1px solid var(--border);border-radius:50px;padding:.14rem}
 .ev-lang a{display:inline-flex;align-items:center;min-height:36px;padding:.2rem .65rem;border-radius:50px;font-size:.74rem;font-weight:800;letter-spacing:.03em;color:var(--muted);transition:color .2s,background .2s}
 .ev-lang a:hover{color:#fff}
@@ -223,7 +236,8 @@
   .ev-bar .ev-btn{padding:.5rem .7rem}
   #evaluation{padding-top:1.8rem}
 }
-@media (max-width:430px){ .ev-marque{display:none} }
+@media (max-width:430px){ .ev-marque{display:none} .ev-nom{flex:1 1 0} .ev-actions{gap:.35rem} .ev-hl{width:34px;margin-right:-.1rem} .ev-nom-s{letter-spacing:.08em} }
+@media (max-width:380px){ .ev-nom-t{font-size:.95rem} .ev-lang a{padding:.2rem .5rem} }
 
 @media (prefers-reduced-motion:reduce){
   .ev-partage-box{animation:none}
