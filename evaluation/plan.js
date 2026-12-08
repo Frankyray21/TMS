@@ -153,6 +153,382 @@
 
   /* plan = { "s-efforts": [ { t: "texte", qui: 0, quand: 0, perso: false }, … ], … } */
   var plan = lire(CLE_PLAN, {});
+  /* v2.54 : mesures proposées par contrainte, dédoublonnées et à l'impératif (revues avec François le 2026-12-08).
+     Remplacent conseil + pistes des fiches dans le plan. ANCIENNES : ancien libellé -> nouveau, pour les plans déjà enregistrés. */
+  var MESURES = EN ? {
+ "s-efforts": [
+  "Use a mechanical aid or a proper tool for the most intense efforts.",
+  "Maintain your tools to cut down on resistance.",
+  "Ask for help with the heavy one-off efforts.",
+  "Work in pairs for bulky objects.",
+  "Keep the load close to your body and bend your knees."
+ ],
+ "s-repetition": [
+  "Rotate tasks among coworkers.",
+  "Build in regular micro-breaks: 30 to 60 seconds, every 20 to 30 minutes, to relax your muscles, change position and move a little.",
+  "Mechanize the most repetitive movements when you can.",
+  "Go for a full-hand grip instead of a pinch.",
+  "Wear well-fitted gloves that don't make you grip harder."
+ ],
+ "s-postures": [
+  "Set up your workstation to keep your joints close to neutral.",
+  "Bring the work closer to your body.",
+  "Change position often.",
+  "Get up, walk and stretch regularly."
+ ],
+ "s-charges": [
+  "Break loads into smaller parts and use a material-handling aid.",
+  "Keep the load close to your body and bend your knees.",
+  "Work in pairs for bulky objects.",
+  "Slide or turn the load toward you instead of reaching out.",
+  "Pivot with your feet, never with your trunk under load.",
+  "Clear the obstacles so you can get as close as possible."
+ ],
+ "s-bras": [
+  "Lower the work or use a platform: keep it between your hips and your shoulders.",
+  "Use an adjustable support to hold the part or the tool.",
+  "Keep arms-raised tasks short and switch them up.",
+  "Set up your gear within reach before you go up."
+ ],
+ "s-genoux": [
+  "Wear knee pads or use a padded mat.",
+  "Use a small bench or low seat when you can.",
+  "Get up often, move your legs and change your resting position.",
+  "Round off or pad the edges of surfaces."
+ ],
+ "s-fatigue": [
+  "Aim for 7 to 9 hours of regular sleep.",
+  "Keep your schedule as steady as you can.",
+  "Cut back on screens and stimulants late in the evening.",
+  "Take real breaks before you're worn out.",
+  "Alternate demanding tasks with lighter ones.",
+  "Listen to what your body's telling you, and speak up."
+ ],
+ "s-quarts": [
+  "Keep the demanding tasks for the start of the shift.",
+  "Take real breaks before you're worn out.",
+  "Alternate demanding tasks with lighter ones.",
+  "Listen to what your body's telling you, and speak up.",
+  "Cut down on repeated overtime."
+ ],
+ "s-douleur": [
+  "Report your pain early to a coworker, a supervisor or the health and safety committee.",
+  "Take the first signals seriously: discomfort, stiffness, tingling.",
+  "Adjust your task or pace right away.",
+  "See a health professional."
+ ],
+ "s-experience": [
+  "Get mentored and ask questions.",
+  "Learn the efficient work techniques.",
+  "Ramp up your pace gradually."
+ ],
+ "s-condition": [
+  "Ease back in gradually after time off and adjust your workload.",
+  "Move and get regular physical activity.",
+  "Warm up before demanding tasks."
+ ],
+ "s-pauses": [
+  "Plan your breaks as required steps of the job.",
+  "Take real breaks before you're worn out.",
+  "Alternate demanding tasks with lighter ones.",
+  "Cut down on repeated overtime."
+ ],
+ "s-froid": [
+  "Match your clothing and gloves to the temperature, and stay dry.",
+  "Take warm-up breaks in a heated area.",
+  "Warm up before effort and insulate tool handles.",
+  "Drink water often in the heat and acclimatize gradually."
+ ],
+ "s-vibrations": [
+  "Pick anti-vibration tools and keep them well maintained.",
+  "Limit your daily exposure time and switch between tasks.",
+  "Wear anti-vibration gloves and don't grip the tool too tight.",
+  "Let the weight of the tool do the work instead of bearing down hard."
+ ],
+ "s-espace": [
+  "Clear and organize the space before you start.",
+  "Keep the gear you use often within reach.",
+  "Prep the job to cut down the time in an awkward position.",
+  "Clear and widen the main walkways.",
+  "Plan your route before you carry a load."
+ ],
+ "s-sol": [
+  "Maintain and clear the walkways.",
+  "Wear suitable, slip-resistant footwear.",
+  "Light the walkways and pick the safest routes.",
+  "Make sure your footing is stable and wide enough before you work.",
+  "Use anti-fatigue mats at fixed standing stations."
+ ],
+ "s-outils": [
+  "Pick tools suited to the task, with handles that fit your hand.",
+  "Sharpen and maintain your tools regularly.",
+  "Hang or counterbalance heavy tools.",
+  "Go for a full-hand grip instead of a pinch.",
+  "Wear well-fitted gloves that don't make you grip harder."
+ ]
+} : {
+ "s-efforts": [
+  "Utilise une aide mécanique ou un outil adapté pour les efforts les plus intenses.",
+  "Entretiens tes outils pour réduire la résistance.",
+  "Demande de l'aide pour les efforts exceptionnels.",
+  "Travaille à deux pour les objets encombrants.",
+  "Garde la charge près du corps et plie les genoux."
+ ],
+ "s-repetition": [
+  "Fais une rotation des tâches entre collègues.",
+  "Introduis des micro-pauses régulières : 30 à 60 secondes, toutes les 20 à 30 minutes, pour relâcher les muscles, changer de position et bouger un peu.",
+  "Mécanise les gestes les plus répétitifs quand c'est possible.",
+  "Privilégie la prise pleine main plutôt que la pince.",
+  "Porte des gants ajustés qui n'obligent pas à serrer plus."
+ ],
+ "s-postures": [
+  "Aménage ton poste pour garder tes articulations proches du neutre.",
+  "Rapproche le travail de ton corps.",
+  "Change souvent de position.",
+  "Lève-toi, marche et étire-toi régulièrement."
+ ],
+ "s-charges": [
+  "Fractionne les charges et utilise une aide à la manutention.",
+  "Garde la charge près du corps et plie les genoux.",
+  "Travaille à deux pour les objets encombrants.",
+  "Glisse ou pivote la charge vers toi plutôt que de tendre les bras.",
+  "Pivote avec tes pieds, jamais avec le tronc en charge.",
+  "Dégage les obstacles pour te placer au plus près."
+ ],
+ "s-bras": [
+  "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
+  "Utilise un support réglable pour tenir la pièce ou l'outil.",
+  "Limite la durée des tâches bras levés et alterne.",
+  "Prépare le matériel à portée de main avant de monter."
+ ],
+ "s-genoux": [
+  "Porte des genouillères ou pose un tapis rembourré.",
+  "Utilise un petit banc ou un siège bas quand c'est possible.",
+  "Relève-toi souvent, bouge les jambes et change de position d'appui.",
+  "Capitonne ou arrondis les arêtes des surfaces."
+ ],
+ "s-fatigue": [
+  "Vise 7 à 9 heures de sommeil régulier.",
+  "Stabilise tes horaires autant que possible.",
+  "Limite les écrans et les stimulants en fin de soirée.",
+  "Prends de vraies pauses avant l'épuisement.",
+  "Alterne les tâches exigeantes et légères.",
+  "Écoute les signaux de ton corps et dis-le."
+ ],
+ "s-quarts": [
+  "Garde les tâches exigeantes pour le début du quart.",
+  "Prends de vraies pauses avant l'épuisement.",
+  "Alterne les tâches exigeantes et légères.",
+  "Écoute les signaux de ton corps et dis-le.",
+  "Limite les heures supplémentaires répétées."
+ ],
+ "s-douleur": [
+  "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
+  "Prends au sérieux les premiers signaux : gêne, raideur, fourmillements.",
+  "Ajuste vite ta tâche ou ton rythme.",
+  "Consulte un professionnel de la santé."
+ ],
+ "s-experience": [
+  "Fais-toi parrainer et pose des questions.",
+  "Apprends les gestes professionnels économes.",
+  "Augmente ta cadence progressivement."
+ ],
+ "s-condition": [
+  "Reprends graduellement après une absence et ajuste ta charge de travail.",
+  "Bouge et pratique une activité physique régulière.",
+  "Échauffe-toi avant les tâches exigeantes."
+ ],
+ "s-pauses": [
+  "Planifie tes pauses comme des étapes obligatoires du travail.",
+  "Prends de vraies pauses avant l'épuisement.",
+  "Alterne les tâches exigeantes et légères.",
+  "Limite les heures supplémentaires répétées."
+ ],
+ "s-froid": [
+  "Adapte tes vêtements et tes gants à la température, et reste au sec.",
+  "Prends des pauses de réchauffement dans un endroit tempéré.",
+  "Échauffe-toi avant l'effort et isole les poignées d'outils.",
+  "Hydrate-toi souvent à la chaleur et acclimate-toi progressivement."
+ ],
+ "s-vibrations": [
+  "Choisis des outils antivibratiles et bien entretenus.",
+  "Limite le temps d'exposition par jour et alterne les tâches.",
+  "Porte des gants antivibrations et évite de trop serrer l'outil.",
+  "Laisse le poids de l'outil travailler plutôt que d'appuyer fort."
+ ],
+ "s-espace": [
+  "Dégage et organise l'espace avant de commencer.",
+  "Garde le matériel fréquent à portée de main.",
+  "Prépare l'intervention pour limiter le temps en position contraignante.",
+  "Dégage et élargis les voies de passage prioritaires.",
+  "Planifie ton trajet avant de transporter une charge."
+ ],
+ "s-sol": [
+  "Entretiens et dégage les voies de circulation.",
+  "Porte des chaussures antidérapantes adaptées.",
+  "Éclaire les zones de passage et choisis les trajets les plus sûrs.",
+  "Assure-toi d'appuis stables et assez larges avant de travailler.",
+  "Utilise un tapis antifatigue aux postes debout fixes."
+ ],
+ "s-outils": [
+  "Choisis des outils adaptés à la tâche, avec des poignées à ta main.",
+  "Affûte et entretiens tes outils régulièrement.",
+  "Suspends ou équilibre les outils lourds.",
+  "Privilégie la prise pleine main plutôt que la pince.",
+  "Porte des gants ajustés qui n'obligent pas à serrer plus."
+ ]
+};
+  var ANCIENNES = {
+ "s-efforts": {
+  "Réduire les efforts avec des aides mécaniques et des outils adaptés.": "Utilise une aide mécanique ou un outil adapté pour les efforts les plus intenses.",
+  "Mécanise ou utilise une aide pour les efforts les plus intenses.": "Utilise une aide mécanique ou un outil adapté pour les efforts les plus intenses.",
+  "Utilise une aide mécanique quand c'est possible.": "Utilise une aide mécanique ou un outil adapté pour les efforts les plus intenses.",
+  "Cut down the effort with mechanical aids and proper tools.": "Use a mechanical aid or a proper tool for the most intense efforts.",
+  "Mechanize or use an aid for the most intense efforts.": "Use a mechanical aid or a proper tool for the most intense efforts.",
+  "Use a mechanical aid whenever you can.": "Use a mechanical aid or a proper tool for the most intense efforts."
+ },
+ "s-repetition": {
+  "Mettre en place la rotation des tâches et des micro-pauses.": "Fais une rotation des tâches entre collègues.",
+  "Set up task rotation and micro-breaks.": "Rotate tasks among coworkers."
+ },
+ "s-postures": {
+  "Aménager le poste de travail pour garder les articulations en position neutre.": "Aménage ton poste pour garder tes articulations proches du neutre.",
+  "Garde tes articulations proches du neutre.": "Aménage ton poste pour garder tes articulations proches du neutre.",
+  "Set up the workstation to keep your joints in a neutral position.": "Set up your workstation to keep your joints close to neutral.",
+  "Keep your joints close to neutral.": "Set up your workstation to keep your joints close to neutral.",
+  "Alterne les positions assise et debout.": "Change souvent de position.",
+  "Switch between sitting and standing.": "Change position often.",
+  "Planifie des pauses actives dans ton horaire.": "Lève-toi, marche et étire-toi régulièrement.",
+  "Schedule active breaks into your day.": "Get up, walk and stretch regularly."
+ },
+ "s-charges": {
+  "Fractionner les charges et utiliser des équipements d'aide à la manutention.": "Fractionne les charges et utilise une aide à la manutention.",
+  "Utilise une aide mécanique quand c'est possible.": "Fractionne les charges et utilise une aide à la manutention.",
+  "Break loads into smaller parts and use material-handling aids.": "Break loads into smaller parts and use a material-handling aid.",
+  "Use a mechanical aid whenever you can.": "Break loads into smaller parts and use a material-handling aid.",
+  "Rapproche la charge de ton tronc avant de soulever.": "Garde la charge près du corps et plie les genoux.",
+  "Bring the load close to your trunk before you lift.": "Keep the load close to your body and bend your knees."
+ },
+ "s-bras": {
+  "Abaisser le travail ou utiliser une plateforme pour travailler sous hauteur d'épaules.": "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
+  "Utilise une plateforme pour travailler à hauteur d'épaule.": "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
+  "Règle la hauteur du travail à la tâche et à ta taille.": "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
+  "Place le travail entre tes hanches et tes épaules.": "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
+  "Lower the work or use a platform to work below shoulder height.": "Lower the work or use a platform: keep it between your hips and your shoulders.",
+  "Use a platform to work at shoulder height.": "Lower the work or use a platform: keep it between your hips and your shoulders.",
+  "Set the work height to the task and your size.": "Lower the work or use a platform: keep it between your hips and your shoulders.",
+  "Position the work between your hips and your shoulders.": "Lower the work or use a platform: keep it between your hips and your shoulders.",
+  "Utilise un support réglable ou une plateforme.": "Utilise un support réglable pour tenir la pièce ou l'outil.",
+  "Use an adjustable support or a platform.": "Use an adjustable support to hold the part or the tool."
+ },
+ "s-genoux": {
+  "Genouillères, banc bas, et se relever régulièrement pour bouger les jambes.": "Porte des genouillères ou pose un tapis rembourré.",
+  "Rembourre les points d'appui avec genouillères, manchons ou tapis.": "Porte des genouillères ou pose un tapis rembourré.",
+  "Knee pads, a low bench, and stand up regularly to move your legs.": "Wear knee pads or use a padded mat.",
+  "Pad the pressure points with knee pads, sleeves or mats.": "Wear knee pads or use a padded mat.",
+  "Relève-toi et bouge les jambes fréquemment.": "Relève-toi souvent, bouge les jambes et change de position d'appui.",
+  "Change régulièrement de position d'appui.": "Relève-toi souvent, bouge les jambes et change de position d'appui.",
+  "Get up and move your legs often.": "Get up often, move your legs and change your resting position.",
+  "Change your resting position regularly.": "Get up often, move your legs and change your resting position."
+ },
+ "s-fatigue": {
+  "Préserver le sommeil et prendre de vraies pauses de récupération.": "Vise 7 à 9 heures de sommeil régulier.",
+  "Protect your sleep and take real recovery breaks.": "Aim for 7 to 9 hours of regular sleep."
+ },
+ "s-quarts": {
+  "Garder les tâches exigeantes pour le début du quart et faire de vraies coupures.": "Garde les tâches exigeantes pour le début du quart.",
+  "Keep the demanding tasks for the start of the shift and take real breaks.": "Keep the demanding tasks for the start of the shift.",
+  "Prends de vraies pauses et fais-en de vraies coupures.": "Prends de vraies pauses avant l'épuisement.",
+  "Take real breaks and make them real breaks.": "Take real breaks before you're worn out.",
+  "Alterne tâches exigeantes et tâches légères.": "Alterne les tâches exigeantes et légères."
+ },
+ "s-douleur": {
+  "Signaler la douleur tôt et adapter la tâche sans attendre.": "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
+  "Signale ta douleur tôt, sans attendre qu'elle s'aggrave.": "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
+  "Parles-en tôt à un collègue, un supérieur ou le comité de santé-sécurité.": "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
+  "Report pain early and adjust the task without waiting.": "Report your pain early to a coworker, a supervisor or the health and safety committee.",
+  "Report the pain early, before it gets worse.": "Report your pain early to a coworker, a supervisor or the health and safety committee.",
+  "Talk about it early to a coworker, a supervisor or the health and safety committee.": "Report your pain early to a coworker, a supervisor or the health and safety committee.",
+  "Ajuste temporairement ta tâche ou ton rythme.": "Ajuste vite ta tâche ou ton rythme.",
+  "Ajuste vite ton poste ou ton rythme, et consulte sans attendre.": "Ajuste vite ta tâche ou ton rythme.",
+  "Adjust the task or the pace for a while.": "Adjust your task or pace right away.",
+  "Adjust your workstation or pace quickly, and see someone without waiting.": "Adjust your task or pace right away."
+ },
+ "s-experience": {
+  "Prévoir parrainage, formation aux gestes et montée en cadence progressive.": "Fais-toi parrainer et pose des questions.",
+  "Provide mentoring, hands-on training and a gradual ramp-up in pace.": "Get mentored and ask questions."
+ },
+ "s-condition": {
+  "Reprendre graduellement et ajuster la charge de travail.": "Reprends graduellement après une absence et ajuste ta charge de travail.",
+  "Reprends graduellement après une absence.": "Reprends graduellement après une absence et ajuste ta charge de travail.",
+  "Ease back in gradually and adjust the workload.": "Ease back in gradually after time off and adjust your workload.",
+  "Ease back in gradually after time off.": "Ease back in gradually after time off and adjust your workload."
+ },
+ "s-pauses": {
+  "Planifier les pauses comme des étapes obligatoires du travail.": "Planifie tes pauses comme des étapes obligatoires du travail.",
+  "Plan breaks as required steps of the job.": "Plan your breaks as required steps of the job.",
+  "Prends de vraies pauses et fais-en de vraies coupures.": "Prends de vraies pauses avant l'épuisement.",
+  "Take real breaks and make them real breaks.": "Take real breaks before you're worn out.",
+  "Alterne tâches exigeantes et tâches légères.": "Alterne les tâches exigeantes et légères."
+ },
+ "s-froid": {
+  "Adapter les vêtements et prévoir des pauses en local tempéré.": "Adapte tes vêtements et tes gants à la température, et reste au sec.",
+  "Porte des vêtements et des gants adaptés au froid et reste au sec.": "Adapte tes vêtements et tes gants à la température, et reste au sec.",
+  "Adapte tes vêtements de travail à la température.": "Adapte tes vêtements et tes gants à la température, et reste au sec.",
+  "Dress for it and plan breaks in a temperate area.": "Match your clothing and gloves to the temperature, and stay dry.",
+  "Wear clothing and gloves suited to the cold and stay dry.": "Match your clothing and gloves to the temperature, and stay dry.",
+  "Match your work clothing to the temperature.": "Match your clothing and gloves to the temperature, and stay dry.",
+  "Prends des pauses dans un endroit tempéré.": "Prends des pauses de réchauffement dans un endroit tempéré.",
+  "Take breaks in a heated area.": "Take warm-up breaks in a heated area."
+ },
+ "s-vibrations": {
+  "Choisir des outils antivibratiles et limiter la durée d'exposition.": "Choisis des outils antivibratiles et bien entretenus.",
+  "Choose anti-vibration tools and limit how long you're exposed.": "Pick anti-vibration tools and keep them well maintained.",
+  "Alterne les tâches et porte des gants antivibrations.": "Porte des gants antivibrations et évite de trop serrer l'outil.",
+  "Switch between tasks and wear anti-vibration gloves.": "Wear anti-vibration gloves and don't grip the tool too tight."
+ },
+ "s-espace": {
+  "Dégager et réorganiser l'espace de travail.": "Dégage et organise l'espace avant de commencer.",
+  "Clear out and reorganize the work space.": "Clear and organize the space before you start."
+ },
+ "s-sol": {
+  "Entretenir et dégager les sols.": "Entretiens et dégage les voies de circulation.",
+  "Maintain the floors and keep them clear.": "Maintain and clear the walkways."
+ },
+ "s-outils": {
+  "Choisir des outils ergonomiques et les entretenir régulièrement.": "Choisis des outils adaptés à la tâche, avec des poignées à ta main.",
+  "Choisis des outils adaptés à la tâche et à ta main.": "Choisis des outils adaptés à la tâche, avec des poignées à ta main.",
+  "Choisis des outils avec des poignées adaptées à ta main.": "Choisis des outils adaptés à la tâche, avec des poignées à ta main.",
+  "Choose ergonomic tools and maintain them regularly.": "Pick tools suited to the task, with handles that fit your hand.",
+  "Pick tools suited to the task and your hand.": "Pick tools suited to the task, with handles that fit your hand.",
+  "Pick tools with handles that fit your hand.": "Pick tools suited to the task, with handles that fit your hand.",
+  "Affûte et entretiens régulièrement.": "Affûte et entretiens tes outils régulièrement.",
+  "Sharpen and maintain them regularly.": "Sharpen and maintain your tools regularly."
+ }
+};
+  /* Plans déjà enregistrés : ancien libellé -> nouveau (sans doublon) ; une mesure retirée sans équivalent
+     reste dans le plan comme mesure du travailleur, sauf les poignées sous « Gestes répétés » (retirées à sa demande). */
+  function nouveauLibelle(cle, t) { var a = ANCIENNES[cle]; return (a && a[t]) || t; }
+  (function () {
+    if (!plan || typeof plan !== "object") return;
+    Object.keys(MESURES).forEach(function (cle) {
+      if (!Array.isArray(plan[cle])) return;
+      var vu = {}, out = [];
+      plan[cle].forEach(function (m) {
+        if (!m || typeof m.t !== "string") return;
+        if (!m.perso) {
+          m.t = nouveauLibelle(cle, m.t);
+          if (MESURES[cle].indexOf(m.t) < 0) {
+            if (cle === "s-repetition" && /poignées adaptées à ta main|handles that fit your hand/i.test(m.t)) return;
+            m.perso = true;
+          }
+        }
+        if (vu[m.t]) return;
+        vu[m.t] = 1; out.push(m);
+      });
+      plan[cle] = out;
+    });
+  })();
   if (!plan || typeof plan !== "object") plan = {};
   var evalEnCours = window.TMS_EVAL || { coches: [] };
 
@@ -169,8 +545,9 @@
   function signaler() { try { document.dispatchEvent(new CustomEvent("tms:plan")); } catch (e) {} }
   /* Pont pour le bilan : ajouter ou retirer une mesure proposée (le conseil d'une contrainte) sans passer par le plan */
   window.TMS_PLAN = {
-    contient: function (cle, t) { return !!trouve(cle, t); },
+    contient: function (cle, t) { return !!trouve(cle, nouveauLibelle(cle, t)); },
     basculer: function (cle, t) {
+      t = nouveauLibelle(cle, t);
       var l = plan[cle] = choix(cle).slice();
       var deja = !!trouve(cle, t);
       if (deja) plan[cle] = l.filter(function (m) { return m.t !== t; });
@@ -202,6 +579,7 @@
   /* Mesures proposées pour une contrainte : son conseil d'abord, puis les pistes de ses fiches (sans doublon) */
   function propositions(c) {
     var vu = {}, out = [];
+    if (MESURES[c.cle]) return MESURES[c.cle].slice();
     [c.conseil].concat(c.pistes || []).forEach(function (t) {
       if (!t) return;
       var k = t.toLowerCase();
@@ -1052,7 +1430,7 @@
     evalEnCours.coches.forEach(function (c) {
       if (garde.indexOf(c.cle) !== -1) return;
       garde.push(c.cle);
-      if (!choix(c.cle).length && c.conseil) { plan[c.cle] = [{ t: c.conseil, qui: 0, quand: 0, perso: false }]; change = true; }
+      if (!choix(c.cle).length && c.conseil) { plan[c.cle] = [{ t: nouveauLibelle(c.cle, c.conseil), qui: 0, quand: 0, perso: false }]; change = true; }
     });
     ecrire(CLE_AUTO, garde);
     if (change) sauver();
