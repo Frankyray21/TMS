@@ -158,7 +158,6 @@
   var MESURES = EN ? {
  "s-efforts": [
   "Use a mechanical aid or a proper tool for the most intense efforts.",
-  "Maintain your tools to cut down on resistance.",
   "Ask for help with the heavy one-off efforts.",
   "Work in pairs for bulky objects.",
   "Keep the load close to your body and bend your knees."
@@ -269,7 +268,6 @@
 } : {
  "s-efforts": [
   "Utilise une aide mécanique ou un outil adapté pour les efforts les plus intenses.",
-  "Entretiens tes outils pour réduire la résistance.",
   "Demande de l'aide pour les efforts exceptionnels.",
   "Travaille à deux pour les objets encombrants.",
   "Garde la charge près du corps et plie les genoux."
@@ -520,6 +518,7 @@
           m.t = nouveauLibelle(cle, m.t);
           if (MESURES[cle].indexOf(m.t) < 0) {
             if (cle === "s-repetition" && /poignées adaptées à ta main|handles that fit your hand/i.test(m.t)) return;
+            if (/^(entretiens tes outils pour réduire la résistance|maintain your tools to cut down on resistance)\.$/i.test(m.t)) return; /* v2.55 : retirée à sa demande */
             m.perso = true;
           }
         }

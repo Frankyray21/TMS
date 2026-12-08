@@ -593,7 +593,6 @@ const DETAILS = {
     ],
     prevention: [
       "Mechanize or use an aid for the most intense efforts.",
-      "Maintain your tools to cut down on resistance.",
       "Ask for help with the heavy one-off efforts."
     ],
     zones: ["epaules", "haut-dos", "bas-dos", "coudes"],
@@ -2323,19 +2322,23 @@ if ("serviceWorker" in navigator) {
   var box = document.getElementById("pwaInstall");
   var go = box && document.getElementById("pwaGo"), x = box && document.getElementById("pwaX");
   var menuEls = document.querySelectorAll("[data-pwa-install]");
-  var deferred = null, heroOut = false, dismissed = false;
+  /* v2.55 : la bulle ne s'affiche qu'à la première utilisation ; fermée, installée ou déjà vue lors d'une visite précédente, elle ne revient plus */
+  var CLE_BULLE = "tms-pwa-bulle-vue";
+  function bulleVue(){ try { return !!localStorage.getItem(CLE_BULLE); } catch (e) { return false; } }
+  function noterBulle(){ try { localStorage.setItem(CLE_BULLE, "1"); } catch (e) {} }
+  var deferred = null, heroOut = false, dismissed = bulleVue();
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
-  function place(){ if(!box) return; if(window.innerWidth<=980){ var tb=document.querySelector(".toc"); box.style.top=(tb?Math.round(tb.getBoundingClientRect().bottom)+8:12)+"px"; } else box.style.top="12px"; }
-  function show(){ if(!box||dismissed||!deferred) return; place(); box.classList.add("visible"); }
+  function place(){ if(!box) return; if(document.body.classList.contains("ev-body")){ box.style.top=""; return; } if(window.innerWidth<=980){ var tb=document.querySelector(".toc"); box.style.top=(tb?Math.round(tb.getBoundingClientRect().bottom)+8:12)+"px"; } else box.style.top="12px"; }
+  function show(){ if(!box||dismissed||!deferred) return; place(); box.classList.add("visible"); noterBulle(); }
   function hide(){ if(box) box.classList.remove("visible"); }
   function maybeShow(){ if(dismissed||!deferred||!heroOut) return; show(); }
   function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1); }
   function toast(msg){ var t=document.getElementById("pwaToast"); if(!t){ t=document.createElement("div"); t.id="pwaToast"; t.className="pwa-toast"; t.addEventListener("click",function(){t.classList.remove("show");}); document.body.appendChild(t); } t.innerHTML=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},8000); }
   function doInstall(){ if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; hide(); }); return; } if(standalone){ toast("&#10003; The app is already installed on this device."); return; } toast(isIOS()?"On iPhone / iPad: tap <b>Share</b>, then <b>“Add to Home Screen”</b>.":"To install: open your browser menu (&#8942;), then <b>“Install app”</b> or <b>“Add to Home Screen”</b>."); }
-  if(box){ go.addEventListener("click", function(){ doInstall(); }); x.addEventListener("click", function(){ dismissed=true; hide(); }); }
+  if(box){ go.addEventListener("click", function(){ doInstall(); }); x.addEventListener("click", function(){ dismissed=true; noterBulle(); hide(); }); }
   [].forEach.call(menuEls, function(el){ if(standalone){ el.style.display="none"; return; } el.addEventListener("click", function(ev){ ev.preventDefault(); doInstall(); }); });
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; maybeShow(); });
-  window.addEventListener("appinstalled", function () { dismissed = true; hide(); });
+  window.addEventListener("appinstalled", function () { dismissed = true; noterBulle(); hide(); });
   var hero=document.querySelector(".hero");
   if(hero&&"IntersectionObserver" in window){ new IntersectionObserver(function(es){ heroOut=!es[0].isIntersecting; if(heroOut)maybeShow(); else hide(); },{threshold:0}).observe(hero); }
   else { heroOut=true; }
