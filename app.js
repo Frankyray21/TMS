@@ -495,7 +495,6 @@ const DETAILS = {
       "Saisir des pièces lisses ou glissantes du bout des doigts."
     ],
     prevention: [
-      "Choisis des outils avec des poignées adaptées à ta main.",
       "Privilégie la prise pleine main plutôt que la pince.",
       "Porte des gants ajustés qui n'obligent pas à serrer plus."
     ],
@@ -511,8 +510,6 @@ const DETAILS = {
       "Rester accroupi longtemps pour ajuster une pièce."
     ],
     prevention: [
-      "Porte des genouillères ou pose un tapis rembourré.",
-      "Utilise un petit banc ou un siège bas quand c'est possible.",
       "Relève-toi et bouge les jambes fréquemment."
     ],
     zones: ["genoux", "bas-dos"],
@@ -815,7 +812,7 @@ const DETAILS = {
     ],
     prevention: [
       "Rembourre les points d'appui avec genouillères, manchons ou tapis.",
-      "Capitonne ou arrondis les arêtes des surfaces.",
+      "Recouvre ou arrondis les bords durs sur lesquels tu t'appuies (mousse, protège-arête).",
       "Change régulièrement de position d'appui."
     ],
     zones: ["genoux", "coudes", "poignets-mains"],
@@ -1023,7 +1020,7 @@ const ZONES = {
 /* Simulateur */
 const SIM_ITEMS = [
   { cle: "s-efforts", libelle: "Efforts importants (pousser, tirer, forcer)", poids: 3, cat: "bio", conseil: "Réduire les efforts avec des aides mécaniques et des outils adaptés.", fiches: ["efforts", "manutention"] },
-  { cle: "s-repetition", libelle: "Gestes répétés à cadence soutenue", poids: 3, cat: "bio", conseil: "Mettre en place la rotation des tâches et des micro-pauses.", fiches: ["mouvements-repetes", "prise-serree"] },
+  { cle: "s-repetition", libelle: "Gestes répétés à cadence soutenue", poids: 3, cat: "bio", conseil: "Fais une rotation des tâches entre collègues.", fiches: ["mouvements-repetes", "prise-serree"] },
   { cle: "s-postures", libelle: "Postures contraignantes (dos courbé, poignets pliés…)", poids: 2, cat: "bio", conseil: "Aménager le poste de travail pour garder les articulations en position neutre.", fiches: ["postures", "posture-statique"] },
   { cle: "s-charges", libelle: "Charges lourdes ou difficiles à saisir (tiges, boyaux, équipements)", poids: 3, cat: "bio", conseil: "Fractionner les charges et utiliser des équipements d'aide à la manutention.", fiches: ["manutention", "charges", "torsion"] },
   { cle: "s-bras", libelle: "Travail bras au-dessus des épaules", poids: 2, cat: "bio", conseil: "Abaisser le travail ou utiliser une plateforme pour travailler sous hauteur d'épaules.", fiches: ["bras-leves", "hauteur-travail"] },

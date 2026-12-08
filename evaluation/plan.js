@@ -187,10 +187,8 @@
   "Set up your gear within reach before you go up."
  ],
  "s-genoux": [
-  "Wear knee pads or use a padded mat.",
-  "Use a small bench or low seat when you can.",
   "Get up often, move your legs and change your resting position.",
-  "Round off or pad the edges of surfaces."
+  "Cover or round off the hard edges you lean on (foam, edge guards)."
  ],
  "s-fatigue": [
   "Aim for 7 to 9 hours of regular sleep.",
@@ -296,10 +294,8 @@
   "Prépare le matériel à portée de main avant de monter."
  ],
  "s-genoux": [
-  "Porte des genouillères ou pose un tapis rembourré.",
-  "Utilise un petit banc ou un siège bas quand c'est possible.",
   "Relève-toi souvent, bouge les jambes et change de position d'appui.",
-  "Capitonne ou arrondis les arêtes des surfaces."
+  "Recouvre ou arrondis les bords durs sur lesquels tu t'appuies (mousse, protège-arête)."
  ],
  "s-fatigue": [
   "Vise 7 à 9 heures de sommeil régulier.",
@@ -418,10 +414,10 @@
   "Use an adjustable support or a platform.": "Use an adjustable support to hold the part or the tool."
  },
  "s-genoux": {
-  "Genouillères, banc bas, et se relever régulièrement pour bouger les jambes.": "Porte des genouillères ou pose un tapis rembourré.",
-  "Rembourre les points d'appui avec genouillères, manchons ou tapis.": "Porte des genouillères ou pose un tapis rembourré.",
-  "Knee pads, a low bench, and stand up regularly to move your legs.": "Wear knee pads or use a padded mat.",
-  "Pad the pressure points with knee pads, sleeves or mats.": "Wear knee pads or use a padded mat.",
+  "Capitonne ou arrondis les arêtes des surfaces.": "Recouvre ou arrondis les bords durs sur lesquels tu t'appuies (mousse, protège-arête).",
+  "Round off or pad the edges of surfaces.": "Cover or round off the hard edges you lean on (foam, edge guards).",
+  "Genouillères, banc bas, et se relever régulièrement pour bouger les jambes.": "Relève-toi souvent, bouge les jambes et change de position d'appui.",
+  "Knee pads, a low bench, and stand up regularly to move your legs.": "Get up often, move your legs and change your resting position.",
   "Relève-toi et bouge les jambes fréquemment.": "Relève-toi souvent, bouge les jambes et change de position d'appui.",
   "Change régulièrement de position d'appui.": "Relève-toi souvent, bouge les jambes et change de position d'appui.",
   "Get up and move your legs often.": "Get up often, move your legs and change your resting position.",
@@ -516,6 +512,7 @@
           m.t = nouveauLibelle(cle, m.t);
           if (MESURES[cle].indexOf(m.t) < 0) {
             if (cle === "s-repetition" && /poignées adaptées à ta main|handles that fit your hand/i.test(m.t)) return;
+            if (cle === "s-genoux" && /genouillères|petit banc|knee pads|small bench/i.test(m.t)) return; /* v2.57 : retirées de cette carte à sa demande */
             if (/^(entretiens tes outils pour réduire la résistance|maintain your tools to cut down on resistance|dégage les obstacles pour te placer au plus près|clear the obstacles so you can get as close as possible)\.$/i.test(m.t)) return; /* v2.55-56 : retirées à sa demande */
             m.perso = true;
           }
