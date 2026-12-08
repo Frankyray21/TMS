@@ -495,7 +495,6 @@ const DETAILS = {
       "Gripping smooth or slippery parts with your fingertips."
     ],
     prevention: [
-      "Pick tools with handles that fit your hand.",
       "Go for a full-hand grip instead of a pinch.",
       "Wear well-fitted gloves that don't make you grip harder."
     ],
@@ -511,8 +510,6 @@ const DETAILS = {
       "Staying crouched a long time to adjust a part."
     ],
     prevention: [
-      "Wear knee pads or use a padded mat.",
-      "Use a small bench or low seat when you can.",
       "Get up and move your legs often."
     ],
     zones: ["genoux", "bas-dos"],
@@ -815,7 +812,7 @@ const DETAILS = {
     ],
     prevention: [
       "Pad the pressure points with knee pads, sleeves or mats.",
-      "Round off or pad the edges of surfaces.",
+      "Cover or round off the hard edges you lean on (foam, edge guards).",
       "Change your resting position regularly."
     ],
     zones: ["genoux", "coudes", "poignets-mains"],
@@ -1023,7 +1020,7 @@ const ZONES = {
 /* Simulateur */
 const SIM_ITEMS = [
   { cle: "s-efforts", libelle: "Heavy exertion (pushing, pulling, forcing)", poids: 3, cat: "bio", conseil: "Cut down the effort with mechanical aids and proper tools.", fiches: ["efforts", "manutention"] },
-  { cle: "s-repetition", libelle: "Repeated movements at a fast pace", poids: 3, cat: "bio", conseil: "Set up task rotation and micro-breaks.", fiches: ["mouvements-repetes", "prise-serree"] },
+  { cle: "s-repetition", libelle: "Repeated movements at a fast pace", poids: 3, cat: "bio", conseil: "Rotate tasks among coworkers.", fiches: ["mouvements-repetes", "prise-serree"] },
   { cle: "s-postures", libelle: "Awkward postures (bent back, bent wrists…)", poids: 2, cat: "bio", conseil: "Set up the workstation to keep your joints in a neutral position.", fiches: ["postures", "posture-statique"] },
   { cle: "s-charges", libelle: "Heavy or awkward loads to grip (rods, hoses, equipment)", poids: 3, cat: "bio", conseil: "Break loads into smaller parts and use material-handling aids.", fiches: ["manutention", "charges", "torsion"] },
   { cle: "s-bras", libelle: "Working with your arms above your shoulders", poids: 2, cat: "bio", conseil: "Lower the work or use a platform to work below shoulder height.", fiches: ["bras-leves", "hauteur-travail"] },
