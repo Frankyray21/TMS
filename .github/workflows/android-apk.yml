@@ -1,0 +1,37 @@
+name: Construire l'APK Android
+
+# Construit l'APK (non signé) de l'app « Autoévaluation TMS » à partir de android/.
+# La signature se fait hors de GitHub (la clé ne doit jamais être dans ce dépôt public).
+# L'APK non signé est ajouté par commit dans android/sortie/ sur la branche qui a déclenché le build.
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['android/**', '.github/workflows/android-apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Construire
+        run: gradle -p android assembleRelease --no-daemon --stacktrace
+      - name: Ajouter l'APK non signé à la branche
+        run: |
+          mkdir -p android/sortie
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk android/sortie/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add -f android/sortie/app-release-unsigned.apk
+          git commit -m "APK Android non signé (build ${GITHUB_SHA::7})"
+          git push origin HEAD:${GITHUB_REF_NAME}
