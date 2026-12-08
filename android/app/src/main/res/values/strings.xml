@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">Autoéval TMS</string>
+    <string name="launchUrl">https://frankyray21.github.io/TMS/evaluation/</string>
+    <string name="assetStatements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://frankyray21.github.io\" } }]</string>
+</resources>
