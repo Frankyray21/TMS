@@ -2,7 +2,7 @@
   "id": "/TMS/evaluation/",
   "name": "Autoévaluation TMS · Machines Roger",
   "short_name": "Autoéval TMS",
-  "description": "Évalue ton poste de travail en 2 minutes : coche les contraintes présentes, vois ton niveau de risque indicatif de TMS et reçois un bilan avec quoi faire.",
+  "description": "Évalue ton poste de travail en 2 minutes : coche les contraintes présentes, vois ton niveau de risque de TMS et reçois un bilan avec quoi faire.",
   "lang": "fr-CA",
   "start_url": "./",
   "scope": "./",
@@ -27,5 +27,11 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "categories": [
+    "health",
+    "productivity",
+    "education"
+  ],
+  "prefer_related_applications": false
 }

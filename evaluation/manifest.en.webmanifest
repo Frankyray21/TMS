@@ -2,7 +2,7 @@
   "id": "/TMS/evaluation/",
   "name": "MSD self-assessment · Machines Roger",
   "short_name": "MSD self-check",
-  "description": "Assess your workstation in 2 minutes: check off the strains present, see your rough MSD risk level and get a report with what to do.",
+  "description": "Assess your workstation in 2 minutes: check off the strains present, see your MSD risk level and get a report with what to do.",
   "lang": "en-CA",
   "start_url": "./index.en.html",
   "scope": "./",
@@ -27,5 +27,11 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "categories": [
+    "health",
+    "productivity",
+    "education"
+  ],
+  "prefer_related_applications": false
 }
