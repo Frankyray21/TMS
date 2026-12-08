@@ -604,3 +604,7 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 .pl-aide[open]>summary{background:rgba(59,130,246,.3);color:#fff}
 .pl-aide-c{flex-basis:100%;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);border-radius:12px;padding:.65rem .9rem;color:#cbd5e1;font-size:.92rem;line-height:1.5}
 .pl-aide-c p{margin:0}.pl-aide-c p+p{margin-top:.4rem}.pl-aide-c strong{color:#fff}
+
+/* lien discret vers l'APK Android (pied de page) */
+.foot-app-apk{display:inline-block;margin-top:.15rem;font-size:.78rem;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+.foot-app-apk:hover{color:var(--text)}
