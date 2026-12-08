@@ -543,7 +543,6 @@ const DETAILS = {
       "Bolting with an impact wrench over and over."
     ],
     prevention: [
-      "Pick anti-vibration tools and keep them well maintained.",
       "Limit your daily exposure time and switch between tasks.",
       "Wear anti-vibration gloves and don't grip the tool too tight."
     ],
@@ -578,7 +577,7 @@ const DETAILS = {
     prevention: [
       "Wear clothing and gloves suited to the cold and stay dry.",
       "Take warm-up breaks in a heated area.",
-      "Warm up before effort and insulate tool handles."
+      "Warm up before effort."
     ],
     zones: ["poignets-mains"],
     voirAussi: ["temperature", "prise-serree", "outil-percussion", "outils-vibrants"]
@@ -695,7 +694,7 @@ const DETAILS = {
     ],
     prevention: [
       "Move and get regular physical activity.",
-      "Warm up before demanding tasks.",
+      "Warm up before demanding tasks (a few minutes moving your shoulders, back, wrists and legs, rather than long stretches).",
       "Ease back in gradually after time off."
     ],
     zones: [],
@@ -762,7 +761,8 @@ const DETAILS = {
     prevention: [
       "Match your work clothing to the temperature.",
       "Take breaks in a heated area.",
-      "Drink water often in the heat and acclimatize gradually."
+      "Drink water often in the heat.",
+      "Get used to the heat gradually (7 to 14 days, adding a bit more time in the heat each day)."
     ],
     zones: ["poignets-mains"],
     voirAussi: ["froid"]
@@ -858,7 +858,6 @@ const DETAILS = {
       "Bolting with an impact wrench all shift long."
     ],
     prevention: [
-      "Pick anti-vibration tools and keep them well maintained.",
       "Let the weight of the tool do the work instead of bearing down hard.",
       "Switch between tasks and wear anti-vibration gloves."
     ],
@@ -1031,7 +1030,7 @@ const SIM_ITEMS = [
   { cle: "s-condition", libelle: "Limited physical condition or return after time off", poids: 1, cat: "ind", conseil: "Ease back in gradually and adjust the workload.", fiches: ["condition-physique"] },
   { cle: "s-pauses", libelle: "Breaks often cut short or skipped", poids: 2, cat: "ind", conseil: "Plan breaks as required steps of the job.", fiches: ["recuperation"] },
   { cle: "s-froid", libelle: "Cold, drafts or excessive heat", poids: 1, cat: "env", conseil: "Dress for it and plan breaks in a temperate area.", fiches: ["froid", "temperature"] },
-  { cle: "s-vibrations", libelle: "Vibrating tools used regularly", poids: 2, cat: "env", conseil: "Choose anti-vibration tools and limit how long you're exposed.", fiches: ["outils-vibrants", "outil-percussion"] },
+  { cle: "s-vibrations", libelle: "Vibrating tools used regularly", poids: 2, cat: "env", conseil: "Limit your daily exposure time and switch between tasks.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Cramped or cluttered work space", poids: 1, cat: "env", conseil: "Clear out and reorganize the work space.", fiches: ["espace-travail", "passage-etroit"] },
   { cle: "s-sol", libelle: "Uneven, slippery or cluttered floor", poids: 1, cat: "env", conseil: "Maintain the floors and keep them clear.", fiches: ["sol-inegal", "surface-appui"] },
   { cle: "s-outils", libelle: "Poorly suited or poorly maintained tools", poids: 2, cat: "env", conseil: "Choose ergonomic tools and maintain them regularly.", fiches: ["outils", "prise-serree"] }

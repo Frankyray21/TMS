@@ -543,7 +543,6 @@ const DETAILS = {
       "Visser avec une clé à choc à répétition."
     ],
     prevention: [
-      "Choisis des outils antivibratiles et bien entretenus.",
       "Limite le temps d'exposition par jour et alterne les tâches.",
       "Porte des gants antivibrations et évite de trop serrer l'outil."
     ],
@@ -578,7 +577,7 @@ const DETAILS = {
     prevention: [
       "Porte des vêtements et des gants adaptés au froid et reste au sec.",
       "Prends des pauses de réchauffement dans un endroit tempéré.",
-      "Échauffe-toi avant l'effort et isole les poignées d'outils."
+      "Échauffe-toi avant l'effort."
     ],
     zones: ["poignets-mains"],
     voirAussi: ["temperature", "prise-serree", "outil-percussion", "outils-vibrants"]
@@ -695,7 +694,7 @@ const DETAILS = {
     ],
     prevention: [
       "Bouge et pratique une activité physique régulière.",
-      "Échauffe-toi avant les tâches exigeantes.",
+      "Échauffe-toi avant les tâches exigeantes (quelques minutes à bouger épaules, dos, poignets et jambes, plutôt que de longs étirements).",
       "Reprends graduellement après une absence."
     ],
     zones: [],
@@ -762,7 +761,8 @@ const DETAILS = {
     prevention: [
       "Adapte tes vêtements de travail à la température.",
       "Prends des pauses dans un endroit tempéré.",
-      "Hydrate-toi souvent à la chaleur et acclimate-toi progressivement."
+      "Hydrate-toi souvent à la chaleur.",
+      "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud)."
     ],
     zones: ["poignets-mains"],
     voirAussi: ["froid"]
@@ -858,7 +858,6 @@ const DETAILS = {
       "Boulonner à la clé à choc tout le quart."
     ],
     prevention: [
-      "Choisis des outils antivibratiles et bien entretenus.",
       "Laisse le poids de l'outil travailler plutôt que d'appuyer fort.",
       "Alterne les tâches et porte des gants antivibrations."
     ],
@@ -1031,7 +1030,7 @@ const SIM_ITEMS = [
   { cle: "s-condition", libelle: "Condition physique limitée ou reprise après absence", poids: 1, cat: "ind", conseil: "Reprendre graduellement et ajuster la charge de travail.", fiches: ["condition-physique"] },
   { cle: "s-pauses", libelle: "Pauses souvent écourtées ou sautées", poids: 2, cat: "ind", conseil: "Planifier les pauses comme des étapes obligatoires du travail.", fiches: ["recuperation"] },
   { cle: "s-froid", libelle: "Froid, courants d'air ou chaleur excessive", poids: 1, cat: "env", conseil: "Adapter les vêtements et prévoir des pauses en local tempéré.", fiches: ["froid", "temperature"] },
-  { cle: "s-vibrations", libelle: "Outils vibrants utilisés régulièrement", poids: 2, cat: "env", conseil: "Choisir des outils antivibratiles et limiter la durée d'exposition.", fiches: ["outils-vibrants", "outil-percussion"] },
+  { cle: "s-vibrations", libelle: "Outils vibrants utilisés régulièrement", poids: 2, cat: "env", conseil: "Limite le temps d'exposition par jour et alterne les tâches.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Espace de travail restreint ou encombré", poids: 1, cat: "env", conseil: "Dégager et réorganiser l'espace de travail.", fiches: ["espace-travail", "passage-etroit"] },
   { cle: "s-sol", libelle: "Sol inégal, glissant ou encombré", poids: 1, cat: "env", conseil: "Entretenir et dégager les sols.", fiches: ["sol-inegal", "surface-appui"] },
   { cle: "s-outils", libelle: "Outils mal adaptés ou mal entretenus", poids: 2, cat: "env", conseil: "Choisir des outils ergonomiques et les entretenir régulièrement.", fiches: ["outils", "prise-serree"] }

@@ -218,7 +218,7 @@
  "s-condition": [
   "Ease back in gradually after time off and adjust your workload.",
   "Move and get regular physical activity.",
-  "Warm up before demanding tasks."
+  "Warm up before demanding tasks (a few minutes moving your shoulders, back, wrists and legs, rather than long stretches)."
  ],
  "s-pauses": [
   "Plan your breaks as required steps of the job.",
@@ -228,11 +228,11 @@
  "s-froid": [
   "Match your clothing and gloves to the temperature, and stay dry.",
   "Take warm-up breaks in a heated area.",
-  "Warm up before effort and insulate tool handles.",
-  "Drink water often in the heat and acclimatize gradually."
+  "Warm up before effort.",
+  "Drink water often in the heat.",
+  "Get used to the heat gradually (7 to 14 days, adding a bit more time in the heat each day)."
  ],
  "s-vibrations": [
-  "Pick anti-vibration tools and keep them well maintained.",
   "Limit your daily exposure time and switch between tasks.",
   "Wear anti-vibration gloves and don't grip the tool too tight.",
   "Let the weight of the tool do the work instead of bearing down hard."
@@ -323,7 +323,7 @@
  "s-condition": [
   "Reprends graduellement après une absence et ajuste ta charge de travail.",
   "Bouge et pratique une activité physique régulière.",
-  "Échauffe-toi avant les tâches exigeantes."
+  "Échauffe-toi avant les tâches exigeantes (quelques minutes à bouger épaules, dos, poignets et jambes, plutôt que de longs étirements)."
  ],
  "s-pauses": [
   "Planifie tes pauses comme des étapes obligatoires du travail.",
@@ -333,11 +333,11 @@
  "s-froid": [
   "Adapte tes vêtements et tes gants à la température, et reste au sec.",
   "Prends des pauses de réchauffement dans un endroit tempéré.",
-  "Échauffe-toi avant l'effort et isole les poignées d'outils.",
-  "Hydrate-toi souvent à la chaleur et acclimate-toi progressivement."
+  "Échauffe-toi avant l'effort.",
+  "Hydrate-toi souvent à la chaleur.",
+  "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud)."
  ],
  "s-vibrations": [
-  "Choisis des outils antivibratiles et bien entretenus.",
   "Limite le temps d'exposition par jour et alterne les tâches.",
   "Porte des gants antivibrations et évite de trop serrer l'outil.",
   "Laisse le poids de l'outil travailler plutôt que d'appuyer fort."
@@ -447,6 +447,8 @@
   "Provide mentoring, hands-on training and a gradual ramp-up in pace.": "Get mentored and ask questions."
  },
  "s-condition": {
+  "Échauffe-toi avant les tâches exigeantes.": "Échauffe-toi avant les tâches exigeantes (quelques minutes à bouger épaules, dos, poignets et jambes, plutôt que de longs étirements).",
+  "Warm up before demanding tasks.": "Warm up before demanding tasks (a few minutes moving your shoulders, back, wrists and legs, rather than long stretches).",
   "Reprendre graduellement et ajuster la charge de travail.": "Reprends graduellement après une absence et ajuste ta charge de travail.",
   "Reprends graduellement après une absence.": "Reprends graduellement après une absence et ajuste ta charge de travail.",
   "Ease back in gradually and adjust the workload.": "Ease back in gradually after time off and adjust your workload.",
@@ -460,6 +462,10 @@
   "Alterne tâches exigeantes et tâches légères.": "Alterne les tâches exigeantes et légères."
  },
  "s-froid": {
+  "Hydrate-toi souvent à la chaleur et acclimate-toi progressivement.": "Hydrate-toi souvent à la chaleur.",
+  "Drink water often in the heat and acclimatize gradually.": "Drink water often in the heat.",
+  "Échauffe-toi avant l'effort et isole les poignées d'outils.": "Échauffe-toi avant l'effort.",
+  "Warm up before effort and insulate tool handles.": "Warm up before effort.",
   "Adapter les vêtements et prévoir des pauses en local tempéré.": "Adapte tes vêtements et tes gants à la température, et reste au sec.",
   "Porte des vêtements et des gants adaptés au froid et reste au sec.": "Adapte tes vêtements et tes gants à la température, et reste au sec.",
   "Adapte tes vêtements de travail à la température.": "Adapte tes vêtements et tes gants à la température, et reste au sec.",
@@ -470,8 +476,8 @@
   "Take breaks in a heated area.": "Take warm-up breaks in a heated area."
  },
  "s-vibrations": {
-  "Choisir des outils antivibratiles et limiter la durée d'exposition.": "Choisis des outils antivibratiles et bien entretenus.",
-  "Choose anti-vibration tools and limit how long you're exposed.": "Pick anti-vibration tools and keep them well maintained.",
+  "Choisir des outils antivibratiles et limiter la durée d'exposition.": "Limite le temps d'exposition par jour et alterne les tâches.",
+  "Choose anti-vibration tools and limit how long you're exposed.": "Limit your daily exposure time and switch between tasks.",
   "Alterne les tâches et porte des gants antivibrations.": "Porte des gants antivibrations et évite de trop serrer l'outil.",
   "Switch between tasks and wear anti-vibration gloves.": "Wear anti-vibration gloves and don't grip the tool too tight."
  },
@@ -510,6 +516,7 @@
             if (cle === "s-repetition" && /poignées adaptées à ta main|handles that fit your hand/i.test(m.t)) return;
             if (cle === "s-genoux" && /genouillères|petit banc|knee pads|small bench/i.test(m.t)) return; /* v2.57 : retirées de cette carte à sa demande */
             if (/^(limite les heures supplémentaires répétées|cut down on repeated overtime)\.$/i.test(m.t)) return; /* v2.59 : retirée à sa demande */
+            if (/^(choisis des outils antivibratiles et bien entretenus|pick anti-vibration tools and keep them well maintained)\.$/i.test(m.t)) return; /* v2.60 : retirée à sa demande */
             if (/^(entretiens tes outils pour réduire la résistance|maintain your tools to cut down on resistance|dégage les obstacles pour te placer au plus près|clear the obstacles so you can get as close as possible)\.$/i.test(m.t)) return; /* v2.55-56 : retirées à sa demande */
             m.perso = true;
           }
