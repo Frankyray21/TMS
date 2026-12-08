@@ -622,3 +622,10 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 .mini-risque .mr-txt{overflow:hidden;text-overflow:ellipsis}
 @media print{.mini-risque{display:none!important}}
 .ev-body.mini-risque-on .pwa-toast{top:calc(166px + env(safe-area-inset-top))}
+/* v2.64 : mini-cadran plus gros sur tablette et ordi (téléphone inchangé) */
+@media (min-width:660px){
+  .mini-risque{gap:.7rem;padding:.45rem 1.25rem .45rem .85rem;font-size:1.05rem;border-width:1.5px}
+  .mini-risque svg{width:62px;height:37px}
+  .mini-risque .mr-score{font-size:1.9rem}
+}
+@media (min-width:660px){.ev-body.mini-risque-on .pwa-toast{top:calc(196px + env(safe-area-inset-top))}}
