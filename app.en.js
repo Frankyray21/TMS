@@ -527,8 +527,7 @@ const DETAILS = {
     ],
     prevention: [
       "Take real breaks and make them real breaks.",
-      "Alternate demanding tasks with lighter ones.",
-      "Cut down on repeated overtime."
+      "Alternate demanding tasks with lighter ones."
     ],
     zones: [],
     voirAussi: ["fatigue", "sommeil", "mouvements-repetes"]
