@@ -743,9 +743,6 @@ const DETAILS = {
       "Lame ou mèche émoussée qui te force à appuyer."
     ],
     prevention: [
-      "Choisis des outils adaptés à la tâche et à ta main.",
-      "Affûte et entretiens régulièrement.",
-      "Suspends ou équilibre les outils lourds."
     ],
     zones: ["poignets-mains", "coudes", "epaules"],
     voirAussi: ["outils-vibrants", "prise-serree"]
@@ -793,7 +790,6 @@ const DETAILS = {
     ],
     prevention: [
       "Entretiens et dégage les voies de circulation.",
-      "Porte des chaussures antidérapantes adaptées.",
       "Éclaire les zones de passage et choisis les trajets les plus sûrs."
     ],
     zones: ["chevilles-pieds", "genoux", "bas-dos"],
@@ -842,7 +838,6 @@ const DETAILS = {
       "Travailler depuis un appui étroit ou instable."
     ],
     prevention: [
-      "Utilise un tapis antifatigue aux postes debout fixes.",
       "Prévois des genouillères ou un coussin pour le travail au sol.",
       "Assure-toi d'appuis stables et assez larges avant de travailler."
     ],
@@ -1009,7 +1004,6 @@ const ZONES = {
     facteurs: ["sol-inegal", "posture-statique"],
     conseils: [
       "Porte des chaussures de travail amortissantes et adaptées.",
-      "Utilise un tapis antifatigue aux postes debout fixes.",
       "Garde les zones de circulation planes et dégagées."
     ]
   }
@@ -1033,7 +1027,7 @@ const SIM_ITEMS = [
   { cle: "s-vibrations", libelle: "Outils vibrants utilisés régulièrement", poids: 2, cat: "env", conseil: "Limite le temps d'exposition par jour et alterne les tâches.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Espace de travail restreint ou encombré", poids: 1, cat: "env", conseil: "Dégager et réorganiser l'espace de travail.", fiches: ["espace-travail", "passage-etroit"] },
   { cle: "s-sol", libelle: "Sol inégal, glissant ou encombré", poids: 1, cat: "env", conseil: "Entretenir et dégager les sols.", fiches: ["sol-inegal", "surface-appui"] },
-  { cle: "s-outils", libelle: "Outils mal adaptés ou mal entretenus", poids: 2, cat: "env", conseil: "Choisir des outils ergonomiques et les entretenir régulièrement.", fiches: ["outils", "prise-serree"] }
+  { cle: "s-outils", libelle: "Outils mal adaptés ou mal entretenus", poids: 2, cat: "env", conseil: "Privilégie la prise pleine main plutôt que la pince.", fiches: ["outils", "prise-serree"] }
 ];
 const SIM_CATS = { bio: "Contraintes de la tâche (biomécanique)", ind: "La personne (individuel)", env: "Le poste de travail et le milieu (environnement)" };
 

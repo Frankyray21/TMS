@@ -246,15 +246,10 @@
  ],
  "s-sol": [
   "Maintain and clear the walkways.",
-  "Wear suitable, slip-resistant footwear.",
   "Light the walkways and pick the safest routes.",
-  "Make sure your footing is stable and wide enough before you work.",
-  "Use anti-fatigue mats at fixed standing stations."
+  "Make sure your footing is stable and wide enough before you work."
  ],
  "s-outils": [
-  "Pick tools suited to the task, with handles that fit your hand.",
-  "Sharpen and maintain your tools regularly.",
-  "Hang or counterbalance heavy tools.",
   "Go for a full-hand grip instead of a pinch.",
   "Wear well-fitted gloves that don't make you grip harder."
  ]
@@ -351,15 +346,10 @@
  ],
  "s-sol": [
   "Entretiens et dégage les voies de circulation.",
-  "Porte des chaussures antidérapantes adaptées.",
   "Éclaire les zones de passage et choisis les trajets les plus sûrs.",
-  "Assure-toi d'appuis stables et assez larges avant de travailler.",
-  "Utilise un tapis antifatigue aux postes debout fixes."
+  "Assure-toi d'appuis stables et assez larges avant de travailler."
  ],
  "s-outils": [
-  "Choisis des outils adaptés à la tâche, avec des poignées à ta main.",
-  "Affûte et entretiens tes outils régulièrement.",
-  "Suspends ou équilibre les outils lourds.",
   "Privilégie la prise pleine main plutôt que la pince.",
   "Porte des gants ajustés qui n'obligent pas à serrer plus."
  ]
@@ -517,6 +507,7 @@
             if (cle === "s-genoux" && /genouillères|petit banc|knee pads|small bench/i.test(m.t)) return; /* v2.57 : retirées de cette carte à sa demande */
             if (/^(limite les heures supplémentaires répétées|cut down on repeated overtime)\.$/i.test(m.t)) return; /* v2.59 : retirée à sa demande */
             if (/^(choisis des outils antivibratiles et bien entretenus|pick anti-vibration tools and keep them well maintained)\.$/i.test(m.t)) return; /* v2.60 : retirée à sa demande */
+            if (/^(porte\ des\ chaussures\ antidérapantes\ adaptées|wear\ suitable,\ slip\-resistant\ footwear|utilise\ un\ tapis\ antifatigue\ aux\ postes\ debout\ fixes|use\ anti\-fatigue\ mats\ at\ fixed\ standing\ stations|choisis\ des\ outils\ adaptés\ à\ la\ tâche,\ avec\ des\ poignées\ à\ ta\ main|pick\ tools\ suited\ to\ the\ task,\ with\ handles\ that\ fit\ your\ hand|choisis\ des\ outils\ adaptés\ à\ la\ tâche\ et\ à\ ta\ main|pick\ tools\ suited\ to\ the\ task\ and\ your\ hand|affûte\ et\ entretiens\ tes\ outils\ régulièrement|sharpen\ and\ maintain\ your\ tools\ regularly|affûte\ et\ entretiens\ régulièrement|sharpen\ and\ maintain\ them\ regularly|suspends\ ou\ équilibre\ les\ outils\ lourds|hang\ or\ counterbalance\ heavy\ tools)\.$/i.test(m.t)) return; /* v2.61 : retirées à sa demande */
             if (/^(entretiens tes outils pour réduire la résistance|maintain your tools to cut down on resistance|dégage les obstacles pour te placer au plus près|clear the obstacles so you can get as close as possible)\.$/i.test(m.t)) return; /* v2.55-56 : retirées à sa demande */
             m.perso = true;
           }
