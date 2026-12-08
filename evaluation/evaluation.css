@@ -612,3 +612,13 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 /* lien discret vers l'APK Android (pied de page) */
 .foot-app-apk{display:inline-block;margin-top:.15rem;font-size:.78rem;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
 .foot-app-apk:hover{color:var(--text)}
+/* v2.62 : mini-cadran du niveau de risque, collé sous l'en-tête pendant le défilement */
+.mini-risque{position:fixed;left:50%;transform:translateX(-50%);z-index:158;display:inline-flex;align-items:center;gap:.45rem;
+  padding:.28rem .8rem .28rem .55rem;border-radius:50px;background:rgba(11,16,27,.96);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 6px 18px rgba(0,0,0,.45);color:var(--text);font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;max-width:calc(100vw - 1.5rem)}
+.mini-risque[hidden]{display:none}
+.mini-risque svg{width:34px;height:20px;flex-shrink:0}
+.mini-risque .mr-score{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;line-height:1}
+.mini-risque .mr-txt{overflow:hidden;text-overflow:ellipsis}
+@media print{.mini-risque{display:none!important}}
+.ev-body.mini-risque-on .pwa-toast{top:calc(166px + env(safe-area-inset-top))}
