@@ -743,9 +743,6 @@ const DETAILS = {
       "A dull blade or bit that makes you bear down."
     ],
     prevention: [
-      "Pick tools suited to the task and your hand.",
-      "Sharpen and maintain them regularly.",
-      "Hang or counterbalance heavy tools."
     ],
     zones: ["poignets-mains", "coudes", "epaules"],
     voirAussi: ["outils-vibrants", "prise-serree"]
@@ -793,7 +790,6 @@ const DETAILS = {
     ],
     prevention: [
       "Maintain and clear the walkways.",
-      "Wear suitable, slip-resistant footwear.",
       "Light the walkways and pick the safest routes."
     ],
     zones: ["chevilles-pieds", "genoux", "bas-dos"],
@@ -842,7 +838,6 @@ const DETAILS = {
       "Working from a narrow or unstable foothold."
     ],
     prevention: [
-      "Use anti-fatigue mats at fixed standing stations.",
       "Plan for knee pads or a cushion for floor-level work.",
       "Make sure your footing is stable and wide enough before you work."
     ],
@@ -1009,7 +1004,6 @@ const ZONES = {
     facteurs: ["sol-inegal", "posture-statique"],
     conseils: [
       "Wear cushioned work boots that are right for the job.",
-      "Use an anti-fatigue mat at fixed standing workstations.",
       "Keep walkways flat and clear."
     ]
   }
@@ -1033,7 +1027,7 @@ const SIM_ITEMS = [
   { cle: "s-vibrations", libelle: "Vibrating tools used regularly", poids: 2, cat: "env", conseil: "Limit your daily exposure time and switch between tasks.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Cramped or cluttered work space", poids: 1, cat: "env", conseil: "Clear out and reorganize the work space.", fiches: ["espace-travail", "passage-etroit"] },
   { cle: "s-sol", libelle: "Uneven, slippery or cluttered floor", poids: 1, cat: "env", conseil: "Maintain the floors and keep them clear.", fiches: ["sol-inegal", "surface-appui"] },
-  { cle: "s-outils", libelle: "Poorly suited or poorly maintained tools", poids: 2, cat: "env", conseil: "Choose ergonomic tools and maintain them regularly.", fiches: ["outils", "prise-serree"] }
+  { cle: "s-outils", libelle: "Poorly suited or poorly maintained tools", poids: 2, cat: "env", conseil: "Go for a full-hand grip instead of a pinch.", fiches: ["outils", "prise-serree"] }
 ];
 const SIM_CATS = { bio: "Task demands (biomechanical)", ind: "The person (individual)", env: "The workstation and surroundings (environmental)" };
 
