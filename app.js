@@ -593,7 +593,6 @@ const DETAILS = {
     ],
     prevention: [
       "Mécanise ou utilise une aide pour les efforts les plus intenses.",
-      "Entretiens tes outils pour réduire la résistance.",
       "Demande de l'aide pour les efforts exceptionnels."
     ],
     zones: ["epaules", "haut-dos", "bas-dos", "coudes"],
@@ -2323,19 +2322,23 @@ if ("serviceWorker" in navigator) {
   var box = document.getElementById("pwaInstall");
   var go = box && document.getElementById("pwaGo"), x = box && document.getElementById("pwaX");
   var menuEls = document.querySelectorAll("[data-pwa-install]");          /* entree(s) « Installer l'app » du menu */
-  var deferred = null, heroOut = false, dismissed = false;
+  /* v2.55 : la bulle ne s'affiche qu'à la première utilisation ; fermée, installée ou déjà vue lors d'une visite précédente, elle ne revient plus */
+  var CLE_BULLE = "tms-pwa-bulle-vue";
+  function bulleVue(){ try { return !!localStorage.getItem(CLE_BULLE); } catch (e) { return false; } }
+  function noterBulle(){ try { localStorage.setItem(CLE_BULLE, "1"); } catch (e) {} }
+  var deferred = null, heroOut = false, dismissed = bulleVue();
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
-  function place(){ if(!box) return; if(window.innerWidth<=980){ var tb=document.querySelector(".toc"); box.style.top=(tb?Math.round(tb.getBoundingClientRect().bottom)+8:12)+"px"; } else box.style.top="12px"; }
-  function show(){ if(!box||dismissed||!deferred) return; place(); box.classList.add("visible"); }
+  function place(){ if(!box) return; if(document.body.classList.contains("ev-body")){ box.style.top=""; return; } if(window.innerWidth<=980){ var tb=document.querySelector(".toc"); box.style.top=(tb?Math.round(tb.getBoundingClientRect().bottom)+8:12)+"px"; } else box.style.top="12px"; }
+  function show(){ if(!box||dismissed||!deferred) return; place(); box.classList.add("visible"); noterBulle(); }
   function hide(){ if(box) box.classList.remove("visible"); }
   function maybeShow(){ if(dismissed||!deferred||!heroOut) return; show(); }
   function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1); }
   function toast(msg){ var t=document.getElementById("pwaToast"); if(!t){ t=document.createElement("div"); t.id="pwaToast"; t.className="pwa-toast"; t.addEventListener("click",function(){t.classList.remove("show");}); document.body.appendChild(t); } t.innerHTML=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},8000); }
   function doInstall(){ if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred=null; hide(); }); return; } if(standalone){ toast("&#10003; L'application est déjà installée sur cet appareil."); return; } toast(isIOS()?"Sur iPhone / iPad : appuie sur <b>Partager</b> puis <b>« Sur l'écran d'accueil »</b>.":"Pour installer : ouvre le menu de ton navigateur (&#8942;) puis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>."); }
-  if(box){ go.addEventListener("click", function(){ doInstall(); }); x.addEventListener("click", function(){ dismissed=true; hide(); }); }
+  if(box){ go.addEventListener("click", function(){ doInstall(); }); x.addEventListener("click", function(){ dismissed=true; noterBulle(); hide(); }); }
   [].forEach.call(menuEls, function(el){ if(standalone){ el.style.display="none"; return; } el.addEventListener("click", function(ev){ ev.preventDefault(); doInstall(); }); }); /* deja installee -> on masque l'entree du menu */
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; maybeShow(); });
-  window.addEventListener("appinstalled", function () { dismissed = true; hide(); });
+  window.addEventListener("appinstalled", function () { dismissed = true; noterBulle(); hide(); });
   var hero=document.querySelector(".hero");                          /* le bandeau auto ne s'affiche que hors de la vue d'accueil */
   if(hero&&"IntersectionObserver" in window){ new IntersectionObserver(function(es){ heroOut=!es[0].isIntersecting; if(heroOut)maybeShow(); else hide(); },{threshold:0}).observe(hero); }
   else { heroOut=true; }
