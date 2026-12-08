@@ -838,7 +838,6 @@ const DETAILS = {
       "Working from a narrow or unstable foothold."
     ],
     prevention: [
-      "Plan for knee pads or a cushion for floor-level work.",
       "Make sure your footing is stable and wide enough before you work."
     ],
     zones: ["chevilles-pieds", "genoux", "bas-dos"],
