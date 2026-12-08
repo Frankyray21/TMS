@@ -2381,6 +2381,9 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
 .corps-insitu .corps-aide { font-size: .9rem; color: var(--muted, #9aa7bd); margin-bottom: 1rem; }
 .corps-insitu .corps-svg-bloc { flex: 0 0 232px; background: rgba(17,24,39,.66); border: 1px solid var(--border, #233047); display: flex; align-items: center; justify-content: center; }
 .corps-insitu #corps-svg { max-height: 600px; }
+.modale-corps .fiche-diapo { margin: 4px 0 18px; border-radius: 10px; overflow: hidden; border: 1px solid #333; background: #000; }
+.modale-corps .fiche-diapo img { display: block; width: 100%; height: auto; }
+@media print { .modale-corps .fiche-diapo { break-inside: avoid; border-color: #ccc; } }
 .modale-corps .zone-photo { margin: 0 0 16px; border-radius: 12px; overflow: hidden; border: 1px solid #333; max-width: 300px; }
 .modale-corps .zone-photo img { display: block; width: 100%; height: 170px; object-fit: cover; }
 

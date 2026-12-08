@@ -29,7 +29,6 @@
     progres: function (a, t) { return "Strains with a measure: " + a + " of " + t; },
     sep: ": ",
     cta: "Go to my action plan ↓",
-    complet: "✓ Done: every strain has its measure.",
     resumeT: "My plan",
     resumeVide: "No measure chosen yet. Pick at least one per strain above.",
     enregistrer: "💾 Save my plan (PDF)",
@@ -92,7 +91,6 @@
     progres: function (a, t) { return "Contraintes avec une mesure : " + a + " sur " + t; },
     sep: " : ",
     cta: "Passer à mon plan d'action ↓",
-    complet: "✓ Fait : chaque contrainte a sa mesure.",
     resumeT: "Mon plan",
     resumeVide: "Aucune mesure choisie pour l'instant. Choisis-en au moins une par contrainte ci-dessus.",
     enregistrer: "💾 Enregistrer mon plan (PDF)",
@@ -180,13 +178,12 @@
   "Keep the load close to your body and bend your knees.",
   "Work in pairs for bulky objects.",
   "Slide or turn the load toward you instead of reaching out.",
-  "Pivot with your feet, never with your trunk under load.",
-  "Clear the obstacles so you can get as close as possible."
+  "Pivot with your feet, never with your trunk under load."
  ],
  "s-bras": [
   "Lower the work or use a platform: keep it between your hips and your shoulders.",
   "Use an adjustable support to hold the part or the tool.",
-  "Keep arms-raised tasks short and switch them up.",
+  "Keep arms-raised tasks short and switch them up (under 2 h a day in total, in short spells).",
   "Set up your gear within reach before you go up."
  ],
  "s-genoux": [
@@ -290,13 +287,12 @@
   "Garde la charge près du corps et plie les genoux.",
   "Travaille à deux pour les objets encombrants.",
   "Glisse ou pivote la charge vers toi plutôt que de tendre les bras.",
-  "Pivote avec tes pieds, jamais avec le tronc en charge.",
-  "Dégage les obstacles pour te placer au plus près."
+  "Pivote avec tes pieds, jamais avec le tronc en charge."
  ],
  "s-bras": [
   "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
   "Utilise un support réglable pour tenir la pièce ou l'outil.",
-  "Limite la durée des tâches bras levés et alterne.",
+  "Limite la durée des tâches bras levés et alterne (moins de 2 h par jour au total, en courtes séquences).",
   "Prépare le matériel à portée de main avant de monter."
  ],
  "s-genoux": [
@@ -408,6 +404,8 @@
   "Bring the load close to your trunk before you lift.": "Keep the load close to your body and bend your knees."
  },
  "s-bras": {
+  "Limite la durée des tâches bras levés et alterne.": "Limite la durée des tâches bras levés et alterne (moins de 2 h par jour au total, en courtes séquences).",
+  "Keep arms-raised tasks short and switch them up.": "Keep arms-raised tasks short and switch them up (under 2 h a day in total, in short spells).",
   "Abaisser le travail ou utiliser une plateforme pour travailler sous hauteur d'épaules.": "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
   "Utilise une plateforme pour travailler à hauteur d'épaule.": "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
   "Règle la hauteur du travail à la tâche et à ta taille.": "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
@@ -518,7 +516,7 @@
           m.t = nouveauLibelle(cle, m.t);
           if (MESURES[cle].indexOf(m.t) < 0) {
             if (cle === "s-repetition" && /poignées adaptées à ta main|handles that fit your hand/i.test(m.t)) return;
-            if (/^(entretiens tes outils pour réduire la résistance|maintain your tools to cut down on resistance)\.$/i.test(m.t)) return; /* v2.55 : retirée à sa demande */
+            if (/^(entretiens tes outils pour réduire la résistance|maintain your tools to cut down on resistance|dégage les obstacles pour te placer au plus près|clear the obstacles so you can get as close as possible)\.$/i.test(m.t)) return; /* v2.55-56 : retirées à sa demande */
             m.perso = true;
           }
         }
@@ -882,9 +880,9 @@
     zoneProgres.innerHTML = "";
     if (total) {
       var barre = el("span", "pl-barre"); var i = el("i"); i.style.width = Math.round(100 * faites / total) + "%"; barre.appendChild(i);
-      zoneProgres.appendChild(el("span", "pl-progres-t", faites === total ? T.complet : T.progres(faites, total)));
+      /* v2.56 : plus de message vert « Fait » (retiré à la demande de François) : le compteur reste */
+      zoneProgres.appendChild(el("span", "pl-progres-t", T.progres(faites, total)));
       zoneProgres.appendChild(barre);
-      zoneProgres.classList.toggle("complet", faites === total);
     }
     zoneResume.innerHTML = "";
     var choisies = lignes.filter(function (x) { return x.m.length; });
