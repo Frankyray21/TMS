@@ -838,7 +838,6 @@ const DETAILS = {
       "Travailler depuis un appui étroit ou instable."
     ],
     prevention: [
-      "Prévois des genouillères ou un coussin pour le travail au sol.",
       "Assure-toi d'appuis stables et assez larges avant de travailler."
     ],
     zones: ["chevilles-pieds", "genoux", "bas-dos"],
