@@ -694,7 +694,7 @@ const DETAILS = {
     ],
     prevention: [
       "Move and get regular physical activity.",
-      "Warm up before demanding tasks (a few minutes moving your shoulders, back, wrists and legs, rather than long stretches).",
+      "Do the under-5-minute warm-up routine before your shift (at the morning meeting).",
       "Ease back in gradually after time off."
     ],
     zones: [],
@@ -1250,6 +1250,8 @@ function ouvrirDetails(cle, declencheur) {
   }
   sectionListe(corps, "Exemples concrets", d.exemples, "exemples");
   sectionListe(corps, "Prevention tips", d.prevention, "prevention");
+  /* v2.69 : routine d'échauffement de François (echauffement.js, app d'autoévaluation), repliée */
+  if (window.TMS_ECHAUFFEMENT && ["condition-physique", "froid"].indexOf(cle) >= 0) corps.appendChild(window.TMS_ECHAUFFEMENT.bloc("en", "fiche-ech"));
   if (d.zones && d.zones.length) {
     sectionPuces(corps, "Body areas affected",
       d.zones.map(z => ({ cle: z, label: (ZONES[z] ? ZONES[z].icone + " " + ZONES[z].nom : z) })),
