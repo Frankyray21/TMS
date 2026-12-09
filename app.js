@@ -694,7 +694,7 @@ const DETAILS = {
     ],
     prevention: [
       "Bouge et pratique une activité physique régulière.",
-      "Échauffe-toi avant les tâches exigeantes (quelques minutes à bouger épaules, dos, poignets et jambes, plutôt que de longs étirements).",
+      "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin).",
       "Reprends graduellement après une absence."
     ],
     zones: [],
@@ -1250,6 +1250,8 @@ function ouvrirDetails(cle, declencheur) {
   }
   sectionListe(corps, "Exemples concrets", d.exemples, "exemples");
   sectionListe(corps, "Pistes de prévention", d.prevention, "prevention");
+  /* v2.69 : routine d'échauffement de François (echauffement.js, app d'autoévaluation), repliée */
+  if (window.TMS_ECHAUFFEMENT && ["condition-physique", "froid"].indexOf(cle) >= 0) corps.appendChild(window.TMS_ECHAUFFEMENT.bloc("fr", "fiche-ech"));
   if (d.zones && d.zones.length) {
     sectionPuces(corps, "Zones du corps touchées",
       d.zones.map(z => ({ cle: z, label: (ZONES[z] ? ZONES[z].icone + " " + ZONES[z].nom : z) })),

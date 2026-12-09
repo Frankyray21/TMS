@@ -218,7 +218,7 @@
  "s-condition": [
   "Ease back in gradually after time off and adjust your workload.",
   "Move and get regular physical activity.",
-  "Warm up before demanding tasks (a few minutes moving your shoulders, back, wrists and legs, rather than long stretches)."
+  "Do the under-5-minute warm-up routine before your shift (at the morning meeting)."
  ],
  "s-pauses": [
   "Plan your breaks as required steps of the job.",
@@ -318,7 +318,7 @@
  "s-condition": [
   "Reprends graduellement après une absence et ajuste ta charge de travail.",
   "Bouge et pratique une activité physique régulière.",
-  "Échauffe-toi avant les tâches exigeantes (quelques minutes à bouger épaules, dos, poignets et jambes, plutôt que de longs étirements)."
+  "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin)."
  ],
  "s-pauses": [
   "Planifie tes pauses comme des étapes obligatoires du travail.",
@@ -437,8 +437,10 @@
   "Provide mentoring, hands-on training and a gradual ramp-up in pace.": "Get mentored and ask questions."
  },
  "s-condition": {
-  "Échauffe-toi avant les tâches exigeantes.": "Échauffe-toi avant les tâches exigeantes (quelques minutes à bouger épaules, dos, poignets et jambes, plutôt que de longs étirements).",
-  "Warm up before demanding tasks.": "Warm up before demanding tasks (a few minutes moving your shoulders, back, wrists and legs, rather than long stretches).",
+  "Échauffe-toi avant les tâches exigeantes.": "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin).",
+  "Échauffe-toi avant les tâches exigeantes (quelques minutes à bouger épaules, dos, poignets et jambes, plutôt que de longs étirements).": "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin).",
+  "Warm up before demanding tasks.": "Do the under-5-minute warm-up routine before your shift (at the morning meeting).",
+  "Warm up before demanding tasks (a few minutes moving your shoulders, back, wrists and legs, rather than long stretches).": "Do the under-5-minute warm-up routine before your shift (at the morning meeting).",
   "Reprendre graduellement et ajuster la charge de travail.": "Reprends graduellement après une absence et ajuste ta charge de travail.",
   "Reprends graduellement après une absence.": "Reprends graduellement après une absence et ajuste ta charge de travail.",
   "Ease back in gradually and adjust the workload.": "Ease back in gradually after time off and adjust your workload.",
@@ -594,6 +596,9 @@
     /* v2.50 : pastille « Recommandé » retirée à la demande de François. */
     lab.appendChild(txt);
     li.appendChild(lab);
+    /* v2.69 : routine d'échauffement de François (echauffement.js), repliée sous la mesure */
+    var ECH = window.TMS_ECHAUFFEMENT;
+    if (ECH && ECH.estMesure(t)) li.appendChild(ECH.bloc(EN ? "en" : "fr"));
     cb.addEventListener("change", function () {
       var l = plan[c.cle] = choix(c.cle).slice();
       if (cb.checked) { if (!trouve(c.cle, t)) l.push({ t: t, qui: 0, quand: 0, perso: !!perso }); }
@@ -1087,7 +1092,7 @@
 
   function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
-  function construirePDF(JsPDF, nom) {
+  function construirePDF(JsPDF, nom, imgsEch) {
     var doc = new JsPDF({ unit: "pt", format: "letter" });
     var W = 612, H = 792, M = 40, y;
     var ROUGE = [210, 35, 37], NOIR = [10, 14, 23], GRIS = [75, 85, 99], TRAIT = [154, 163, 178];
@@ -1189,6 +1194,33 @@
       });
     });
 
+    /* v2.69 : routine d'échauffement (images de François), si une mesure du plan y renvoie */
+    if (imgsEch) {
+      var Ed = window.TMS_ECHAUFFEMENT.donnees(EN ? "en" : "fr");
+      var nc = 4, cw = (W - 2 * M - 16) / nc, ih = 62, rh = ih + 44, hB = 30 + 2 * rh;
+      y += 16;
+      if (y + hB + 20 > H - 120) { doc.addPage(); entete(); y = 48; }
+      doc.setDrawColor.apply(doc, TRAIT); doc.setLineWidth(0.6); doc.rect(M, y, W - 2 * M, hB);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, NOIR);
+      doc.text(Ed.titre.toUpperCase(), M + 8, y + 15);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, GRIS);
+      doc.text(Ed.pastilles.map(function (p) { return p.replace(/^\S+\s/, ""); }).join("  ·  "), W - M - 8, y + 15, { align: "right" });
+      Ed.ex.forEach(function (e, i) {
+        var cx = M + 8 + (i % nc) * cw, cy = y + 24 + Math.floor(i / nc) * rh, im = imgsEch[e[0]];
+        if (im) {
+          var s = Math.min((cw - 10) / im.w, ih / im.h), iw = im.w * s, hh = im.h * s;
+          try { doc.addImage(im.src, "JPEG", cx + (cw - 10 - iw) / 2, cy + (ih - hh) / 2, iw, hh); } catch (er) {}
+        }
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, NOIR);
+        doc.text((i + 1) + ". " + e[1], cx, cy + ih + 11);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor.apply(doc, GRIS);
+        doc.text(doc.splitTextToSize(e[2] + " · " + e[3], cw - 10).slice(0, 3), cx, cy + ih + 20, { lineHeightFactor: 1.15 });
+      });
+      y += hB;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, GRIS);
+      doc.text(Ed.note, M, y + 11); y += 14;
+    }
+
     /* signatures et pied */
     if (y > H - 120) { doc.addPage(); entete(); y = 60; }
     y += 46;
@@ -1254,8 +1286,10 @@
     else identite.name = nom;
     ecrire(CLE_IDENT, identite);
     var b = boutons.enregistrer; b.disabled = true;
-    chargerJsPDF().then(function (JsPDF) {
-      var doc = construirePDF(JsPDF, nom || T.anonyme);
+    var ECHp = window.TMS_ECHAUFFEMENT, avecEch = !!ECHp && planActuel().some(function (x) { return x.m.some(function (m) { return ECHp.estMesure(m.t); }); });
+    Promise.all([chargerJsPDF(), avecEch ? ECHp.imagesPDF().catch(function () { return {}; }) : null]).then(function (r) {
+      var JsPDF = r[0];
+      var doc = construirePDF(JsPDF, nom || T.anonyme, r[1]);
       var buf = doc.output("arraybuffer");
       var nomFichier = T.fichier + "-" + dateISO(new Date()) + ".pdf";
       telecharger(new Blob([buf], { type: "application/pdf" }), nomFichier);
