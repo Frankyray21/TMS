@@ -218,7 +218,7 @@
  "s-condition": [
   "Ease back in gradually after time off and adjust your workload.",
   "Move and get regular physical activity.",
-  "Do the under-5-minute warm-up routine before your shift (at the morning meeting)."
+  "Do the under-5-minute warm-up routine before your shift."
  ],
  "s-pauses": [
   "Plan your breaks as required steps of the job.",
@@ -318,7 +318,7 @@
  "s-condition": [
   "Reprends graduellement après une absence et ajuste ta charge de travail.",
   "Bouge et pratique une activité physique régulière.",
-  "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin)."
+  "Fais la routine d'échauffement de moins de 5 minutes avant ton quart."
  ],
  "s-pauses": [
   "Planifie tes pauses comme des étapes obligatoires du travail.",
@@ -437,10 +437,12 @@
   "Provide mentoring, hands-on training and a gradual ramp-up in pace.": "Get mentored and ask questions."
  },
  "s-condition": {
-  "Échauffe-toi avant les tâches exigeantes.": "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin).",
-  "Échauffe-toi avant les tâches exigeantes (quelques minutes à bouger épaules, dos, poignets et jambes, plutôt que de longs étirements).": "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin).",
-  "Warm up before demanding tasks.": "Do the under-5-minute warm-up routine before your shift (at the morning meeting).",
-  "Warm up before demanding tasks (a few minutes moving your shoulders, back, wrists and legs, rather than long stretches).": "Do the under-5-minute warm-up routine before your shift (at the morning meeting).",
+  "Échauffe-toi avant les tâches exigeantes.": "Fais la routine d'échauffement de moins de 5 minutes avant ton quart.",
+  "Échauffe-toi avant les tâches exigeantes (quelques minutes à bouger épaules, dos, poignets et jambes, plutôt que de longs étirements).": "Fais la routine d'échauffement de moins de 5 minutes avant ton quart.",
+  "Warm up before demanding tasks.": "Do the under-5-minute warm-up routine before your shift.",
+  "Do the under-5-minute warm-up routine before your shift (at the morning meeting).": "Do the under-5-minute warm-up routine before your shift.",
+  "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin).": "Fais la routine d'échauffement de moins de 5 minutes avant ton quart.",
+  "Warm up before demanding tasks (a few minutes moving your shoulders, back, wrists and legs, rather than long stretches).": "Do the under-5-minute warm-up routine before your shift.",
   "Reprendre graduellement et ajuster la charge de travail.": "Reprends graduellement après une absence et ajuste ta charge de travail.",
   "Reprends graduellement après une absence.": "Reprends graduellement après une absence et ajuste ta charge de travail.",
   "Ease back in gradually and adjust the workload.": "Ease back in gradually after time off and adjust your workload.",
@@ -1194,32 +1196,30 @@
       });
     });
 
-    /* v2.69 : routine d'échauffement (images de François), si une mesure du plan y renvoie */
-    if (imgsEch) {
+    /* v2.70 : routine d'échauffement (images de François) EN GRAND, sur sa propre page à la fin du plan */
+    var pageEch = null;
+    if (imgsEch) pageEch = function () {
       var Ed = window.TMS_ECHAUFFEMENT.donnees(EN ? "en" : "fr");
-      var nc = 4, cw = (W - 2 * M - 16) / nc, ih = 62, rh = ih + 44, hB = 30 + 2 * rh;
-      y += 16;
-      if (y + hB + 20 > H - 120) { doc.addPage(); entete(); y = 48; }
-      doc.setDrawColor.apply(doc, TRAIT); doc.setLineWidth(0.6); doc.rect(M, y, W - 2 * M, hB);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, NOIR);
-      doc.text(Ed.titre.toUpperCase(), M + 8, y + 15);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, GRIS);
-      doc.text(Ed.pastilles.map(function (p) { return p.replace(/^\S+\s/, ""); }).join("  ·  "), W - M - 8, y + 15, { align: "right" });
+      doc.addPage(); entete();
+      var yy = 58;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.setTextColor.apply(doc, NOIR);
+      doc.text(Ed.titre.toUpperCase(), M, yy);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor.apply(doc, GRIS);
+      doc.text(Ed.pastilles.map(function (p) { return p.replace(/^\S+\s/, ""); }).join("  ·  ") + "  ·  " + Ed.note, M, yy + 18);
+      var gap = 16, cw = (W - 2 * M - gap) / 2, ih = 118, rh = ih + 40, y0 = yy + 34;
       Ed.ex.forEach(function (e, i) {
-        var cx = M + 8 + (i % nc) * cw, cy = y + 24 + Math.floor(i / nc) * rh, im = imgsEch[e[0]];
+        var cx = M + (i % 2) * (cw + gap), cy = y0 + Math.floor(i / 2) * rh, im = imgsEch[e[0]];
+        doc.setDrawColor.apply(doc, TRAIT); doc.setLineWidth(0.6); doc.rect(cx, cy, cw, rh - 8);
         if (im) {
-          var s = Math.min((cw - 10) / im.w, ih / im.h), iw = im.w * s, hh = im.h * s;
-          try { doc.addImage(im.src, "JPEG", cx + (cw - 10 - iw) / 2, cy + (ih - hh) / 2, iw, hh); } catch (er) {}
+          var sc = Math.min((cw - 12) / im.w, (ih - 10) / im.h), iw = im.w * sc, hh = im.h * sc;
+          try { doc.addImage(im.src, "JPEG", cx + (cw - iw) / 2, cy + 5 + (ih - 10 - hh) / 2, iw, hh); } catch (er) {}
         }
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, NOIR);
-        doc.text((i + 1) + ". " + e[1], cx, cy + ih + 11);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor.apply(doc, GRIS);
-        doc.text(doc.splitTextToSize(e[2] + " · " + e[3], cw - 10).slice(0, 3), cx, cy + ih + 20, { lineHeightFactor: 1.15 });
+        doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor.apply(doc, NOIR);
+        doc.text((i + 1) + ". " + e[1] + "  (" + e[2] + ")", cx + 6, cy + ih + 6);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor.apply(doc, GRIS);
+        doc.text(doc.splitTextToSize(e[3], cw - 12).slice(0, 2), cx + 6, cy + ih + 18, { lineHeightFactor: 1.2 });
       });
-      y += hB;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, GRIS);
-      doc.text(Ed.note, M, y + 11); y += 14;
-    }
+    };
 
     /* signatures et pied */
     if (y > H - 120) { doc.addPage(); entete(); y = 60; }
@@ -1232,6 +1232,7 @@
       if (signatures[k]) { try { doc.addImage(signatures[k], "PNG", x + 4, y - 40, 122, 38); } catch (e) {} }
       doc.line(x, y, x + lw, y); doc.text(s, x, y + 12);
     });
+    if (pageEch) pageEch();
     var pied = doc.splitTextToSize(T.docPied, W - 2 * M);
     var n = doc.getNumberOfPages();
     for (var pg = 1; pg <= n; pg++) {

@@ -694,7 +694,7 @@ const DETAILS = {
     ],
     prevention: [
       "Bouge et pratique une activité physique régulière.",
-      "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin).",
+      "Fais la routine d'échauffement de moins de 5 minutes avant ton quart.",
       "Reprends graduellement après une absence."
     ],
     zones: [],

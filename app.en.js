@@ -694,7 +694,7 @@ const DETAILS = {
     ],
     prevention: [
       "Move and get regular physical activity.",
-      "Do the under-5-minute warm-up routine before your shift (at the morning meeting).",
+      "Do the under-5-minute warm-up routine before your shift.",
       "Ease back in gradually after time off."
     ],
     zones: [],
