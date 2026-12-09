@@ -527,6 +527,7 @@ const DETAILS = {
     ],
     prevention: [
       "Take real breaks and make them real breaks.",
+      "During your micro-breaks, do a few gentle stretches (neck, shoulders, wrists, back).",
       "Alternate demanding tasks with lighter ones."
     ],
     zones: [],
@@ -1250,6 +1251,8 @@ function ouvrirDetails(cle, declencheur) {
   }
   sectionListe(corps, "Exemples concrets", d.exemples, "exemples");
   sectionListe(corps, "Prevention tips", d.prevention, "prevention");
+  /* v2.65 : étirements de micro-pause (etirements.js, app d'autoévaluation), repliés : un complément, pas une solution */
+  if (window.TMS_ETIREMENTS && ["recuperation", "mouvements-repetes", "postures", "posture-statique"].indexOf(cle) >= 0) corps.appendChild(window.TMS_ETIREMENTS.bloc("en", "fiche-etir"));
   if (d.zones && d.zones.length) {
     sectionPuces(corps, "Body areas affected",
       d.zones.map(z => ({ cle: z, label: (ZONES[z] ? ZONES[z].icone + " " + ZONES[z].nom : z) })),
