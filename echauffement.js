@@ -2,7 +2,7 @@
    Routine d'échauffement (app « Autoévaluation TMS »)
    Tirée du document de François « Routine d'échauffement – forage
    souterrain » : ses images telles quelles (images/echauffement/),
-   textes raccourcis pour l'app. Moins de 5 minutes, au meeting du matin.
+   textes raccourcis pour l'app. Moins de 5 minutes.
    Utilisée par le plan d'action (evaluation/plan.js : sous la mesure
    d'échauffement et dans le PDF) et par les fiches (app.js / app.en.js).
    ================================================================ */
@@ -13,7 +13,7 @@
     fr: {
       resume: "🤸 Voir la routine (7 exercices)",
       titre: "Routine d'échauffement",
-      pastilles: ["⏱ Moins de 5 min", "☀ Au meeting du matin", "🌬 En douceur, sans douleur"],
+      pastilles: ["⏱ Moins de 5 min", "🌬 En douceur, sans douleur"],
       note: "Un complément : corriger la tâche et le poste reste la priorité.",
       ex: [
         ["epaules-rotation", "Rotation des épaules", "2 × 15 s", "Roule lentement les épaules vers l'avant, puis vers l'arrière."],
@@ -28,7 +28,7 @@
     en: {
       resume: "🤸 See the routine (7 exercises)",
       titre: "Warm-up routine",
-      pastilles: ["⏱ Under 5 min", "☀ At the morning meeting", "🌬 Gently, no pain"],
+      pastilles: ["⏱ Under 5 min", "🌬 Gently, no pain"],
       note: "An extra: fixing the task and the workstation comes first.",
       ex: [
         ["epaules-rotation", "Shoulder rolls", "2 × 15 s", "Slowly roll your shoulders forward, then back."],
@@ -44,8 +44,8 @@
 
   /* Mesures du plan qui renvoient à la routine (FR et EN) */
   var MESURES = [
-    "Fais la routine d'échauffement de moins de 5 minutes avant ton quart (au meeting du matin).",
-    "Do the under-5-minute warm-up routine before your shift (at the morning meeting).",
+    "Fais la routine d'échauffement de moins de 5 minutes avant ton quart.",
+    "Do the under-5-minute warm-up routine before your shift.",
     "Échauffe-toi avant l'effort.",
     "Warm up before effort."
   ];
