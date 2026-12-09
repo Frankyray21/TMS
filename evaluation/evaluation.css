@@ -610,8 +610,17 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 .pl-aide-c p{margin:0}.pl-aide-c p+p{margin-top:.4rem}.pl-aide-c strong{color:#fff}
 
 /* lien discret vers l'APK Android (pied de page) */
-.foot-app-apk{display:inline-block;margin-top:.15rem;font-size:.78rem;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
-.foot-app-apk:hover{color:var(--text)}
+/* bouton « Télécharger l'app Android (APK) » : accueil, pied de page (Android seulement, voir evaluation.js) */
+.ev-apk{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1rem .5rem .75rem;border-radius:50px;border:1px solid rgba(61,220,132,.5);background:rgba(61,220,132,.1);color:var(--text);text-decoration:none;line-height:1.15;transition:background .2s,border-color .2s}
+.ev-apk[hidden]{display:none}
+.ev-apk svg{color:#3ddc84;flex-shrink:0}
+.ev-apk-t{display:flex;flex-direction:column}
+.ev-apk-t b{font-size:.92rem}
+.ev-apk-t small{font-size:.74rem;color:var(--dim);margin-top:.1rem}
+.ev-apk:hover,.ev-apk:focus-visible{background:rgba(61,220,132,.2);border-color:rgba(61,220,132,.8)}
+.ev-accueil .ev-apk{margin-top:1.1rem}
+.ev-apk-b[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.ev-apk{transition:none}}
 /* v2.62 : mini-cadran du niveau de risque, collé sous l'en-tête pendant le défilement */
 .mini-risque{position:fixed;left:50%;transform:translateX(-50%);z-index:158;display:inline-flex;align-items:center;gap:.45rem;
   padding:.28rem .8rem .28rem .55rem;border-radius:50px;background:rgba(11,16,27,.96);border:1px solid rgba(255,255,255,.14);
