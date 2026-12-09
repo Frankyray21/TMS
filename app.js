@@ -527,7 +527,6 @@ const DETAILS = {
     ],
     prevention: [
       "Prends de vraies pauses et fais-en de vraies coupures.",
-      "Pendant tes micro-pauses, fais quelques étirements doux (cou, épaules, poignets, dos).",
       "Alterne tâches exigeantes et tâches légères."
     ],
     zones: [],
@@ -1251,8 +1250,6 @@ function ouvrirDetails(cle, declencheur) {
   }
   sectionListe(corps, "Exemples concrets", d.exemples, "exemples");
   sectionListe(corps, "Pistes de prévention", d.prevention, "prevention");
-  /* v2.65 : étirements de micro-pause (etirements.js, app d'autoévaluation), repliés : un complément, pas une solution */
-  if (window.TMS_ETIREMENTS && ["recuperation", "mouvements-repetes", "postures", "posture-statique"].indexOf(cle) >= 0) corps.appendChild(window.TMS_ETIREMENTS.bloc("fr", "fiche-etir"));
   if (d.zones && d.zones.length) {
     sectionPuces(corps, "Zones du corps touchées",
       d.zones.map(z => ({ cle: z, label: (ZONES[z] ? ZONES[z].icone + " " + ZONES[z].nom : z) })),

@@ -165,8 +165,7 @@
   "Build in regular micro-breaks: 30 to 60 seconds, every 20 to 30 minutes, to relax your muscles, change position and move a little.",
   "Mechanize the most repetitive movements when you can.",
   "Go for a full-hand grip instead of a pinch.",
-  "Wear well-fitted gloves that don't make you grip harder.",
-  "During your micro-breaks, do a few gentle stretches (neck, shoulders, wrists, back)."
+  "Wear well-fitted gloves that don't make you grip harder."
  ],
  "s-postures": [
   "Set up your workstation to keep your joints close to neutral.",
@@ -223,7 +222,6 @@
  ],
  "s-pauses": [
   "Plan your breaks as required steps of the job.",
-  "During your micro-breaks, do a few gentle stretches (neck, shoulders, wrists, back).",
   "Take real breaks before you're worn out.",
   "Alternate demanding tasks with lighter ones."
  ],
@@ -267,8 +265,7 @@
   "Introduis des micro-pauses régulières : 30 à 60 secondes, toutes les 20 à 30 minutes, pour relâcher les muscles, changer de position et bouger un peu.",
   "Mécanise les gestes les plus répétitifs quand c'est possible.",
   "Privilégie la prise pleine main plutôt que la pince.",
-  "Porte des gants ajustés qui n'obligent pas à serrer plus.",
-  "Pendant tes micro-pauses, fais quelques étirements doux (cou, épaules, poignets, dos)."
+  "Porte des gants ajustés qui n'obligent pas à serrer plus."
  ],
  "s-postures": [
   "Aménage ton poste pour garder tes articulations proches du neutre.",
@@ -325,7 +322,6 @@
  ],
  "s-pauses": [
   "Planifie tes pauses comme des étapes obligatoires du travail.",
-  "Pendant tes micro-pauses, fais quelques étirements doux (cou, épaules, poignets, dos).",
   "Prends de vraies pauses avant l'épuisement.",
   "Alterne les tâches exigeantes et légères."
  ],
@@ -512,6 +508,7 @@
             if (/^(limite les heures supplémentaires répétées|cut down on repeated overtime)\.$/i.test(m.t)) return; /* v2.59 : retirée à sa demande */
             if (/^(choisis des outils antivibratiles et bien entretenus|pick anti-vibration tools and keep them well maintained)\.$/i.test(m.t)) return; /* v2.60 : retirée à sa demande */
             if (/^(porte\ des\ chaussures\ antidérapantes\ adaptées|wear\ suitable,\ slip\-resistant\ footwear|utilise\ un\ tapis\ antifatigue\ aux\ postes\ debout\ fixes|use\ anti\-fatigue\ mats\ at\ fixed\ standing\ stations|choisis\ des\ outils\ adaptés\ à\ la\ tâche,\ avec\ des\ poignées\ à\ ta\ main|pick\ tools\ suited\ to\ the\ task,\ with\ handles\ that\ fit\ your\ hand|choisis\ des\ outils\ adaptés\ à\ la\ tâche\ et\ à\ ta\ main|pick\ tools\ suited\ to\ the\ task\ and\ your\ hand|affûte\ et\ entretiens\ tes\ outils\ régulièrement|sharpen\ and\ maintain\ your\ tools\ regularly|affûte\ et\ entretiens\ régulièrement|sharpen\ and\ maintain\ them\ regularly|suspends\ ou\ équilibre\ les\ outils\ lourds|hang\ or\ counterbalance\ heavy\ tools)\.$/i.test(m.t)) return; /* v2.61 : retirées à sa demande */
+            if (/^(pendant tes micro-pauses, fais quelques étirements doux \(cou, épaules, poignets, dos\)|during your micro-breaks, do a few gentle stretches \(neck, shoulders, wrists, back\))\.$/i.test(m.t)) return; /* v2.66 : étirements retirés à sa demande */
             if (/^(prévois des genouillères ou un coussin pour le travail au sol|plan for knee pads or a cushion for floor-level work)\.$/i.test(m.t)) return; /* v2.63 : retirée à sa demande */
             if (/^(entretiens tes outils pour réduire la résistance|maintain your tools to cut down on resistance|dégage les obstacles pour te placer au plus près|clear the obstacles so you can get as close as possible)\.$/i.test(m.t)) return; /* v2.55-56 : retirées à sa demande */
             m.perso = true;
@@ -597,9 +594,6 @@
     /* v2.50 : pastille « Recommandé » retirée à la demande de François. */
     lab.appendChild(txt);
     li.appendChild(lab);
-    /* v2.65 : étirements de micro-pause (etirements.js), repliés sous la mesure */
-    var ET = window.TMS_ETIREMENTS;
-    if (ET && ET.estMesure(t)) li.appendChild(ET.bloc(EN ? "en" : "fr"));
     cb.addEventListener("change", function () {
       var l = plan[c.cle] = choix(c.cle).slice();
       if (cb.checked) { if (!trouve(c.cle, t)) l.push({ t: t, qui: 0, quand: 0, perso: !!perso }); }
@@ -1093,7 +1087,7 @@
 
   function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
-  function construirePDF(JsPDF, nom, pics) {
+  function construirePDF(JsPDF, nom) {
     var doc = new JsPDF({ unit: "pt", format: "letter" });
     var W = 612, H = 792, M = 40, y;
     var ROUGE = [210, 35, 37], NOIR = [10, 14, 23], GRIS = [75, 85, 99], TRAIT = [154, 163, 178];
@@ -1195,33 +1189,6 @@
       });
     });
 
-    /* v2.65 : étirements de micro-pause, si une mesure du plan y renvoie (pictogrammes + libellés) */
-    if (pics) {
-      var ETd = window.TMS_ETIREMENTS.donnees(EN ? "en" : "fr");
-      var colW = (W - 2 * M) / 4, picT = 30, pas = picT + 8, hBloc = 40 + 3 * pas;
-      y += 16;
-      if (y + hBloc > H - 120) { doc.addPage(); entete(); y = 48; }
-      doc.setDrawColor.apply(doc, TRAIT); doc.setLineWidth(0.6); doc.rect(M, y, W - 2 * M, hBloc);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, NOIR);
-      doc.text(ETd.titre.toUpperCase(), M + 8, y + 15);
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, GRIS);
-      doc.text(ETd.pastilles.map(function (p) { return p.replace(/^\S+\s/, ""); }).join("  ·  "), W - M - 8, y + 15, { align: "right" });
-      ETd.zones.forEach(function (z, i) {
-        var zx = M + i * colW + 8, zy = y + 32;
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(180, 95, 6);
-        doc.text(z.z.toUpperCase(), zx, zy);
-        z.e.forEach(function (e, k) {
-          var ey = zy + 6 + k * pas;
-          if (pics[e[0]]) { try { doc.addImage(pics[e[0]], "PNG", zx, ey, picT, picT); } catch (er) {} }
-          doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, NOIR);
-          doc.text(doc.splitTextToSize(e[1], colW - picT - 18), zx + picT + 5, ey + 10, { lineHeightFactor: 1.2 });
-        });
-      });
-      y += hBloc;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor.apply(doc, GRIS);
-      doc.text(ETd.note, M, y + 11); y += 14;
-    }
-
     /* signatures et pied */
     if (y > H - 120) { doc.addPage(); entete(); y = 60; }
     y += 46;
@@ -1287,10 +1254,8 @@
     else identite.name = nom;
     ecrire(CLE_IDENT, identite);
     var b = boutons.enregistrer; b.disabled = true;
-    var ETp = window.TMS_ETIREMENTS, avecEtir = !!ETp && planActuel().some(function (x) { return x.m.some(function (m) { return ETp.estMesure(m.t); }); });
-    Promise.all([chargerJsPDF(), avecEtir ? ETp.pictosPNG().catch(function () { return {}; }) : null]).then(function (r) {
-      var JsPDF = r[0];
-      var doc = construirePDF(JsPDF, nom || T.anonyme, r[1]);
+    chargerJsPDF().then(function (JsPDF) {
+      var doc = construirePDF(JsPDF, nom || T.anonyme);
       var buf = doc.output("arraybuffer");
       var nomFichier = T.fichier + "-" + dateISO(new Date()) + ".pdf";
       telecharger(new Blob([buf], { type: "application/pdf" }), nomFichier);

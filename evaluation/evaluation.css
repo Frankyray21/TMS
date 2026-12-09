@@ -629,27 +629,3 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
   .mini-risque .mr-score{font-size:1.9rem}
 }
 @media (min-width:660px){.ev-body.mini-risque-on .pwa-toast{top:calc(196px + env(safe-area-inset-top))}}
-
-/* v2.65 : étirements de micro-pause (etirements.js) : repliés sous la mesure du plan et dans les fiches */
-.etir-details{margin:.1rem .6rem .55rem 2.55rem}
-.fiche-etir{margin:1rem 0 0}
-.etir-resume{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.2rem .8rem;border-radius:50px;border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.1);color:#fcd34d;font-weight:800;font-size:.86rem;cursor:pointer;list-style:none}
-.etir-resume::-webkit-details-marker{display:none}
-.etir-resume::after{content:'›';font-size:1.1rem;line-height:1;transition:transform .2s}
-.etir-details[open]>.etir-resume::after{transform:rotate(90deg)}
-.etir-resume:focus-visible{outline:2px solid var(--accent-l);outline-offset:2px}
-.etir{margin-top:.6rem;padding:.75rem;border-radius:12px;background:var(--bg-2);border:1px solid var(--border)}
-.etir-pastilles{list-style:none;margin:0 0 .7rem;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
-.etir-pas{font-size:.78rem;font-weight:800;padding:.2rem .6rem;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:#cbd5e1}
-.etir-pas.etir-cpl{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45);color:#fcd34d}
-.etir-zones{display:grid;gap:.7rem}
-.etir-zone-t{margin:0 0 .3rem;font-family:var(--font-display);font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:#f09430}
-.etir-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
-.etir-item{display:flex;flex-direction:column;align-items:center;gap:.25rem;text-align:center;padding:.45rem .3rem;border-radius:10px;background:rgba(255,255,255,.03)}
-.etir-pic{display:block;width:52px;height:52px;color:#f1f5f9}
-.etir-pic svg{display:block;width:100%;height:100%}
-.etir-lib{font-size:.78rem;line-height:1.3;color:#dbe2ec}
-.etir-note{margin:.7rem 0 0;font-size:.82rem;line-height:1.45;color:var(--muted)}
-@media (min-width:660px){.etir-zones{grid-template-columns:1fr 1fr}}
-@media (max-width:420px){.etir-details{margin-left:.6rem}}
-@media (prefers-reduced-motion:reduce){.etir-resume::after{transition:none}}
