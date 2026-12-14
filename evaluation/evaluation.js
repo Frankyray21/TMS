@@ -167,13 +167,10 @@
   })();
 
   /* ---- App Android (APK) ----
-     Le bouton s'affiche seulement sur Android (accueil, pied de page) ; dans « Partager », aussi sur ordi
-     (pour l'envoyer à quelqu'un), jamais sur iPhone/iPad. Caché quand on est déjà dans l'app installée.
+     Carte « code QR + bouton » à l'accueil et au pied de page, bouton dans « Partager » : visibles sur tous les
+     appareils (le code QR se scanne avec un téléphone Android), cachés seulement quand on est déjà dans l'app installée.
      L'APK ouvre l'adresse de l'app : le contenu se met à jour tout seul, pas besoin de la retélécharger. */
   (function () {
-    var ua = navigator.userAgent || "";
-    var android = /android/i.test(ua);
-    var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     var dansApk = false;
     try {
       if ((document.referrer || "").indexOf("android-app://") === 0) sessionStorage.setItem("tms-dans-apk", "1");
@@ -181,10 +178,10 @@
     } catch (e) {}
     var installee = dansApk || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
     Array.prototype.forEach.call(document.querySelectorAll("[data-apk]"), function (a) {
-      var voir = !installee && (android || (a.getAttribute("data-apk") === "partage" && !ios));
-      a.hidden = !voir;
-      if (!voir) return;
-      a.addEventListener("click", function () {
+      a.hidden = !!installee;
+      if (installee) return;
+      var lien = a.tagName === "A" ? a : a.querySelector("a.ev-apk");
+      if (lien) lien.addEventListener("click", function () {
         var t = document.getElementById("pwaToast");
         if (!t) { t = document.createElement("div"); t.id = "pwaToast"; t.className = "pwa-toast"; t.addEventListener("click", function () { t.classList.remove("show"); }); document.body.appendChild(t); }
         t.innerHTML = EN ? "<b>📥 Downloading…</b> Open the file, then allow the install. After that, the app updates itself."
