@@ -618,8 +618,15 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 .ev-apk-t b{font-size:.92rem}
 .ev-apk-t small{font-size:.74rem;color:var(--dim);margin-top:.1rem}
 .ev-apk:hover,.ev-apk:focus-visible{background:rgba(61,220,132,.2);border-color:rgba(61,220,132,.8)}
-.ev-accueil .ev-apk{margin-top:1.1rem}
 .ev-apk-b[hidden]{display:none}
+/* carte APK : code QR vers le fichier + bouton (accueil et pied de page) */
+.ev-apk-carte{display:flex;align-items:center;gap:1rem;margin-top:1.2rem;padding:.8rem;max-width:34rem;border:1px solid rgba(61,220,132,.35);border-radius:14px;background:rgba(61,220,132,.05)}
+.ev-apk-carte[hidden]{display:none}
+.ev-apk-qr{width:104px;height:104px;flex-shrink:0;border-radius:8px}
+.ev-apk-txt{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;min-width:0}
+.ev-apk-n{margin:0;font-size:.8rem;line-height:1.35;color:var(--dim)}
+.foot .ev-apk-carte{flex-direction:column;align-items:flex-start;max-width:17rem}
+@media (max-width:420px){.ev-apk-qr{width:88px;height:88px}.ev-apk-carte{gap:.75rem}.ev-apk{padding:.45rem .8rem .45rem .6rem}.ev-apk-t b{font-size:.86rem}}
 @media (prefers-reduced-motion:reduce){.ev-apk{transition:none}}
 /* v2.62 : mini-cadran du niveau de risque, collé sous l'en-tête pendant le défilement */
 .mini-risque{position:fixed;left:50%;transform:translateX(-50%);z-index:158;display:inline-flex;align-items:center;gap:.45rem;
