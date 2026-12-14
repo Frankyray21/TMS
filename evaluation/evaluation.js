@@ -168,7 +168,7 @@
 
   /* ---- App Android (APK) ----
      Carte « code QR + bouton » à l'accueil et au pied de page, bouton dans « Partager » : visibles sur tous les
-     appareils (le code QR se scanne avec un téléphone Android), cachés seulement quand on est déjà dans l'app installée.
+     appareils (le code QR se scanne avec un téléphone Android), cachés seulement quand on est déjà dans l'APK.
      L'APK ouvre l'adresse de l'app : le contenu se met à jour tout seul, pas besoin de la retélécharger. */
   (function () {
     var dansApk = false;
@@ -176,7 +176,8 @@
       if ((document.referrer || "").indexOf("android-app://") === 0) sessionStorage.setItem("tms-dans-apk", "1");
       dansApk = sessionStorage.getItem("tms-dans-apk") === "1";
     } catch (e) {}
-    var installee = dansApk || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+    /* v2.73 : cachée seulement dans l'APK lui-même ; l'app installée depuis le navigateur (tablette, ordi) la montre */
+    var installee = dansApk;
     Array.prototype.forEach.call(document.querySelectorAll("[data-apk]"), function (a) {
       a.hidden = !!installee;
       if (installee) return;
