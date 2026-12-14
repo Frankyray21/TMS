@@ -2797,3 +2797,23 @@ body.snap .foot{scroll-snap-align:end}
 .fg-typecard{transition:transform .18s var(--ease-mech,ease),box-shadow .18s}
 .fg-typecard:hover{transform:translateY(-3px)}
 .fg-typecard:focus-visible{outline:2px solid var(--accent-l);outline-offset:3px}
+
+/* Carte « app Android (APK) » : code QR + bouton (site et app evaluation/) */
+/* bouton « Télécharger l'app Android (APK) » : accueil, pied de page (Android seulement, voir evaluation.js) */
+.ev-apk{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1rem .5rem .75rem;border-radius:50px;border:1px solid rgba(61,220,132,.5);background:rgba(61,220,132,.1);color:var(--text);text-decoration:none;line-height:1.15;transition:background .2s,border-color .2s}
+.ev-apk[hidden]{display:none}
+.ev-apk svg{color:#3ddc84;flex-shrink:0}
+.ev-apk-t{display:flex;flex-direction:column}
+.ev-apk-t b{font-size:.92rem}
+.ev-apk-t small{font-size:.74rem;color:var(--dim);margin-top:.1rem}
+.ev-apk:hover,.ev-apk:focus-visible{background:rgba(61,220,132,.2);border-color:rgba(61,220,132,.8)}
+.ev-apk-b[hidden]{display:none}
+/* carte APK : code QR vers le fichier + bouton (accueil et pied de page) */
+.ev-apk-carte{display:flex;align-items:center;gap:1rem;margin-top:1.2rem;padding:.8rem;max-width:34rem;border:1px solid rgba(61,220,132,.35);border-radius:14px;background:rgba(61,220,132,.05)}
+.ev-apk-carte[hidden]{display:none}
+.ev-apk-qr{width:104px;height:104px;flex-shrink:0;border-radius:8px}
+.ev-apk-txt{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;min-width:0}
+.ev-apk-n{margin:0;font-size:.8rem;line-height:1.35;color:var(--dim)}
+.foot .ev-apk-carte{flex-direction:column;align-items:flex-start;max-width:17rem}
+@media (max-width:420px){.ev-apk-qr{width:88px;height:88px}.ev-apk-carte{gap:.75rem}.ev-apk{padding:.45rem .8rem .45rem .6rem}.ev-apk-t b{font-size:.86rem}}
+@media (prefers-reduced-motion:reduce){.ev-apk{transition:none}}
