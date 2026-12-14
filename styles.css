@@ -2814,6 +2814,7 @@ body.snap .foot{scroll-snap-align:end}
 .ev-apk-qr{width:104px;height:104px;flex-shrink:0;border-radius:8px}
 .ev-apk-txt{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;min-width:0}
 .ev-apk-n{margin:0;font-size:.8rem;line-height:1.35;color:var(--dim)}
+.ev-apk-eval{margin-bottom:1.4rem}
 .foot .ev-apk-carte{flex-direction:column;align-items:flex-start;max-width:17rem}
 @media (max-width:420px){.ev-apk-qr{width:88px;height:88px}.ev-apk-carte{gap:.75rem}.ev-apk{padding:.45rem .8rem .45rem .6rem}.ev-apk-t b{font-size:.86rem}}
 @media (prefers-reduced-motion:reduce){.ev-apk{transition:none}}
