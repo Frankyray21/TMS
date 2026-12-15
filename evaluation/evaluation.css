@@ -71,7 +71,15 @@
 .pl-barre{flex:1 1 160px;max-width:320px;height:6px;border-radius:6px;background:var(--border);overflow:hidden}
 .pl-barre i{display:block;height:100%;background:var(--g-red);border-radius:6px;transition:width .35s cubic-bezier(.22,.61,.36,1)}
 .pl-progres.complet .pl-barre i{background:#34d399}
-.pl-vide{color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:1.1rem 1.2rem;margin:0}
+.pl-vide{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;color:var(--text);background:linear-gradient(135deg,rgba(251,191,36,.16),rgba(210,35,37,.1));border:2px solid #fbbf24;border-radius:14px;padding:1rem 1.1rem;margin:0;box-shadow:0 0 18px rgba(251,191,36,.18)}
+.pl-vide-ico{font-size:1.9rem;line-height:1;animation:bl-tape 1.4s ease-in-out infinite}
+.pl-vide-tx{display:flex;flex-direction:column;gap:.15rem;flex:1 1 12rem}
+.pl-vide-t{font-family:var(--font-display);font-size:1.3rem;font-weight:800;letter-spacing:.02em;color:#fcd34d;line-height:1.15}
+.pl-vide-s{font-size:.92rem;color:var(--muted)}
+.pl-vide-btn{flex:1 1 100%;min-height:46px;border:0;border-radius:999px;background:#fbbf24;color:#16181d;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+.pl-vide-btn:hover{background:#fcd34d}.pl-vide-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-width:700px){.pl-vide-btn{flex:0 0 auto;padding:.5rem 1.3rem}}
+@media (prefers-reduced-motion:reduce){.pl-vide-ico{animation:none}}
 .pl-cartes{display:grid;gap:.9rem}
 
 .pl-facteur{--fam:#7cc3e8;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem 1.05rem;transition:border-color .25s}

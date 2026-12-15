@@ -19,6 +19,7 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     vide: "First check the strains at your workstation above: the possible measures will appear here.",
+    videT: "First, check your strains", videS: "Your measures will show up here.", videBtn: "↑ Check my strains",
     aChoisir: "To choose", modifier: "Change ›", optsLabel: function (l) { return "Corrective measures for: " + l; }, priorite: "Priority",
     nMesures: function (n) { return n + (n > 1 ? " measures chosen" : " measure chosen"); },
     conseil: "Recommended",
@@ -81,6 +82,7 @@
     date: function (d) { return d.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" }); }
   } : {
     vide: "Coche d'abord les contraintes de ton poste plus haut : les mesures possibles apparaîtront ici.",
+    videT: "Coche d'abord tes contraintes", videS: "Tes mesures apparaîtront ici.", videBtn: "↑ Cocher mes contraintes",
     aChoisir: "À choisir", modifier: "Modifier ›", optsLabel: function (l) { return "Mesures correctives pour : " + l; }, priorite: "Priorité",
     nMesures: function (n) { return n + (n > 1 ? " mesures choisies" : " mesure choisie"); },
     conseil: "Recommandé",
@@ -926,7 +928,24 @@
     if (cta) cta.hidden = !coches.length;
     zoneCartes.innerHTML = "";
     if (!coches.length) {
-      zoneCartes.appendChild(el("p", "pl-vide", T.vide));
+      /* Plan vide : encadré bien visible + bouton qui remonte aux cases de l'autoévaluation */
+      var vide = el("div", "pl-vide");
+      var vm = el("span", "pl-vide-ico", "☝️"); vm.setAttribute("aria-hidden", "true");
+      vide.appendChild(vm);
+      var vt = el("div", "pl-vide-tx");
+      vt.appendChild(el("strong", "pl-vide-t", T.videT));
+      vt.appendChild(el("span", "pl-vide-s", T.videS));
+      vide.appendChild(vt);
+      var vb = el("button", "pl-vide-btn", T.videBtn);
+      vb.type = "button";
+      vb.addEventListener("click", function () {
+        var c = document.querySelector("#evaluation input[type=checkbox]"), sec = document.getElementById("evaluation");
+        var cible = c ? (c.closest("label") || c) : sec;
+        if (cible) cible.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (c) setTimeout(function () { c.focus({ preventScroll: true }); }, 450);
+      });
+      vide.appendChild(vb);
+      zoneCartes.appendChild(vide);
     } else {
       var tri = trier(coches);
       /* au départ, ou si la carte ouverte n'est plus cochée : la première contrainte sans mesure */
