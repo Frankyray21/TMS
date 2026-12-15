@@ -1284,7 +1284,7 @@ function ouvrirZone(zoneCle, declencheur) {
   cleCourante = null;
   arreterLecture();
   $("#modale-picto").textContent = z.icone;
-  $("#modale-categorie").textContent = "Zone du corps";
+  $("#modale-categorie").textContent = "Body area";
   $("#modale-titre").textContent = z.nom;
   modale.style.setProperty("--accent-modale", "#d9a43a");
 

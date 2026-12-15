@@ -592,8 +592,21 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 /* v2.48 : schéma des facteurs dans le bilan, éléments repérés en rouge */
 .bl-schema { margin: .4rem 0 1.4rem; }
 .bl-schema .insitu { margin: 0; }
-.bl-schema-aide { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; font-size: .92rem; color: var(--texte-doux, #cbd5e1); }
-.bl-schema-aide::before { content: ""; flex: 0 0 auto; width: .8rem; height: .8rem; border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,.7); }
+.bl-schema-leg { margin: 0 0 .7rem; }
+.bl-leg { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .45rem; padding: 0; list-style: none; }
+.bl-leg li { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); font-size: .85rem; font-weight: 600; color: var(--text, #e5e7eb); }
+.bl-leg i { flex: 0 0 auto; width: .75rem; height: .75rem; border-radius: 50%; }
+.bl-leg-rep i { background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,.7); }
+.bl-leg-dec i { background: #fbbf24; box-shadow: 0 0 8px rgba(251,191,36,.7); }
+.bl-leg-vu i { background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,.6); }
+.bl-schema-aide { margin: 0; font-size: .9rem; color: var(--texte-doux, #cbd5e1); }
+.bl-leg-compte { color: #fcd34d; }
+.bl-leg-compte.fini { color: #4ade80; }
+/* À découvrir : point doré (pouls léger) sur les éléments dont la fiche n'a jamais été ouverte */
+.bl-schema #schema .pastille[data-cle]:not(.visite) .rond::after { content: ""; position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; border-radius: 50%; background: #fbbf24; border: 2px solid #0b0d12; box-shadow: 0 0 0 0 rgba(251,191,36,.6); animation: bl-dec 2.2s ease-out infinite; }
+.bl-schema #schema .sous-item[data-cle]:not(.visite)::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: .35em; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,.8); vertical-align: middle; }
+@keyframes bl-dec { 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.6); } 70%,100% { box-shadow: 0 0 0 8px rgba(251,191,36,0); } }
+@media (prefers-reduced-motion: reduce) { .bl-schema #schema .pastille[data-cle]:not(.visite) .rond::after { animation: none; } }
 #schema .sous-item.repere { color: #fecaca; font-weight: 700; background: rgba(239,68,68,.16); box-shadow: inset 0 0 0 1px rgba(239,68,68,.6); border-radius: 6px; }
 #schema .pastille.repere[data-famille] .rond { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.35), 0 0 22px rgba(239,68,68,.6), inset 0 0 12px rgba(239,68,68,.2); }
 #schema .pastille.repere .libelle { color: #fca5a5; font-weight: 800; }
@@ -657,3 +670,28 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 @media (min-width:660px){.ech-liste{grid-template-columns:1fr 1fr}.ech-item:not(.grand) .ech-img{width:110px;height:110px}}
 @media (max-width:420px){.ech-details{margin-left:.6rem}}
 @media (prefers-reduced-motion:reduce){.ech-resume::after{transition:none}}
+/* Zones à surveiller : les pastilles s'ouvrent (pouls léger, flèche ›, ligne d'aide, bulle la 1re fois) */
+.bl-zone-puce{display:inline-flex;align-items:center;gap:.4rem;border-color:rgba(210,35,37,.55);animation:bl-pouls 2.6s ease-in-out infinite}
+.bl-zone-puce:nth-child(2){animation-delay:.25s}.bl-zone-puce:nth-child(3){animation-delay:.5s}.bl-zone-puce:nth-child(4){animation-delay:.75s}
+.bl-zone-fl{font-size:1.15em;line-height:1;color:#ff8a8c;font-weight:700;margin-right:-.15rem;transition:transform .15s}
+.bl-zone-puce:hover .bl-zone-fl,.bl-zone-puce:focus-visible .bl-zone-fl{transform:translateX(2px)}
+@keyframes bl-pouls{0%,100%{box-shadow:0 0 0 0 rgba(210,35,37,0)}50%{box-shadow:0 0 0 4px rgba(210,35,37,.22),0 0 14px rgba(210,35,37,.25)}}
+.bl-zones-aide{margin:.55rem 0 0;font-size:.82rem;color:var(--dim)}
+.bl-bulle{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:.9rem 0 0;padding:.65rem .8rem .65rem .9rem;background:#fff;color:#16181d;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.45);max-width:30rem;animation:bl-bulle-in .35s ease-out both}
+.bl-bulle::before{content:"";position:absolute;top:-7px;left:1.6rem;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.bl-bulle-t{position:relative;margin:0;flex:1 1 12rem;font-size:.9rem;font-weight:600;line-height:1.35}
+.bl-bulle-main{display:inline-block;animation:bl-tape 1.4s ease-in-out infinite}
+.bl-bulle-ok{position:relative;flex:0 0 auto;min-height:40px;padding:.4rem 1rem;border:0;border-radius:999px;background:var(--rouge,#d22325);color:#fff;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.bl-bulle-ok:focus-visible{outline:3px solid #16181d;outline-offset:2px}
+@keyframes bl-bulle-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes bl-tape{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.bl-zone-puce,.bl-bulle,.bl-bulle-main{animation:none}}
+@media print{.bl-bulle,.bl-zones-aide,.bl-zone-fl{display:none}.bl-zone-puce{animation:none}}
+/* Fiches : les pastilles (« Facteurs en cause », zones…) ouvrent une autre fiche : même pouls léger et flèche › */
+.modale-corps .puce{display:inline-flex;align-items:center;gap:.4rem;border-color:color-mix(in srgb,var(--accent-modale,var(--rouge)) 55%,#3c3c3c);animation:bl-pouls-fiche 2.6s ease-in-out infinite}
+.modale-corps .puce:nth-child(2){animation-delay:.25s}.modale-corps .puce:nth-child(3){animation-delay:.5s}.modale-corps .puce:nth-child(4){animation-delay:.75s}
+.modale-corps .puce::after{content:"›";font-size:1.15em;line-height:1;font-weight:700;color:var(--accent-modale,var(--rouge));margin-right:-.15rem;transition:transform .15s}
+.modale-corps .puce:hover::after,.modale-corps .puce:focus-visible::after{transform:translateX(2px)}
+@keyframes bl-pouls-fiche{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-modale,var(--rouge)) 25%,transparent),0 0 14px color-mix(in srgb,var(--accent-modale,var(--rouge)) 25%,transparent)}}
+@media (prefers-reduced-motion:reduce){.modale-corps .puce{animation:none}}
+@media print{.modale-corps .puce{animation:none}.modale-corps .puce::after{content:none}}
