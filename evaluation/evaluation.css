@@ -576,12 +576,6 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 /* v2.45 : intro des moyens de contrôle courte et visuelle */
 .pl-intro-court{margin:.5rem 0 .55rem;color:#cbd5e1;font-size:1rem;line-height:1.45}
 .pl-intro-court strong{color:#fff}
-.pl-gestes{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-.pl-gestes li{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border-radius:99px;font-weight:700;font-size:.86rem;border:1px solid var(--border);background:var(--card);color:var(--text);white-space:nowrap}
-.pl-gestes li span{font-weight:800}
-.pl-gestes .g-ok{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1)}.pl-gestes .g-ok span{color:#6ee7b7}
-.pl-gestes .g-mod{border-color:rgba(227,197,74,.45);background:rgba(227,197,74,.08)}.pl-gestes .g-mod span{color:#f3d96b}
-.pl-gestes .g-add{border-color:rgba(210,35,37,.5);background:rgba(210,35,37,.1)}.pl-gestes .g-add span{color:#fca5a5}
 /* v2.46 : mesures correctives proposées visibles sur chaque contrainte, en pastilles à toucher */
 .pl-opts{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.4rem}
 .pl-opt{display:flex;align-items:flex-start;gap:.55rem;width:100%;min-height:44px;padding:.5rem .75rem;border-radius:10px;border:1px dashed rgba(148,163,184,.45);background:transparent;color:#cbd5e1;font:inherit;font-size:.95rem;line-height:1.4;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
@@ -622,7 +616,6 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 
 /* v2.49 : en-tête du plan concis, explications derrière ⓘ */
 .pl-tete{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.45rem;margin:.5rem 0 .9rem}
-.pl-tete .pl-gestes{margin:0}
 .pl-aide{display:contents}
 .pl-aide>summary{list-style:none;cursor:pointer;width:2.1rem;height:2.1rem;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(59,130,246,.45);background:rgba(59,130,246,.1);color:#93c5fd;font-size:1.1rem;font-weight:800;line-height:1}
 .pl-aide>summary::-webkit-details-marker{display:none}
@@ -726,3 +719,6 @@ html.pdfv-ouvert,html.pdfv-ouvert body{overflow:hidden}
 @media (max-width:420px){.pdfv-titre{font-size:1rem}.pdfv-dl{padding:.5rem .75rem}}
 .pl-pdf-act{display:flex;flex-wrap:wrap;gap:.5rem}
 @media (max-width:400px){.pdfv-titre{display:none}.pdfv-dl{margin-left:auto}}
+/* v2.80 : pastilles « Coche / Ajoute la tienne » retirées ; le bouton ⓘ suit le titre du plan */
+.pl-tete{align-items:center}
+.pl-tete>.sub-h{margin:0}
