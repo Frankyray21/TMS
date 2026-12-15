@@ -416,11 +416,11 @@
   /* v2.48 : le schéma interactif « Les facteurs de risque » s'affiche aussi dans « Pour mieux comprendre ton bilan »,
      avec en rouge les éléments repérés dans l'autoévaluation. C'est le même schéma (app.js : fiches, liaisons) :
      on le déplace dans le bilan en mode autoévaluation et on le remet dans la partie « M'informer » sinon. */
-  var SCH = EN ? { aide: "Tap an item to open its sheet.", rep: "Found in your assessment", dec: "To discover", vu: "Already seen",
-                   reste: function (n) { return n + " factor" + (n > 1 ? "s" : "") + " left to discover"; }, fini: "You've seen every factor" }
-               : { aide: "Touche un élément pour ouvrir sa fiche.", rep: "Repéré chez toi", dec: "À découvrir", vu: "Déjà vu",
-                   reste: function (n) { return n + " facteur" + (n > 1 ? "s" : "") + " à découvrir"; }, fini: "Tu as vu tous les facteurs" };
-  /* Légende du schéma dans le bilan : rouge = repéré, point doré = à découvrir (fiche jamais ouverte), vert = déjà vu.
+  var SCH = EN ? { aide: "Tap an item to open its sheet.", rep: "Found in your assessment", dec: "Not seen yet", vu: "Already seen",
+                   reste: function (n) { return n + " factor" + (n > 1 ? "s" : "") + " not seen yet"; }, fini: "You've seen every factor" }
+               : { aide: "Touche un élément pour ouvrir sa fiche.", rep: "Repéré chez toi", dec: "Pas encore vu", vu: "Déjà vu",
+                   reste: function (n) { return n + " facteur" + (n > 1 ? "s" : "") + " pas encore vu" + (n > 1 ? "s" : ""); }, fini: "Tu as vu tous les facteurs" };
+  /* Légende du schéma dans le bilan : rouge = repéré, point doré = pas encore vu (fiche jamais ouverte), vert = déjà vu.
      Le compteur suit le marqueur « visite » posé par app.js quand une fiche est ouverte. */
   var compteDec = null;
   function legendeSchema() {
@@ -441,7 +441,7 @@
   function majDecouvrir() {
     if (!compteDec) return;
     var n = document.querySelectorAll("#schema .pastille[data-cle]:not(.visite), #schema .sous-item[data-cle]:not(.visite)").length;
-    compteDec.textContent = n ? "✨ " + SCH.reste(n) + "." : "🏆 " + SCH.fini + ".";
+    compteDec.textContent = n ? "👀 " + SCH.reste(n) + "." : "🏆 " + SCH.fini + ".";
     compteDec.classList.toggle("fini", !n);
   }
   var schemaEl = document.getElementById("schema");

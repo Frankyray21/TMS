@@ -602,7 +602,7 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 .bl-schema-aide { margin: 0; font-size: .9rem; color: var(--texte-doux, #cbd5e1); }
 .bl-leg-compte { color: #fcd34d; }
 .bl-leg-compte.fini { color: #4ade80; }
-/* À découvrir : point doré (pouls léger) sur les éléments dont la fiche n'a jamais été ouverte */
+/* Pas encore vu : point doré (pouls léger) sur les éléments dont la fiche n'a jamais été ouverte */
 .bl-schema #schema .pastille[data-cle]:not(.visite) .rond::after { content: ""; position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; border-radius: 50%; background: #fbbf24; border: 2px solid #0b0d12; box-shadow: 0 0 0 0 rgba(251,191,36,.6); animation: bl-dec 2.2s ease-out infinite; }
 .bl-schema #schema .sous-item[data-cle]:not(.visite)::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: .35em; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,.8); vertical-align: middle; }
 @keyframes bl-dec { 0% { box-shadow: 0 0 0 0 rgba(251,191,36,.6); } 70%,100% { box-shadow: 0 0 0 8px rgba(251,191,36,0); } }
