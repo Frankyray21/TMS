@@ -41,9 +41,6 @@
     pdfPage: function (n, t) { return "Page " + n + " of " + t; },
     nomL: "Your name (optional)", anonyme: "Anonymous",
     nomPh: "Start typing your name…",
-    nomAide: ["🔗 Linked to your file", "No name: OK"],
-    nomHorsLigne: ["📴 Offline", "Full name", "Matched when sent"],
-    nomManuel: ["Not in the list?", "Full name", "Checked later"],
     nomRelie: "✓ Linked to the employee list",
     enreg: "✓ PDF ready on this device.",
     pdfErreur: "The PDF could not be created on this device. Try again, or use Share.",
@@ -80,7 +77,6 @@
     plus: function (n) { return "See " + n + " more measure" + (n > 1 ? "s" : ""); },
     ouvrirCarte: "Show the measures", suivante: "Next strain →",
     sigT: ["Worker's signature", "Supervisor's signature"],
-    sigAide: ["✍️ Finger or mouse", "Supervisor: now or on the PDF"],
     sigOk: "OK", sigAnnuler: "Cancel", sigGrand: "Sign here with your finger.", finT: "✓ All done!",
     sigEffacer: "Clear", sigLabel: function (q) { return q + ": signing area"; }, sigSigne: "✓ Signed",
     docPied: "Risk level calculated from the strains checked. Not a diagnosis. If you are in pain, report it to your supervisor.",
@@ -110,9 +106,6 @@
     pdfPage: function (n, t) { return "Page " + n + " sur " + t; },
     nomL: "Ton nom (facultatif)", anonyme: "Anonyme",
     nomPh: "Commence à taper ton nom…",
-    nomAide: ["🔗 Relié à ton dossier", "Sans nom : OK"],
-    nomHorsLigne: ["📴 Hors ligne", "Nom complet", "Relié à l'envoi"],
-    nomManuel: ["Pas dans la liste ?", "Nom complet", "Vérifié ensuite"],
     nomRelie: "✓ Relié à la liste des employés",
     enreg: "✓ PDF prêt sur l'appareil.",
     pdfErreur: "Le PDF n'a pas pu être créé sur cet appareil. Réessaie, ou utilise Partager.",
@@ -149,7 +142,6 @@
     plus: function (n) { return "Voir " + n + " autre" + (n > 1 ? "s" : "") + " mesure" + (n > 1 ? "s" : ""); },
     ouvrirCarte: "Afficher les mesures", suivante: "Contrainte suivante →",
     sigT: ["Signature du travailleur", "Signature du superviseur"],
-    sigAide: ["✍️ Doigt ou souris", "Superviseur : maintenant ou sur le PDF"],
     sigOk: "OK", sigAnnuler: "Annuler", sigGrand: "Signe ici avec ton doigt.", finT: "✓ C'est fait !",
     sigEffacer: "Effacer", sigLabel: function (q) { return q + " : zone de signature"; }, sigSigne: "✓ Signé",
     docPied: "Niveau de risque calculé à partir des contraintes cochées. Ce n'est pas un diagnostic. Une douleur ? Signale-la à ton superviseur.",
@@ -826,7 +818,6 @@
   }
   function blocSignatures() {
     var b = el("div", "pl-sigs");
-    b.appendChild(pastilles(T.sigAide, "pl-sig-aide"));
     var g = el("div", "pl-sigs-grille");
     g.appendChild(padSignature(0)); g.appendChild(padSignature(1));
     b.appendChild(g);
@@ -1040,10 +1031,11 @@
   function majAideNom() {
     if (!aideNom) return;
     aideNom.className = "pl-nom-aide";
-    aideNom.textContent = "";
-    if (identite.empId) { aideNom.textContent = T.nomRelie; aideNom.classList.add("ok"); return; }
-    var t = !enLigne() ? T.nomHorsLigne : (identite.name && identite.manual) ? T.nomManuel : T.nomAide;
-    if (Array.isArray(t)) aideNom.appendChild(pastilles(t)); else aideNom.textContent = t;
+    /* v2.81 : les pastilles d'aide (nom, hors ligne, signatures) sont retirées à la demande de François ;
+       seule la confirmation « ✓ Relié à la liste » reste quand un nom de la liste est choisi. */
+    aideNom.textContent = identite.empId ? T.nomRelie : "";
+    aideNom.hidden = !identite.empId;
+    if (identite.empId) aideNom.classList.add("ok");
   }
 
   function blocIdentite() {
