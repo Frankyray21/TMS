@@ -32,14 +32,20 @@
     cta: "Go to my action plan ↓",
     resumeT: "My plan",
     resumeVide: ["0 measures", "↑ Tick 1 per strain"],
-    enregistrer: "💾 Save my plan (PDF)",
+    enregistrer: "📄 View my plan (PDF)",
+    pdfVoir: "📄 View my PDF",
+    pdfTelecharger: "⬇ Download PDF",
+    pdfFermer: "Close",
+    pdfTitre: "My action plan",
+    pdfChargement: "Preparing the PDF…",
+    pdfPage: function (n, t) { return "Page " + n + " of " + t; },
     nomL: "Your name (optional)", anonyme: "Anonymous",
     nomPh: "Start typing your name…",
     nomAide: ["🔗 Linked to your file", "No name: OK"],
     nomHorsLigne: ["📴 Offline", "Full name", "Matched when sent"],
     nomManuel: ["Not in the list?", "Full name", "Checked later"],
     nomRelie: "✓ Linked to the employee list",
-    enreg: "✓ PDF saved on this device.",
+    enreg: "✓ PDF ready on this device.",
     pdfErreur: "The PDF could not be created on this device. Try again, or use Share.",
     ENV: {
       attente: "⏳ Waiting for a connection: your plan will be sent to Machines Roger automatically.",
@@ -95,14 +101,20 @@
     cta: "Passer à mon plan d'action ↓",
     resumeT: "Mon plan",
     resumeVide: ["0 mesure", "↑ Coche-en 1 par contrainte"],
-    enregistrer: "💾 Enregistrer mon plan (PDF)",
+    enregistrer: "📄 Voir mon plan (PDF)",
+    pdfVoir: "📄 Voir mon PDF",
+    pdfTelecharger: "⬇ Télécharger le PDF",
+    pdfFermer: "Fermer",
+    pdfTitre: "Mon plan d'action",
+    pdfChargement: "Préparation du PDF…",
+    pdfPage: function (n, t) { return "Page " + n + " sur " + t; },
     nomL: "Ton nom (facultatif)", anonyme: "Anonyme",
     nomPh: "Commence à taper ton nom…",
     nomAide: ["🔗 Relié à ton dossier", "Sans nom : OK"],
     nomHorsLigne: ["📴 Hors ligne", "Nom complet", "Relié à l'envoi"],
     nomManuel: ["Pas dans la liste ?", "Nom complet", "Vérifié ensuite"],
     nomRelie: "✓ Relié à la liste des employés",
-    enreg: "✓ PDF enregistré sur l'appareil.",
+    enreg: "✓ PDF prêt sur l'appareil.",
     pdfErreur: "Le PDF n'a pas pu être créé sur cet appareil. Réessaie, ou utilise Partager.",
     ENV: {
       attente: "⏳ En attente de connexion : ton plan sera transmis automatiquement à Machines Roger.",
@@ -1283,6 +1295,123 @@
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 4000);
   }
 
+  /* ================================================================
+     APERÇU DU PDF EN PLEINE PAGE (v2.79) : le PDF créé s'affiche dans
+     l'app, page par page (pdf.js servi en local dans vendor/pdfjs, en
+     cache hors ligne), avec « Télécharger le PDF » en haut. Le PDF reste
+     en mémoire seulement : il s'efface avec le plan.
+     ================================================================ */
+  var dernierPDF = null;   /* { blob, nom } */
+  var pdfjsCharge = null;
+  function chargerPdfjs() {
+    if (pdfjsCharge) return pdfjsCharge;
+    var base = document.baseURI;   /* <base href="../"> : racine du site */
+    pdfjsCharge = import(new URL("vendor/pdfjs/pdf.min.mjs", base).href).then(function (m) {
+      m.GlobalWorkerOptions.workerSrc = new URL("vendor/pdfjs/pdf.worker.min.mjs", base).href;
+      return m;
+    }).catch(function (e) { pdfjsCharge = null; throw e; });
+    return pdfjsCharge;
+  }
+  /* préchargé quand le navigateur est libre, pour un aperçu immédiat */
+  try { (window.requestIdleCallback || function (f) { setTimeout(f, 3000); })(function () { chargerPdfjs().catch(function () {}); }); } catch (e) {}
+
+  var apercu = null;   /* { boite, pages, avant, urlSecours } */
+  function telechargerDernier() { if (dernierPDF) telecharger(dernierPDF.blob, dernierPDF.nom); }
+
+  function ouvrirApercu() {
+    if (!dernierPDF) return;
+    if (apercu) fermerApercu(true);
+    var boite = el("div", "pdfv");
+    boite.setAttribute("role", "dialog"); boite.setAttribute("aria-modal", "true"); boite.setAttribute("aria-label", T.pdfTitre);
+    var barre = el("div", "pdfv-barre");
+    var bFermer = el("button", "pdfv-fermer", "✕"); bFermer.type = "button"; bFermer.setAttribute("aria-label", T.pdfFermer); bFermer.title = T.pdfFermer;
+    var titre = el("strong", "pdfv-titre", T.pdfTitre);
+    var bDl = el("button", "ev-btn ev-btn-plein pdfv-dl", T.pdfTelecharger); bDl.type = "button";
+    barre.appendChild(bFermer); barre.appendChild(titre); barre.appendChild(bDl);
+    var pages = el("div", "pdfv-pages"); pages.tabIndex = 0;
+    pages.appendChild(el("p", "pdfv-charge", T.pdfChargement));
+    boite.appendChild(barre); boite.appendChild(pages);
+    document.body.appendChild(boite);
+    document.documentElement.classList.add("pdfv-ouvert");
+    apercu = { boite: boite, pages: pages, avant: document.activeElement, urlSecours: null };
+    try { history.pushState({ pdfv: 1 }, ""); apercu.historique = true; } catch (e) {}
+
+    bFermer.addEventListener("click", function () { fermerApercu(); });
+    bDl.addEventListener("click", telechargerDernier);
+    boite.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); fermerApercu(); return; }
+      if (e.key !== "Tab") return;
+      var f = [bFermer, bDl, pages], i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    });
+    bFermer.focus();
+    dessinerPages(apercu);
+  }
+
+  function dessinerPages(a) {
+    var blob = dernierPDF.blob, gen = a.gen = (a.gen || 0) + 1;
+    function perime() { return apercu !== a || a.gen !== gen; }
+    Promise.all([chargerPdfjs(), blob.arrayBuffer()]).then(function (r) {
+      var pdfjs = r[0];
+      return pdfjs.getDocument({ data: new Uint8Array(r[1]), isEvalSupported: false }).promise.then(function (pdf) {
+        if (perime()) return;
+        a.pages.innerHTML = "";
+        var largeur = a.largeur = Math.min(a.pages.clientWidth - 24, 900);
+        var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        var suite = Promise.resolve();
+        for (var n = 1; n <= pdf.numPages; n++) (function (n) {
+          suite = suite.then(function () {
+            if (perime()) return;
+            return pdf.getPage(n).then(function (page) {
+              var v1 = page.getViewport({ scale: 1 });
+              var echelle = Math.min(largeur * dpr * 1.25, 1700) / v1.width;   /* un peu plus fin que l'écran : reste net au zoom */
+              var vp = page.getViewport({ scale: echelle });
+              var c = document.createElement("canvas");
+              c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+              c.className = "pdfv-page";
+              c.setAttribute("role", "img"); c.setAttribute("aria-label", T.pdfPage(n, pdf.numPages));
+              a.pages.appendChild(c);
+              return page.render({ canvasContext: c.getContext("2d"), viewport: vp, canvas: c }).promise;
+            });
+          });
+        })(n);
+        return suite;
+      });
+    }).catch(function () {
+      /* pdf.js indisponible : le lecteur PDF du navigateur, s'il en a un ; « Télécharger » marche toujours */
+      if (perime()) return;
+      a.pages.innerHTML = "";
+      if (a.urlSecours) URL.revokeObjectURL(a.urlSecours);
+      a.urlSecours = URL.createObjectURL(blob);
+      var f = document.createElement("iframe");
+      f.className = "pdfv-secours"; f.title = T.pdfTitre; f.src = a.urlSecours;
+      a.pages.appendChild(f);
+    });
+  }
+
+  function fermerApercu(sansHistorique) {
+    var a = apercu; if (!a) return;
+    apercu = null;
+    a.boite.remove();
+    if (a.urlSecours) URL.revokeObjectURL(a.urlSecours);
+    document.documentElement.classList.remove("pdfv-ouvert");
+    if (a.historique && !sansHistorique && history.state && history.state.pdfv) { try { history.back(); } catch (e) {} }
+    if (a.avant && a.avant.focus && document.contains(a.avant)) a.avant.focus({ preventScroll: true });
+  }
+  /* bouton « retour » du téléphone : ferme l'aperçu au lieu de quitter la page */
+  window.addEventListener("popstate", function () { if (apercu) fermerApercu(true); });
+  /* rotation de la tablette, fenêtre agrandie : pages redessinées nettes à la nouvelle largeur */
+  var minuterieApercu = 0;
+  window.addEventListener("resize", function () {
+    clearTimeout(minuterieApercu);
+    minuterieApercu = setTimeout(function () {
+      var a = apercu; if (!a || !a.largeur || a.urlSecours) return;
+      var l = Math.min(a.pages.clientWidth - 24, 900);
+      if (Math.abs(l - a.largeur) / a.largeur > 0.15) dessinerPages(a);
+    }, 250);
+  });
+
   /* Ce que contient le plan (sert à détecter un plan modifié après l'envoi) */
   function contenuPlan() {
     var mesures = [], contraintes = [];
@@ -1318,7 +1447,7 @@
       var doc = construirePDF(JsPDF, nom || T.anonyme, r[1]);
       var buf = doc.output("arraybuffer");
       var nomFichier = T.fichier + "-" + dateISO(new Date()) + ".pdf";
-      telecharger(new Blob([buf], { type: "application/pdf" }), nomFichier);
+      dernierPDF = { blob: new Blob([buf], { type: "application/pdf" }), nom: nomFichier };
       var c = contenuPlan();
       var payload = {
         ref: refPlan(), name: nom || "Anonyme", anonymous: anonyme, employeeId: anonyme ? "" : (identite.empId || ""), manualName: !anonyme && !identite.empId,
@@ -1337,6 +1466,7 @@
       envoyer();
       rendreEnvoi();
       try { zoneEnvoi.scrollIntoView({ block: "center" }); } catch (e) {}
+      ouvrirApercu();
     }).catch(function () {
       b.disabled = false;
       zoneEnvoi.innerHTML = ""; zoneEnvoi.appendChild(el("p", "pl-envoi-t erreur", T.pdfErreur));
@@ -1407,6 +1537,13 @@
     zoneEnvoi.classList.toggle("pl-fin", termine);   /* écran de fin : « C'est fait », état de l'envoi, un seul gros bouton */
     if (termine) zoneEnvoi.appendChild(el("p", "pl-fin-t", T.finT));
     if (zoneEnvoi.dataset.enreg) zoneEnvoi.appendChild(el("p", "pl-envoi-t ok", T.enreg));
+    if (termine && dernierPDF) {
+      var pdfAct = el("div", "pl-pdf-act");
+      var bVoir = el("button", "ev-btn ev-btn-plein", T.pdfVoir); bVoir.type = "button"; bVoir.addEventListener("click", ouvrirApercu);
+      var bDl = el("button", "ev-btn", T.pdfTelecharger); bDl.type = "button"; bDl.addEventListener("click", telechargerDernier);
+      pdfAct.appendChild(bVoir); pdfAct.appendChild(bDl);
+      zoneEnvoi.appendChild(pdfAct);
+    }
     if (f && f.payload) {
       var p = el("p", "pl-envoi-t");
       if (envoiEnCours && f.etat !== "envoye") { p.textContent = T.ENV.envoi; p.classList.add("encours"); }
@@ -1506,6 +1643,7 @@
     if (champNom) champNom.value = "";
     majAideNom();
     if (zoneEnvoi) delete zoneEnvoi.dataset.enreg;
+    dernierPDF = null; fermerApercu();
     /* décocher l'évaluation : app.js recalcule et publie une évaluation vide (tms:evaluation) */
     var raz = document.getElementById("sim-raz"), f = formEval();
     if (raz && effacementEnCours) { /* on vient de « Tout effacer » : les cases sont déjà décochées */ }
