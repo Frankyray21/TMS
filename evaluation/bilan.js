@@ -416,17 +416,17 @@
   /* v2.48 : le schéma interactif « Les facteurs de risque » s'affiche aussi dans « Pour mieux comprendre ton bilan »,
      avec en rouge les éléments repérés dans l'autoévaluation. C'est le même schéma (app.js : fiches, liaisons) :
      on le déplace dans le bilan en mode autoévaluation et on le remet dans la partie « M'informer » sinon. */
-  var SCH = EN ? { aide: "Tap an item to open its sheet.", rep: "Found in your assessment", dec: "To read", vu: "Already seen",
+  var SCH = EN ? { aide: "Tap an item to open its sheet.", dec: "To read", vu: "Already seen",
                    reste: function (n) { return n + " sheet" + (n > 1 ? "s" : "") + " to read"; }, fini: "You've read every sheet" }
-               : { aide: "Touche un élément pour ouvrir sa fiche.", rep: "Repéré chez toi", dec: "À lire", vu: "Déjà vu",
+               : { aide: "Touche un élément pour ouvrir sa fiche.", dec: "À lire", vu: "Déjà vu",
                    reste: function (n) { return n + " fiche" + (n > 1 ? "s" : "") + " à lire"; }, fini: "Tu as lu toutes les fiches" };
-  /* Légende du schéma dans le bilan : rouge = repéré, point doré = à lire (fiche jamais ouverte), vert = déjà vu.
+  /* Légende du schéma dans le bilan : point doré = à lire (fiche jamais ouverte), vert = déjà vu.
      Le compteur suit le marqueur « visite » posé par app.js quand une fiche est ouverte. */
   var compteDec = null;
   function legendeSchema() {
     var box = el("div", "bl-schema-leg");
     var ul = el("ul", "bl-leg");
-    [["rep", SCH.rep], ["dec", SCH.dec], ["vu", SCH.vu]].forEach(function (x) {
+    [["dec", SCH.dec], ["vu", SCH.vu]].forEach(function (x) {
       var li = el("li", "bl-leg-" + x[0]);
       var i = el("i"); i.setAttribute("aria-hidden", "true"); li.appendChild(i);
       li.appendChild(document.createTextNode(x[1])); ul.appendChild(li);
