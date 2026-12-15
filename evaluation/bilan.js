@@ -25,6 +25,7 @@
       retenirT: "Remember", retenir: "The earlier you act, the simpler the recovery." },
     cadran: function (n, t) { return "Risk level: " + n + " out of 100. " + t; },
     resume: "In short", priorites: "Your priorities", zones: "Areas to watch",
+    zonesAide: "Tap an area for your tips", bulle: "Tap an area to see your personalized tips", compris: "Got it",
     onglets: ["What to do", "My advice", "My body", "Go further"],
     ongletsLabel: "Sections of your report",
     priorite: "Priority", autres: function (n) { return "See the " + n + " other tip" + (n > 1 ? "s" : ""); },
@@ -47,6 +48,7 @@
       retenirT: "À retenir", retenir: "Plus tôt on agit, plus la récupération est simple." },
     cadran: function (n, t) { return "Niveau de risque : " + n + " sur 100. " + t; },
     resume: "En bref", priorites: "Tes priorités", zones: "Zones à surveiller",
+    zonesAide: "Touche une zone pour tes conseils", bulle: "Touche une zone pour voir tes conseils personnalisés", compris: "Compris",
     onglets: ["Quoi faire", "Mes conseils", "Mon corps", "Aller plus loin"],
     ongletsLabel: "Sections de ton bilan",
     priorite: "Priorité", autres: function (n) { return "Voir " + (n > 1 ? "les " + n + " autres conseils" : "l'autre conseil"); },
@@ -95,6 +97,14 @@
       if (bouton && document.contains(bouton)) bouton.focus({ preventScroll: true });
     });
     obs.observe(voile, { attributes: true, attributeFilter: ["class"] });
+  }
+  /* Bulle d'aide des zones : montrée une seule fois par appareil */
+  var CLE_BULLE = "tms-bilan-bulle-zones";
+  function lireBulle() { try { return localStorage.getItem(CLE_BULLE) === "1"; } catch (e) { return false; } }
+  function bulleVue() {
+    try { localStorage.setItem(CLE_BULLE, "1"); } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll(".bl-bulle"), function (b) { b.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll(".bl-zones-aide"), function (a) { a.hidden = false; });
   }
   function parPriorite(coches) { return coches.slice().sort(function (a, b) { return b.poids - a.poids; }); }
 
@@ -208,14 +218,41 @@
     if (zi.length) {
       resume.appendChild(el("p", "bl-sous", T.zones));
       var pz = el("div", "puces");
+      /* Les pastilles s'ouvrent : un léger pouls et une flèche › le montrent en permanence,
+         plus une ligne d'aide ; la première fois, une bulle « Compris » (mémorisée sur l'appareil). */
+      pz.className = "puces bl-zones-puces";
       zi.forEach(function (z) {
-        var b = el("button", "puce", z.icone + " " + z.nom);
+        var b = el("button", "puce bl-zone-puce");
         b.type = "button";
         b.setAttribute("aria-haspopup", "dialog");
-        b.addEventListener("click", function () { ouvrirFiche(z.cle, b); });
+        b.appendChild(document.createTextNode(z.icone + " " + z.nom));
+        var fl = el("span", "bl-zone-fl", "›"); fl.setAttribute("aria-hidden", "true");
+        b.appendChild(fl);
+        b.addEventListener("click", function () { bulleVue(); ouvrirFiche(z.cle, b); });
         pz.appendChild(b);
       });
       resume.appendChild(pz);
+      var aide = el("p", "bl-zones-aide");
+      var main = el("span", null, "👆"); main.setAttribute("aria-hidden", "true");
+      aide.appendChild(main); aide.appendChild(document.createTextNode(" " + T.zonesAide));
+      if (!lireBulle()) {
+        aide.hidden = true;
+        var bu = el("div", "bl-bulle");
+        bu.setAttribute("role", "note");
+        var bt = el("p", "bl-bulle-t");
+        var m2 = el("span", "bl-bulle-main", "👆"); m2.setAttribute("aria-hidden", "true");
+        bt.appendChild(m2); bt.appendChild(document.createTextNode(" " + T.bulle));
+        bu.appendChild(bt);
+        var ok = el("button", "bl-bulle-ok", T.compris);
+        ok.type = "button";
+        ok.addEventListener("click", function () {
+          bulleVue();
+          var f = pz.querySelector("button"); if (f) f.focus({ preventScroll: true });
+        });
+        bu.appendChild(ok);
+        resume.appendChild(bu);
+      }
+      resume.appendChild(aide);
     }
 
     /* ---- 2. Onglets ---- */
@@ -379,8 +416,42 @@
   /* v2.48 : le schéma interactif « Les facteurs de risque » s'affiche aussi dans « Pour mieux comprendre ton bilan »,
      avec en rouge les éléments repérés dans l'autoévaluation. C'est le même schéma (app.js : fiches, liaisons) :
      on le déplace dans le bilan en mode autoévaluation et on le remet dans la partie « M'informer » sinon. */
-  var SCH = EN ? { aide: "In red: what you identified in your self-assessment. Tap an item to open its sheet." }
-               : { aide: "En rouge : ce que tu as repéré dans ton autoévaluation. Touche un élément pour ouvrir sa fiche." };
+  var SCH = EN ? { aide: "Tap an item to open its sheet.", rep: "Found in your assessment", dec: "To discover", vu: "Already seen",
+                   reste: function (n) { return n + " factor" + (n > 1 ? "s" : "") + " left to discover"; }, fini: "You've seen every factor" }
+               : { aide: "Touche un élément pour ouvrir sa fiche.", rep: "Repéré chez toi", dec: "À découvrir", vu: "Déjà vu",
+                   reste: function (n) { return n + " facteur" + (n > 1 ? "s" : "") + " à découvrir"; }, fini: "Tu as vu tous les facteurs" };
+  /* Légende du schéma dans le bilan : rouge = repéré, point doré = à découvrir (fiche jamais ouverte), vert = déjà vu.
+     Le compteur suit le marqueur « visite » posé par app.js quand une fiche est ouverte. */
+  var compteDec = null;
+  function legendeSchema() {
+    var box = el("div", "bl-schema-leg");
+    var ul = el("ul", "bl-leg");
+    [["rep", SCH.rep], ["dec", SCH.dec], ["vu", SCH.vu]].forEach(function (x) {
+      var li = el("li", "bl-leg-" + x[0]);
+      var i = el("i"); i.setAttribute("aria-hidden", "true"); li.appendChild(i);
+      li.appendChild(document.createTextNode(x[1])); ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var bas = el("p", "bl-schema-aide");
+    compteDec = el("strong", "bl-leg-compte"); compteDec.setAttribute("aria-live", "polite");
+    bas.appendChild(compteDec); bas.appendChild(document.createTextNode(" " + SCH.aide));
+    box.appendChild(bas);
+    return box;
+  }
+  function majDecouvrir() {
+    if (!compteDec) return;
+    var n = document.querySelectorAll("#schema .pastille[data-cle]:not(.visite), #schema .sous-item[data-cle]:not(.visite)").length;
+    compteDec.textContent = n ? "✨ " + SCH.reste(n) + "." : "🏆 " + SCH.fini + ".";
+    compteDec.classList.toggle("fini", !n);
+  }
+  var schemaEl = document.getElementById("schema");
+  if (schemaEl && window.MutationObserver) {
+    var majPrevue = false;
+    new MutationObserver(function () {
+      if (majPrevue) return; majPrevue = true;
+      requestAnimationFrame(function () { majPrevue = false; majDecouvrir(); });
+    }).observe(schemaEl, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
   var ALIAS = { sommeil: "recuperation", fatigue: "recuperation", torsion: "postures", "posture-statique": "postures", outils: "prise-serree" };
   var FAM = { bio: "biomecanique", ind: "individuel", env: "environnement" };
   var schemaBloc = document.querySelector(".ev-facteurs .insitu"), schemaMaison = schemaBloc ? schemaBloc.parentNode : null;
@@ -403,10 +474,11 @@
     if (dansBilan) {
       if (!slot) {
         slot = el("div", "bl-schema");
-        slot.appendChild(el("p", "bl-schema-aide", SCH.aide));
+        slot.appendChild(legendeSchema());
       }
       var h3 = suite.querySelector("h3");
       if (slot.parentNode !== suite) suite.insertBefore(slot, h3 ? h3.nextSibling : suite.firstChild);
+      majDecouvrir();
       if (schemaBloc.parentNode !== slot) { slot.appendChild(schemaBloc); schemaBloc.classList.add("visible", "in"); window.dispatchEvent(new Event("resize")); }
     } else if (schemaMaison && schemaBloc.parentNode !== schemaMaison) {
       schemaMaison.appendChild(schemaBloc); window.dispatchEvent(new Event("resize"));
