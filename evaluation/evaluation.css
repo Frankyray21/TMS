@@ -708,3 +708,21 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 .pl-pastilles{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
 .pl-pastilles li{display:inline-flex;align-items:center;padding:.28rem .65rem;border-radius:99px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);font-size:.84rem;font-weight:600;line-height:1.25}
 .pl-nom-aide .pl-pastilles{margin-top:.1rem}
+
+/* Aperçu du PDF du plan en pleine page (v2.79) */
+html.pdfv-ouvert,html.pdfv-ouvert body{overflow:hidden}
+.pdfv{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;background:#1f2430}
+.pdfv-barre{display:flex;align-items:center;gap:.6rem;padding:calc(.5rem + env(safe-area-inset-top)) max(.7rem,env(safe-area-inset-right)) .5rem max(.7rem,env(safe-area-inset-left));background:var(--bg,#0a0e17);border-bottom:1px solid rgba(255,255,255,.12)}
+.pdfv-fermer{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font-size:1.25rem;line-height:1;cursor:pointer}
+.pdfv-fermer:hover,.pdfv-fermer:focus-visible{border-color:rgba(210,35,37,.7);background:rgba(210,35,37,.15)}
+.pdfv-titre{flex:1;min-width:0;font-family:var(--font-display);font-weight:800;font-size:1.15rem;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdfv-dl{flex-shrink:0}
+.pdfv-pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+.pdfv-pages:focus{outline:none}
+.pdfv-pages:focus-visible{outline:2px solid var(--accent-l,#f87171);outline-offset:-2px}
+.pdfv-page{display:block;width:100%;max-width:900px;height:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.45);border-radius:2px}
+.pdfv-charge{margin:auto;color:var(--muted,#9aa3b2);font-weight:700}
+.pdfv-secours{width:100%;max-width:900px;flex:1;min-height:70vh;border:0;background:#fff}
+@media (max-width:420px){.pdfv-titre{font-size:1rem}.pdfv-dl{padding:.5rem .75rem}}
+.pl-pdf-act{display:flex;flex-wrap:wrap;gap:.5rem}
+@media (max-width:400px){.pdfv-titre{display:none}.pdfv-dl{margin-left:auto}}
