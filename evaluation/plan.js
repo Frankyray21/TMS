@@ -30,13 +30,13 @@
     sep: ": ",
     cta: "Go to my action plan ↓",
     resumeT: "My plan",
-    resumeVide: "No measure chosen yet. Pick at least one per strain above.",
+    resumeVide: ["0 measures", "↑ Tick 1 per strain"],
     enregistrer: "💾 Save my plan (PDF)",
     nomL: "Your name (optional)", anonyme: "Anonymous",
     nomPh: "Start typing your name…",
-    nomAide: "Pick your name from the list: your plan will be linked to your file. You can also save without a name.",
-    nomHorsLigne: "Offline: type your full name. It will be matched to the list when the plan is sent.",
-    nomManuel: "Not in the list? Type your full name: it will be checked.",
+    nomAide: ["🔗 Linked to your file", "No name: OK"],
+    nomHorsLigne: ["📴 Offline", "Full name", "Matched when sent"],
+    nomManuel: ["Not in the list?", "Full name", "Checked later"],
     nomRelie: "✓ Linked to the employee list",
     enreg: "✓ PDF saved on this device.",
     pdfErreur: "The PDF could not be created on this device. Try again, or use Share.",
@@ -73,7 +73,7 @@
     plus: function (n) { return "See " + n + " more measure" + (n > 1 ? "s" : ""); },
     ouvrirCarte: "Show the measures", suivante: "Next strain →",
     sigT: ["Worker's signature", "Supervisor's signature"],
-    sigAide: "Sign with your finger or the mouse. The supervisor can sign now or later on the printed PDF.",
+    sigAide: ["✍️ Finger or mouse", "Supervisor: now or on the PDF"],
     sigOk: "OK", sigAnnuler: "Cancel", sigGrand: "Sign here with your finger.", finT: "✓ All done!",
     sigEffacer: "Clear", sigLabel: function (q) { return q + ": signing area"; }, sigSigne: "✓ Signed",
     docPied: "Risk level calculated from the strains checked. Not a diagnosis. If you are in pain, report it to your supervisor.",
@@ -92,13 +92,13 @@
     sep: " : ",
     cta: "Passer à mon plan d'action ↓",
     resumeT: "Mon plan",
-    resumeVide: "Aucune mesure choisie pour l'instant. Choisis-en au moins une par contrainte ci-dessus.",
+    resumeVide: ["0 mesure", "↑ Coche-en 1 par contrainte"],
     enregistrer: "💾 Enregistrer mon plan (PDF)",
     nomL: "Ton nom (facultatif)", anonyme: "Anonyme",
     nomPh: "Commence à taper ton nom…",
-    nomAide: "Choisis ton nom dans la liste : ton plan sera relié à ton dossier. Tu peux aussi enregistrer sans nom.",
-    nomHorsLigne: "Hors ligne : écris ton nom complet. Il sera relié à la liste à l'envoi.",
-    nomManuel: "Pas dans la liste ? Écris ton nom complet : il sera vérifié.",
+    nomAide: ["🔗 Relié à ton dossier", "Sans nom : OK"],
+    nomHorsLigne: ["📴 Hors ligne", "Nom complet", "Relié à l'envoi"],
+    nomManuel: ["Pas dans la liste ?", "Nom complet", "Vérifié ensuite"],
     nomRelie: "✓ Relié à la liste des employés",
     enreg: "✓ PDF enregistré sur l'appareil.",
     pdfErreur: "Le PDF n'a pas pu être créé sur cet appareil. Réessaie, ou utilise Partager.",
@@ -135,7 +135,7 @@
     plus: function (n) { return "Voir " + n + " autre" + (n > 1 ? "s" : "") + " mesure" + (n > 1 ? "s" : ""); },
     ouvrirCarte: "Afficher les mesures", suivante: "Contrainte suivante →",
     sigT: ["Signature du travailleur", "Signature du superviseur"],
-    sigAide: "Signe avec ton doigt ou la souris. Le superviseur peut signer maintenant, ou plus tard sur le PDF imprimé.",
+    sigAide: ["✍️ Doigt ou souris", "Superviseur : maintenant ou sur le PDF"],
     sigOk: "OK", sigAnnuler: "Annuler", sigGrand: "Signe ici avec ton doigt.", finT: "✓ C'est fait !",
     sigEffacer: "Effacer", sigLabel: function (q) { return q + " : zone de signature"; }, sigSigne: "✓ Signé",
     docPied: "Niveau de risque calculé à partir des contraintes cochées. Ce n'est pas un diagnostic. Une douleur ? Signale-la à ton superviseur.",
@@ -533,6 +533,12 @@
     if (texte != null) e.textContent = texte;
     return e;
   }
+  /* pastilles courtes (texte épuré, « adapté app ») : une liste de libellés → ul.pl-pastilles */
+  function pastilles(liste, classe) {
+    var ul = el("ul", "pl-pastilles" + (classe ? " " + classe : ""));
+    [].concat(liste).forEach(function (t) { ul.appendChild(el("li", null, t)); });
+    return ul;
+  }
   function choix(cle) { return plan[cle] || []; }
   function trouve(cle, t) { var l = choix(cle); for (var i = 0; i < l.length; i++) if (l[i].t === t) return l[i]; return null; }
   function sauver() { ecrire(CLE_PLAN, plan); signaler(); }
@@ -806,7 +812,7 @@
   }
   function blocSignatures() {
     var b = el("div", "pl-sigs");
-    b.appendChild(el("p", "pl-sig-aide", T.sigAide));
+    b.appendChild(pastilles(T.sigAide, "pl-sig-aide"));
     var g = el("div", "pl-sigs-grille");
     g.appendChild(padSignature(0)); g.appendChild(padSignature(1));
     b.appendChild(g);
@@ -887,7 +893,7 @@
     }
     zoneResume.innerHTML = "";
     var choisies = lignes.filter(function (x) { return x.m.length; });
-    if (!choisies.length) { zoneResume.appendChild(el("p", "pl-resume-vide", T.resumeVide)); }
+    if (!choisies.length) { zoneResume.appendChild(pastilles(T.resumeVide, "pl-resume-vide")); }
     else {
       var ol, catResume, num = 0;
       choisies.forEach(function (x) {
@@ -1003,10 +1009,10 @@
   function majAideNom() {
     if (!aideNom) return;
     aideNom.className = "pl-nom-aide";
-    if (identite.empId) { aideNom.textContent = T.nomRelie; aideNom.classList.add("ok"); }
-    else if (!enLigne()) aideNom.textContent = T.nomHorsLigne;
-    else if (identite.name && identite.manual) aideNom.textContent = T.nomManuel;
-    else aideNom.textContent = T.nomAide;
+    aideNom.textContent = "";
+    if (identite.empId) { aideNom.textContent = T.nomRelie; aideNom.classList.add("ok"); return; }
+    var t = !enLigne() ? T.nomHorsLigne : (identite.name && identite.manual) ? T.nomManuel : T.nomAide;
+    if (Array.isArray(t)) aideNom.appendChild(pastilles(t)); else aideNom.textContent = t;
   }
 
   function blocIdentite() {
@@ -1022,7 +1028,7 @@
     listeNom = el("ul", "pl-nom-liste"); listeNom.id = "plNomListe"; listeNom.setAttribute("role", "listbox"); listeNom.hidden = true;
     wrap.appendChild(champNom); wrap.appendChild(listeNom);
     bloc.appendChild(wrap);
-    aideNom = el("p", "pl-nom-aide"); aideNom.id = "plNomAide";
+    aideNom = el("div", "pl-nom-aide"); aideNom.id = "plNomAide";
     bloc.appendChild(aideNom);
     majAideNom();
 

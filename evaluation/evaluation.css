@@ -105,7 +105,7 @@
 .pl-resume .pl-ident{margin-top:0;padding-top:0;border-top:0}
 .pl-resume .pl-actions{margin-top:0}
 .pl-sigs{margin-top:1rem}
-.pl-sig-aide{margin:0 0 .7rem;font-size:.88rem;color:var(--muted)}
+.pl-sig-aide{margin:0 0 .7rem}
 .pl-sigs-grille{display:grid;gap:.9rem}
 .pl-sig-tete{display:flex;align-items:center;gap:.6rem;min-height:44px}
 .pl-sig-t{font-family:var(--font-display);font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
@@ -695,3 +695,8 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 @keyframes bl-pouls-fiche{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-modale,var(--rouge)) 25%,transparent),0 0 14px color-mix(in srgb,var(--accent-modale,var(--rouge)) 25%,transparent)}}
 @media (prefers-reduced-motion:reduce){.modale-corps .puce{animation:none}}
 @media print{.modale-corps .puce{animation:none}.modale-corps .puce::after{content:none}}
+
+/* v2.76 : textes d'aide du plan en pastilles courtes */
+.pl-pastilles{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.pl-pastilles li{display:inline-flex;align-items:center;padding:.28rem .65rem;border-radius:99px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);font-size:.84rem;font-weight:600;line-height:1.25}
+.pl-nom-aide .pl-pastilles{margin-top:.1rem}
