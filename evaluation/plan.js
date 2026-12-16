@@ -1028,6 +1028,55 @@
 
   function enLigne() { return navigator.onLine !== false; }
 
+  /* Copie de la liste des employés gardée sur l'appareil (v2.83) : la
+     recherche du nom et le lien au dossier marchent aussi sous terre.
+     Téléchargée en ligne à l'ouverture (au plus toutes les 6 h) et au retour
+     du réseau ; gardée par « J'ai fini » / « Effacer » (ce n'est pas le plan). */
+  var CLE_EMPLOYES = "tms-employes";        /* { maj: ms, liste: [{ id, name }] } */
+  var employes = (function () {
+    var e = lire(CLE_EMPLOYES, null);
+    return e && Array.isArray(e.liste) ? e : { maj: 0, liste: [] };
+  })();
+  function plat(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  var chargementEmployes = null;
+  function majEmployes(forcer) {
+    if (!enLigne() || chargementEmployes) return chargementEmployes;
+    if (!forcer && employes.liste.length && Date.now() - employes.maj < 6 * 3600 * 1000) return null;
+    chargementEmployes = fetch(ENDPOINT + "/employes", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok && Array.isArray(d.employes) && d.employes.length) {
+          employes = { maj: Date.now(), liste: d.employes.map(function (x) { return { id: String(x.id), name: String(x.name) }; }) };
+          ecrire(CLE_EMPLOYES, employes);
+          /* un nom tapé hors ligne trouve son dossier dès que la liste arrive */
+          if (identite.name && !identite.empId) relierExact();
+        }
+      })
+      .catch(function () {})
+      .then(function () { chargementEmployes = null; });
+    return chargementEmployes;
+  }
+  function chercherLocal(v) {
+    var t = plat(v);
+    if (t.length < 2) return [];
+    return employes.liste
+      .filter(function (r) { return plat(r.name).indexOf(t) >= 0; })
+      .sort(function (a, b) {
+        var sa = plat(a.name).indexOf(t) === 0 ? 0 : 1, sb = plat(b.name).indexOf(t) === 0 ? 0 : 1;
+        return sa - sb || a.name.localeCompare(b.name, "fr");
+      })
+      .slice(0, 8);
+  }
+  /* nom tapé en entier, identique à UN seul nom de la liste : relié d'office */
+  function relierExact() {
+    var t = plat(identite.name);
+    var memes = employes.liste.filter(function (r) { return plat(r.name) === t; });
+    if (memes.length !== 1) return false;
+    identite = { name: memes[0].name, empId: memes[0].id, manual: false };  /* orthographe de la liste */
+    ecrire(CLE_IDENT, identite); majAideNom(); if (typeof rendreEnvoi === "function") rendreEnvoi();
+    return true;
+  }
+
   function majAideNom() {
     if (!aideNom) return;
     aideNom.className = "pl-nom-aide";
@@ -1083,7 +1132,13 @@
       ecrire(CLE_IDENT, identite); majAideNom(); rendreEnvoi();
       clearTimeout(minuterie);
       if (requete) { try { requete.abort(); } catch (e) {} requete = null; }
-      if (v.length < 2 || !enLigne()) { fermer(); return; }
+      if (v.length < 2) { fermer(); return; }
+      /* liste gardée sur l'appareil : réponse immédiate, réseau ou pas */
+      if (employes.liste.length) {
+        relierExact();
+        afficher(chercherLocal(v)); return;
+      }
+      if (!enLigne()) { fermer(); return; }
       minuterie = setTimeout(function () {
         requete = window.AbortController ? new AbortController() : null;
         fetch(ENDPOINT + "?q=" + encodeURIComponent(v), { signal: requete ? requete.signal : undefined })
@@ -1099,7 +1154,10 @@
       else if (e.key === "Enter" && actif >= 0) { e.preventDefault(); choisir(resultats[actif]); }
       else if (e.key === "Escape") { e.preventDefault(); fermer(); }
     });
-    champNom.addEventListener("blur", function () { setTimeout(fermer, 150); });
+    champNom.addEventListener("blur", function () {
+      setTimeout(fermer, 150);
+      if (identite.empId && champNom.value !== identite.name) champNom.value = identite.name;
+    });
     return bloc;
   }
 
@@ -1562,7 +1620,8 @@
     }
   }
 
-  window.addEventListener("online", function () { majAideNom(); envoyer(); });
+  window.addEventListener("online", function () { majAideNom(); majEmployes(true); envoyer(); });
+  majEmployes(false);
   window.addEventListener("offline", function () { majAideNom(); rendreEnvoi(); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") envoyer(); });
   setInterval(function () { if (aEnvoyer(lireFile()).length && enLigne()) envoyer(); }, 60000);

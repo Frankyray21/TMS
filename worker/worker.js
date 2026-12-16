@@ -86,6 +86,9 @@ export default {
     if (request.method === "GET") {
       const url = new URL(request.url);
       if (path === "/plan") return json({ ok: true, plans: true }, 200, cors);
+      // Liste complète des employés : l'app la garde sur l'appareil pour
+      // relier le plan au bon dossier même sans réseau (sous terre).
+      if (path === "/employes") return listEmployees(env, cors);
       if (url.searchParams.has("q")) {
         return searchEmployees(url.searchParams.get("q") || "", env, cors);
       }
@@ -433,6 +436,38 @@ async function searchEmployees(q, env, cors) {
       return sa - sb || a.name.localeCompare(b.name, "fr");
     });
   return json({ ok: true, results }, 200, cors);
+}
+
+/* ── liste complète des employés (copie hors ligne de l'app) ─────────────────
+   Seulement l'identifiant et le nom : rien d'autre ne quitte Airtable.
+   Airtable renvoie 100 lignes par page : on suit « offset » jusqu'au bout. */
+async function listEmployees(env, cors) {
+  if (!env.AIRTABLE_TOKEN) {
+    return json({ ok: false, error: "AIRTABLE_TOKEN non configuré." }, 500, cors);
+  }
+  const employes = [];
+  let offset = "";
+  for (let page = 0; page < 50; page++) {   // garde-fou : 5 000 noms
+    const url = `https://api.airtable.com/v0/${AIRTABLE_BASE}/${EMP_TABLE}`
+              + `?pageSize=100&fields%5B%5D=${encodeURIComponent(EMP_NAME_FIELD)}`
+              + (offset ? `&offset=${encodeURIComponent(offset)}` : "");
+    let data;
+    try {
+      const at = await fetch(url, { headers: { "Authorization": `Bearer ${env.AIRTABLE_TOKEN}` } });
+      if (!at.ok) return json({ ok: false, employes: [] }, 502, cors);
+      data = await at.json();
+    } catch (e) {
+      return json({ ok: false, employes: [] }, 502, cors);
+    }
+    for (const r of data.records || []) {
+      const name = String((r.fields && r.fields[EMP_NAME_FIELD]) || "").replace(/\s+/g, " ").trim();
+      if (name && validRecId(r.id)) employes.push({ id: r.id, name });
+    }
+    offset = data.offset || "";
+    if (!offset) break;
+  }
+  employes.sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  return json({ ok: true, employes, maj: new Date().toISOString() }, 200, cors);
 }
 
 /* Cherche UN employé dont le nom complet correspond exactement (casse/accents

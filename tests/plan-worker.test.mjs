@@ -130,3 +130,24 @@ test('plan sans nom : accepté, gardé sous « Anonyme », sans lien à un emplo
     }
   } finally { globalThis.fetch = avant; }
 });
+
+test('GET /employes renvoie toute la liste (toutes les pages Airtable), noms seulement', async () => {
+  const avant = globalThis.fetch; const pages = [];
+  globalThis.fetch = async (url) => {
+    const u = new URL(url); pages.push(u.searchParams.get('offset') || '');
+    assert.ok(u.pathname.endsWith('tbllKuNePDWZMr1cz'));
+    assert.deepEqual(u.searchParams.getAll('fields[]'), ['Name']);
+    const corps = u.searchParams.get('offset') === 'p2'
+      ? { records: [{ id: 'recEMPLOYE0000002', fields: { Name: ' Émile  Gagnon ' } }] }
+      : { records: [{ id: 'recEMPLOYE0000001', fields: { Name: 'Jean Tremblay' } }, { id: 'recVIDE000000003', fields: {} }], offset: 'p2' };
+    return new Response(JSON.stringify(corps), { status: 200 });
+  };
+  try {
+    const r = await worker.fetch(requete('/employes', null, 'GET'), ENV);
+    const d = await r.json();
+    assert.equal(d.ok, true);
+    assert.deepEqual(pages, ['', 'p2']);
+    assert.deepEqual(d.employes, [{ id: 'recEMPLOYE0000002', name: 'Émile Gagnon' }, { id: 'recEMPLOYE0000001', name: 'Jean Tremblay' }]);
+    assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://frankyray21.github.io');
+  } finally { globalThis.fetch = avant; }
+});
