@@ -24,7 +24,8 @@
     gen: 'Generate / print (save as PDF)', certTitle: 'TRAINING CERTIFICATE', certSub: 'Prevention of musculoskeletal disorders (MSD)',
     certTo: 'Awarded to', certOn: 'On', certScore: 'Quiz score', certOrg: 'Machines Roger International',
     empHint: 'Start typing your name, then pick it from the list', empLinked: 'Linked to your employee file ✓', empNone: 'No match — your name will be saved as typed',
-    validatedH: 'Training validated ✓', validatedP: 'Recorded. Thanks for completing the training!'
+    validatedH: 'Training validated ✓', validatedP: 'Recorded. Thanks for completing the training!',
+    sending: 'Sending your certificate…', notSent: 'Not sent: your certificate has not been recorded yet. Stay on this page, check the connection, then try again.', retry: 'Try again'
   } : {
     lbl: 'Ma progression', done: 'Formation terminée ✓', prev: 'Précédent', next: 'Suivant', nextPart: 'Partie suivante', finish: 'Terminer ✓',
     attEy: 'Attestation', attH: 'Ton attestation de formation',
@@ -33,8 +34,16 @@
     gen: 'Générer / imprimer (enregistrer en PDF)', certTitle: 'ATTESTATION DE FORMATION', certSub: 'Prévention des troubles musculosquelettiques (TMS)',
     certTo: 'Délivrée à', certOn: 'Le', certScore: 'Score au quiz', certOrg: 'Machines Roger International',
     empHint: 'Commence à taper ton nom, puis choisis-le dans la liste', empLinked: 'Relié à ton dossier employé ✓', empNone: 'Aucune correspondance — ton nom sera enregistré tel quel',
-    validatedH: 'Formation validée ✓', validatedP: 'Enregistrée. Merci pour ta participation !'
+    validatedH: 'Formation validée ✓', validatedP: 'Enregistrée. Merci pour ta participation !',
+    sending: 'Envoi de ton attestation…', notSent: 'Pas envoyée : ton attestation n’est pas encore enregistrée. Reste sur cette page, vérifie la connexion, puis réessaie.', retry: 'Réessayer'
   };
+
+  /* Date du jour sur l'appareil. toISOString() donne la date UTC : au Québec, une formation
+     terminée en soirée était datée du lendemain. */
+  function dateLocale() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
 
   function getDone() { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter(function (n) { return n >= 1 && n <= TOTAL; }); } catch (e) { return []; } }
   function saveDone(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
@@ -70,7 +79,7 @@
       if (res.hasAttribute('hidden')) return;
       var m = (live.textContent || '').match(/\d+/);
       if (!m) return;
-      var rec = { score: parseInt(m[0], 10), total: 10, date: new Date().toISOString().slice(0, 10) };
+      var rec = { score: parseInt(m[0], 10), total: 10, date: dateLocale() };
       try { localStorage.setItem(QKEY, JSON.stringify(rec)); } catch (e) {}
     }
     new MutationObserver(grab).observe(res, { attributes: true, attributeFilter: ['hidden'], childList: true });
@@ -92,25 +101,27 @@
     var d = iso ? new Date(iso) : new Date();
     return d.toLocaleDateString(EN ? 'en-CA' : 'fr-CA', { year: 'numeric', month: 'long', day: 'numeric' });
   }
-  /* Envoi (non bloquant) de l'attestation au Worker Cloudflare → Airtable.
-     Tolérant aux pannes : si l'envoi échoue, l'impression du PDF n'est jamais
-     bloquée. Anti-doublon : un même nom n'est envoyé qu'une fois par jour. */
-  function sendAttestation(name, q, employeeId, image) {
-    if (!ATTEST_ENDPOINT) return;
+  /* Envoi de l'attestation au Worker Cloudflare → Airtable. fini(true) seulement quand
+     le Worker confirme l'enregistrement : la page ne dit jamais « Enregistrée » sans preuve.
+     Anti-doublon : un même nom n'est envoyé qu'une fois par jour. */
+  function sendAttestation(name, q, employeeId, image, fini) {
+    fini = fini || function () {};
     name = (name || '').trim();
-    if (!name) return;
-    var sig = name + '|' + new Date().toISOString().slice(0, 10);
+    if (!ATTEST_ENDPOINT || !name) { fini(false); return; }
+    var sig = name + '|' + dateLocale();
     var sent = '';
     try { sent = localStorage.getItem(SKEY) || ''; } catch (e) {}
-    if (sent === sig) return;
-    var payload = { name: name, lang: EN ? 'EN' : 'FR', date: new Date().toISOString().slice(0, 10), score: q ? (q.score + '/' + q.total) : '', employeeId: employeeId || '', image: image || '' };
+    if (sent === sig) { fini(true); return; }
+    var payload = { name: name, lang: EN ? 'EN' : 'FR', date: dateLocale(), score: q ? (q.score + '/' + q.total) : '', employeeId: employeeId || '', image: image || '' };
     /* Pas de keepalive : l'image peut dépasser la limite des requêtes keepalive
        (la page reste affichée, la requête a le temps de se terminer). */
     try {
       fetch(ATTEST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) { if (r && r.ok) { try { localStorage.setItem(SKEY, sig); } catch (e) {} } })
-        .catch(function () {});
-    } catch (e) {}
+        .then(function (r) {
+          if (r && r.ok) { try { localStorage.setItem(SKEY, sig); } catch (e) {} fini(true); }
+          else fini(false);
+        }, function () { fini(false); });
+    } catch (e) { fini(false); }
   }
   function renderAttestGate() {
     var g = document.getElementById('attGate'); if (!g) return;
@@ -199,25 +210,39 @@
     var field = g.querySelector('.att-emp'); if (field) field.style.display = 'none';
     var done = document.createElement('div');
     done.className = 'att-done';
-    done.innerHTML = '<span class="att-done-ic">✓</span><div><strong>' + T.validatedH + '</strong><span>' + T.validatedP + '</span></div>';
+    done.setAttribute('role', 'status');
+    function etat(icone, titre, texte) {
+      done.innerHTML = '<span class="att-done-ic">' + icone + '</span><div><strong>' + titre + '</strong><span>' + texte + '</span></div>';
+    }
     g.insertBefore(done, g.firstChild);
     var bar = document.getElementById('fnav'); if (bar) bar.style.display = 'none';
     try { done.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-    /* Capture l'image du certificat puis envoie le tout (en arrière-plan). */
-    captureCertThenSend(nm, getQuiz(), empId);
+    /* Capture l'image du certificat, envoie le tout, puis affiche le résultat réel. */
+    function envoyer() {
+      etat('…', T.validatedH, T.sending);
+      captureCertThenSend(nm, getQuiz(), empId, function (ok) {
+        if (ok) { etat('✓', T.validatedH, T.validatedP); return; }
+        etat('!', T.validatedH, T.notSent);
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'sess-btn sess-btn-ghost'; b.textContent = T.retry;
+        b.addEventListener('click', envoyer);
+        done.appendChild(b);
+      });
+    }
+    envoyer();
   }
 
   /* Génère le PNG du certificat (#certDoc) puis envoie l'attestation. Tolérant :
      si la capture échoue, l'attestation part quand même (sans image). */
-  function captureCertThenSend(nm, q, empId) {
+  function captureCertThenSend(nm, q, empId, fini) {
     var cert = document.getElementById('certDoc');
-    if (!cert || !ATTEST_ENDPOINT) { sendAttestation(nm, q, empId, ''); return; }
+    if (!cert || !ATTEST_ENDPOINT) { sendAttestation(nm, q, empId, '', fini); return; }
     loadScreenshotLib(function () {
       var ms = window.modernScreenshot;
-      if (!ms || !ms.domToPng) { sendAttestation(nm, q, empId, ''); return; }
+      if (!ms || !ms.domToPng) { sendAttestation(nm, q, empId, '', fini); return; }
       ms.domToPng(cert, { scale: 2, backgroundColor: '#ffffff' })
-        .then(function (dataUrl) { sendAttestation(nm, q, empId, dataUrl || ''); })
-        .catch(function () { sendAttestation(nm, q, empId, ''); });
+        .then(function (dataUrl) { sendAttestation(nm, q, empId, dataUrl || '', fini); })
+        .catch(function () { sendAttestation(nm, q, empId, '', fini); });
     });
   }
   function loadScreenshotLib(cb) {
