@@ -736,7 +736,7 @@
 
   /* ---- Signatures au doigt (travailleur, superviseur) : gardées en mémoire seulement, jamais sur l'appareil ;
      elles partent dans le PDF. Effacées avec le reste (« J'ai fini », « Effacer mon plan », 30 min). ---- */
-  var signatures = [null, null], padsSig = [];
+  var signatures = [null, null], padsSig = [], fermerSignature = null;
   function padSignature(k) {
     var bloc = el("div", "pl-sig");
     var tete = el("div", "pl-sig-tete");
@@ -779,7 +779,7 @@
       g.addEventListener("pointerup", stop); g.addEventListener("pointercancel", stop);
       var coquille = document.querySelector(".layout");
       function fermer() {
-        ov.remove(); if (coquille) coquille.removeAttribute("inert"); document.body.style.overflow = "";
+        fermerSignature = null; ov.remove(); if (coquille) coquille.removeAttribute("inert"); document.body.style.overflow = "";
       }
       bRaz.addEventListener("click", function () { c2.clearRect(0, 0, g.width, g.height); bx = null; });
       bNon.addEventListener("click", fermer);
@@ -794,7 +794,7 @@
         encre = !!bx; maj(); fermer();
       });
       ov.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); fermer(); } });
-      document.body.appendChild(ov);
+      document.body.appendChild(ov); fermerSignature = fermer;
       if (coquille) coquille.setAttribute("inert", "");
       document.body.style.overflow = "hidden";
       bOk.focus();
@@ -1182,7 +1182,7 @@
   function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
   function construirePDF(JsPDF, nom, imgsEch) {
-    var doc = new JsPDF({ unit: "pt", format: "letter" });
+    var doc = new JsPDF({ unit: "pt", format: "letter", compress: true });
     var W = 612, H = 792, M = 40, y;
     var ROUGE = [210, 35, 37], NOIR = [10, 14, 23], GRIS = [75, 85, 99], TRAIT = [154, 163, 178];
     var COL = [{ l: T.docContrainte, w: 190 }, { l: T.docMesure, w: 324 }, { l: "", w: 18 }];
@@ -1483,6 +1483,28 @@
     return ref;
   }
 
+  /* Même travailleur (nom corrigé, prénom abrégé, dossier choisi après coup) ou quelqu'un d'autre ?
+     p et q : { name, employeeId }. Sans nom d'un côté, on garde le même plan. */
+  function memePersonne(p, q) {
+    function plat(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+    function ecart(a, b) {
+      var l = [], i, j, d, t;
+      for (j = 0; j <= b.length; j++) l[j] = j;
+      for (i = 1; i <= a.length; i++) for (d = l[0], l[0] = i, j = 1; j <= b.length; j++) { t = l[j]; l[j] = Math.min(l[j] + 1, l[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = t; }
+      return l[b.length];
+    }
+    var a = plat(p.name), b = plat(q.name);
+    if (!a || !b) return true;
+    if (p.employeeId && q.employeeId) return p.employeeId === q.employeeId;
+    var x = a.split(" "), y = b.split(" ");
+    if (x.length > y.length) { var z = x; x = y; y = z; }
+    return x.every(function (m) {
+      return y.some(function (n) { return n.indexOf(m) === 0 || m.indexOf(n) === 0 || ecart(m, n) <= (Math.min(m.length, n.length) < 5 ? 1 : 2); });
+    });
+  }
+  var signaturesEnregistrees = null;   /* signatures parties avec le dernier plan enregistré */
+  var effacements = 0;                 /* « J'ai fini » pendant la création du PDF : ce PDF est abandonné */
+
   function enregistrer() {
     var nom = (champNom && champNom.value || "").replace(/\s+/g, " ").trim();
     /* le nom est facultatif : sans nom, le plan est enregistré et envoyé comme « Anonyme », sans lien à un dossier */
@@ -1490,9 +1512,18 @@
     if (anonyme) identite = { name: "", empId: "", manual: false };
     else identite.name = nom;
     ecrire(CLE_IDENT, identite);
+    /* Appareil partagé : le plan déjà enregistré était celui de quelqu'un d'autre qui n'a pas touché « J'ai fini ».
+       Nouveau plan (nouvelle ligne), sinon le sien serait remplacé ; ses signatures ne passent pas sur celui-ci. */
+    var avant = lireFile()[lire(CLE_REF, "")];
+    if (avant && avant.payload && !avant.payload.anonymous && !memePersonne(avant.payload, { name: nom, employeeId: identite.empId })) {
+      try { localStorage.removeItem(CLE_REF); } catch (e) {}
+      if (signaturesEnregistrees) signaturesEnregistrees.forEach(function (sg, k) { if (sg && sg === signatures[k] && padsSig[k]) padsSig[k](); });
+    }
+    var tour = effacements;
     var b = boutons.enregistrer; b.disabled = true;
     var ECHp = window.TMS_ECHAUFFEMENT, avecEch = !!ECHp && planActuel().some(function (x) { return x.m.some(function (m) { return ECHp.estMesure(m.t); }); });
     Promise.all([chargerJsPDF(), avecEch ? ECHp.imagesPDF().catch(function () { return {}; }) : null]).then(function (r) {
+      if (tour !== effacements) { rendreResume(); return; }
       var JsPDF = r[0];
       var doc = construirePDF(JsPDF, nom || T.anonyme, r[1]);
       var buf = doc.output("arraybuffer");
@@ -1512,6 +1543,7 @@
       Object.keys(file).forEach(function (r) { if (r !== payload.ref && file[r].etat === "envoye") delete file[r]; });   /* garder seulement les plans à envoyer */
       if (!ecrireFile(file)) { file[payload.ref].payload.pdf = ""; ecrireFile(file); }   /* stockage plein : envoyer sans le PDF plutôt que rien */
       b.disabled = false;
+      signaturesEnregistrees = signatures.slice();
       zoneEnvoi.dataset.enreg = "1";
       envoyer();
       rendreEnvoi();
@@ -1685,7 +1717,8 @@
     });
   })();
   function toutEffacer(avis) {
-    plan = {};
+    plan = {}; effacements++; signaturesEnregistrees = null;
+    if (fermerSignature) fermerSignature();   /* grande fenêtre de signature restée ouverte */
     padsSig.forEach(function (vider) { if (vider) vider(); });
     carteOuverte = undefined; plusOuvert = {};
     /* les deux langues : le travailleur suivant peut ouvrir l'autre version */
