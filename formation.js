@@ -226,7 +226,7 @@
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'sess-btn sess-btn-ghost'; b.textContent = T.retry;
         b.addEventListener('click', envoyer);
-        done.appendChild(b);
+        done.querySelector('div').appendChild(b);
       });
     }
     envoyer();
