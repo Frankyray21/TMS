@@ -22,6 +22,7 @@
   var ENDPOINT = 'https://attestations-tms.frankyray-21.workers.dev/feedback';
   var K_FB = 'tms_qfb';          // { key: {rating, comment, quiz, q, lang, ts, sent} }
   var K_SESSION = 'tms_session'; // identité (facultative) pour joindre au retour
+  var K_EPOCH = 'tms_session_epoch'; // change quand on passe la main au prochain travailleur (session.js)
 
   var STR = {
     fr: {
@@ -53,13 +54,20 @@
   function writeStore(o) { lsSet(K_FB, JSON.stringify(o)); }
   function identity() { var r = lsGet(K_SESSION); if (r) { try { var o = JSON.parse(r); if (o && o.name) return { name: o.name, empId: o.empId || '' }; } catch (e) {} } return { name: '', empId: '' }; }
 
+  /* Appareil partagé : un retour appartient au travailleur en place quand il l'a donné.
+     Après « Passer au prochain travailleur », il n'est plus affiché ni modifié ;
+     s'il n'est pas encore parti, il est envoyé sous le nom de son auteur. */
+  function epoch() { return lsGet(K_EPOCH) || ''; }
+  function isMine(e) { return !!e && (e.epoch || '') === epoch(); }
+
   /* ------------------------------------------------------- envoi + file d'attente */
-  var flushing = false;
+  var flushing = false, again = false;
   function send(entry) {
-    var id = identity();
+    /* identifié après coup, même session : on prend le nom actuel ; sinon celui de l'auteur */
+    var id = isMine(entry) ? identity() : (entry.author || { name: '', empId: '' });
     var payload = {
       kind: 'quiz-feedback', key: entry.key, ref: entry.ref || '', quiz: entry.quiz || '', question: entry.q || '',
-      rating: entry.rating || '', comment: entry.comment || '', lang: LANG.toUpperCase(),
+      rating: entry.rating || '', comment: entry.comment || '', lang: entry.lang || LANG.toUpperCase(),
       authorName: id.name, authorId: id.empId, date: (entry.ts || nowISO()).slice(0, 10), voteId: entry.vid || ''
     };
     var ctrl = null, to = null;
@@ -71,16 +79,17 @@
       .catch(function () { if (to) clearTimeout(to); return false; });
   }
   function flush() {
-    if (flushing) return;
+    if (flushing) { again = true; return; } /* retour modifié pendant un envoi : il repart juste après */
     var store = readStore();
     var pending = Object.keys(store).filter(function (k) { return store[k] && store[k].rating && !store[k].sent; });
     if (!pending.length) return;
     flushing = true;
     (function step(i) {
-      if (i >= pending.length) { flushing = false; return; }
+      if (i >= pending.length) { flushing = false; if (again) { again = false; flush(); } return; }
       var k = pending[i], entry = store[k];
       send(entry).then(function (ok) {
-        if (ok) { var s = readStore(); if (s[k]) { s[k].sent = true; writeStore(s); markSent(k); } }
+        if (ok) { var s = readStore(); /* modifié pendant l'envoi : la nouvelle version reste à envoyer */
+          if (s[k] && s[k].vid === entry.vid && s[k].rev === entry.rev) { s[k].sent = true; writeStore(s); markSent(k); } }
         step(i + 1);
       });
     })(0);
@@ -92,7 +101,7 @@
     if (!key) return;
     node.setAttribute('data-qfb-ready', '1');
     node.setAttribute('data-qfb-quiz', node.getAttribute('data-qfb-quiz') || '');
-    var store = readStore(), cur = store[key] || {};
+    var store = readStore(), cur = isMine(store[key]) ? store[key] : {};
     var rated = cur.rating === 'up' || cur.rating === 'down';
     node.innerHTML =
       '<div class="qfb-in">' +
@@ -120,7 +129,15 @@
     var key = node.getAttribute('data-qfb-key');
     if (!key) return null;
     var store = readStore();
-    var e = store[key] || { key: key };
+    var e = store[key];
+    if (e && !isMine(e)) { /* retour du travailleur précédent : gardé à part tant qu'il n'est pas parti */
+      if (e.rating && !e.sent) store[key + '~' + (e.vid || '0')] = e;
+      e = null;
+    }
+    e = e || { key: key };
+    e.epoch = epoch();
+    e.author = identity();
+    e.rev = (e.rev || 0) + 1;
     e.key = key;
     if (!e.vid) e.vid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); /* clé stable du vote (dédoublonnage Airtable) */
     e.quiz = node.getAttribute('data-qfb-quiz') || e.quiz || '';
@@ -155,7 +172,7 @@
   }
   function onRate(node, rating) {
     var store = readStore(), key = node.getAttribute('data-qfb-key');
-    var cur = (store[key] || {}).rating;
+    var cur = isMine(store[key]) ? store[key].rating : '';
     var next = (cur === rating) ? '' : rating; /* re-cliquer = annuler */
     saveEntry(node, { rating: next });
     /* refléter l'état sans tout re-rendre (garde le commentaire en cours) */

@@ -117,6 +117,7 @@ export default {
     } catch (_) {
       return json({ ok: false, error: "Corps JSON invalide." }, 400, cors);
     }
+    if (!body || typeof body !== "object") return json({ ok: false, error: "Corps JSON invalide." }, 400, cors);
 
     const name = clean(body.name, 120);
     if (!name) {
@@ -175,6 +176,18 @@ export default {
     if (at && !at.ok && Object.keys(timeFields).length) {
       at = await postRecord(fields, env);   // repli sans les colonnes de temps
     }
+    // Dossier employé supprimé ou recréé depuis que l'appareil l'a mémorisé :
+    // Airtable refuse le lien. On relie par le nom, sinon « À relier », plutôt
+    // que de perdre l'attestation.
+    if (at && at.status === 422 && validRecId(body.employeeId)) {
+      const autre = await findEmployeeByName(name, env);
+      empId = autre !== empId ? autre : "";
+      delete fields["Employé"];
+      if (empId) fields["Employé"] = [empId];
+      fields["Statut"] = empId ? "Reçu" : "À relier";
+      at = await postRecord({ ...fields, ...timeFields }, env);
+      if (at && !at.ok && Object.keys(timeFields).length) at = await postRecord(fields, env);
+    }
     if (!at) {
       return json({ ok: false, error: "Airtable injoignable." }, 502, cors);
     }
@@ -230,6 +243,7 @@ async function recordFeedback(request, env, cors) {
   } catch (_) {
     return json({ ok: false, error: "Corps JSON invalide." }, 400, cors);
   }
+  if (!body || typeof body !== "object") return json({ ok: false, error: "Corps JSON invalide." }, 400, cors);
 
   const rating = String(body.rating || "").toLowerCase();
   if (rating !== "up" && rating !== "down") {
@@ -301,12 +315,13 @@ async function recordPlan(request, env, cors) {
   } catch (_) {
     return json({ ok: false, error: "Corps JSON invalide." }, 400, cors);
   }
+  if (!body || typeof body !== "object") return json({ ok: false, error: "Corps JSON invalide." }, 400, cors);
   const ref = clean(body.ref, 80);
   if (!/^pa-[A-Za-z0-9-]{6,76}$/.test(ref)) return json({ ok: false, error: "Référence de plan invalide." }, 400, cors);
   // Le nom est facultatif : sans nom (ou « anonymous »:true), le plan est gardé sous « Anonyme », sans lien à un employé.
   const anonyme = body.anonymous === true || !clean(body.name, 120);
   const name = anonyme ? "Anonyme" : clean(body.name, 120);
-  const mesures = Array.isArray(body.mesures) ? body.mesures.slice(0, 120) : [];
+  const mesures = Array.isArray(body.mesures) ? body.mesures.filter((m) => m && typeof m === "object").slice(0, 120) : [];
   if (!mesures.length) return json({ ok: false, error: "Aucune mesure." }, 400, cors);
   if (!env.AIRTABLE_TOKEN) return json({ ok: false, error: "AIRTABLE_TOKEN non configuré sur le Worker." }, 500, cors);
 
@@ -359,11 +374,21 @@ async function recordPlan(request, env, cors) {
   // Le PDF précédent est retiré : la ligne garde seulement la dernière version du plan.
   if (existingId && body.pdf) fields["Plan (PDF)"] = [];
 
+  const ecrire = () => existingId
+    ? fetch(url + "/" + existingId, { method: "PATCH", headers: authH, body: JSON.stringify({ fields, typecast: true }) })
+    : fetch(url, { method: "POST", headers: authH, body: JSON.stringify({ fields, typecast: true }) });
   let at;
   try {
-    at = existingId
-      ? await fetch(url + "/" + existingId, { method: "PATCH", headers: authH, body: JSON.stringify({ fields, typecast: true }) })
-      : await fetch(url, { method: "POST", headers: authH, body: JSON.stringify({ fields, typecast: true }) });
+    at = await ecrire();
+    // Dossier employé supprimé ou recréé depuis la copie gardée sur l'appareil :
+    // sans ce repli, le plan serait refusé à chaque essai et ne partirait jamais.
+    if (at.status === 422 && !anonyme && validRecId(body.employeeId)) {
+      const autre = await findEmployeeByName(name, env);
+      empId = autre !== empId ? autre : "";
+      fields["Employé"] = empId ? [empId] : [];
+      if (!existingId) fields["Statut"] = empId ? "Reçu" : "À relier";
+      at = await ecrire();
+    }
   } catch (e) {
     return json({ ok: false, error: "Airtable injoignable." }, 502, cors);
   }

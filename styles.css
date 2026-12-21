@@ -104,6 +104,8 @@ html.fmode .part-nav,html.fmode .scroll-cue,html.fmode .foot{display:none!import
 .att-done>div{display:flex;flex-direction:column}
 .att-done strong{color:var(--text);font-size:1.1rem}
 .att-done span{color:var(--muted);font-size:.92rem}
+.att-done .att-done-ic{color:#04231a;font-size:1.25rem}
+.att-done .sess-btn{align-self:flex-start;margin-top:.7rem}
 @media print{
   html.printing-cert body *{visibility:hidden!important}
   html.printing-cert #certDoc,html.printing-cert #certDoc *{visibility:visible!important}

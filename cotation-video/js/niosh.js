@@ -126,7 +126,9 @@ export const NIVEAUX = [
 ];
 
 export function niveauDeRisque(il) {
-  return NIVEAUX.find(n => il >= n.min && il <= n.max) || NIVEAUX[NIVEAUX.length - 1];
+  /* L'indice est continu : on ne compare qu'à la borne haute. Avec les deux bornes, un indice
+     de 1,0004 ne tombait dans aucun niveau et s'affichait « Risque très élevé ». */
+  return NIVEAUX.find(n => il <= n.max) || NIVEAUX[NIVEAUX.length - 1];
 }
 
 /* ---------- Assemblage ---------- */
