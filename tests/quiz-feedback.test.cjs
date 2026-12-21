@@ -1,0 +1,69 @@
+// Retours de quiz : rien de perdu pendant un envoi, rien de mélangé entre deux travailleurs.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const source = fs.readFileSync(path.join(__dirname, '..', 'quiz-feedback.js'), 'utf8');
+
+function banc(data) {
+  const ecoute = {}, envois = [];
+  const note = { textContent: '' }, champ = { value: '', classList: { contains: c => c === 'qfb-comment' } };
+  const attrs = { 'data-qfb-key': 'fg:m1:0', 'data-qfb-q': 'Question ?' };
+  const noeud = {
+    getAttribute: k => attrs[k] ?? null, setAttribute: (k, v) => { attrs[k] = v; }, innerHTML: '',
+    querySelector: s => s === '.qfb-comment' ? champ : note, querySelectorAll: () => []
+  };
+  champ.closest = () => noeud;
+  const bouton = v => ({ closest: s => s === '.qfb' ? noeud : bouton(v), getAttribute: () => v });
+  const window = { addEventListener() {} };
+  const ctx = vm.createContext({
+    window, console, AbortController, setTimeout: () => 0, clearTimeout() {},
+    localStorage: { getItem: k => data.has(k) ? data.get(k) : null, setItem: (k, v) => data.set(k, String(v)) },
+    MutationObserver: class { observe() {} },
+    fetch: (url, o) => new Promise(ok => envois.push({ corps: JSON.parse(o.body), repondre: (x = true) => ok({ ok: x }) })),
+    document: {
+      documentElement: { getAttribute: () => 'fr' }, readyState: 'complete', body: {},
+      querySelectorAll: s => s.includes(':not(') && !attrs['data-qfb-ready'] ? [noeud] : [],
+      addEventListener: (t, f) => { ecoute[t] = f; }
+    }
+  });
+  vm.runInContext(source, ctx);
+  return { envois, noeud,
+    voter: v => ecoute.click({ target: bouton(v), preventDefault() {} }),
+    commenter: t => { champ.value = t; ecoute.blur({ target: champ }); } };
+}
+const tours = async () => { for (let i = 0; i < 12; i++) await null; await new Promise(r => setImmediate(r)); };
+const session = nom => JSON.stringify({ name: nom, empId: '' });
+
+test('un commentaire écrit pendant l\'envoi du pouce est envoyé lui aussi', async () => {
+  const b = banc(new Map());
+  b.voter('down'); b.commenter('Réponse ambiguë');
+  assert.equal(b.envois.length, 1);
+  b.envois[0].repondre(); await tours();
+  assert.equal(b.envois.length, 2);
+  assert.equal(b.envois[1].corps.comment, 'Réponse ambiguë');
+  assert.equal(b.envois[1].corps.voteId, b.envois[0].corps.voteId);
+});
+
+test('un retour en attente part sous le nom de son auteur, pas du travailleur suivant', async () => {
+  const data = new Map([['tms_session', session('Alice Test')]]);
+  const a = banc(data); a.voter('up'); a.commenter('Note d\'Alice');
+  a.envois[0].repondre(false); await tours();
+  data.set('tms_session', session('Bruno Test')); data.set('tms_session_epoch', 'suivant');
+  const b = banc(data);
+  assert.doesNotMatch(b.noeud.innerHTML, /Alice/);
+  assert.equal(b.envois[0].corps.authorName, 'Alice Test');
+  b.voter('down');
+  b.envois[0].repondre(); await tours();
+  const dernier = b.envois.at(-1).corps;
+  assert.equal(dernier.authorName, 'Bruno Test'); assert.equal(dernier.rating, 'down');
+  assert.notEqual(dernier.voteId, b.envois[0].corps.voteId);
+  assert.equal(dernier.comment, '');
+});
+
+test('hors ligne, un envoi raté ne repart pas en boucle', async () => {
+  const b = banc(new Map());
+  b.voter('up'); b.envois[0].repondre(false); await tours();
+  assert.equal(b.envois.length, 1);
+});

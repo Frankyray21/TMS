@@ -131,6 +131,69 @@ async function precacheFonts(cache) {
   } catch (_) { /* hors ligne à l'installation : les polices se mettront en cache au fil des visites */ }
 }
 
+/* Mise à jour sur un réseau faible : ce qui n'a pas pu être retéléchargé (jsPDF, corps 3D, images) et les
+   téléchargements volontaires (vidéo, gros modèles) sont repris de l'ancien cache avant sa suppression.
+   Sans ça, une tablette « Prête hors ligne » ne l'était plus après une mise à jour. */
+async function reprendreAnciens(cache, anciens) {
+  let muet = false;   /* une seule attente si le réseau ne répond pas : l'activation ne doit pas traîner */
+  for (const u of OFFLINE_ALL) {
+    if (await cache.match(u, { ignoreSearch: true })) continue;
+    for (const nom of anciens) {
+      const vieux = await (await caches.open(nom)).match(u, { ignoreSearch: true });
+      if (!vieux) continue;
+      if (CORE.indexOf(u) === -1 && !muet) {
+        /* gros fichier jamais retéléchargé d'office : on vérifie, si le réseau répond, qu'il n'a pas changé de taille */
+        try {
+          const tete = await avecDelai(fetch(u, { method: "HEAD", cache: "no-cache" }), DELAI_RESEAU);
+          const a = tete.headers.get("content-length"), b = vieux.headers.get("content-length");
+          if (tete.ok && a && b && a !== b) break;
+        } catch (_) { muet = true; /* pas de réseau : la copie vaut mieux que rien */ }
+      }
+      await cache.put(u, vieux);
+      break;
+    }
+  }
+  const css = await caches.match(FONT_CSS, { ignoreVary: true });
+  if (css && !(await cache.match(FONT_CSS, { ignoreVary: true }))) {
+    for (const nom of anciens) {
+      const c = await caches.open(nom);
+      for (const r of await c.keys()) if (/^https:\/\/fonts\./.test(r.url)) await cache.put(r, await c.match(r, { ignoreVary: true }));
+    }
+  }
+}
+
+/* Réseau présent mais muet (wifi du chantier sans internet) : passé ce délai, on sert la copie de l'appareil. */
+const DELAI_RESEAU = 5000;
+function avecDelai(promesse, ms) {
+  return Promise.race([promesse, new Promise((_, ko) => setTimeout(() => ko(new Error("délai")), ms))]);
+}
+/* Réseau d'abord ; la copie si le réseau échoue ou se tait. Sans copie, on attend le réseau jusqu'au bout. */
+async function reseauPuisCache(e, enCache) {
+  const net = fetch(e.request).then((r) => {
+    if (r && r.ok) { /* ne pas écraser une copie saine du cache par une page d'erreur */
+      const copie = r.clone();
+      e.waitUntil(caches.open(VERSION).then((c) => c.put(e.request, copie)).catch(() => {}));
+    }
+    return r;
+  });
+  e.waitUntil(net.catch(() => {}));
+  try { return await avecDelai(net, DELAI_RESEAU); }
+  catch (_) { return (await enCache()) || net; }
+}
+/* Page demandée hors ligne : « dossier/index.html » et « dossier » valent « dossier/ » (evaluation/ est préchargé ainsi) */
+async function pageEnCache(req) {
+  const u = new URL(req.url), racine = new URL("./", self.location.href).pathname;
+  const essais = [u.pathname, u.pathname.replace(/index\.html$/, ""), u.pathname + "/"];
+  for (const p of essais) {
+    const r = await caches.match(p, { ignoreSearch: true });
+    if (!r) continue;
+    /* adresse sans « / » final : les liens relatifs de la page seraient faux, on redirige */
+    return p === u.pathname + "/" ? Response.redirect(p, 302) : r;
+  }
+  /* page inconnue : on ouvre l'accueil à SA propre adresse, sinon ses styles et liens ne se chargent pas */
+  return (await caches.match(racine)) ? Response.redirect(racine, 302) : undefined;
+}
+
 /* App « Autoévaluation TMS » : tout ce qui est préchargé à l'installation (pages + CORE, dont son corps 3D).
    À l'installation, les fichiers de CORE sont pris « au mieux » : sur un réseau faible, il peut en manquer.
    L'app redemande donc cette liste à chaque ouverture (« app-download ») et affiche le résultat. */
@@ -200,10 +263,12 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
+    const anciens = keys.filter((k) => k.indexOf("tms-") === 0 && k !== VERSION);
+    try { await reprendreAnciens(await caches.open(VERSION), anciens.slice().reverse()); } catch (_) { /* stockage plein */ }
     /* Ne purger QUE nos propres caches (préfixe « tms- ») : l'origine
        frankyray21.github.io est partagée avec les autres sites (Wiki SST,
        Procédures MRI, RodBot…) — leurs caches hors-ligne ne doivent jamais être touchés. */
-    await Promise.all(keys.filter((k) => k.indexOf("tms-") === 0 && k !== VERSION).map((k) => caches.delete(k)));
+    await Promise.all(anciens.map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
@@ -221,19 +286,7 @@ self.addEventListener("fetch", (e) => {
 
   /* Pages : réseau d'abord (contenu frais), cache en secours */
   if (req.mode === "navigate") {
-    e.respondWith((async () => {
-      try {
-        const net = await fetch(req);
-        if (net && net.ok) { /* ne pas écraser une copie saine du cache par une page d'erreur */
-          const cache = await caches.open(VERSION);
-          cache.put(req, net.clone());
-        }
-        return net;
-      } catch (_) {
-        const cached = await caches.match(req, { ignoreSearch: true });
-        return cached || caches.match("index.html");
-      }
-    })());
+    e.respondWith(reseauPuisCache(e, () => pageEnCache(req)));
     return;
   }
 
@@ -246,18 +299,7 @@ self.addEventListener("fetch", (e) => {
        Le reste (images, polices) : cache d'abord. */
     const freshFirst = sameOrigin && /\.(js|css)(\?|$)/i.test(url.pathname);
     e.respondWith((async () => {
-      if (freshFirst) {
-        try {
-          const net = await fetch(req);
-          if (net && net.ok) {
-            const cache = await caches.open(VERSION);
-            cache.put(req, net.clone());
-          }
-          return net;
-        } catch (_) {
-          return (await caches.match(req)) || Response.error();
-        }
-      }
+      if (freshFirst) return reseauPuisCache(e, () => caches.match(req));
       /* ignoreVary : la feuille des polices est servie avec « Vary » sur des en-têtes de requête
          qui diffèrent entre le préchargement et l'appel de la page */
       const cached = await caches.match(req, isFont ? { ignoreVary: true } : undefined);

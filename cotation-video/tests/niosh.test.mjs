@@ -131,6 +131,9 @@ eq("IL 1,5 → risque accru",   niveauDeRisque(1.5).niveau, 2);
 eq("IL 2,5 → risque élevé",   niveauDeRisque(2.5).niveau, 3);
 eq("IL 6 → très élevé",       niveauDeRisque(6).niveau, 4);
 eq("IL infini → très élevé",  niveauDeRisque(Infinity).niveau, 4);
+/* Un indice juste au-dessus d'une borne ne doit jamais sauter au dernier niveau. */
+eq("IL 1,0004 → risque accru", niveauDeRisque(1.0004).niveau, 2);
+eq("IL 2,0004 → risque élevé", niveauDeRisque(2.0004).niveau, 3);
 
 console.log("Monotonie de la PLR");
 const base = { V: 75, A: 0, D: 30, frequence: 1, duree: "courte", prise: "bonne" };

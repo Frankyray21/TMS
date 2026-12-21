@@ -34,7 +34,7 @@ const TABLE_A = [null,
     [null, 4, 5, 6, 7],
     [null, 5, 6, 7, 8],
     [null, 6, 7, 8, 9],
-    [null, 7, 7, 8, 9]]
+    [null, 7, 8, 9, 9]]
 ];
 
 /* Table B : avant-bras × bras × poignet → score partiel B */

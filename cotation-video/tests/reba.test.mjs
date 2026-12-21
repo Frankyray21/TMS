@@ -163,6 +163,9 @@ vrai("table C croissante avec A", monotone);
 vrai("table C symétrique en dimensions", TABLE_C.length === 13 && TABLE_C[1].length === 13);
 vrai("table C bornée 1..12", TABLE_C.slice(1).every(r => r.slice(1).every(v => v >= 1 && v <= 12)));
 
+/* Dernière ligne de la table A (cou 3, tronc 5), telle que publiée : 7, 8, 9, 9. */
+eq("table A, cou 3 et tronc 5", TABLE_A[3][5].slice(1).join(" "), "7 8 9 9");
+
 /* ---------- Sévérité par segment ---------- */
 console.log("Sévérité");
 eq("tronc 1 → vert",       severiteSegment("tronc", 1), 0);
