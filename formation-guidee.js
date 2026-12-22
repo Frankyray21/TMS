@@ -739,7 +739,7 @@
     { z: 'cou', nom: 'Cou / nuque', icone: '🧣', img: 'images/zone_cou.jpeg',
       tms: ['Cervicalgie', 'Tensions de la nuque', "Maux de tête d'origine cervicale"],
       desc: "Ton cou porte le poids de ta tête toute la journée, et chaque fois que tu le penches vers l'avant, l'effort sur tes muscles cervicaux explose.",
-      conseils: ["Garde la tâche à hauteur des yeux pour éviter de pencher la tête.", "Relâche ta nuque par de courts mouvements réguliers.", "Garde la tête dans l'axe plutôt que tordue sur le côté."] },
+      conseils: ["Travaille entre la hauteur de tes hanches et celle de tes épaules : ton cou force moins.", "Relâche ta nuque par de courts mouvements réguliers.", "Garde la tête dans l'axe plutôt que tordue sur le côté."] },
     { z: 'epaules', nom: 'Épaules', icone: '💪', img: 'images/zone_epaules.jpeg',
       tms: ['Tendinite de la coiffe des rotateurs', 'Bursite', 'Capsulite'],
       desc: "Ton épaule est très mobile mais peu stable, et travailler les bras levés ou loin du corps use vite ses tendons.",

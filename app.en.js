@@ -919,7 +919,7 @@ const ZONES = {
     description: "Your neck carries the weight of your head all day, and every time you lean it forward the strain on your neck muscles shoots up.",
     facteurs: ["posture-statique", "postures", "bras-leves", "espace-travail"],
     conseils: [
-      "Keep the task at eye level so you don't have to tip your head.",
+      "Work between hip and shoulder height: it takes strain off your neck.",
       "Loosen up your neck with short, regular movements.",
       "Keep your head straight rather than twisted to the side."
     ]

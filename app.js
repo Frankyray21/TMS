@@ -919,7 +919,7 @@ const ZONES = {
     description: "Ton cou porte le poids de ta tête toute la journée, et chaque fois que tu le penches vers l'avant, l'effort sur tes muscles cervicaux explose.",
     facteurs: ["posture-statique", "postures", "bras-leves", "espace-travail"],
     conseils: [
-      "Garde la tâche à hauteur des yeux pour éviter de pencher la tête.",
+      "Travaille entre la hauteur de tes hanches et celle de tes épaules : ton cou force moins.",
       "Relâche ta nuque par de courts mouvements réguliers.",
       "Garde la tête dans l'axe plutôt que tordue sur le côté."
     ]

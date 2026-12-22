@@ -746,7 +746,7 @@
     { z: 'cou', nom: 'Neck', icone: '🧣', img: 'images/zone_cou.jpeg',
       tms: ['Neck pain (cervicalgia)', 'Neck tension', 'Cervicogenic headaches'],
       desc: "Your neck carries the weight of your head all day, and every time you tilt it forward the load on your neck muscles shoots up.",
-      conseils: ["Keep the task at eye level to avoid tilting your head.", "Release your neck with short, regular movements.", "Keep your head in line rather than twisted to the side."] },
+      conseils: ["Work between hip and shoulder height: it takes strain off your neck.", "Release your neck with short, regular movements.", "Keep your head in line rather than twisted to the side."] },
     { z: 'epaules', nom: 'Shoulders', icone: '💪', img: 'images/zone_epaules.jpeg',
       tms: ['Rotator cuff tendinitis', 'Bursitis', 'Frozen shoulder (capsulitis)'],
       desc: "Your shoulder is very mobile but not very stable, and working with your arms raised or away from your body quickly wears its tendons.",
