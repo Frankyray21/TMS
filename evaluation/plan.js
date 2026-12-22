@@ -1631,9 +1631,12 @@
     return avecDelai(fetch(ENDPOINT + "/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(x.payload) }), 45000)
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }, function () { return { ok: false }; }); })
       .then(function (res) {
-        var reussi = res.ok && res.d && res.d.ok === true && res.d.id;
+        var recu = res.ok && res.d && res.d.ok === true && res.d.id;
+        /* ligne reçue mais PDF signé non déposé : pas encore « Transmis », le plan repart avec son PDF */
+        var sansPdf = recu && res.d.pdf === false && !!x.payload.pdf, reussi = recu && !sansPdf;
         majEntree(x.ref, function (g) {
           if (g.maj !== version) return;   /* une version plus récente a été enregistrée entre-temps */
+          if (sansPdf) g.essaisPdf = (g.essaisPdf || 0) + 1;
           if (reussi) { g.etat = "envoye"; g.envoyeLe = new Date().toISOString(); g.id = res.d.id; g.payload.pdf = ""; }   /* PDF libéré : il est dans Airtable et sur l'appareil */
           else g.etat = "erreur";
         });
@@ -1690,7 +1693,8 @@
   majEmployes(false);
   window.addEventListener("offline", function () { majAideNom(); rendreEnvoi(); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") envoyer(); });
-  setInterval(function () { if (aEnvoyer(lireFile()).length && enLigne()) envoyer(); }, 60000);
+  /* un PDF refusé cinq fois ne repart plus chaque minute : seulement à l'ouverture, au retour du réseau ou avec « Réessayer » */
+  setInterval(function () { if (aEnvoyer(lireFile()).some(function (x) { return !(x.essaisPdf >= 5); }) && enLigne()) envoyer(); }, 60000);
 
   /* Plus de bouton « Passer à mon plan d'action » sous le bilan : le plan suit directement le bilan (v2.43). */
   var cta = null;

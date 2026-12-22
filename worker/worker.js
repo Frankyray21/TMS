@@ -428,9 +428,6 @@ async function recordPlan(request, env, cors) {
   }
   // Statut « Suivi fait » posé par le superviseur : ne pas l'écraser lors d'une mise à jour.
   if (existingId) delete fields["Statut"];
-  // Le PDF précédent est retiré : la ligne garde seulement la dernière version du plan.
-  if (existingId && body.pdf) fields["Plan (PDF)"] = [];
-
   const ecrire = () => existingId
     ? fetch(url + "/" + existingId, { method: "PATCH", headers: authH, body: JSON.stringify({ fields, typecast: true }) })
     : fetch(url, { method: "POST", headers: authH, body: JSON.stringify({ fields, typecast: true }) });
@@ -457,12 +454,23 @@ async function recordPlan(request, env, cors) {
   let pdf = false;
   if (rec && rec.id && body.pdf) {
     const fname = (clean(body.filename, 80).replace(/[^A-Za-z0-9 ._-]/g, "") || "plan-action-tms.pdf");
-    pdf = await uploadAttachment(rec.id, body.pdf, fname, "application/pdf", PLAN_PDF_FIELD, env);
+    const depot = await uploadAttachment(rec.id, body.pdf, fname, "application/pdf", PLAN_PDF_FIELD, env);
+    pdf = !!depot;
+    // La ligne garde seulement la dernière version du plan. L'ancien PDF n'est retiré qu'une fois
+    // le nouveau déposé : un dépôt raté ne laisse jamais la ligne sans PDF ni signatures.
+    const anciens = ((rec.fields && rec.fields["Plan (PDF)"]) || []).map((p) => p.id);
+    const nouveaux = ((depot && depot[PLAN_PDF_FIELD]) || []).map((p) => p.id).filter((id) => id && !anciens.includes(id));
+    if (anciens.length && nouveaux.length) {
+      try {
+        await fetch(url + "/" + rec.id, { method: "PATCH", headers: authH, body: JSON.stringify({ fields: { "Plan (PDF)": nouveaux.map((id) => ({ id })) } }) });
+      } catch (_) { /* deux versions restent : rien n'est perdu */ }
+    }
   }
   return json({ ok: true, id: rec.id, updated: !!existingId, linked: !!empId, pdf }, 200, cors);
 }
 
-/* Téléverse un fichier (data URL base64) dans un champ pièce jointe. */
+/* Téléverse un fichier (data URL base64) dans un champ pièce jointe.
+   Rend les champs renvoyés par Airtable, ou false si le dépôt a échoué. */
 async function uploadAttachment(recordId, dataUrl, filename, defaultType, fieldId, env) {
   try {
     let b64 = String(dataUrl || ""), ct = defaultType;
@@ -477,7 +485,9 @@ async function uploadAttachment(recordId, dataUrl, filename, defaultType, fieldI
         body: JSON.stringify({ contentType: ct, file: b64, filename }),
       }
     );
-    return r.ok;
+    if (!r.ok) return false;
+    const d = await r.json().catch(() => null);
+    return (d && d.fields) || {};
   } catch (e) {
     return false;
   }

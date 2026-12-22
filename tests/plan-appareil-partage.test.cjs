@@ -60,3 +60,23 @@ test('mémoire refusée : le plan reste à envoyer dans la page et le travailleu
   t.oublier('tms-plan-ref');
   assert.equal(t.lire('tms-plan-ref', ''), '', 'rien du plan ne reste pour le travailleur suivant');
 });
+
+// Le plan n'est « Transmis » que si son PDF signé est aussi arrivé.
+async function envoyerPlan(reponse) {
+  const code = /  function envoyerUn\(x\) \{[\s\S]*?\n  \}/.exec(source)[0];
+  const entree = { ref: 'pa-essai', maj: 1, etat: 'attente', payload: { name: 'Test', pdf: PDF } };
+  const api = new Function('fetch', 'avecDelai', 'majEntree', 'enLigne', 'ENDPOINT', code + '; return envoyerUn;');
+  const envoyerUn = api(async () => ({ ok: true, json: async () => reponse }), p => p, (ref, modif) => modif(entree), () => true, 'https://exemple.test');
+  await envoyerUn(entree);
+  return entree;
+}
+
+test('PDF signé non déposé : le plan reste à envoyer, avec son PDF', async () => {
+  const e = await envoyerPlan({ ok: true, id: 'recPLAN', pdf: false });
+  assert.equal(e.etat, 'erreur'); assert.equal(e.payload.pdf, PDF); assert.equal(e.essaisPdf, 1);
+});
+
+test('plan et PDF reçus : « Transmis », la copie du PDF est libérée', async () => {
+  const e = await envoyerPlan({ ok: true, id: 'recPLAN', pdf: true });
+  assert.equal(e.etat, 'envoye'); assert.equal(e.payload.pdf, ''); assert.equal(e.id, 'recPLAN');
+});
