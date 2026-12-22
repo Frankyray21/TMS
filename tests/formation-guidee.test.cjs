@@ -61,6 +61,21 @@ for (const langue of ['fr', 'en']) {
   }
 }
 
+/* « Les oreilles » ou « être payé plus » ne trompaient personne : la bonne réponse se devinait sans lire. */
+for (const [langue, zones, evident] of [
+  ['fr', { 'épaules': 'Épaules', 'cou': 'Cou / nuque', 'dos': 'Bas du dos', 'genoux': 'Genoux' }, /contagieu|oreilles|bout des doigts|paie/i],
+  ['en', { shoulders: 'Shoulders', neck: 'Neck', back: 'Lower back', knees: 'Knees' }, /contagious|\bears\b|tips of the fingers|paycheque/i]]) {
+  test(`${langue} : module 01, chaque choix faux est une erreur crédible`, () => {
+    const { f } = formation(langue), quiz = f.MODULES[0].quiz;
+    assert.doesNotMatch(quiz.flatMap(q => [...q.options]).join(' | '), evident);
+    const lecon = texte(f.renderCustom({ custom: 'cZones' })), choix = quiz[1].options.join(' | ');
+    for (const [mot, zone] of Object.entries(zones)) {
+      assert.ok(choix.includes(mot), mot);
+      assert.ok(lecon.includes(zone), `la leçon montre la zone « ${zone} »`);
+    }
+  });
+}
+
 for (const langue of ['fr', 'en']) {
   test(`${langue} : toujours cocher la même place ne réussit jamais un quiz`, () => {
     for (let essai = 0; essai < 25; essai++) {

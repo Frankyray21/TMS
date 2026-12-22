@@ -2298,8 +2298,8 @@ if (voileSim) {
   function qesc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":"&quot;";});}
   var QUESTIONS=[
     {q:"Qu'est-ce qu'un trouble musculosquelettique (TMS) ?",
-     o:["Une blessure soudaine et unique, comme une fracture","Une usure des muscles, tendons ou articulations","Une maladie contagieuse propre aux mines","Un trouble uniquement psychologique lié au stress"],
-     a:1,f:"Un TMS touche les muscles, tendons, nerfs, ligaments ou articulations. Il est rarement dû à un seul accident : il s'installe progressivement quand la charge dépasse la capacité de récupération."},
+     o:["Une blessure soudaine et unique, comme une fracture après une chute","Une atteinte des muscles, tendons, nerfs ou articulations","Une usure normale du corps, causée par l'âge","Une courbature qui passe après une bonne nuit de sommeil"],
+     a:1,f:"Un TMS touche les muscles, tendons, nerfs, ligaments ou articulations. Il est rarement dû à un seul accident : il s'installe progressivement quand la charge dépasse la capacité de récupération. Ce n'est pas juste l'âge ou une courbature : le travail le cause ou l'aggrave."},
     {q:"Dans quel ordre la douleur d'un TMS évolue-t-elle si on n'agit pas ?",
      o:["Lésion, puis douleur, puis inconfort","Douleur, puis inconfort, puis guérison","Inconfort, puis douleur, puis lésion","Tout arrive d'un coup, sans étapes"],
      a:2,f:"La même atteinte passe d'un simple inconfort à une douleur tenace, puis à une lésion durable. Plus on attend, plus la récupération est longue : c'est pourquoi il faut agir dès l'inconfort."},

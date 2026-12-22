@@ -26,16 +26,16 @@
         { id: 'evolution', title: "L'évolution de la douleur", custom: 'cEvolution' }
       ],
       quiz: [
-        { q: "Un TMS, dans la plupart des cas, c'est…", options: ["Un accident soudain, arrivé d'un seul coup", "Une atteinte qui s'installe peu à peu", "Une maladie contagieuse, attrapée au travail"], answer: 1,
-          explain: "Un TMS vient rarement d'un seul geste. Il s'installe peu à peu, quand l'effort demandé dépasse ce que le corps peut récupérer.", ref: "CNESST, Les TMS (2023)" },
-        { q: "Quelle zone du corps est la plus souvent touchée chez les travailleurs ?", options: ["Le bout des doigts des deux mains", "Le bas du dos (lombalgie)", "Les oreilles"], answer: 1,
-          explain: "Le bas du dos est de loin la zone la plus touchée. La manutention, les postures contraignantes et les efforts répétés s'y concentrent.", ref: "INSPQ, Portrait des TMS" },
+        { q: "Un TMS, dans la plupart des cas, c'est…", options: ["Un accident soudain, arrivé d'un seul coup", "Une atteinte qui s'installe peu à peu", "Une courbature normale, qui passe toute seule"], answer: 1,
+          explain: "Un TMS vient rarement d'un seul geste, et ce n'est pas une simple courbature. Il s'installe peu à peu, quand l'effort demandé dépasse ce que le corps peut récupérer.", ref: "CNESST, Les TMS (2023)" },
+        { q: "Quelle zone du corps est la plus souvent touchée chez les travailleurs ?", options: ["Les épaules et le cou", "Le bas du dos", "Les genoux"], answer: 1,
+          explain: "Le bas du dos est de loin la zone la plus touchée (lombalgie). La manutention, les postures contraignantes et les efforts répétés s'y concentrent.", ref: "INSPQ, Portrait des TMS" },
         { q: "Parmi ces atteintes, laquelle est un TMS ?", options: ["Une tendinite à l'épaule", "Une fracture après une chute", "Une coupure à la main"], answer: 0,
           explain: "Tendinite, bursite, lombalgie et syndrome du canal carpien sont des TMS. Une fracture ou une coupure est une lésion accidentelle, pas un TMS.", ref: "CNESST, Les TMS (2023)" },
         { q: "Le syndrome du canal carpien correspond à…", options: ["Une inflammation du genou qui reste plié", "Une compression du nerf médian au poignet", "Une douleur au cou qui dure longtemps"], answer: 1,
           explain: "Au poignet, le nerf médian passe dans un canal étroit. Les gestes répétés et les postures forcées le compriment. La main fourmille et perd de la force.", ref: "INSPQ, Fiches TMS membre supérieur" },
-        { q: "Pourquoi faut-il agir dès le premier inconfort ?", options: ["Pour être payé plus à la prochaine paie", "Parce que, pris tôt, il se règle plus facilement", "Parce que c'est obligatoire de le faire chaque jour"], answer: 1,
-          explain: "Plus la douleur dure, plus elle devient chronique et longue à récupérer. Agir tôt (signaler, ajuster le poste) évite la lésion durable.", ref: "CNESST, Prévention des TMS" }
+        { q: "Pourquoi faut-il agir dès le premier inconfort ?", options: ["Pour finir ta tâche avant que la douleur soit trop forte", "Parce que, pris tôt, il se règle plus facilement", "Pour t'en occuper sans avoir à en parler"], answer: 1,
+          explain: "Plus la douleur dure, plus elle devient chronique et longue à récupérer. Agir tôt (signaler, ajuster le poste) aide à éviter la lésion durable.", ref: "CNESST, Prévention des TMS" }
       ] },
     { id: 'charge', num: '02', title: 'Fatigue & charge',
       notions: [

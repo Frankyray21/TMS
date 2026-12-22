@@ -2298,8 +2298,8 @@ if (voileSim) {
   function qesc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":"&quot;";});}
   var QUESTIONS=[
     {q:"What is a musculoskeletal disorder (MSD)?",
-     o:["A sudden, one-time injury, like a fracture","Wear and tear of the muscles, tendons or joints","A contagious disease specific to mines","A purely psychological disorder linked to stress"],
-     a:1,f:"An MSD affects the muscles, tendons, nerves, ligaments or joints. It's rarely caused by a single accident: it builds up gradually when the load exceeds your capacity to recover."},
+     o:["A sudden, one-time injury, like a fracture after a fall","Damage to the muscles, tendons, nerves or joints","Normal wear of the body, caused by age","Muscle soreness that goes away after a good night's sleep"],
+     a:1,f:"An MSD affects the muscles, tendons, nerves, ligaments or joints. It's rarely caused by a single accident: it builds up gradually when the load exceeds your capacity to recover. It's not just age or sore muscles: work causes it or makes it worse."},
     {q:"In what order does the pain of an MSD develop if you don't act?",
      o:["Lesion, then pain, then discomfort","Pain, then discomfort, then healing","Discomfort, then pain, then lesion","It all hits at once, with no stages"],
      a:2,f:"The same damage goes from simple discomfort to stubborn pain, then to a lasting lesion. The longer you wait, the longer recovery takes: that's why you need to act as soon as the discomfort shows up."},

@@ -26,16 +26,16 @@
         { id: 'evolution', title: "How the pain develops", custom: 'cEvolution' }
       ],
       quiz: [
-        { q: "In most cases, an MSD is…", options: ["A sudden accident that happens all at once", "An injury that sets in gradually", "A contagious disease you catch at work"], answer: 1,
-          explain: "An MSD rarely comes from one single movement. It builds up little by little, when the effort goes beyond what your body can recover from.", ref: "CNESST, MSDs (2023)" },
-        { q: "Which body area is most often affected in workers?", options: ["The tips of the fingers on both hands", "The lower back (low-back pain)", "The ears"], answer: 1,
-          explain: "The lower back is by far the most affected area. Material handling, awkward postures and repeated efforts all concentrate there.", ref: "INSPQ, Overview of MSDs" },
+        { q: "In most cases, an MSD is…", options: ["A sudden accident that happens all at once", "An injury that sets in gradually", "Normal muscle soreness that goes away on its own"], answer: 1,
+          explain: "An MSD rarely comes from one single movement, and it is not just sore muscles. It builds up little by little, when the effort goes beyond what your body can recover from.", ref: "CNESST, MSDs (2023)" },
+        { q: "Which body area is most often affected in workers?", options: ["The shoulders and neck", "The lower back", "The knees"], answer: 1,
+          explain: "The lower back is by far the most affected area (low-back pain). Material handling, awkward postures and repeated efforts all concentrate there.", ref: "INSPQ, Overview of MSDs" },
         { q: "Among these injuries, which one is an MSD?", options: ["Shoulder tendinitis", "A fracture after a fall", "A cut on the hand"], answer: 0,
           explain: "Tendinitis, bursitis, low-back pain and carpal tunnel syndrome are MSDs. A fracture or a cut is an accidental injury, not an MSD.", ref: "CNESST, MSDs (2023)" },
         { q: "Carpal tunnel syndrome is…", options: ["An inflammation of the knee that stays bent", "A compression of the median nerve at the wrist", "A pain in the neck that lasts a long time"], answer: 1,
           explain: "At the wrist, the median nerve passes through a narrow tunnel. Repeated movements and forced postures squeeze it. The hand tingles and loses strength.", ref: "INSPQ, Upper-limb MSD fact sheets" },
-        { q: "Why should you act at the very first sign of discomfort?", options: ["To get paid more on the next paycheque", "Because it's easier to deal with early on", "Because it's mandatory to do it every day"], answer: 1,
-          explain: "The longer the pain lasts, the more it becomes chronic and slow to recover from. Acting early (reporting it, adjusting the workstation) prevents lasting injury.", ref: "CNESST, MSD prevention" }
+        { q: "Why should you act at the very first sign of discomfort?", options: ["To finish your task before the pain gets too strong", "Because it's easier to deal with early on", "To handle it without telling anyone"], answer: 1,
+          explain: "The longer the pain lasts, the more it becomes chronic and slow to recover from. Acting early (reporting it, adjusting the workstation) helps prevent lasting injury.", ref: "CNESST, MSD prevention" }
       ] },
     { id: 'charge', num: '02', title: 'Fatigue & load',
       notions: [
