@@ -269,7 +269,8 @@ la caméra ne change pas ses angles**.
 abduction du bras, flexion du coude ; torsion et inclinaison, par seuil.
 
 **Saisi par l'opérateur** — la charge, la qualité de la prise, la position des
-jambes quand l'image la lit mal, le dos appuyé d'une personne assise (RULA), la
+jambes quand l'image la lit mal, le dos appuyé d'une personne assise (RULA),
+l'épaule haussée, le bras soutenu, la
 pronosupination de l'avant-bras (RULA), le caractère statique / répété /
 instable de l'activité, la fréquence et la durée de la tâche (NIOSH). Les méthodes en ont besoin, aucune image ne les
 contient. L'interface les demande explicitement plutôt que de les supposer :
@@ -354,8 +355,8 @@ C'est la variable qui pèse le plus sur la justesse, avant tout réglage :
   au tronc droit sans chiffrer l'écart, et comptent le cou en extension dès qu'il part en arrière. Sur une image, l'angle ne tombe jamais à 0° pile.
   Les deux méthodes appliquent donc la même limite ; c'est un choix de l'outil,
   pas un seuil publié.
-- **L'épaule haussée et le bras soutenu** ne sont pas détectés : ce sont des
-  majorations REBA laissées au jugement de l'opérateur.
+- **L'épaule haussée (+1) et le bras soutenu (−1)** ne sont pas détectés. REBA et RULA
+  les comptent toutes les deux : deux cases du contexte les déclarent, le score suit.
 - Les images où les repères sont masqués sont **écartées et comptées**, jamais
   silencieusement ignorées : le nombre s'affiche sous la chronologie.
 

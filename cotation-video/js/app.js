@@ -517,6 +517,8 @@ function lireParams() {
     jambesManuel: $("#jambesManuel").value,
     siege: etat.siege,
     dosAppuye: $("#dosAppuye").checked,
+    epauleHaussee: $("#epauleHaussee").checked,
+    brasSoutenu: $("#brasSoutenu").checked,
     pronosupination: $("#pronosupination").checked,
     tailleCm: +$("#taille").value,
     methode: etat.methode,
@@ -797,10 +799,10 @@ async function chargerFichier(f) {
   etat.enCours = true;
   if (f !== etat.fichier) {                                // même fichier relancé : même tâche
     etat.contexteVerifie = false;
-    /* La position des jambes appartient à l'image : gardée, elle fausserait le fichier suivant. */
+    /* La posture déclarée appartient à l'image : gardée, elle fausserait le fichier suivant. */
     etat.siege = null;
     $("#jambesManuel").value = "auto";
-    $("#dosAppuye").checked = false;
+    for (const id of ["dosAppuye", "epauleHaussee", "brasSoutenu"]) $("#" + id).checked = false;
   }
   etat.mode = genre;
   etat.fichier = f;
@@ -1310,7 +1312,7 @@ if (document.fullscreenEnabled && el.scene.requestFullscreen) {
 /* Recotation immédiate quand un paramètre non observable change : c'est la
    réponse à « et si la caisse pesait 15 kg ? », sans relancer la détection. */
 for (const id of ["charge", "prise", "statique", "repete", "instable", "brusque",
-                  "cote", "jambesManuel", "dosAppuye", "pronosupination", "lissage"]) {
+                  "cote", "jambesManuel", "dosAppuye", "epauleHaussee", "brasSoutenu", "pronosupination", "lissage"]) {
   $("#" + id).addEventListener("input", () => {
     if (id === "charge") synchroniserPoids("postural");
     recoterTout();
