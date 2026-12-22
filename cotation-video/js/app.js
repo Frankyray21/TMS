@@ -312,7 +312,7 @@ function initialiserParcours() {
     const os = ["bras", "avantBras", "poignet"].includes(cle) ? cle + cote : cle;
     afficherDetail(os, 10, el.scene.clientHeight / 2);
     if (!$("#detailSegment").hidden) {
-      el.scene.scrollIntoView({ block: "center", behavior: "instant" });
+      if (!ficheDessous()) el.scene.scrollIntoView({ block: "center", behavior: "instant" });
       $("#detailFermer").focus({ preventScroll: true });
     }
   });
@@ -337,7 +337,8 @@ const COTE_DE_L_OS = { brasG: "G", brasD: "D", avantBrasG: "G", avantBrasD: "D",
    qui le fait monter. Le cou en donne l'exemple type — mesuré par rapport au
    tronc, il passe en « extension » chez quelqu'un qui a pourtant la tête
    baissée, simplement parce que son tronc est plus penché que sa tête. */
-const REGLE = (methode, cle, partie) => T(`regle.${methode}.${cle}.${partie}`);
+/* Espace insécable devant « : » et « ? » : au téléphone, une ligne commençait par le signe seul. */
+const REGLE = (methode, cle, partie) => T(`regle.${methode}.${cle}.${partie}`).replace(/ (?=[:;?!])/g, "\u00a0");
 
 /** Les majorations qui se sont appliquées, avec leur cause. */
 function majorations(cle, entrees, angles) {
@@ -417,21 +418,42 @@ function afficherDetail(os, x, y) {
          <p><b>${T("fiche.monter")}</b> ${REGLE(methode, cle, "seuils")}</p>
        </div>`;
 
-  const boite = el.scene.getBoundingClientRect();
-  const d = $("#detailSegment");
-  d.style.setProperty("--stripe", autreCote ? "var(--sourd)" : COULEURS[sev]);
+  $("#detailSegment").style.setProperty("--stripe", autreCote ? "var(--sourd)" : COULEURS[sev]);
+  placerDetail(x, y);
+}
+
+/* Sur une seule colonne (téléphone, tablette), l'image est trop petite pour contenir la fiche : elle
+   s'ouvre dessous, en pleine largeur, et se lit avec la page. En plein écran, on ne voit que la scène :
+   la fiche y revient. */
+const UNE_COLONNE = matchMedia("(max-width:1079px), (max-height:500px)");
+const ficheDessous = () => UNE_COLONNE.matches && !document.fullscreenElement;
+
+function placerDetail(x, y) {
+  const d = $("#detailSegment"), dessous = ficheDessous();
+  if (dessous !== (d.parentElement !== el.scene)) dessous ? el.scene.after(d) : el.scene.append(d);
+  d.classList.toggle("dessous", dessous);
   d.hidden = false;
-  const l = d.offsetWidth, h = d.offsetHeight;
+  if (dessous) {
+    d.style.left = d.style.top = "";
+    /* On ne bouge la page que si le début de la fiche ne se voit pas. */
+    const haut = d.getBoundingClientRect().top;
+    if (haut < 0) d.scrollIntoView({ block: "start", behavior: "instant" });
+    else if (haut > innerHeight - 160) d.scrollIntoView({ block: "nearest", behavior: "instant" });
+    return;
+  }
+  const boite = el.scene.getBoundingClientRect(), l = d.offsetWidth, h = d.offsetHeight;
   d.style.left = `${Math.max(8, Math.min(boite.width - l - 8, x + 14))}px`;
   d.style.top = `${Math.max(8, Math.min(boite.height - h - 8, y - h / 2))}px`;
 }
 
 function fermerDetail(rendreFocus = false) {
-  $("#detailSegment").hidden = true;
+  const d = $("#detailSegment"), dessous = !d.hidden && d.classList.contains("dessous");
+  d.hidden = true;
   if (etat.osSelectionne) { etat.osSelectionne = null; redessinerSquelette(); }
   if (rendreFocus && etat.focusDetail) {
-    el.corpsSegments.querySelector(`[data-segment="${etat.focusDetail}"]`)?.focus({ preventScroll: true });
-  }
+    /* La fiche ouverte sous l'image laisse un vide en se fermant : on ramène la personne à sa ligne. */
+    el.corpsSegments.querySelector(`[data-segment="${etat.focusDetail}"]`)?.focus({ preventScroll: !dessous });
+  } else if (rendreFocus && dessous) el.scene.scrollIntoView({ block: "nearest", behavior: "instant" });
   etat.focusDetail = null;
 }
 
@@ -1299,6 +1321,7 @@ el.calque.addEventListener("click", e => {
   const boite = el.scene.getBoundingClientRect();
   if (os) {
     etat.osSelectionne = os;
+    etat.focusDetail = null;          // ouverte depuis l'image : en la fermant, on reste à l'image
     redessinerSquelette();
     afficherDetail(os, e.clientX - boite.left, e.clientY - boite.top);
   } else fermerDetail();
@@ -1625,7 +1648,14 @@ el.imprimer.addEventListener("click", async () => {
     majInterface();
   }
 });
-window.addEventListener("resize", () => etat.analyse && dessinerInstant(etat.t));
+window.addEventListener("resize", () => {
+  if (!etat.analyse) return;
+  /* Au téléphone, la barre d'adresse se replie pendant qu'on lit la fiche, et c'est aussi un « resize » :
+     la fiche ouverte sous l'image reste là, seul le squelette se redessine. */
+  const d = $("#detailSegment");
+  if (!d.hidden && d.classList.contains("dessous") && ficheDessous()) redessinerSquelette();
+  else dessinerInstant(etat.t);
+});
 
 /* Passer d'une langue à l'autre sans perdre la vidéo ni l'analyse. Un clic avec Ctrl ou Cmd
    ouvre l'autre page, comme n'importe quel lien. */

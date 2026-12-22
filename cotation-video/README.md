@@ -57,7 +57,8 @@ charger un fichier. Les postures y sont simulées, l'interface le dit.
 Cliquer un segment ouvre sa fiche : l'angle mesuré, la cote et sa décomposition
 (base, puis chaque majoration avec sa cause chiffrée — « torsion 28° (+1) »), et
 la règle publiée qui s'applique. L'os cliqué reçoit un halo, pour que la fiche
-se rattache à quelque chose plutôt que de flotter.
+se rattache à quelque chose plutôt que de flotter. Sur un téléphone ou une tablette,
+l'image est trop petite pour la contenir : la fiche s'ouvre dessous, en pleine largeur.
 
 La fiche porte aussi une **échelle des bandes d'angle** : chaque plage colorée
 avec sa cote, les seuils chiffrés, et un repère sur la valeur mesurée. Une règle

@@ -40,6 +40,20 @@ test('aucun texte sous 12 px à l\'écran (12 px = .706rem, la racine fait 17 px
   }
 });
 
+/* Le contenu d'un bloc @media, accolades suivies une à une. */
+const blocs = (css, motif) => { const l = []; for (const m of css.matchAll(motif)) { let i = css.indexOf('{', m.index), n = 0; const debut = i + 1; do { n += css[i] === '{' ? 1 : css[i] === '}' ? -1 : 0; i++; } while (n && i < css.length); l.push({ de: m.index, a: i, corps: css.slice(debut, i - 1) }); } return l; };
+/* À l'écran seulement : le rapport imprimé se mesure en points. */
+const aLecran = nom => { let css = lire(nom).replace(/\/\*[\s\S]*?\*\//g, ''); for (const b of blocs(css, /@media print/g).reverse()) css = css.slice(0, b.de) + css.slice(b.a); return css; };
+
+test('cotation vidéo : sur une colonne, la fiche d\'un segment s\'ouvre sous l\'image, sans cadre à faire défiler', () => {
+  const fiche = regles(aLecran('cotation-video/css/parcours.css')).find(r => r.sel === '.detail.dessous');
+  assert.match(fiche.corps, /max-height:none/);
+  assert.match(fiche.corps, /overflow:visible/);
+  const js = lire('cotation-video/js/app.js');
+  assert.match(js, /const UNE_COLONNE = matchMedia\("\(max-width:1079px\), \(max-height:500px\)"\);/);
+  assert.match(js, /dessous \? el\.scene\.after\(d\) : el\.scene\.append\(d\)/);
+});
+
 test('la carte du corps existe aussi en gros boutons au téléphone, dans les deux langues', () => {
   for (const [f, nom] of [['app.js', 'Zones du corps'], ['app.en.js', 'Body areas']]) {
     const js = lire(f);
