@@ -1698,8 +1698,10 @@
       else if (f.etat === "service") { p.textContent = T.ENV.service; p.classList.add("attente"); }
       else if (f.etat === "erreur") { p.textContent = T.ENV.erreur; p.classList.add("erreur"); }
       else { p.textContent = enLigne() ? T.ENV.envoi : T.ENV.attente; p.classList.add("attente"); }
-      zoneEnvoi.appendChild(p);
-      if (fileVolatile && f.etat !== "envoye") zoneEnvoi.appendChild(el("p", "pl-envoi-t erreur", T.ENV.volatile));
+      /* mémoire pleine : « ton plan est gardé sur cet appareil » serait faux, l'avertissement prend sa place */
+      var volatil = fileVolatile && f.etat !== "envoye";
+      if (!volatil || (p.textContent !== T.ENV.attente && p.textContent !== T.ENV.service)) zoneEnvoi.appendChild(p);
+      if (volatil) zoneEnvoi.appendChild(el("p", "pl-envoi-t erreur", T.ENV.volatile));
     }
     if (autres) zoneEnvoi.appendChild(el("p", "pl-envoi-t attente", T.ENV.autres(autres)));
     /* appareil partagé : une fois le plan enregistré, le travailleur libère l'écran pour le suivant */

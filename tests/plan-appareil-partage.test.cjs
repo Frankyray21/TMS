@@ -179,3 +179,17 @@ for (const lang of ['fr', 'en']) {
     assert.equal(a.rechargements, 1, 'page gelée pendant l\'identification : elle repart de ce que l\'appareil garde');
   });
 }
+
+/* ---- Mémoire pleine : un seul message, le vrai ---- */
+for (const [lang, garde, rester] of [['fr', /gardé sur cet appareil/, 'Reste sur cette page jusqu\'à « Transmis », ou télécharge le PDF.'], ['en', /kept on this device/, 'Stay on this page until you see “Sent”, or download the PDF.']]) {
+  test(lang + ' : mémoire pleine, sans réseau ou service pas prêt : l\'app ne dit plus que le plan est gardé, elle dit de rester sur la page', async () => {
+    class Pleine extends Map { set() { throw new Error('mémoire pleine'); } }
+    for (const [ok, reponse] of [[false], [true, { ok: true }]]) {
+      const reseau = { ok }, a = app({ lang, stockage: new Pleine(), reseau, repondre: async () => reponse }); await a.calme();
+      a.cocher('s-efforts'); a.mesures(); await a.enregistrer();
+      assert.doesNotMatch(a.envoi(), garde); assert.equal(a.envoi().split(rester).length, 2, 'une fois : ' + a.envoi());
+    }
+    const b = app({ lang, reseau: { ok: false } }); await b.calme(); b.cocher('s-efforts'); b.mesures(); await b.enregistrer();
+    assert.match(b.envoi(), garde, 'mémoire suffisante : le message d\'attente reste'); assert.ok(!b.envoi().includes(rester));
+  });
+}
