@@ -217,6 +217,11 @@ function direFichierPerdu() {
   noterFichier(null);
   if (nom) messageSession("msg.rechargee", { nom });
 }
+/** Le rapport ou les données sont enregistrés : quitter la page ne perd plus rien. */
+function conserver() {
+  etat.conserve = true;
+  noterFichier(null);
+}
 window.addEventListener("beforeunload", e => {
   if (!etat.fichier || etat.conserve || !(etat.enCours || etat.analyse)) return;
   e.preventDefault();
@@ -864,6 +869,7 @@ async function chargerFichier(f) {
     else messageSession("msg.echec", { d: e.message }, { relance: true });
   } finally {
     if (etat.message?.cle === "msg.longue") messageSession();
+    if (!etat.analyse) noterFichier(null);
     etat.enCours = false;
     el.progres.hidden = true;
     el.annuler.disabled = false;
@@ -1342,7 +1348,7 @@ el.exportJson.addEventListener("click", () => {
   document.body.append(a);
   a.click();
   a.remove();
-  etat.conserve = true;
+  conserver();
   /* Libérée tout de suite, l'adresse peut disparaître avant le début de l'enregistrement. */
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 });
@@ -1545,7 +1551,7 @@ el.imprimer.addEventListener("click", async () => {
   cancelAnimationFrame(etat.horlogeDemo);
   majInterface();
   try {
-    if (await preparerRapport()) { window.print(); etat.conserve = true; }
+    if (await preparerRapport()) { window.print(); conserver(); }
   } finally {
     etat.rapportEnCours = false;
     etat.t = tAvant;
