@@ -642,7 +642,7 @@ export const TEXTES = {
   "raison.poignet.plie": ["plié de {v}°", "bent {v}°"], "raison.poignet.devie": ["dévié de côté", "bent sideways"],
   "raison.pronosupination": ["déclarée dans le contexte", "declared in the context"],
   "raison.jambes.appui": ["appui sur un pied, ou instable", "weight on one foot, or unstable"], "raison.jambes.genoux": ["genoux pliés de {v}°", "knees bent {v}°"],
-  "raison.jambes.declarees": ["position choisie par toi", "position chosen by you"],
+  "raison.jambes.declarees": ["position déclarée dans le contexte", "position declared in the context"],
   "raison.charge.poids": ["elle pèse {v} kg", "it weighs {v} kg"], "raison.charge.brusque": ["prise d'un coup", "taken suddenly"],
   "prio.rien": ["Le score est au plus bas : rien à corriger en premier.", "The score is at its lowest: nothing to fix first."],
   "prio.nom.HM": ["La distance entre la charge et le corps", "The distance between the load and the body"],

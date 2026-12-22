@@ -769,7 +769,7 @@ function prioriteHTML() {
   const trouves = leviers(etat.methode, image.entrees[etat.methode]).slice(0, 3);
   const pourquoi = cle => raison(etat.methode, cle, image);
   if (!trouves.length) {
-    const premier = depart.dominant?.nom;
+    const premier = depart.score > depart.echelle.min ? depart.dominant?.nom : null;
     return premier ? liste([[T("prio.nom." + premier), pourquoi(premier)]]) + note(T("prio.ensemble")) : note(T("prio.rien"));
   }
   return liste(trouves.map(l => [T("prio.nom." + l.cle),
