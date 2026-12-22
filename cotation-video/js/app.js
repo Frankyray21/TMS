@@ -16,6 +16,7 @@ import { dessinerHauteurMains, osAuPoint } from "./rendu.js";
 import { dessinerSquelette, dessinerJauge, dessinerChronologie,
          imageALInstant, COULEURS, COULEURS_NIVEAU } from "./rendu.js";
 import { sourceActive, libererDetecteur } from "./pose.js";
+import { ErreurClaire } from "./config.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
 
@@ -220,6 +221,8 @@ function initialiserParcours() {
   for (const nom of ["dragenter", "dragover"]) depot.addEventListener(nom, e => { e.preventDefault(); depot.classList.add("survol"); });
   for (const nom of ["dragleave", "drop"]) depot.addEventListener(nom, e => { e.preventDefault(); depot.classList.remove("survol"); });
   depot.addEventListener("drop", e => chargerFichier(e.dataTransfer.files[0]));
+  /* Déposé à côté de la zone, le fichier remplacerait la page : l'évaluation serait perdue. */
+  for (const nom of ["dragover", "drop"]) window.addEventListener(nom, e => e.preventDefault());
   $("#positionTemps").addEventListener("input", e => {
     etat.t = +e.target.value;
     if (etat.mode === "video") el.video.currentTime = etat.t;
@@ -704,9 +707,18 @@ function majSynthese() {
 
 /* ---------- Chargement d'un fichier ---------- */
 
+/* Certains appareils ne donnent pas le type du fichier : on se fie alors à son extension. */
+const EXTENSIONS = {
+  image: /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i,
+  video: /\.(mp4|m4v|mov|webm|mkv|avi|3gp|ogv)$/i
+};
+const genreFichier = f => ["image", "video"].find(g => f.type.startsWith(g + "/"))
+  || ["image", "video"].find(g => EXTENSIONS[g].test(f.name)) || null;
+
 async function chargerFichier(f) {
   if (!f || etat.enCours) return;
-  if (!f.type.startsWith("image/") && !f.type.startsWith("video/")) {
+  const genre = genreFichier(f);
+  if (!genre) {
     messageSession("Ce fichier n'est pas reconnu comme une vidéo ou une photo. Essayez un fichier MP4, WebM, JPG ou PNG.");
     return;
   }
@@ -731,7 +743,7 @@ async function chargerFichier(f) {
   etat.abandon = controleur;
   etat.enCours = true;
   etat.contexteVerifie = false;
-  etat.mode = f.type.startsWith("image/") ? "image" : "video";
+  etat.mode = genre;
   $("#nomMedia").textContent = f.name;
   messageSession();
   el.etatVide.hidden = true;
@@ -766,13 +778,13 @@ async function chargerFichier(f) {
   }]));
   try {
     let resultat;
-    if (f.type.startsWith("image/")) {
-      etat.mode = "image";
+    if (genre === "image") {
       el.video.hidden = true; el.photo.hidden = false; el.photo.src = url;
-      await el.photo.decode();
+      await el.photo.decode().catch(() => {
+        throw new ErreurClaire("Ce navigateur ne peut pas ouvrir cette photo. Essayez un fichier JPG ou PNG.");
+      });
       resultat = await analyserImage(el.photo, params, suiviActif);
     } else {
-      etat.mode = "video";
       // Un nouveau flux recommence à zéro et ne reprend pas le suivi du sujet précédent.
       libererDetecteur();
       el.photo.hidden = true; el.video.hidden = false; el.video.src = url;
@@ -801,6 +813,7 @@ async function chargerFichier(f) {
     majSynthese();
     dessinerInstant(0);
     if (!etat.analyse.synthese) messageSession("Les repères sont trop peu visibles pour produire une synthèse. Examinez le squelette et essayez une prise de vue plus dégagée.");
+    else if (etat.analyse.arret) messageSession(`${phraseArret(etat.analyse.arret)} Les scores ne portent que sur cette partie.`);
   } catch (e) {
     if (e.name !== "AbortError") console.error(e);
     /* On efface tout : laisser le squelette et la cote de la démonstration
@@ -810,7 +823,8 @@ async function chargerFichier(f) {
     effacerCalque();
     viderPanneau();
     messageSession(e.name === "AbortError" ? "Analyse arrêtée. Aucun résultat partiel n'est présenté. Vous pouvez importer un fichier à nouveau."
-      : `L'analyse n'a pas abouti : ${e.message}. Vous pouvez réessayer avec un autre fichier.`);
+      : e instanceof ErreurClaire ? e.message
+      : `L'analyse n'a pas abouti. Réessayez, ou choisissez un autre fichier. Détail : ${e.message}`);
   } finally {
     etat.enCours = false;
     el.progres.hidden = true;
@@ -818,6 +832,8 @@ async function chargerFichier(f) {
     majInterface();
   }
 }
+
+const phraseArret = a => `Analyse incomplète : la vidéo n'a pu être lue que jusqu'à ${secondes(a.t)} sur ${secondes(a.duree)}.`;
 
 /** Remet le panneau à zéro : aucune valeur affichée ne doit survivre à un échec. */
 function viderPanneau() {
@@ -1260,6 +1276,7 @@ el.exportJson.addEventListener("click", () => {
     source: etat.mode === "demo" ? "séquence de démonstration (postures simulées)" : etat.mode,
     fichier: etat.mode === "demo" ? null : $("#nomMedia").textContent,
     contexte_verifie: etat.contexteVerifie,
+    analyse_incomplete: etat.analyse.arret || null,
     niosh: etat.methode === "niosh" ? { resultat: resultatNiosh(), reperes: lireReperes(),
       poids: +$("#poidsCharge").value, frequence: +$("#frequence").value, duree: $("#dureeTache").value,
       prise: $("#priseNiosh").value, controle_destination: $("#controleDestination").checked } : null,
@@ -1294,8 +1311,11 @@ el.exportJson.addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `evaluation-${etat.methode}-${dateDuJour()}.json`;
+  document.body.append(a);
   a.click();
-  URL.revokeObjectURL(a.href);
+  a.remove();
+  /* Libérée tout de suite, l'adresse peut disparaître avant le début de l'enregistrement. */
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 });
 
 /* Repères du levage : marquage depuis l'image courante, puis recalcul immédiat. */
@@ -1395,7 +1415,8 @@ async function preparerRapport() {
     (photo ? "Analyse photo · une posture observée" : `${demo ? "Exemple simulé" : "Analyse vidéo"} · ${a.images.length} images évaluées`)
     + (s.ignorees ? ` · ${s.ignorees} écartées faute de repères visibles` : "")
     + (!photo && !demo ? ` · échantillonnage ${a.params.echantillonnage || 6}/s` : "")
-    + ` · ${M.nom} · contexte ${etat.contexteVerifie ? "vérifié par l'observateur" : "à vérifier"}`;
+    + ` · ${M.nom} · contexte ${etat.contexteVerifie ? "vérifié par l'observateur" : "à vérifier"}`
+    + (a.arret ? `. ${phraseArret(a.arret)}` : "");
 
   const id = [
     ["Poste", $("#idPoste").value], ["Travailleur", $("#idTravailleur").value],

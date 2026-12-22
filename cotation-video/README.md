@@ -221,6 +221,7 @@ node tests/reba.test.mjs      # 110 vérifications
 node tests/rula.test.mjs      # 73 vérifications
 node tests/niosh.test.mjs     # 74 vérifications
 node tests/angles.test.mjs    # 39 vérifications
+node tests/analyse.test.mjs   # 12 vérifications
 ```
 
 `niosh.test.mjs` vérifie chaque multiplicateur **aux bornes de son domaine**, là
@@ -231,6 +232,9 @@ complets cotés à la main (pour RULA : un poste assis prolongé, un travail au-
 de la tête, une manutention), et la **monotonie de toutes les tables** — c'est ce
 dernier contrôle qui attrape une coquille de recopie qu'aucun cas isolé ne
 révélerait.
+
+`analyse.test.mjs` parcourt des vidéos simulées : une vidéo illisible, ou lue en
+partie, ne doit jamais passer pour une analyse complète.
 
 `angles.test.mjs` fabrique des squelettes dont les angles sont connus d'avance
 et vérifie que le calcul les retrouve, y compris que **tourner le sujet devant

@@ -6,7 +6,7 @@
    détecteur ne toucherait que ce fichier.
    ============================================================================ */
 
-import { SOURCES, DEFAUTS, sourceDisponible } from "./config.js";
+import { SOURCES, DEFAUTS, ErreurClaire, sourceDisponible } from "./config.js";
 
 let detecteur = null;
 let modeCourant = null;      // 'IMAGE' | 'VIDEO'
@@ -73,6 +73,11 @@ async function chargerModele(url, onProgres) {
   return octets;
 }
 
+const telecharger = promesse => promesse.catch(e => {
+  console.error(e);
+  throw new ErreurClaire("Le moteur de détection n'a pas pu être téléchargé. Vérifiez la connexion Internet, puis réessayez.");
+});
+
 /**
  * Charge le détecteur. Long au premier appel (téléchargement du modèle).
  * @param {object} o — { precision, source, mode, onProgres }
@@ -87,17 +92,17 @@ export async function chargerDetecteur(o = {}) {
     return detecteur;
   }
   o.onEtape?.({ etape: "moteur", libelle: `Moteur de pose (${S.nom})`, part: null });
-  const { FilesetResolver, PoseLandmarker } = await import(/* @vite-ignore */ S.bundle);
-  const fileset = await FilesetResolver.forVisionTasks(S.wasm);
+  const { FilesetResolver, PoseLandmarker } = await telecharger(import(/* @vite-ignore */ S.bundle));
+  const fileset = await telecharger(FilesetResolver.forVisionTasks(S.wasm));
 
-  const octets = await chargerModele(S.modele[precision], info => {
+  const octets = await telecharger(chargerModele(S.modele[precision], info => {
     o.onEtape?.({
       etape: "modele",
       libelle: info.cache ? "Modèle déjà en cache" : `Modèle ${precision}`,
       part: info.total ? info.recu / info.total : null,
       recu: info.recu, total: info.total, cache: info.cache
     });
-  });
+  }));
 
   o.onEtape?.({ etape: "modele", libelle: "Préparation du détecteur", part: 1 });
   detecteur?.close?.();

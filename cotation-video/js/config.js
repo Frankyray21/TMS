@@ -46,6 +46,10 @@ export const DEFAUTS = {
   lissage: 3                // médiane glissante sur N images (0 = désactivé)
 };
 
+/** Une panne qui se dit en clair, avec quoi faire. L'interface l'affiche telle quelle ; les
+    autres erreurs viennent du navigateur, souvent en anglais. */
+export class ErreurClaire extends Error {}
+
 /** Le dossier vendor/ est-il présent et complet ? */
 export async function sourceDisponible() {
   try {
