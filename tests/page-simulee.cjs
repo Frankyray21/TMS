@@ -126,10 +126,11 @@ function page({ lang = 'fr', stockage = new Map(), horloge = { t: Date.now() }, 
   return p;
 }
 
-/* L'app d'autoévaluation : vrai evaluation/plan.js, cases et bouton « Tout effacer » comme dans app.js */
-const CASES = { 's-efforts': 'Efforts importants', 's-postures': 'Postures contraignantes', 's-douleur': 'Douleur déjà présente' };
+/* L'app d'autoévaluation : vrai evaluation/plan.js, cases et bouton « Tout effacer » comme dans app.js.
+   « cases » : d'autres cases, { clé: libellé }. */
+const CASES_BASE = { 's-efforts': 'Efforts importants', 's-postures': 'Postures contraignantes', 's-douleur': 'Douleur déjà présente' };
 function app(options = {}) {
-  const p = page(options), d = p.document, w = p.window;
+  const p = page(options), d = p.document, w = p.window, CASES = { ...CASES_BASE, ...options.cases };
   const ajouter = (parent, tag, id) => { const e = d.createElement(tag); if (id) e.id = id; parent.appendChild(e); return e; };
   const section = ajouter(d.body, 'section', 'evaluation'), form = ajouter(section, 'form', 'form-sim');
   const cases = Object.keys(CASES).map(cle => { const c = ajouter(form, 'input'); c.type = 'checkbox'; c.dataset.cle = cle; return c; });

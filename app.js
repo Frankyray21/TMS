@@ -599,6 +599,22 @@ const DETAILS = {
     voirAussi: ["temperature", "prise-serree", "outil-percussion", "outils-vibrants"]
   },
 
+  "chaleur": {
+    categorie: "Situation à risque · famille environnement", titre: "Chaleur", icone: "🌡️", couleur: "#74b62e", famille: "environnement",
+    description: "La chaleur t'épuise et accélère la fatigue de tes muscles.",
+    exemples: [
+      "Forcer dans un secteur surchauffé et mal ventilé."
+    ],
+    prevention: [
+      "Hydrate-toi souvent à la chaleur.",
+      "Prends des pauses dans un endroit tempéré.",
+      "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud).",
+      "Adapte tes vêtements de travail à la température."
+    ],
+    zones: [],
+    voirAussi: ["temperature", "fatigue", "recuperation"]
+  },
+
   /* ----- Sous-facteurs biomécaniques ----- */
   "efforts": {
     image: { src: "images/info_micro_ab.jpg", alt: "Fibres musculaires avant et après l'effort : apparition de microlésions et d'inflammation en rouge" },
@@ -778,7 +794,7 @@ const DETAILS = {
       "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud)."
     ],
     zones: ["poignets-mains"],
-    voirAussi: ["froid"]
+    voirAussi: ["froid", "chaleur"]
   },
   "espace-travail": {
     categorie: "Sous-facteur environnement", titre: "Espace", icone: "📐", couleur: "#74b62e", famille: "environnement",
@@ -1024,7 +1040,7 @@ const ZONES = {
   }
 };
 
-/* Simulateur */
+/* Simulateur. « facteur » : deux cases d'un même facteur (la température) ne comptent qu'une fois dans le résultat. */
 const SIM_ITEMS = [
   { cle: "s-efforts", libelle: "Efforts importants (pousser, tirer, forcer)", poids: 3, cat: "bio", conseil: "Réduire les efforts avec des aides mécaniques et des outils adaptés.", fiches: ["efforts", "manutention"] },
   { cle: "s-repetition", libelle: "Gestes répétés à cadence soutenue", poids: 3, cat: "bio", conseil: "Fais une rotation des tâches entre collègues.", fiches: ["mouvements-repetes", "prise-serree"] },
@@ -1038,7 +1054,8 @@ const SIM_ITEMS = [
   { cle: "s-experience", libelle: "Peu d'expérience au poste de travail", poids: 1, cat: "ind", conseil: "Prévoir parrainage, formation aux gestes et montée en cadence progressive.", fiches: ["experience"] },
   { cle: "s-condition", libelle: "Condition physique limitée ou reprise après absence", poids: 1, cat: "ind", conseil: "Reprendre graduellement et ajuster la charge de travail.", fiches: ["condition-physique"] },
   { cle: "s-pauses", libelle: "Pauses souvent écourtées ou sautées", poids: 2, cat: "ind", conseil: "Planifier les pauses comme des étapes obligatoires du travail.", fiches: ["recuperation"] },
-  { cle: "s-froid", libelle: "Froid, courants d'air ou chaleur excessive", poids: 1, cat: "env", conseil: "Adapter les vêtements et prévoir des pauses en local tempéré.", fiches: ["froid", "temperature"] },
+  { cle: "s-froid", libelle: "Froid ou courants d'air", poids: 1, cat: "env", facteur: "temperature", conseil: "Adapter les vêtements et prévoir des pauses en local tempéré.", fiches: ["froid"] },
+  { cle: "s-chaleur", libelle: "Chaleur excessive", poids: 1, cat: "env", facteur: "temperature", conseil: "Hydrate-toi souvent à la chaleur.", fiches: ["chaleur"] },
   { cle: "s-vibrations", libelle: "Outils vibrants utilisés régulièrement", poids: 2, cat: "env", conseil: "Limite le temps d'exposition par jour et alterne les tâches.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Espace de travail restreint ou encombré", poids: 1, cat: "env", conseil: "Dégager et réorganiser l'espace de travail.", fiches: ["espace-travail", "passage-etroit"] },
   { cle: "s-sol", libelle: "Sol inégal, glissant ou encombré", poids: 1, cat: "env", conseil: "Entretenir et dégager les sols.", fiches: ["sol-inegal", "surface-appui"] },
@@ -1069,7 +1086,7 @@ const SIM_SUITES = [
   { si: ["s-fatigue"], sommeil: "checklist", icone: "🌙", titre: "Bien dormir : la checklist", texte: "Les gestes à faire et à éviter pour un sommeil qui répare." },
   { si: ["s-quarts"], sommeil: "quarts", icone: "🕒", titre: "Conseils avant un quart", texte: "Routine, sieste et lumière pour mieux récupérer entre les quarts." },
   { si: ["s-charges", "s-postures", "s-bras", "s-genoux", "s-froid", "s-experience"], ouvrir: "reflexes", icone: "✅", titre: "Les bons réflexes au poste de travail", texte: "Charge près du corps, postures variées, micro-pauses, échauffement." },
-  { si: ["s-condition"], ancre: "hygiene", partie: "Partie 04", icone: "💧", titre: "L'hygiène de vie", texte: "Eau, alimentation, mouvement et habitudes : quatre leviers du quotidien." }
+  { si: ["s-condition", "s-chaleur"], ancre: "hygiene", partie: "Partie 04", icone: "💧", titre: "L'hygiène de vie", texte: "Eau, alimentation, mouvement et habitudes : quatre leviers du quotidien." }
 ];
 const SIM_TXT = {
   zones: "Zones du corps à surveiller",
@@ -1610,7 +1627,12 @@ const formSim = $("#form-sim");
   formSim.appendChild(bloc);
 });
 
-const POIDS_MAX = SIM_ITEMS.reduce((s, i) => s + i.poids, 0);
+function sommePoids(items) {
+  const parFacteur = {};
+  items.forEach(i => { const f = i.facteur || i.cle; parFacteur[f] = Math.max(parFacteur[f] || 0, i.poids); });
+  return Object.values(parFacteur).reduce((s, p) => s + p, 0);
+}
+const POIDS_MAX = sommePoids(SIM_ITEMS);
 
 /* ---- Bilan de l'évaluation (sous les cases et dans le rappel sur la page) ---- */
 /* Choix du travailleur : conseil déplié ou non (conservé quand le bilan se redessine) */
@@ -1826,7 +1848,7 @@ function rendreBilan(conteneur, e) {
 
 function calculerSim() {
   const coches = SIM_ITEMS.filter(i => formSim.querySelector("[data-cle='" + i.cle + "']").checked);
-  const brut = coches.reduce((s, i) => s + i.poids, 0);
+  const brut = sommePoids(coches);
   const cats = new Set(coches.map(i => i.cat));
   const mult = cats.size >= 3 ? 1.3 : cats.size === 2 ? 1.15 : 1;
   const pct = Math.min(100, Math.round((brut * mult) / (POIDS_MAX * 1.3) * 100));

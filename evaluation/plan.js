@@ -278,9 +278,13 @@
  "s-froid": [
   "Match your clothing and gloves to the temperature, and stay dry.",
   "Take warm-up breaks in a heated area.",
-  "Warm up before effort.",
+  "Warm up before effort."
+ ],
+ "s-chaleur": [
   "Drink water often in the heat.",
-  "Get used to the heat gradually (7 to 14 days, adding a bit more time in the heat each day)."
+  "Take breaks in a temperate area.",
+  "Get used to the heat gradually (7 to 14 days, adding a bit more time in the heat each day).",
+  "Match your work clothing to the temperature."
  ],
  "s-vibrations": [
   "Limit your daily exposure time and switch between tasks.",
@@ -378,9 +382,13 @@
  "s-froid": [
   "Adapte tes vêtements et tes gants à la température, et reste au sec.",
   "Prends des pauses de réchauffement dans un endroit tempéré.",
-  "Échauffe-toi avant l'effort.",
+  "Échauffe-toi avant l'effort."
+ ],
+ "s-chaleur": [
   "Hydrate-toi souvent à la chaleur.",
-  "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud)."
+  "Prends des pauses dans un endroit tempéré.",
+  "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud).",
+  "Adapte tes vêtements de travail à la température."
  ],
  "s-vibrations": [
   "Limite le temps d'exposition par jour et alterne les tâches.",
@@ -551,6 +559,14 @@
   function nouveauLibelle(cle, t) { var a = ANCIENNES[cle]; return (a && a[t]) || t; }
   (function () {
     if (!plan || typeof plan !== "object") return;
+    /* « Froid ou chaleur » était une seule case : ses mesures de chaleur passent à la case « Chaleur excessive » */
+    if (Array.isArray(plan["s-froid"])) {
+      var chaud = plan["s-froid"].filter(function (m) { return m && !m.perso && MESURES["s-chaleur"].indexOf(nouveauLibelle("s-froid", m.t)) >= 0; });
+      if (chaud.length) {
+        plan["s-froid"] = plan["s-froid"].filter(function (m) { return chaud.indexOf(m) < 0; });
+        plan["s-chaleur"] = (Array.isArray(plan["s-chaleur"]) ? plan["s-chaleur"] : []).concat(chaud.map(function (m) { m.t = nouveauLibelle("s-froid", m.t); return m; }));
+      }
+    }
     Object.keys(MESURES).forEach(function (cle) {
       if (!Array.isArray(plan[cle])) return;
       var vu = {}, out = [];

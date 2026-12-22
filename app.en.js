@@ -599,6 +599,22 @@ const DETAILS = {
     voirAussi: ["temperature", "prise-serree", "outil-percussion", "outils-vibrants"]
   },
 
+  "chaleur": {
+    categorie: "Risk situation · environmental family", titre: "Heat", icone: "🌡️", couleur: "#74b62e", famille: "environnement",
+    description: "Heat wears you out and speeds up muscle fatigue.",
+    exemples: [
+      "Straining in an overheated, poorly ventilated area."
+    ],
+    prevention: [
+      "Drink water often in the heat.",
+      "Take breaks in a temperate area.",
+      "Get used to the heat gradually (7 to 14 days, adding a bit more time in the heat each day).",
+      "Match your work clothing to the temperature."
+    ],
+    zones: [],
+    voirAussi: ["temperature", "fatigue", "recuperation"]
+  },
+
   /* ----- Sous-facteurs biomécaniques ----- */
   "efforts": {
     image: { src: "images/info_micro_ab.jpg", alt: "Muscle fibres before and after effort: micro-injuries and inflammation appearing in red" },
@@ -773,12 +789,12 @@ const DETAILS = {
     ],
     prevention: [
       "Match your work clothing to the temperature.",
-      "Take breaks in a heated area.",
+      "Take breaks in a temperate area.",
       "Drink water often in the heat.",
       "Get used to the heat gradually (7 to 14 days, adding a bit more time in the heat each day)."
     ],
     zones: ["poignets-mains"],
-    voirAussi: ["froid"]
+    voirAussi: ["froid", "chaleur"]
   },
   "espace-travail": {
     categorie: "Environmental sub-factor", titre: "Space", icone: "📐", couleur: "#74b62e", famille: "environnement",
@@ -1024,7 +1040,7 @@ const ZONES = {
   }
 };
 
-/* Simulateur */
+/* Simulator. "facteur": two boxes for the same factor (temperature) count only once in the result. */
 const SIM_ITEMS = [
   { cle: "s-efforts", libelle: "Heavy exertion (pushing, pulling, forcing)", poids: 3, cat: "bio", conseil: "Cut down the effort with mechanical aids and proper tools.", fiches: ["efforts", "manutention"] },
   { cle: "s-repetition", libelle: "Repeated movements at a fast pace", poids: 3, cat: "bio", conseil: "Rotate tasks among coworkers.", fiches: ["mouvements-repetes", "prise-serree"] },
@@ -1038,7 +1054,8 @@ const SIM_ITEMS = [
   { cle: "s-experience", libelle: "Little experience on the job", poids: 1, cat: "ind", conseil: "Provide mentoring, hands-on training and a gradual ramp-up in pace.", fiches: ["experience"] },
   { cle: "s-condition", libelle: "Limited physical condition or return after time off", poids: 1, cat: "ind", conseil: "Ease back in gradually and adjust the workload.", fiches: ["condition-physique"] },
   { cle: "s-pauses", libelle: "Breaks often cut short or skipped", poids: 2, cat: "ind", conseil: "Plan breaks as required steps of the job.", fiches: ["recuperation"] },
-  { cle: "s-froid", libelle: "Cold, drafts or excessive heat", poids: 1, cat: "env", conseil: "Dress for it and plan breaks in a temperate area.", fiches: ["froid", "temperature"] },
+  { cle: "s-froid", libelle: "Cold or drafts", poids: 1, cat: "env", facteur: "temperature", conseil: "Dress for it and plan breaks in a temperate area.", fiches: ["froid"] },
+  { cle: "s-chaleur", libelle: "Excessive heat", poids: 1, cat: "env", facteur: "temperature", conseil: "Drink water often in the heat.", fiches: ["chaleur"] },
   { cle: "s-vibrations", libelle: "Vibrating tools used regularly", poids: 2, cat: "env", conseil: "Limit your daily exposure time and switch between tasks.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Cramped or cluttered work space", poids: 1, cat: "env", conseil: "Clear out and reorganize the work space.", fiches: ["espace-travail", "passage-etroit"] },
   { cle: "s-sol", libelle: "Uneven, slippery or cluttered floor", poids: 1, cat: "env", conseil: "Maintain the floors and keep them clear.", fiches: ["sol-inegal", "surface-appui"] },
@@ -1069,7 +1086,7 @@ const SIM_SUITES = [
   { si: ["s-fatigue"], sommeil: "checklist", icone: "🌙", titre: "Sleeping well: the checklist", texte: "What to do and what to avoid for sleep that repairs." },
   { si: ["s-quarts"], sommeil: "quarts", icone: "🕒", titre: "Tips before a shift", texte: "Routine, nap and light to recover better between shifts." },
   { si: ["s-charges", "s-postures", "s-bras", "s-genoux", "s-froid", "s-experience"], ouvrir: "reflexes", icone: "✅", titre: "Good habits at the workstation", texte: "Load close to your body, varied postures, micro-breaks, warm-up." },
-  { si: ["s-condition"], ancre: "hygiene", partie: "Part 04", icone: "💧", titre: "Your lifestyle", texte: "Water, food, movement and habits: four everyday levers." }
+  { si: ["s-condition", "s-chaleur"], ancre: "hygiene", partie: "Part 04", icone: "💧", titre: "Your lifestyle", texte: "Water, food, movement and habits: four everyday levers." }
 ];
 const SIM_TXT = {
   zones: "Body zones to watch",
@@ -1610,7 +1627,12 @@ const formSim = $("#form-sim");
   formSim.appendChild(bloc);
 });
 
-const POIDS_MAX = SIM_ITEMS.reduce((s, i) => s + i.poids, 0);
+function sommePoids(items) {
+  const parFacteur = {};
+  items.forEach(i => { const f = i.facteur || i.cle; parFacteur[f] = Math.max(parFacteur[f] || 0, i.poids); });
+  return Object.values(parFacteur).reduce((s, p) => s + p, 0);
+}
+const POIDS_MAX = sommePoids(SIM_ITEMS);
 
 /* ---- Assessment report (below the checkboxes and in the reminder on the page) ---- */
 /* The worker's choice: tip expanded or not (kept when the report is redrawn) */
@@ -1826,7 +1848,7 @@ function rendreBilan(conteneur, e) {
 
 function calculerSim() {
   const coches = SIM_ITEMS.filter(i => formSim.querySelector("[data-cle='" + i.cle + "']").checked);
-  const brut = coches.reduce((s, i) => s + i.poids, 0);
+  const brut = sommePoids(coches);
   const cats = new Set(coches.map(i => i.cat));
   const mult = cats.size >= 3 ? 1.3 : cats.size === 2 ? 1.15 : 1;
   const pct = Math.min(100, Math.round((brut * mult) / (POIDS_MAX * 1.3) * 100));
