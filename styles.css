@@ -207,7 +207,7 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;max-width:1000px}
 .path-card{position:relative;display:block;background:rgba(17,24,39,.66);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.3rem;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer}
 .path-card:hover{transform:translateY(-3px);border-color:rgba(210,35,37,.55);box-shadow:0 14px 38px rgba(0,0,0,.45),0 6px 24px rgba(210,35,37,.18)}
-.path-card .pk{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-display);font-size:.84rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-l);margin-bottom:.4rem}
+.path-card .pk{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-display);font-size:.84rem;line-height:1.2;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-l);margin-bottom:.6rem}
 .path-card h3{font-family:var(--font-display);font-size:1.45rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin-bottom:.3rem}
 .path-card p{color:var(--muted);font-size:.9rem;line-height:1.5}
 .path-card .pmeta{display:flex;gap:.9rem;margin-top:.7rem;color:var(--dim);font-size:.84rem;font-weight:600}

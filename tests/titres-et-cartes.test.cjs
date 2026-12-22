@@ -60,3 +60,17 @@ test("titres : jamais plus de 1,2 d'interligne", () => {
     if (lh) assert.ok(Number(lh[1]) <= 1.2, sel.trim() + " : " + lh[1]);
   }
 });
+
+/* Dans la formation guidée, un titre porte son style sur lui : même plafond, jusqu'à l'écran de l'attestation. */
+for (const f of ["formation-guidee.js", "formation-guidee.en.js"]) {
+  test(f + " : chaque titre en capitales a son interligne, 1,2 au plus", () => {
+    let vus = 0;
+    for (const [, balise, style, texte] of lire(f).matchAll(/<(\w+)[^>]*?style="([^"]*text-transform:uppercase[^"]*)"[^>]*>([^<]{0,60})/g)) {
+      const taille = /font-size:([\d.]+)rem/.exec(style), interligne = /line-height:([\d.]+)/.exec(style);
+      if (/^(?:button|h\d)$/.test(balise) || !taille || Number(taille[1]) < 1) continue;   /* bouton : le sien ; h1 à h5 : la règle de styles.css */
+      vus++;
+      assert.ok(interligne && Number(interligne[1]) <= 1.2, texte || style);
+    }
+    assert.ok(vus >= 8, String(vus));
+  });
+}
