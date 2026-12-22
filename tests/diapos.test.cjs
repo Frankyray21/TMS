@@ -90,3 +90,14 @@ test('bilan de l\'app : la diapo des positions est en vrai texte, avec les équi
   assert.doesNotMatch(JSON.stringify(charges[0]), /[éèêàç]| po\b/); assert.match(charges[1].l[0][0], / po de l'épaule$/);
   for (const p of ['evaluation/index.html', 'evaluation/index.en.html']) assert.match(lire(p), /<script src="diapos\.js" defer><\/script>\n<script src="evaluation\/bilan\.js" defer>/, p);
 });
+
+test('bilan de l\'app : les trois étapes de la douleur n\'ont pas d\'échelle en semaines, et la troisième dit la même chose que la fiche « Agir tôt »', () => {
+  const bilan = lire('evaluation/bilan.js').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(bilan, /semaine|week|bl-chrono-axe/i);
+  const etapes = [...bilan.matchAll(/etapes: (\[\[.*\]\]),/g)].map(m => JSON.parse(m[1]));
+  assert.deepEqual(etapes.map(e => e.length), [3, 3]);
+  for (const [app, e, stade] of [['app.en.js', etapes[0], 'Stage 3'], ['app.js', etapes[1], 'Stade 3']]) {
+    const fiche = lire(app).match(new RegExp('"' + stade + ' ?: (.*)\\."'))[1];
+    assert.ok(fiche.endsWith(', ' + e[2][1]), `${app} : « ${fiche} » et « ${e[2][1]} »`);
+  }
+});

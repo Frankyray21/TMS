@@ -18,8 +18,7 @@
     sections: ["", "", "My body: the areas to watch", "Go further"],
     charge: { t: "The same 10 lb load, held still:", l: [["8 in from the shoulder", "10 lb"], ["16 in", "like 20 lb"], ["24 in", "like 30 lb"]], n: "Load alone, horizontal distance." },
     chrono: { sur: "Progression", t: "When pain sets in",
-      etapes: [["discomfort", "pain that comes and goes"], ["constant", "there every day"], ["chronic", "over 12 weeks (3 months)"]],
-      axe: "How long the pain has lasted (weeks)",
+      etapes: [["discomfort", "pain that comes and goes"], ["constant", "there every day"], ["chronic", "even at rest or at night"]],
       points: ["Discomfort can settle in, then become constant pain.", "Pain lasting more than 3 months is called chronic.", "Caught early, it is easy to manage."],
       retenirT: "Remember", retenir: "The earlier you act, the simpler the recovery." },
     dp: ": ",
@@ -41,8 +40,7 @@
     sections: ["", "", "Mon corps : les zones à surveiller", "Aller plus loin"],
     charge: { t: "La même charge de 10 lb, tenue sans bouger :", l: [["À 8 po de l'épaule", "10 lb"], ["À 16 po", "comme 20 lb"], ["À 24 po", "comme 30 lb"]], n: "Charge seule, distance à l'horizontale." },
     chrono: { sur: "Évolution", t: "Quand la douleur s'installe",
-      etapes: [["inconfort", "douleur passagère"], ["constante", "présente au quotidien"], ["chronique", "plus de 12 semaines (3 mois)"]],
-      axe: "Durée de la douleur (semaines)",
+      etapes: [["inconfort", "douleur passagère"], ["constante", "présente au quotidien"], ["chronique", "même au repos ou la nuit"]],
       points: ["Un inconfort peut s'installer puis devenir une douleur constante.", "Une douleur de plus de 3 mois est dite chronique.", "Repérée tôt, elle se gère bien."],
       retenirT: "À retenir", retenir: "Plus tôt on agit, plus la récupération est simple." },
     dp: "\u00a0: ",
@@ -281,7 +279,8 @@
 
     /* Quoi faire : action selon le niveau + combinaisons */
     panneaux[0].appendChild(blocAction);
-    /* diapo « Quand la douleur s'installe » : pourquoi agir dès les premiers signaux */
+    /* diapo « Quand la douleur s'installe » : pourquoi agir dès les premiers signaux. Pas d'échelle en semaines sous les
+       étapes : les stades n'ont pas de durée fixe (CCHST), et qui a mal depuis deux semaines se croirait au premier. */
     var C = T.chrono, ch = el("section", "bl-chrono");
     ch.setAttribute("aria-label", C.t);
     ch.appendChild(el("span", "bl-chrono-sur", C.sur));
@@ -295,10 +294,6 @@
       li.appendChild(tx); fl.appendChild(li);
     });
     ch.appendChild(fl);
-    var axe = el("div", "bl-chrono-axe"); axe.setAttribute("aria-hidden", "true");
-    ["0", "4-6", "6", "9", "12", "18", "21+"].forEach(function (v) { axe.appendChild(el("span", null, v)); });
-    ch.appendChild(axe);
-    ch.appendChild(el("p", "bl-chrono-axe-l", C.axe));
     var bas = el("div", "bl-chrono-bas"), ul = el("ul", "bl-chrono-points");
     C.points.forEach(function (t) { ul.appendChild(el("li", null, t)); });
     bas.appendChild(ul);

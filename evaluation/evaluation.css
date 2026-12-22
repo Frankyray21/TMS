@@ -358,11 +358,6 @@
 .bl-chrono-tx{display:flex;flex-direction:column;min-width:0}
 .bl-chrono-tx strong{font-size:1.25rem;font-weight:500;line-height:1.2}
 .bl-chrono-tx span{font-size:.88rem;color:#e5e7eb}
-.bl-chrono-axe{position:relative;display:flex;justify-content:space-between;margin:1.2rem .3rem 0;padding-top:1rem;font-weight:800;font-size:.85rem;color:#fff}
-.bl-chrono-axe::before{content:'';position:absolute;left:0;right:0;top:3px;height:3px;border-radius:3px;background:var(--brand)}
-.bl-chrono-axe span{position:relative}
-.bl-chrono-axe span::before{content:'';position:absolute;left:50%;top:-1rem;width:10px;height:10px;margin:-3.5px 0 0 -5px;border-radius:50%;background:var(--brand)}
-.bl-chrono-axe-l{margin:.3rem 0 0;text-align:center;font-size:.85rem;color:var(--muted)}
 .bl-chrono-bas{display:grid;gap:1.4rem;margin-top:1rem;align-items:center}
 .bl-chrono-points{margin:0;padding-left:1.2rem;display:grid;gap:.45rem;color:#fff;line-height:1.45}
 .bl-chrono-retenir{position:relative;border:2px solid var(--brand);border-radius:16px;padding:1.3rem 1rem 1rem}
