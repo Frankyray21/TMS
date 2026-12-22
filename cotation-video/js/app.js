@@ -96,7 +96,8 @@ const etat = {
   fichier: null,           // gardé pour reprendre l'analyse sans le rechercher
   conserve: false,         // un rapport ou les données ont été produits
   message: null,           // { cle, valeurs, relance } : relu si la langue change
-  contexteVerifie: false
+  contexteVerifie: false,
+  siege: null              // réponse à « assis ou accroupi ? » : vrai, faux, ou null tant qu'elle manque
 };
 
 /* ---------- Parcours et présentation ---------- */
@@ -176,6 +177,7 @@ function majInterface() {
   document.querySelectorAll("[data-importer], [data-relancer], #voirDemo, .methode").forEach(b => { b.disabled = etat.enCours || etat.rapportEnCours; });
   majReglages();
   majPriorite();
+  majSiege();
   $("#vueContexte").inert = etat.enCours || etat.rapportEnCours;
   $("#atelier").inert = etat.rapportEnCours;
   if (dispo) {
@@ -258,7 +260,7 @@ function changerLangue(l) {
 function initialiserParcours() {
   el.scene.before(el.etatVide);
   const resultats = $("#vueResultats"), contexte = $("#vueContexte");
-  for (const sel of [".jauge-bloc", "#cartePriorite", "#carteNiosh", "#carteSegments", "#carteSynoptique"]) resultats.append($(sel));
+  for (const sel of [".jauge-bloc", "#cartePriorite", "#carteSiege", "#carteNiosh", "#carteSegments", "#carteSynoptique"]) resultats.append($(sel));
   for (const sel of ["#panneauPostural", "#panneauNiosh", "#carteIdentification", "#reglagesAnalyse"]) contexte.append($(sel));
   contexte.insertAdjacentHTML("beforeend", `<div class="contexte-validation"><label class="case"><input type="checkbox" id="contexteVerifie"><span data-t="p.verifie">${T("p.verifie")}</span></label><button class="bouton principal" id="retourResultats" type="button" data-t="p.voirResultats">${T("p.voirResultats")}</button></div>`);
   for (const cle of ["Resultats", "Contexte"]) {
@@ -374,8 +376,8 @@ function afficherDetail(os, x, y) {
   const autreCote = coteOs && coteOs !== image.angles.cote;
 
   const sev = severite(seg.cote, seg.max);
-  const jambesDeclarees = cle === "jambes" && image.avertissements?.includes("jambes");
-  const mes = jambesDeclarees ? null : ANGLE_SEGMENT[cle]?.(image.angles);
+  const jambesNonMesurees = cle === "jambes" && image.jambes !== "mesurees";
+  const mes = jambesNonMesurees ? null : ANGLE_SEGMENT[cle]?.(image.angles);
   const maj = majorations(cle, image.entrees[methode], image.angles);
 
   const nom = T(`seg.${cle}${coteOs ? "." + coteOs : ""}`);
@@ -390,13 +392,13 @@ function afficherDetail(os, x, y) {
        ${Number.isFinite(mes) ? pictogramme(cle, methode, mes, seg.max, { base: seg.base, cote: seg.cote }) : ""}
        <div class="detail-calc">
          ${T("fiche.score", { c: seg.cote, max: seg.max })}
-         ${jambesDeclarees ? `<p>${T("fiche.declaree")}</p>` : ""}
+         ${jambesNonMesurees ? `<p>${T(image.jambes === "declarees" ? "fiche.declaree" : "fiche.supposee")}</p>` : ""}
          ${seg.base != null ? `<br>${T("fiche.base", { n: seg.base })}` : ""}
          ${maj.length ? `<ul>${maj.map(m =>
             `<li class="${m.n < 0 ? "moins" : ""}">${m.t}${m.n ? ` (${m.n > 0 ? "+" : "−"}${Math.abs(m.n)})` : ""}</li>`).join("")}</ul>` : ""}
        </div>
        <div class="detail-regle">
-         <p><b>${T(jambesDeclarees ? "fiche.regle" : "fiche.comment")}</b> ${REGLE(methode, cle, "repere")}</p>
+         <p><b>${T(jambesNonMesurees ? "fiche.regle" : "fiche.comment")}</b> ${REGLE(methode, cle, "repere")}</p>
          <p><b>${T("fiche.monter")}</b> ${REGLE(methode, cle, "seuils")}</p>
        </div>`;
 
@@ -513,6 +515,8 @@ function lireParams() {
     effortBrusque: $("#brusque").checked,
     cote: $("#cote").value,
     jambesManuel: $("#jambesManuel").value,
+    siege: etat.siege,
+    dosAppuye: $("#dosAppuye").checked,
     pronosupination: $("#pronosupination").checked,
     tailleCm: +$("#taille").value,
     methode: etat.methode,
@@ -639,11 +643,11 @@ function majPanneau(image) {
     const seg = r.segments[l.cle];
     const cote = seg.cote;
     const sev = severite(cote, seg.max);
-    const val = l.cle === "jambes" && image.avertissements?.includes("jambes") ? null : l.angle(image.angles);
+    const val = l.cle === "jambes" && image.jambes !== "mesurees" ? null : l.angle(image.angles);
     const nom = T("seg." + l.cle);
     return `<tr>
       <td>${l.cle === "pronosupination" ? nom : `<button type="button" class="segment-bouton" data-segment="${l.cle}" aria-label="${T("r.detail", { nom })}">${nom}</button>`}</td>
-      <td class="num">${Number.isFinite(val) ? `${Math.round(val)}<span class="discret"> ° ${T("u." + l.unite)}</span>` : `<span class="discret">${T("r.declare")}</span>`}</td>
+      <td class="num">${Number.isFinite(val) ? `${Math.round(val)}<span class="discret"> ° ${T("u." + l.unite)}</span>` : `<span class="discret">${T(l.cle === "jambes" && image.jambes === "supposees" ? "r.suppose" : "r.declare")}</span>`}</td>
       <td class="cote">${cote}</td>
       <td><span class="etat"><i style="background:${COULEURS[sev]}"></i>${ETIQUETTES_SEVERITE[sev]}</span></td>
     </tr>`;
@@ -652,14 +656,26 @@ function majPanneau(image) {
   el.calcul.innerHTML = M.calcul(r)
     + (image.fiable ? "" : ` · <span style="color:${COULEURS[2]}">${T("r.peuVisibles")}</span>`);
 
-  const jambesSupposees = image.avertissements?.includes("jambes");
-  $("#jambesEtat").textContent = T(jambesSupposees ? "r.jambesSupposees" : "r.jambesMesurees");
+  const jambesSupposees = image.jambes === "supposees";
+  $("#jambesEtat").textContent = T("r.jambes." + image.jambes);
   $("#jambesEtat").style.color = jambesSupposees ? COULEURS[1] : "";
-  /* Quand les jambes sont dans le cadre, la mesure prime : le champ n'a plus
-     d'effet, autant qu'il le montre au lieu de laisser croire à un réglage. */
-  $("#jambesManuel").disabled = !jambesSupposees;
   if (jambesSupposees) {
-    el.calcul.innerHTML += `<br><span style="color:${COULEURS[1]}">${T("r.jambesHors")}</span>`;
+    el.calcul.innerHTML += `<br><span style="color:${COULEURS[1]}">${T("r.jambesMalVues")}</span>`;
+  }
+}
+
+/** Hanches à la hauteur des genoux : l'image ne tranche pas toujours entre assis et accroupi, et le
+    score des jambes passe du simple au triple. On dit ce qui est compté et on laisse corriger. */
+function majSiege() {
+  const p = etat.analyse?.params;
+  const basses = p && !METHODES[etat.methode].levage && ["auto", "mesure", undefined].includes(p.jambesManuel)
+    ? etat.analyse.images.filter(i => i.angles.jambes.hanchesBasses) : [];
+  $("#carteSiege").hidden = etat.enCours || !basses.length;
+  if (!basses.length) return;
+  const comptees = new Set(basses.map(i => i.jambes === "supposees" ? "debout" : i.entrees.reba.jambes.assis ? "assis" : "accroupi"));
+  $("#siegeLu").textContent = T(etat.siege !== null ? "siege.dit" : "siege.lu." + (comptees.size > 1 ? "melange" : [...comptees][0]));
+  for (const b of document.querySelectorAll("[data-siege]")) {
+    b.setAttribute("aria-pressed", String(etat.siege === (b.dataset.siege === "oui")));
   }
 }
 
@@ -779,7 +795,13 @@ async function chargerFichier(f) {
   const controleur = new AbortController();
   etat.abandon = controleur;
   etat.enCours = true;
-  if (f !== etat.fichier) etat.contexteVerifie = false;    // même fichier relancé : même tâche
+  if (f !== etat.fichier) {                                // même fichier relancé : même tâche
+    etat.contexteVerifie = false;
+    /* La position des jambes appartient à l'image : gardée, elle fausserait le fichier suivant. */
+    etat.siege = null;
+    $("#jambesManuel").value = "auto";
+    $("#dosAppuye").checked = false;
+  }
   etat.mode = genre;
   etat.fichier = f;
   etat.nomFichier = f.name;
@@ -909,6 +931,7 @@ function chargerDemo() {
   el.photo.hidden = true;
   etat.lecture = false;
   etat.contexteVerifie = false;
+  etat.siege = null;
   messageSession();
   etat.mode = "demo";
   etat.fichier = null;
@@ -1101,7 +1124,7 @@ function synchroniserPoids(depuis) {
 /** Cette méthode est-elle le bon instrument pour la tâche décrite ? */
 function pertinence(cle, image, niosh) {
   const charge = +$("#charge").value;
-  const assis = image?.angles?.jambes?.assis;
+  const assis = image?.entrees.reba.jambes.assis;
   if (cle === "reba") return T(assis ? "per.rebaAssis" : charge > 0 ? "per.rebaCharge" : "per.reba");
   if (cle === "rula") return T(charge > 10 ? "per.rulaCharge" : assis ? "per.rulaAssis" : "per.rula");
   if (etat.mode === "image") return T("per.nioshPhoto");
@@ -1157,6 +1180,7 @@ function choisirMethode(m) {
   $("#methodeRef").innerHTML = T(`m.${m}.ref`);
   $("#chronoTitre").textContent = levage ? T("m.niosh.chrono") : T("m.chrono", { m: METHODES[m].nom });
   $("#casePronosupination").hidden = m !== "rula";
+  $("#caseDosAppuye").hidden = m !== "rula";
   if (!levage) $("#introParams").textContent = T(`m.${m}.intro`);
 
   /* NIOSH remplace le panneau postural par le sien : ni les mêmes entrées, ni
@@ -1286,17 +1310,27 @@ if (document.fullscreenEnabled && el.scene.requestFullscreen) {
 /* Recotation immédiate quand un paramètre non observable change : c'est la
    réponse à « et si la caisse pesait 15 kg ? », sans relancer la détection. */
 for (const id of ["charge", "prise", "statique", "repete", "instable", "brusque",
-                  "cote", "jambesManuel", "pronosupination", "lissage"]) {
+                  "cote", "jambesManuel", "dosAppuye", "pronosupination", "lissage"]) {
   $("#" + id).addEventListener("input", () => {
     if (id === "charge") synchroniserPoids("postural");
-    majSorties();
-    majAvis();
-    if (!etat.analyse) return;
-    etat.analyse = recoter(etat.analyse, lireParams());
-    majSynthese();
-    dessinerInstant(etat.t);
+    recoterTout();
   });
 }
+function recoterTout() {
+  majSorties();
+  majAvis();
+  if (!etat.analyse) return;
+  etat.analyse = recoter(etat.analyse, lireParams());
+  majSynthese();
+  dessinerInstant(etat.t);
+}
+/* Une seconde pression sur la même réponse la retire : on revient à la lecture de l'image. */
+document.querySelectorAll("[data-siege]").forEach(b => b.addEventListener("click", () => {
+  const reponse = b.dataset.siege === "oui";
+  etat.siege = etat.siege === reponse ? null : reponse;
+  recoterTout();
+}));
+$("#siegeAutre").addEventListener("click", () => { ouvrirPanneau("contexte"); $("#jambesManuel").focus(); });
 for (const id of ["fps", "precision"]) $("#" + id).addEventListener("input", () => { majSorties(); majReglages(); });
 
 el.exportJson.addEventListener("click", () => {
@@ -1330,11 +1364,12 @@ el.exportJson.addEventListener("click", () => {
       fiable: i.fiable,
       visibilite: i.angles.fiabilite.visibilite,
       avertissements: i.avertissements,
+      jambes: i.jambes,
       scores: Object.fromEntries(Object.entries(i.resultat.segments).map(([k, v]) => [k, v.cote])),
       angles: {
         tronc: +i.angles.tronc.flexion.toFixed(1),
         cou: +i.angles.cou.flexion.toFixed(1),
-        genou: i.avertissements?.includes("jambes") ? null : +i.angles.jambes.flexionGenou.toFixed(1),
+        genou: i.jambes !== "mesurees" ? null : +i.angles.jambes.flexionGenou.toFixed(1),
         bras: +i.angles.bras.flexionBras.toFixed(1),
         coude: +i.angles.bras.flexionCoude.toFixed(1),
         poignet: +i.angles.bras.flexionPoignet.toFixed(1)
@@ -1514,9 +1549,9 @@ async function preparerRapport() {
     <table>${entetes(["p.segment", "rap.angleMesure", "p.score", "p.etat"])}
     <tbody>${lignesSeg.map(l => {
       const seg = r.segments[l.cle]; if (!seg) return "";
-      const v = l.cle === "jambes" && pire.avertissements?.includes("jambes") ? null : l.angle(pire.angles);
+      const v = l.cle === "jambes" && pire.jambes !== "mesurees" ? null : l.angle(pire.angles);
       return `<tr><td>${T("seg." + l.cle)}</td>
-        <td>${Number.isFinite(v) ? `${Math.round(v)} ° ${T("u." + l.unite)}` : T("r.declare")}</td>
+        <td>${Number.isFinite(v) ? `${Math.round(v)} ° ${T("u." + l.unite)}` : T(l.cle === "jambes" && pire.jambes === "supposees" ? "r.suppose" : "r.declare")}</td>
         <td>${seg.cote} / ${seg.max}</td>
         <td>${ETIQUETTES_SEVERITE[severite(seg.cote, seg.max)]}</td></tr>`;
     }).join("")}</tbody></table>

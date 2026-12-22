@@ -207,6 +207,17 @@
         <div id="corpsPriorite"></div>
       </section>
 
+      <section class="carte" id="carteSiege" aria-labelledby="titreSiege" hidden>
+        <h2 id="titreSiege" data-t="siege.titre">Sitting on a seat, or squatting?</h2>
+        <p class="intro" data-t="siege.texte">The hips are at knee height. Seated, the seat carries the weight. Squatting, the knees work hard, and the leg score goes up.</p>
+        <p class="intro" id="siegeLu" role="status"></p>
+        <div class="exports">
+          <button type="button" class="bouton mince" data-siege="oui" aria-pressed="false" data-t="siege.oui">Sitting on a seat</button>
+          <button type="button" class="bouton mince" data-siege="non" aria-pressed="false" data-t="siege.non">Squatting, no seat</button>
+          <button type="button" class="bouton mince" id="siegeAutre" data-t="siege.autre">Another position</button>
+        </div>
+      </section>
+
       <!-- NIOSH : résultat du levage, pas un score par image -->
       <div class="carte" id="carteNiosh" hidden>
         <h2 data-t="p.plr">Recommended weight limit</h2>
@@ -328,14 +339,16 @@
         <label class="champ">
           <span><span data-t="p.jambes">Leg position</span> <span id="jambesEtat" class="discret"></span></span>
           <select id="jambesManuel">
+            <option value="auto" data-t="jambes.auto">Automatic: read from the image</option>
             <option value="debout" data-t="jambes.debout">Standing, weight on both feet</option>
             <option value="unilateral" data-t="jambes.unilateral">Weight on one foot, or unstable</option>
             <option value="flechi" data-t="jambes.flechi">Knees bent (30 to 60°)</option>
             <option value="accroupi" data-t="jambes.accroupi">Squatting or kneeling</option>
-            <option value="assis" data-t="jambes.assis">Seated</option>
-            <option value="mesure" data-t="jambes.mesure">Measure from the image anyway</option>
+            <option value="assis" data-t="jambes.assis">Sitting on a seat</option>
+            <option value="mesure" data-t="jambes.mesure">Read from the image, even if hard to see</option>
           </select>
         </label>
+        <label class="case" id="caseDosAppuye" hidden><input type="checkbox" id="dosAppuye"><span data-t="p.dosAppuye">Seated: the back is well supported by a backrest</span></label>
 
         <label class="champ">
           <span data-t="p.cote">Side assessed</span>

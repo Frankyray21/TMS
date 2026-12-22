@@ -254,6 +254,9 @@ révélerait.
 `analyse.test.mjs` parcourt des vidéos simulées : une vidéo illisible, ou lue en
 partie, ne doit jamais passer pour une analyse complète.
 
+`jambes.test.mjs` vérifie qu'une personne accroupie n'est jamais prise pour une
+personne assise, et que la position déclarée par l'observateur l'emporte.
+
 `angles.test.mjs` fabrique des squelettes dont les angles sont connus d'avance
 et vérifie que le calcul les retrouve, y compris que **tourner le sujet devant
 la caméra ne change pas ses angles**.
@@ -265,7 +268,8 @@ la caméra ne change pas ses angles**.
 **Mesuré depuis l'image** — angles du tronc, du cou, des genoux ; élévation et
 abduction du bras, flexion du coude ; torsion et inclinaison, par seuil.
 
-**Saisi par l'opérateur** — la charge, la qualité de la prise, la
+**Saisi par l'opérateur** — la charge, la qualité de la prise, la position des
+jambes quand l'image la lit mal, le dos appuyé d'une personne assise (RULA), la
 pronosupination de l'avant-bras (RULA), le caractère statique / répété /
 instable de l'activité, la fréquence et la durée de la tâche (NIOSH). Les méthodes en ont besoin, aucune image ne les
 contient. L'interface les demande explicitement plutôt que de les supposer :
@@ -309,9 +313,19 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
 - **Le tronc peut être lu en extension à tort** quand le visage est de trois
   quarts ou partiellement masqué : le sens « avant » est déduit du nez et des
   oreilles, et devient fragile si la tête est tournée.
-- **Jambes hors cadre.** Elles ne sont plus cotées depuis des repères
-  extrapolés : l'interface bascule sur la position déclarée par l'opérateur et
-  l'indique. Filmer le corps entier reste préférable de loin.
+- **Jambes hors cadre ou mal vues.** Elles ne sont plus cotées depuis des repères
+  extrapolés : l'outil les compte debout, le dit, et demande leur position.
+  Filmer le corps entier reste préférable de loin.
+- **Assis ou accroupi ?** Dans les deux cas, les hanches sont à la hauteur des genoux,
+  et l'image ne montre pas toujours le siège. L'outil regarde où tombe le poids du
+  corps (parts du poids par segment : Winter, *Biomechanics and Motor Control of Human
+  Movement*, table 4.1). Loin derrière les pieds, un siège le porte : assis. Sinon :
+  accroupi, qui cote plus haut. Il pose ensuite la question, et la réponse l'emporte.
+  La position choisie dans « Contexte de la tâche » l'emporte aussi, jambes visibles ou
+  non. Vérifié sur des squelettes calculés et sur une vraie photo de personne accroupie ;
+  aucune photo de personne assise n'a encore servi d'essai.
+- **RULA, dos appuyé.** Le tronc à 1 suppose une personne assise et bien soutenue. L'image
+  ne montre pas l'appui : une case le déclare, sinon le tronc est coté selon son angle.
 - **Un seul sujet à la fois.** S'il y a deux personnes dans le cadre, une seule est
   suivie. L'outil prévient quand le squelette saute d'une personne à l'autre
   (`sautsDePersonne`, `js/analyse.js`), ou quand il en trouve deux sur une photo.

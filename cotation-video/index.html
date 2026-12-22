@@ -207,6 +207,17 @@
         <div id="corpsPriorite"></div>
       </section>
 
+      <section class="carte" id="carteSiege" aria-labelledby="titreSiege" hidden>
+        <h2 id="titreSiege" data-t="siege.titre">Assis sur un siège, ou accroupi ?</h2>
+        <p class="intro" data-t="siege.texte">Les hanches sont à la hauteur des genoux. Assis, le siège porte le poids. Accroupi, les genoux forcent, et le score des jambes monte.</p>
+        <p class="intro" id="siegeLu" role="status"></p>
+        <div class="exports">
+          <button type="button" class="bouton mince" data-siege="oui" aria-pressed="false" data-t="siege.oui">Assis sur un siège</button>
+          <button type="button" class="bouton mince" data-siege="non" aria-pressed="false" data-t="siege.non">Accroupi, sans siège</button>
+          <button type="button" class="bouton mince" id="siegeAutre" data-t="siege.autre">Autre position</button>
+        </div>
+      </section>
+
       <!-- NIOSH : résultat du levage, pas un score par image -->
       <div class="carte" id="carteNiosh" hidden>
         <h2 data-t="p.plr">Poids limite recommandé</h2>
@@ -328,14 +339,16 @@
         <label class="champ">
           <span><span data-t="p.jambes">Position des jambes</span> <span id="jambesEtat" class="discret"></span></span>
           <select id="jambesManuel">
+            <option value="auto" data-t="jambes.auto">Automatique : lue sur l'image</option>
             <option value="debout" data-t="jambes.debout">Debout, appui sur les deux pieds</option>
             <option value="unilateral" data-t="jambes.unilateral">Appui sur un pied, ou instable</option>
             <option value="flechi" data-t="jambes.flechi">Genoux fléchis (30 à 60°)</option>
             <option value="accroupi" data-t="jambes.accroupi">Accroupi ou à genoux</option>
-            <option value="assis" data-t="jambes.assis">Assis</option>
-            <option value="mesure" data-t="jambes.mesure">Mesurer depuis l'image malgré tout</option>
+            <option value="assis" data-t="jambes.assis">Assis sur un siège</option>
+            <option value="mesure" data-t="jambes.mesure">Lue sur l'image, même mal vue</option>
           </select>
         </label>
+        <label class="case" id="caseDosAppuye" hidden><input type="checkbox" id="dosAppuye"><span data-t="p.dosAppuye">Assis : le dos est bien appuyé au dossier</span></label>
 
         <label class="champ">
           <span data-t="p.cote">Côté évalué</span>

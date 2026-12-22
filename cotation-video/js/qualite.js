@@ -61,11 +61,13 @@ export function decrireQualite(image, { demo = false, seuil = 0.5 } = {}) {
       cote ? visibilite[`bras${cote}`] : undefined)
   ];
 
-  const jambesDeclarees = image.avertissements?.includes("jambes") || false;
+  /* Déclarées par l'observateur, ou supposées debout parce qu'elles sont mal vues : pas la même chose. */
+  const jambesSupposees = image.jambes === "supposees";
+  const jambesDeclarees = !jambesSupposees && (image.avertissements?.includes("jambes") || false);
   const jambes = jambesDeclarees
     ? { cle: "jambes", libelle: t("seg.jambes"), etat: "declare", detail: t("q.jambesDeclarees") }
     : angles.jambesObservables === false
-      ? { cle: "jambes", libelle: t("seg.jambes"), etat: "a_verifier", detail: t("q.jambesVerifier") }
+      ? { cle: "jambes", libelle: t("seg.jambes"), etat: "a_verifier", detail: t(jambesSupposees ? "q.jambesSupposees" : "q.jambesVerifier") }
       : decrireRepere("jambes", "seg.jambes", visibilite.jambes);
   segments.push(jambes, {
     cle: "poignet", libelle: t("seg.poignet"), etat: "a_verifier", detail: t("q.poignet")

@@ -20,7 +20,7 @@ import { mesuresLevage } from "./mesures.js";
 import { DEFAUTS, ErreurClaire } from "./config.js";
 import { t as T } from "./textes.js";
 
-/* Hypothèses de repli quand les jambes ne sont pas dans le cadre. */
+/* Positions des jambes que l'observateur peut déclarer. REBA : genou plié de plus de 60° = +2, sauf assis. */
 const POSTURES_JAMBES = {
   debout:     { appuiBilateral: true,  flexionGenou: 0,  assis: false },
   unilateral: { appuiBilateral: false, flexionGenou: 0,  assis: false },
@@ -226,11 +226,30 @@ export function lisser(anglesParImage, fenetre = DEFAUTS.lissage) {
 /* ---------- Cotation ---------- */
 
 /**
+ * Jambes retenues pour une image, et d'où elles viennent. Ce que l'observateur déclare l'emporte
+ * toujours sur l'image, jambes visibles ou non. Sinon on lit l'image ; si les jambes y sont mal vues,
+ * on ne cote pas sur des repères inventés : on les suppose debout, et l'interface le dit.
+ * `siege` (vrai ou faux) est sa réponse à « assis sur un siège ou accroupi ? » : elle règle seulement
+ * les images où les hanches sont à la hauteur des genoux.
+ * @returns {{ jambes: object, source: "declarees"|"mesurees"|"supposees" }}
+ */
+function jambesRetenues(a, { jambesManuel, siege }) {
+  if (POSTURES_JAMBES[jambesManuel]) return { jambes: POSTURES_JAMBES[jambesManuel], source: "declarees" };
+  const tranche = a.jambes.hanchesBasses && typeof siege === "boolean";
+  if (!a.jambesObservables && jambesManuel !== "mesure") {
+    return tranche ? { jambes: POSTURES_JAMBES[siege ? "assis" : "accroupi"], source: "declarees" }
+                   : { jambes: POSTURES_JAMBES.debout, source: "supposees" };
+  }
+  const { appuiBilateral, flexionGenou, assis } = a.jambes;
+  return { jambes: { appuiBilateral, flexionGenou, assis: tranche ? siege : assis }, source: "mesurees" };
+}
+
+/**
  * Transforme des relevés en série cotée.
  * @param {Array} releves — sortie de parcourirVideo / releverImage
  * @param {object} params — paramètres non observables et seuils :
  *   { chargeKg, effortBrusque, prise, statique, repete, instable,
- *     cote, epauleHaussee, brasSoutenu, seuils… }
+ *     cote, epauleHaussee, brasSoutenu, jambesManuel, siege, dosAppuye, seuils… }
  */
 export function coter(releves, params = {}) {
   const opts = {
@@ -258,6 +277,7 @@ export function coter(releves, params = {}) {
 
   const images = bruts.map((b, i) => {
     const a = lisses[i];
+    const { jambes, source } = jambesRetenues(a, params);
     /* Les seuils booléens sont réévalués sur les angles lissés. */
     const versREBA = {
       tronc: { flexion: a.tronc.flexion,
@@ -266,14 +286,7 @@ export function coter(releves, params = {}) {
       cou:   { flexion: a.cou.flexion,
                torsion: a.cou.torsionDeg > opts.seuilTorsion,
                inclinaison: a.cou.inclinaisonDeg > opts.seuilInclinaison },
-      /* Jambes hors cadre : on ne cote pas sur des repères extrapolés. On
-         retient l'hypothèse de l'opérateur (debout, appui bilatéral par
-         défaut) et l'interface signale que ce segment n'est pas mesuré. */
-      jambes: (a.jambesObservables || params.jambesManuel === "mesure")
-        ? { appuiBilateral: a.jambes.appuiBilateral,
-            flexionGenou: a.jambes.flexionGenou,
-            assis: a.jambes.assis }
-        : POSTURES_JAMBES[params.jambesManuel] || POSTURES_JAMBES.debout,
+      jambes,
       bras:  { flexion: a.bras.flexionBras,
                abduction: a.bras.abductionDeg > 45,
                epauleHaussee: !!params.epauleHaussee,
@@ -286,7 +299,6 @@ export function coter(releves, params = {}) {
       prise:    { prise: params.prise || 0 },
       activite: { statique: !!params.statique, repete: !!params.repete, instable: !!params.instable }
     };
-    const jambesEstimees = !a.jambesObservables && params.jambesManuel !== "mesure";
     /* Les deux méthodes sont calculées à chaque image : ce ne sont que des
        lectures de tables, et ça permet de basculer de l'une à l'autre sans
        relancer quoi que ce soit. */
@@ -297,13 +309,12 @@ export function coter(releves, params = {}) {
                    deviation: a.bras.deviationDeg > opts.seuilDeviation },
       pronosupination: { finDeCourse: !!params.pronosupination },
       cou:       { ...versREBA.cou },
-      tronc:     { ...versREBA.tronc, assisSoutenu: versREBA.jambes.assis },
+      /* Tronc à 1 : assis ET bien soutenu. L'image ne dit pas si le dos s'appuie : l'observateur le dit. */
+      tronc:     { ...versREBA.tronc, assisSoutenu: jambes.assis && !!params.dosAppuye },
       /* RULA ne demande qu'une chose des jambes : appuyées et équilibrées, ou
          non. Assis avec appui compte comme équilibré ; debout, il faut les deux
          pieds au sol et pas d'accroupissement marqué. */
-      jambes:    { appuiEquilibre: versREBA.jambes.assis
-                     ? true
-                     : (versREBA.jambes.appuiBilateral && versREBA.jambes.flexionGenou < 60) },
+      jambes:    { appuiEquilibre: jambes.assis || (jambes.appuiBilateral && jambes.flexionGenou < 60) },
       charge:    { ...versREBA.charge },
       activite:  { ...versREBA.activite }
     };
@@ -312,8 +323,10 @@ export function coter(releves, params = {}) {
     return {
       t: b.releve.t,
       ecran: b.releve.ecran,
-      /* Ce qui a été supposé plutôt que mesuré, pour l'afficher. */
-      avertissements: jambesEstimees ? ["jambes"] : [],
+      /* D'où viennent les jambes : déclarées, mesurées ou supposées. L'avertissement dit qu'aucun
+         angle de genou n'est mesuré. */
+      jambes: source,
+      avertissements: source === "mesurees" ? [] : ["jambes"],
       /* Conservés pour pouvoir recoter (charge, prise, activité) sans
          repasser par la détection, qui est la partie coûteuse. */
       monde: b.releve.monde,

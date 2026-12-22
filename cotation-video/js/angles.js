@@ -138,6 +138,25 @@ export function anglesCou(pts, R) {
 }
 
 /* ---------- Jambes ---------- */
+
+/* Assis ou accroupi ? Dans les deux cas, les hanches sont à la hauteur des genoux. Sans siège, le
+   poids du corps doit tomber au-dessus des pieds, sinon la personne tombe : s'il tombe loin derrière
+   les chevilles, c'est qu'un siège le porte. Parts du poids et centres des segments : Winter,
+   « Biomechanics and Motor Control of Human Movement », table 4.1 (tête, bras et tronc 67,8 % du
+   poids, à 62,6 % du trajet hanche-épaule ; cuisses 20 %, à 43,3 % ; jambes et pieds 12,2 %, à 60,6 %).
+   Le seuil, lui, est celui de l'outil : un cinquième de la longueur de la jambe, soit environ 17 cm. */
+const SEUIL_SIEGE = 0.2;
+
+/** De combien le poids du corps tombe derrière les chevilles, rapporté à la longueur de la jambe. */
+function reculDuPoids(epaules, hanches, genoux, chevilles) {
+  const sur = (a, b, part) => add(a, mul(sub(b, a), part));
+  const poids = [[sur(hanches, epaules, 0.626), 0.678], [sur(hanches, genoux, 0.433), 0.2], [sur(genoux, chevilles, 0.606), 0.122]]
+    .reduce((somme, [centre, part]) => add(somme, mul(centre, part)), { x: 0, y: 0, z: 0 });
+  const avant = unite(projPlan(sub(genoux, hanches), { x: 0, y: -1, z: 0 }));
+  return dot(sub(chevilles, poids), avant)
+    / Math.max(0.15, norme(sub(genoux, hanches)) + norme(sub(chevilles, genoux)));
+}
+
 export function anglesJambes(pts, R) {
   const flexionG = 180 - angleArticulaire(v(pts[P.HANCHE_G]), v(pts[P.GENOU_G]), v(pts[P.CHEVILLE_G]));
   const flexionD = 180 - angleArticulaire(v(pts[P.HANCHE_D]), v(pts[P.GENOU_D]), v(pts[P.CHEVILLE_D]));
@@ -149,17 +168,19 @@ export function anglesJambes(pts, R) {
   const denivele = Math.abs(chevilleG.y - chevilleD.y) / longueurJambe;
   const appuiBilateral = denivele < 0.15;
 
-  /* Position assise : hanches et genoux à peu près à la même hauteur,
-     genoux fléchis. */
-  const hancheY = milieu(v(pts[P.HANCHE_G]), v(pts[P.HANCHE_D])).y;
-  const genouY = milieu(v(pts[P.GENOU_G]), v(pts[P.GENOU_D])).y;
-  const assis = (Math.abs(genouY - hancheY) / longueurJambe < 0.25)
-             && Math.max(flexionG, flexionD) > 60;
+  /* Hanches et genoux à peu près à la même hauteur, genoux fléchis : la personne est assise ou
+     accroupie. L'image ne montre pas toujours le siège, donc l'interface pose la question. En
+     attendant la réponse, seul un poids porté loin derrière les pieds se lit « assis » : le doute
+     reste du côté accroupi, qui cote plus haut. */
+  const genoux = milieu(v(pts[P.GENOU_G]), v(pts[P.GENOU_D]));
+  const hanchesBasses = (Math.abs(genoux.y - R.midHanches.y) / longueurJambe < 0.25)
+                     && Math.max(flexionG, flexionD) > 60;
+  const recul = reculDuPoids(R.midEpaules, R.midHanches, genoux, milieu(chevilleG, chevilleD));
 
   return {
     flexionGenou: Math.max(flexionG, flexionD),
     flexionGenouG: flexionG, flexionGenouD: flexionD,
-    appuiBilateral, assis, denivele
+    appuiBilateral, hanchesBasses, assis: hanchesBasses && recul > SEUIL_SIEGE, recul, denivele
   };
 }
 
