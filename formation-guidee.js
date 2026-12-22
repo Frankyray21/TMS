@@ -982,7 +982,7 @@
     charge: ['borg', 'borg', 'fatigue', 'controle', 'controle', 'assis', 'disque'],
     sommeil: ['recuperation', 'recuperation', 'recuperation', 'quart', 'quart', 'quart'],
     hygiene: ['hydratation', 'hydratation', 'habitudes', 'habitudes', 'habitudes'],
-    reflexes: ['principe1', 'signaler', 'pousser', 'principe4', 'signaler']
+    reflexes: ['principe2', 'signaler', 'pousser', 'principe4', 'signaler']
   };
   /* Quiz terminé : chaque question manquée mène à sa leçon. */
   function aRevoir(m) {
