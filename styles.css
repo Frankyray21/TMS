@@ -2769,6 +2769,10 @@ body.snap .foot{scroll-snap-align:end}
 /* Mobile */
 @media(max-width:640px){
   .sess-chip-name{max-width:min(11rem,44vw)}
+  /* La loupe descend sur la ligne du menu : en haut, la pastille du nom la recouvrait et
+     toucher la loupe ouvrait la session. */
+  .toc-brand{flex:1 0 100%}
+  .toc-nav{flex:1 1 0;min-width:0}
   .sess-actions .sess-btn{flex:1 1 100%}
   .tour-pop{width:calc(100vw - 20px)}
 }
