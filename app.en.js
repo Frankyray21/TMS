@@ -2238,7 +2238,7 @@ if (voileSim) {
      a:1,f:"An MSD affects the muscles, tendons, nerves, ligaments or joints. It's rarely caused by a single accident: it builds up gradually when the load exceeds your capacity to recover."},
     {q:"In what order does the pain of an MSD develop if you don't act?",
      o:["Lesion, then pain, then discomfort","Pain, then discomfort, then healing","Discomfort, then pain, then lesion","It all hits at once, with no stages"],
-     a:2,f:"The same damage goes from simple discomfort (acute phase) to stubborn pain, then to a lasting lesion. The longer you wait, the longer recovery takes: that's why you need to act as soon as the discomfort shows up."},
+     a:2,f:"The same damage goes from simple discomfort to stubborn pain, then to a lasting lesion. The longer you wait, the longer recovery takes: that's why you need to act as soon as the discomfort shows up."},
     {q:"When should you act to keep an MSD from setting in?",
      o:["As soon as the first discomfort appears","Only when the pain keeps you from working","When the lesion is confirmed by a doctor","When a coworker notices it"],
      a:0,f:"The window to act is the discomfort stage. At this stage the damage is still reversible: acting early (recovery, adjustments) keeps the micro-injuries from building up toward pain and then a lesion."},
