@@ -12,13 +12,13 @@ function element() {
   e.classList = { add: c => e.classes.add(c), remove: c => e.classes.delete(c), contains: c => e.classes.has(c) };
   return e;
 }
-function recherche(nom, liens = []) {
+function recherche(nom, liens = [], sujets = []) {
   const src = fs.readFileSync(path.join(__dirname, "..", nom), "utf8");
   const debut = src.indexOf("  var cmdk=document.getElementById('cmdk')"), fin = src.indexOf("\n})();", debut);
   assert.ok(debut > 0 && fin > debut, nom);
   const els = { cmdk: element(), cmdkInput: element(), cmdkList: element(), searchOpen: element() }, journal = [], location = {};
   vm.runInNewContext(`(function(){ var lastFocus=null;\n${src.slice(debut, fin)}\n})();`, {
-    document: { getElementById: k => els[k], querySelectorAll: sel => sel === ".toc-link" ? liens : [], querySelector: () => null, activeElement: els.searchOpen, addEventListener() {} },
+    document: { getElementById: k => els[k], querySelectorAll: sel => ({ ".toc-link": liens, "h3.sub-h": sujets })[sel] || [], querySelector: () => null, activeElement: els.searchOpen, addEventListener() {} },
     MODAL_DATA: { lombalgie: { title: "Lombalgie", tag: "TMS", desc: "", risk: [], prev: [] }, genoux: { title: "Genoux", tag: "Zone", desc: "", risk: [], prev: [] } },
     openModal: k => journal.push("fiche " + k), lockScroll() {}, unlockScroll() {}, bgInert() {}, setTimeout: f => f(), window: { location }, RM: true
   });
@@ -51,6 +51,7 @@ for (const nom of ["app.js", "app.en.js"]) {
 }
 
 const lire = nom => fs.readFileSync(path.join(__dirname, "..", nom), "utf8");
+const titresTrouves = r => [...r.els.cmdkList.innerHTML.matchAll(/data-i="\d+"[^>]*><span class="ci-k">[^<]*<\/span><span>([^<]*)<\/span>/g)].map(m => m[1]);
 
 /* « Quiz prévention TMS » cherchait #quiz dans la page : hors de la partie 5, la fenêtre se fermait et rien ne bougeait. */
 for (const x of ["", ".en"]) {
@@ -60,7 +61,7 @@ for (const x of ["", ".en"]) {
         hash: ancre && ancre !== "#" ? ancre : "", textContent: numero + titre,
         querySelector: () => numero ? { textContent: numero } : null, getAttribute: () => adresse + (ancre || "")
       }));
-      const r = recherche(`app${x}.js`, liens), choix = () => [...r.els.cmdkList.innerHTML.matchAll(/data-i="\d+"[^>]*><span class="ci-k">[^<]*<\/span><span>([^<]*)<\/span>/g)].map(m => m[1]);
+      const r = recherche(`app${x}.js`, liens), choix = () => titresTrouves(r);
       assert.deepEqual(choix().filter(t => /^[?\d✓&]/.test(t)), [], "le numéro du menu n'est pas collé au titre");
       r.taper("quiz");
       const titres = choix(), adresses = titres.map((t, i) => {
@@ -74,6 +75,17 @@ for (const x of ["", ".en"]) {
       assert.match(lire(adresses[0].split("#")[0]), /id="quiz"/);
     });
   }
+}
+
+/* En anglais, « : click a card » restait collé au titre trouvé (le tri ne connaissait que « clique »). */
+for (const x of ["", ".en"]) {
+  test(`index${x}.html : la recherche montre le titre sans sa consigne`, () => {
+    const sujets = [...lire(`index${x}.html`).matchAll(/<h3[^>]* class="sub-h[^>]*>([\s\S]*?)<\/h3>/g)].map((m, i) => ({ id: "s" + i, textContent: m[1].replace(/<[^>]+>/g, "") }));
+    assert.ok(sujets.some(s => /: cli(?:que|ck) /.test(s.textContent)));
+    const titres = titresTrouves(recherche(`app${x}.js`, [], sujets));
+    assert.ok(titres.includes(x ? "Types of MSDs" : "Les types de TMS"), titres.join(" | "));
+    assert.deepEqual(titres.filter(t => /cli(?:que|ck)/i.test(t)), []);
+  });
 }
 
 /* Une visibilité qui s'anime (la sienne, ou celle dont hérite un bouton en « transition: all ») laisse la fenêtre
