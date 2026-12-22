@@ -366,6 +366,7 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 .borg-open{display:inline-flex;align-items:center;gap:.55rem;flex-shrink:0;background:var(--g-red);border:none;color:#fff;font-family:inherit;font-weight:800;font-size:.98rem;padding:.85rem 1.5rem;border-radius:50px;cursor:pointer;box-shadow:0 8px 22px rgba(210,35,37,.32);transition:transform .15s,filter .2s,box-shadow .2s}
 .borg-open:hover,.borg-open:focus-visible{transform:translateY(-3px);filter:brightness(1.1);box-shadow:0 12px 30px rgba(210,35,37,.45);outline:none}
 .panneau-borg{max-width:760px}
+.borg-rows .borg-detail{margin:.2rem 0 .6rem}
 .borg-detail{margin-top:1rem;background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem}
 .bd-head{display:flex;align-items:center;gap:.9rem;margin-bottom:.7rem}
 .bd-n{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:#06140d}

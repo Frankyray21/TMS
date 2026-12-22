@@ -2045,7 +2045,7 @@ if (voileSim) {
     })(i);}
   }
   function majRows(){
-    document.querySelectorAll(".borg-row").forEach(function(el){el.classList.toggle("on",+el.getAttribute("data-n")===BORG_SEL);});
+    document.querySelectorAll(".borg-row").forEach(function(el){var on=+el.getAttribute("data-n")===BORG_SEL;el.classList.toggle("on",on);el.setAttribute("aria-expanded",on);});
   }
   var BORG_CONSEIL=[
     "You can keep up this pace for as long as you need.",
@@ -2064,11 +2064,15 @@ if (voileSim) {
     var d=$("#borgDetail"); if(!d) return;
     var c=BORG_COUL[n],z=borgZone(n);
     d.hidden=false;
+    /* Right under the level picked: at the bottom of the list it was off a phone screen. */
+    var r=document.querySelector('.borg-row[data-n="'+n+'"]');
+    if(r){var y=r.getBoundingClientRect().top;r.after(d);vBorg.scrollTop+=r.getBoundingClientRect().top-y;}
     var bn=$("#bdN");bn.textContent=n;bn.style.background=c;bn.style.color="#06140d";
     $("#bdL").textContent=BORG[n][0];
     $("#bdE").textContent=BORG[n][1];
     var zl=$("#bdZone");zl.textContent=z[0];zl.style.background=z[1];zl.style.color=z[2];
     $("#bdConseil").textContent=BORG_CONSEIL[n];
+    d.scrollIntoView({block:"nearest"});
   }
   function ouvrirBorg(d){declB=d;majRows();if(BORG_SEL>=0)detailBorg(BORG_SEL);else{var bd=$("#borgDetail");if(bd)bd.hidden=true;}vBorg.classList.add("ouvert");document.body.style.overflow="hidden";$("#fermer-borg").focus();}
   function fermerBorg(){vBorg.classList.remove("ouvert");document.body.style.overflow=simOuvert()?"hidden":"";if(declB&&declB.focus)declB.focus();}
