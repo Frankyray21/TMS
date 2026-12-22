@@ -558,6 +558,14 @@
       + '</div>';
   }
 
+  /* Ce que la personne saura faire : affiché à l'ouverture de chaque module. */
+  var OBJECTIFS = {
+    comprendre: "By the end, you will know how to recognize an MSD and act at the first discomfort.",
+    charge: "By the end, you will know how to rate your effort and reduce muscle fatigue.",
+    sommeil: "By the end, you will know how to protect your sleep, even after a night shift.",
+    hygiene: "By the end, you will know which habits help you recover.",
+    reflexes: "By the end, you will know how to position yourself to lift a load, and who to tell about a discomfort."
+  };
   /* ---------------- RENDU : LECTEUR ---------------- */
   function renderViewer() {
     var st = steps();
@@ -569,7 +577,8 @@
       counter = (cur.ni + 1) + ' / ' + notionCount;
       barPct = Math.round((cur.ni + 1) / (notionCount + 1) * 100);
       title = cur.notion.title;
-      body = cur.notion.custom ? renderCustom(cur.notion) : renderGeneric(cur.notion);
+      body = (cur.ni === 0 && OBJECTIFS[m.id] ? '<p class="fg-objectif">🎯 ' + esc(OBJECTIFS[m.id]) + '</p>' : '')
+        + (cur.notion.custom ? renderCustom(cur.notion) : renderGeneric(cur.notion));
     } else {
       kicker = 'Module quiz'; counter = 'Quiz'; barPct = 100; title = 'Quiz · ' + m.title;
       body = renderQuiz(m);

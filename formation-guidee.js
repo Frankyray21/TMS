@@ -557,6 +557,14 @@
       + '</div>';
   }
 
+  /* Ce que la personne saura faire : affiché à l'ouverture de chaque module. */
+  var OBJECTIFS = {
+    comprendre: "À la fin, tu sauras reconnaître un TMS et agir dès le premier inconfort.",
+    charge: "À la fin, tu sauras mesurer ton effort et réduire la fatigue de tes muscles.",
+    sommeil: "À la fin, tu sauras protéger ton sommeil, même après un quart de nuit.",
+    hygiene: "À la fin, tu sauras quelles habitudes t'aident à récupérer.",
+    reflexes: "À la fin, tu sauras te placer pour soulever une charge, et à qui signaler un inconfort."
+  };
   /* ---------------- RENDU : LECTEUR ---------------- */
   function renderViewer() {
     var st = steps();
@@ -568,7 +576,8 @@
       counter = (cur.ni + 1) + ' / ' + notionCount;
       barPct = Math.round((cur.ni + 1) / (notionCount + 1) * 100);
       title = cur.notion.title;
-      body = cur.notion.custom ? renderCustom(cur.notion) : renderGeneric(cur.notion);
+      body = (cur.ni === 0 && OBJECTIFS[m.id] ? '<p class="fg-objectif">🎯 ' + esc(OBJECTIFS[m.id]) + '</p>' : '')
+        + (cur.notion.custom ? renderCustom(cur.notion) : renderGeneric(cur.notion));
     } else {
       kicker = 'Quiz du module'; counter = 'Quiz'; barPct = 100; title = 'Quiz · ' + m.title;
       body = renderQuiz(m);

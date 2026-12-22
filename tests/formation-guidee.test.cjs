@@ -189,3 +189,13 @@ for (const [langue, attend, echec] of [['fr', 'Chargement du modèle 3D', 'ne s\
     etat(false); assert.deepEqual([classes['mv-ready'], msg.hidden], [false, false]); assert.ok(msg.textContent.includes(echec));
   });
 }
+
+for (const [langue, debut] of [['fr', 'À la fin, tu sauras'], ['en', 'By the end, you will know']]) {
+  test(`${langue} : chaque module s'ouvre sur ce que la personne saura faire`, () => {
+    const { f, app } = formation(langue);
+    f.steps().forEach((s, i) => {
+      f.go('viewer', i);
+      assert.equal(texte(app.innerHTML).includes(debut), s.kind === 'notion' && s.ni === 0, 'étape ' + i);
+    });
+  });
+}

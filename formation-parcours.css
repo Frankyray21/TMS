@@ -79,3 +79,6 @@
 
 /* Tablette debout : la carte de progression est centrée sous le texte. */
 @media (min-width:641px) and (max-width:980px){.fg-hero-visual{margin:0 auto}}
+
+/* Objectif du module, sur sa première leçon. */
+.fg-objectif{margin:0 0 1.2rem;padding:.8rem 1rem;border:1px solid #334155;border-radius:12px;background:#0d1320;color:#fff;font-size:1.05rem;font-weight:600}
