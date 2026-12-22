@@ -1712,12 +1712,14 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
     text-transform: uppercase;
     letter-spacing: 1px;
     margin-bottom: 10px;
-    padding-left: 12px;
-    border-left: 4px solid;
+    display: flex;
+    align-items: center;
+    gap: 9px;
   }
-  .sim-cat.c-bio h3 { border-color: var(--bleu-clair); color: #7cc3e8; }
-  .sim-cat.c-ind h3 { border-color: var(--orange-clair); color: #ffb567; }
-  .sim-cat.c-env h3 { border-color: var(--vert-clair); color: #a4d96c; }
+  .sim-cat h3::before { content: ''; flex: 0 0 auto; width: .75em; height: .75em; border-radius: 3px; background: currentColor; }
+  .sim-cat.c-bio h3 { color: #7cc3e8; }
+  .sim-cat.c-ind h3 { color: #ffb567; }
+  .sim-cat.c-env h3 { color: #a4d96c; }
   .case {
     position: relative;
     display: flex;

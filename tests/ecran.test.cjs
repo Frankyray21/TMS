@@ -7,6 +7,9 @@ const path = require('node:path');
 
 const racine = path.join(__dirname, '..');
 const lire = nom => fs.readFileSync(path.join(racine, nom), 'utf8');
+const FEUILLES = ['styles.css', 'formation.css', 'formation-parcours.css', 'evaluation/evaluation.css'];
+/* Chaque règle « sélecteur { déclarations } », commentaires et règles d'impression à part. */
+const regles = css => [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => ({ sel: m[1].trim().replace(/\s+/g, ' '), corps: m[2] }));
 
 test('les pieds de page donnent la même date de mise à jour partout, en français et en anglais', () => {
   const MOIS = { janvier: 'January', février: 'February', mars: 'March', avril: 'April', mai: 'May', juin: 'June', juillet: 'July', août: 'August', septembre: 'September', octobre: 'October', novembre: 'November', décembre: 'December' };
@@ -16,5 +19,14 @@ test('les pieds de page donnent la même date de mise à jour partout, en franç
   for (const p of pages) {
     assert.deepEqual(date(p + '.html', /Mise à jour : (\p{L}+) (\d{4})/u), attendu, p + '.html');
     assert.deepEqual(date(p + '.en.html', /Updated: (\p{L}+) (\d{4})/u), [MOIS[attendu[0]], attendu[1]], p + '.en.html');
+  }
+});
+
+test('aucune carte n\'a de grosse bordure gauche colorée (DESIGN.md)', () => {
+  /* Exceptions : le menu latéral (repère de la page ouverte) et le titre du document imprimé. */
+  const permis = /^(\.nav-item|\.toc-link|\.print-doc)/;
+  for (const f of FEUILLES) for (const r of regles(lire(f))) {
+    if (permis.test(r.sel)) continue;
+    assert.doesNotMatch(r.corps, /border-left(-width)?:\s*([2-9]|\d\d)px(?! solid transparent)/, f + ' : ' + r.sel);
   }
 });
