@@ -46,3 +46,17 @@ test("accueil, mouvement réduit : rien n'est animé, la transition des cartes r
   assert.equal(notes.length, 0);
   assert.deepEqual(page[".paths > *"].map(e => e.style.transition), ["", ""]);
 });
+
+/* Les titres héritaient de l'interligne du texte (1,7) : « Commencer la / formation guidée » se lisait comme deux titres. */
+test("titres : jamais plus de 1,2 d'interligne", () => {
+  const css = lire("styles.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const base = /:where\(([^)]*)\)\{line-height:([\d.]+)\}/.exec(css);
+  assert.ok(base && Number(base[2]) <= 1.2);
+  for (const t of ["h1", "h2", "h3", "h4", "h5", ".eyebrow", ".vxc-t", ".ev-comment-t"]) assert.ok(base[1].split(",").includes(t), t);
+  /* une règle plus précise ne doit pas remonter l'interligne d'un titre en capitales */
+  for (const [, sel, regle] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!/\b(?:h[1-5]|eyebrow|quiz-q)\b/.test(sel) || !/text-transform:\s*uppercase/.test(regle)) continue;
+    const lh = /line-height:\s*([\d.]+)/.exec(regle);
+    if (lh) assert.ok(Number(lh[1]) <= 1.2, sel.trim() + " : " + lh[1]);
+  }
+});
