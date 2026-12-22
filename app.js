@@ -2278,7 +2278,7 @@ if (voileSim) {
   function qesc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":"&quot;";});}
   var QUESTIONS=[
     {q:"Qu'est-ce qu'un trouble musculosquelettique (TMS) ?",
-     o:["Une blessure soudaine et unique, comme une fracture","Une atteinte des muscles, tendons, nerfs ou articulations qui s'installe surtout par usure","Une maladie contagieuse propre aux mines","Un trouble uniquement psychologique lié au stress"],
+     o:["Une blessure soudaine et unique, comme une fracture","Une usure des muscles, tendons ou articulations","Une maladie contagieuse propre aux mines","Un trouble uniquement psychologique lié au stress"],
      a:1,f:"Un TMS touche les muscles, tendons, nerfs, ligaments ou articulations. Il est rarement dû à un seul accident : il s'installe progressivement quand la charge dépasse la capacité de récupération."},
     {q:"Dans quel ordre la douleur d'un TMS évolue-t-elle si on n'agit pas ?",
      o:["Lésion, puis douleur, puis inconfort","Douleur, puis inconfort, puis guérison","Inconfort, puis douleur, puis lésion","Tout arrive d'un coup, sans étapes"],
@@ -2287,10 +2287,10 @@ if (voileSim) {
      o:["Dès les premiers inconforts","Seulement quand la douleur empêche de travailler","Quand la lésion est confirmée par un médecin","Quand un collègue le remarque"],
      a:0,f:"La fenêtre d'action, c'est le stade inconfort. À ce stade l'atteinte reste réversible : agir tôt (récupération, ajustements) évite que les microlésions s'accumulent vers la douleur puis la lésion."},
     {q:"Un TMS a généralement…",
-     o:["Une seule cause précise","Plusieurs facteurs qui se combinent et se multiplient","Toujours une cause environnementale","Une cause purement génétique"],
+     o:["Une seule cause précise","Plusieurs causes qui se combinent","Toujours une cause environnementale","Une cause purement génétique"],
      a:1,f:"Effort, posture, répétition, fatigue et environnement se cumulent. Cocher plusieurs familles de facteurs à la fois fait grimper le risque plus vite, car les facteurs se multiplient entre eux."},
     {q:"Pourquoi le travail musculaire statique (contraction maintenue) est-il plus fatigant ?",
-     o:["Parce qu'il fait transpirer davantage","Parce que le muscle contracté comprime ses vaisseaux et reçoit moins de sang","Parce qu'il demande plus de concentration","Il n'est pas plus fatigant que le travail dynamique"],
+     o:["Parce qu'il fait transpirer davantage","Parce que le muscle contracté reçoit moins de sang","Parce qu'il demande plus de concentration","Il n'est pas plus fatigant que le travail dynamique"],
      a:1,f:"Quand le muscle reste contracté, il comprime ses propres vaisseaux : le sang circule mal, l'oxygène et les nutriments arrivent moins, et la fatigue arrive plus vite. Même 2 % de la force maximale suffit à réduire l'apport sanguin."},
     {q:"À quoi sert l'échelle de l'effort perçu (échelle de Borg) ?",
      o:["À mesurer le poids exact d'une charge","À mettre un chiffre sur l'effort ressenti, de 0 à 10","À évaluer la température du milieu de travail","À noter la qualité du sommeil"],
@@ -2302,10 +2302,10 @@ if (voileSim) {
      o:["Pas du tout, le café compense","Autant qu'un taux d'alcool de 0,05","Seulement chez les personnes âgées","Uniquement la nuit"],
      a:1,f:"Une fatigue extrême dégrade les réflexes et le jugement autant qu'un taux d'alcool de 0,05. Le café ne fait que masquer la fatigue : seule la vraie solution est le sommeil."},
     {q:"Quelle est la bonne technique pour soulever une charge ?",
-     o:["Dos arrondi, jambes droites, charge loin du corps","Plier les genoux, garder le dos naturel et la charge près du corps","Tourner le tronc pour aller plus vite","Soulever d'un coup sec pour en finir"],
+     o:["Dos arrondi, jambes droites, charge loin du corps","Genoux pliés, dos naturel, charge près du corps","Tourner le tronc pour aller plus vite","Soulever d'un coup sec pour en finir"],
      a:1,f:"Charge près du corps, dos en position naturelle, on plie les genoux et on pivote avec les pieds plutôt qu'en tordant le tronc. Demander une aide mécanique n'est pas une faiblesse."},
     {q:"Que faire face à un inconfort qui revient au travail ?",
-     o:["L'ignorer, c'est normal","Le cacher pour ne pas paraître faible","Le signaler tôt à son superviseur ou au comité santé-sécurité","Attendre que ça devienne chronique"],
+     o:["L'ignorer, c'est normal","Le cacher à tes collègues pour ne pas paraître faible","Le signaler tôt : superviseur ou comité SST","Attendre que ça devienne chronique"],
      a:2,f:"Un inconfort qui revient est une information à partager vite. Pris tôt, un TMS se soigne plus facilement, on peut ajuster le poste, et ton signalement protège aussi tes collègues."}
   ];
   /* La section qui répond à chaque question : [partie, ancre, titre]. */

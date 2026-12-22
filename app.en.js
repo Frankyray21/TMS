@@ -2278,7 +2278,7 @@ if (voileSim) {
   function qesc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":"&quot;";});}
   var QUESTIONS=[
     {q:"What is a musculoskeletal disorder (MSD)?",
-     o:["A sudden, one-time injury, like a fracture","Damage to the muscles, tendons, nerves or joints that develops mostly through wear","A contagious disease specific to mines","A purely psychological disorder linked to stress"],
+     o:["A sudden, one-time injury, like a fracture","Wear and tear of the muscles, tendons or joints","A contagious disease specific to mines","A purely psychological disorder linked to stress"],
      a:1,f:"An MSD affects the muscles, tendons, nerves, ligaments or joints. It's rarely caused by a single accident: it builds up gradually when the load exceeds your capacity to recover."},
     {q:"In what order does the pain of an MSD develop if you don't act?",
      o:["Lesion, then pain, then discomfort","Pain, then discomfort, then healing","Discomfort, then pain, then lesion","It all hits at once, with no stages"],
@@ -2287,10 +2287,10 @@ if (voileSim) {
      o:["As soon as the first discomfort appears","Only when the pain keeps you from working","When the lesion is confirmed by a doctor","When a coworker notices it"],
      a:0,f:"The window to act is the discomfort stage. At this stage the damage is still reversible: acting early (recovery, adjustments) keeps the micro-injuries from building up toward pain and then a lesion."},
     {q:"An MSD usually has…",
-     o:["A single specific cause","Several factors that combine and multiply","Always an environmental cause","A purely genetic cause"],
+     o:["A single specific cause","Several causes that combine","Always an environmental cause","A purely genetic cause"],
      a:1,f:"Effort, posture, repetition, fatigue and environment add up. Ticking off several families of factors at once drives the risk up faster, because the factors multiply with one another."},
     {q:"Why is static muscle work (a sustained contraction) more tiring?",
-     o:["Because it makes you sweat more","Because the contracted muscle squeezes its own blood vessels and gets less blood","Because it takes more focus","It's no more tiring than dynamic work"],
+     o:["Because it makes you sweat more","Because the muscle gets less blood","Because it takes more focus","It's no more tiring than dynamic work"],
      a:1,f:"When the muscle stays contracted, it squeezes its own blood vessels: blood flows poorly, less oxygen and fewer nutrients get through, and fatigue sets in faster. Even 2 % of your maximum strength is enough to cut down the blood supply."},
     {q:"What is the rating of perceived exertion (Borg scale) for?",
      o:["To measure the exact weight of a load","To put a number on the effort you feel, from 0 to 10","To gauge the temperature of the workplace","To rate your sleep quality"],
@@ -2299,13 +2299,13 @@ if (voileSim) {
      o:["3 to 4 h","5 to 6 h","7 to 9 h","10 to 12 h"],
      a:2,f:"The target is 7 to 9 h per 24 h, at regular times. You can't make up for fatigue with a single sleep-in: it builds up like a debt."},
     {q:"Staying awake 17 to 19 hours straight affects your alertness…",
-     o:["Not at all, coffee makes up for it","As much as a blood alcohol level of 0,05","Only in older people","Only at night"],
-     a:1,f:"Extreme fatigue degrades your reflexes and judgment as much as a blood alcohol level of 0,05. Coffee only masks the fatigue: the only real solution is sleep."},
+     o:["Not at all, coffee makes up for it","As much as a blood alcohol level of 0.05","Only in older people","Only at night"],
+     a:1,f:"Extreme fatigue degrades your reflexes and judgment as much as a blood alcohol level of 0.05. Coffee only masks the fatigue: the only real solution is sleep."},
     {q:"What's the right technique for lifting a load?",
-     o:["Rounded back, straight legs, load far from your body","Bend your knees, keep your back natural and the load close to your body","Twist your torso to go faster","Lift with a quick jerk to get it over with"],
+     o:["Rounded back, straight legs, load far from your body","Bent knees, natural back, load close to your body","Twist your torso to go faster","Lift with a quick jerk to get it over with"],
      a:1,f:"Load close to your body, back in a natural position, you bend your knees and pivot with your feet rather than twisting your torso. Asking for a mechanical aid isn't a weakness."},
     {q:"What should you do about discomfort that keeps coming back at work?",
-     o:["Ignore it, it's normal","Hide it so you don't look weak","Report it early to your supervisor or the health and safety committee","Wait until it becomes chronic"],
+     o:["Ignore it, it's normal","Hide it from your coworkers so you don't look weak","Report it early: supervisor or H&S committee","Wait until it becomes chronic"],
      a:2,f:"Discomfort that keeps coming back is information to share quickly. Caught early, an MSD is easier to treat, the workstation can be adjusted, and your report also protects your coworkers."}
   ];
   /* La section qui répond à chaque question : [partie, ancre, titre]. */
