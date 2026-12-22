@@ -546,9 +546,9 @@
       + '<p style="color:#8694ad;font-size:.88rem;margin:0 0 18px">Ta réussite doit être <strong style="color:#cbd5e1">enregistrée</strong> pour être transmise à Machines Roger International.</p>'
       + '<div class="att-emp" style="position:relative;margin:0 0 18px">'
       + '<label for="attName" style="display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e2e8f0;margin-bottom:8px"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#d22325;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800">1</span> Choisis ton nom dans la liste</label>'
-      + '<input id="attName" type="text" autocomplete="off" placeholder="Prénom et nom" value="' + esc(state.certName) + '" style="width:100%;background:#0d1320;border:1px solid #1e293b;border-radius:10px;padding:.7rem .9rem;color:#f1f5f9;font:inherit;font-size:1rem">'
-      + '<div id="empSugg" class="emp-sugg" hidden></div>'
-      + '<p id="empHint" style="color:#8694ad;font-size:.82rem;margin:.5rem 0 0">Commence à taper ton nom, puis choisis-le dans la liste.</p></div>'
+      + '<input id="attName" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="empSugg" aria-describedby="empHint" placeholder="Prénom et nom" value="' + esc(state.certName) + '" style="width:100%;background:#0d1320;border:1px solid #1e293b;border-radius:10px;padding:.7rem .9rem;color:#f1f5f9;font:inherit;font-size:1rem">'
+      + '<div id="empSugg" class="emp-sugg" role="listbox" aria-label="Noms trouvés" hidden></div>'
+      + '<p id="empHint" role="status" style="color:#8694ad;font-size:.82rem;margin:.5rem 0 0">Commence à taper ton nom, puis choisis-le dans la liste.</p></div>'
       + appSignBlock()
       + '<details style="margin-bottom:20px"><summary style="cursor:pointer;padding:8px 0">' + attText('Donner un avis (facultatif)', 'Leave feedback (optional)') + '</summary>' + appSurveyBlock() + '</details>'
       + '<label style="display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e2e8f0;margin-bottom:8px"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#d22325;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800">3</span> Enregistre ta formation</label>'
@@ -1552,7 +1552,20 @@
     var sugg = document.getElementById('empSugg'), hint = document.getElementById('empHint');
     var pickedId = '', pickedName = '', tmr = null, lastReq = 0;
     function db(s) { try { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { return s; } }
-    function hideSugg() { if (sugg) { sugg.hidden = true; sugg.innerHTML = ''; } }
+    /* Au clavier : les flèches parcourent la liste, Entrée choisit, Échap ferme. Le focus reste dans le champ. */
+    var noms = [], actif = -1;
+    function hideSugg() {
+      if (sugg) { sugg.hidden = true; sugg.innerHTML = ''; }
+      noms = []; actif = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
+    }
+    function surligner(i) {
+      actif = i; input.setAttribute('aria-activedescendant', 'empOpt' + i);
+      Array.prototype.forEach.call(sugg.children, function (o, k) { o.classList.toggle('active', k === i); o.setAttribute('aria-selected', String(k === i)); if (k === i) o.scrollIntoView({ block: 'nearest' }); });
+    }
+    function choisir(it) {
+      pickedId = it.id; pickedName = it.name; input.value = it.name; input.dataset.empId = it.id; upd(); setHint('Relié à ton dossier employé ✓'); hideSugg();
+      try { if (window.TMSSession) window.TMSSession.set({ name: it.name, empId: it.id }); } catch (e) {}
+    }
     function setHint(t) { if (hint) hint.textContent = t; }
     function upd() {
       setCertName((input.value || '').trim());
@@ -1568,12 +1581,15 @@
       if (!sugg) return;
       if (!list.length) { hideSugg(); setHint('Aucune correspondance : ton nom sera enregistré tel quel.'); return; }
       sugg.innerHTML = '';
-      list.forEach(function (it) {
+      list.forEach(function (it, i) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'emp-item'; b.innerHTML = hl(it.name, term);
-        b.addEventListener('mousedown', function (e) { e.preventDefault(); pickedId = it.id; pickedName = it.name; input.value = it.name; input.dataset.empId = it.id; upd(); setHint('Relié à ton dossier employé ✓'); hideSugg(); try { if (window.TMSSession) window.TMSSession.set({ name: it.name, empId: it.id }); } catch (e2) {} });
+        b.id = 'empOpt' + i; b.tabIndex = -1; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', 'false');
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); choisir(it); });
+        b.addEventListener('click', function () { choisir(it); });
         sugg.appendChild(b);
       });
       sugg.hidden = false;
+      noms = list; actif = -1; input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', 'true');
     }
     function search() {
       var v = (input.value || '').trim();
@@ -1586,7 +1602,13 @@
     }
     input.addEventListener('input', function () { upd(); if (tmr) clearTimeout(tmr); tmr = setTimeout(search, 220); });
     input.addEventListener('blur', function () { setTimeout(hideSugg, 150); });
-    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideSugg(); });
+    input.addEventListener('keydown', function (e) {
+      if (!noms.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); surligner(Math.min(actif + 1, noms.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); surligner(Math.max(actif - 1, 0)); }
+      else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); choisir(noms[actif]); }
+      else if (e.key === 'Escape') { e.preventDefault(); hideSugg(); }
+    });
   }
 
   /* ---------------- LIAISON D'ÉVÉNEMENTS ---------------- */

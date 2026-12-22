@@ -95,6 +95,7 @@ html.fmode .part-nav,html.fmode .scroll-cue,html.fmode .foot{display:none!import
 .emp-item{display:block;width:100%;text-align:left;padding:.62rem .9rem;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text);font:inherit;cursor:pointer}
 .emp-item:last-child{border-bottom:0}
 .emp-item:hover,.emp-item.active{background:rgba(210,35,37,.16)}
+.emp-item.active{outline:2px solid var(--accent-l);outline-offset:-2px}
 .emp-item b{color:var(--accent-l);font-weight:800}
 .emp-hint{margin:.5rem .1rem 0;color:var(--muted);font-size:.86rem}
 .emp-hint.ok{color:var(--success)}

@@ -142,9 +142,9 @@
     g.innerHTML = '<p class="att-congrats">🎉 ' + T.congrats + '</p>'
       + '<div class="att-field att-emp">'
       +   '<span>' + T.nameLbl + '</span>'
-      +   '<input type="text" id="attName" placeholder="' + T.namePh + '" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="empSugg" value="' + nm.replace(/"/g, '&quot;') + '">'
-      +   '<div id="empSugg" class="emp-sugg" role="listbox" hidden></div>'
-      +   '<p class="emp-hint" id="empHint">' + T.empHint + '</p>'
+      +   '<input type="text" id="attName" placeholder="' + T.namePh + '" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="empSugg" aria-describedby="empHint" value="' + nm.replace(/"/g, '&quot;') + '">'
+      +   '<div id="empSugg" class="emp-sugg" role="listbox" aria-label="' + (EN ? 'Names found' : 'Noms trouvés') + '" hidden></div>'
+      +   '<p class="emp-hint" id="empHint" role="status">' + T.empHint + '</p>'
       + '</div>'
       + '<div class="cert" id="certDoc">'
       + '<img class="cert-logo" src="images/logo_roger.png" alt="Machines Roger International">'
@@ -167,7 +167,16 @@
       try { localStorage.setItem(NKEY, v); } catch (e) {}
       if (pickedId && v.toLowerCase() !== pickedName.toLowerCase()) { pickedId = ''; pickedName = ''; input.dataset.empId = ''; setHint(T.empHint, false); }
     }
-    function hideSugg() { if (sugg) { sugg.hidden = true; sugg.innerHTML = ''; } input.setAttribute('aria-expanded', 'false'); }
+    /* Au clavier : les flèches parcourent la liste, Entrée choisit, Échap ferme. Le focus reste dans le champ. */
+    var noms = [], actif = -1;
+    function hideSugg() {
+      if (sugg) { sugg.hidden = true; sugg.innerHTML = ''; }
+      noms = []; actif = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
+    }
+    function surligner(i) {
+      actif = i; input.setAttribute('aria-activedescendant', 'empOpt' + i);
+      Array.prototype.forEach.call(sugg.children, function (o, k) { o.classList.toggle('active', k === i); o.setAttribute('aria-selected', String(k === i)); if (k === i) o.scrollIntoView({ block: 'nearest' }); });
+    }
     function pick(it) { pickedId = it.id; pickedName = it.name; input.value = it.name; input.dataset.empId = it.id; upd(); setHint(T.empLinked, true); hideSugg(); }
     function hl(name, term) {
       var t = db(name.toLowerCase()), qd = db((term || '').toLowerCase()), i = qd ? t.indexOf(qd) : -1;
@@ -178,13 +187,15 @@
       if (!sugg) return;
       if (!list.length) { hideSugg(); setHint(T.empNone, false); return; }
       sugg.innerHTML = '';
-      list.forEach(function (it) {
+      list.forEach(function (it, i) {
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'emp-item'; b.setAttribute('role', 'option');
+        b.type = 'button'; b.className = 'emp-item'; b.id = 'empOpt' + i; b.tabIndex = -1; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', 'false');
         b.innerHTML = hl(it.name, term);
         b.addEventListener('mousedown', function (e) { e.preventDefault(); pick(it); });
+        b.addEventListener('click', function () { pick(it); });
         sugg.appendChild(b);
       });
+      noms = list; actif = -1; input.removeAttribute('aria-activedescendant');
       sugg.hidden = false; input.setAttribute('aria-expanded', 'true');
     }
     var tmr = null, lastReq = 0;
@@ -200,7 +211,13 @@
     input.addEventListener('input', function () { upd(); if (tmr) clearTimeout(tmr); tmr = setTimeout(doSearch, 220); });
     input.addEventListener('focus', function () { if (!pickedId && (input.value || '').trim().length >= 2) doSearch(); });
     input.addEventListener('blur', function () { setTimeout(hideSugg, 150); });
-    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideSugg(); });
+    input.addEventListener('keydown', function (e) {
+      if (!noms.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); surligner(Math.min(actif + 1, noms.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); surligner(Math.max(actif - 1, 0)); }
+      else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); pick(noms[actif]); }
+      else if (e.key === 'Escape') { e.preventDefault(); hideSugg(); }
+    });
     upd(); setHint(T.empHint, false);
   }
 
