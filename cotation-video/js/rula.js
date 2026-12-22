@@ -172,14 +172,21 @@ export function coteMuscle({ statique = false, repete = false } = {}) {
 
 /**
  * Force et charge. L'échelle RULA diffère de celle de REBA : elle croise le
- * poids avec le caractère statique ou répété du geste.
+ * poids avec le caractère statique ou répété du geste (McAtamney et Corlett, 1993) :
+ *   0 — aucune résistance, ou moins de 2 kg par moments ;
+ *   1 — de 2 à 10 kg par moments ;
+ *   2 — de 2 à 10 kg tenus ou répétés, ou 10 kg et plus par moments ;
+ *   3 — 10 kg et plus tenus ou répétés, ou effort brusque.
+ * Une posture tenue SANS charge ne compte pas ici : elle a déjà son point dans
+ * coteMuscle. Moins de 2 kg tenus : cas non prévu par la feuille, coté 1.
  */
 export function coteForce({ chargeKg = 0, statique = false, repete = false, effortBrusque = false } = {}) {
   const soutenu = statique || repete;
   let cote;
-  if (chargeKg > 10 || effortBrusque) cote = 3;
+  if (effortBrusque) cote = 3;
+  else if (chargeKg >= 10) cote = soutenu ? 3 : 2;
   else if (chargeKg >= 2) cote = soutenu ? 2 : 1;
-  else cote = soutenu ? 1 : 0;
+  else cote = chargeKg > 0 && soutenu ? 1 : 0;
   return { cote, soutenu };
 }
 

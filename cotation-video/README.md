@@ -218,7 +218,7 @@ inclinaison) sont réévalués ensuite.
 
 ```bash
 node tests/reba.test.mjs      # 110 vérifications
-node tests/rula.test.mjs      # 68 vérifications
+node tests/rula.test.mjs      # 73 vérifications
 node tests/niosh.test.mjs     # 63 vérifications
 node tests/angles.test.mjs    # 39 vérifications
 ```
