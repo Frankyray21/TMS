@@ -1908,9 +1908,9 @@ function calculerSim() {
 /* Cocher fait grandir le résumé au-dessus des cases (258 px au téléphone à la première) :
    la ligne touchée reste sous le doigt, et le toucher suivant tombe au bon endroit. */
 formSim.addEventListener("change", e => {
-  const ligne = e.target.closest(".case"), haut = ligne.getBoundingClientRect().top;
+  const ligne = e.target.closest(".case"), haut = ligne && ligne.getBoundingClientRect().top;   /* sans ligne : le plan remet d'un coup les cases gardées */
   calculerSim();
-  window.scrollBy({ top: ligne.getBoundingClientRect().top - haut, behavior: "instant" });
+  if (ligne) window.scrollBy({ top: ligne.getBoundingClientRect().top - haut, behavior: "instant" });
 });
 $("#sim-raz").addEventListener("click", () => {
   formSim.querySelectorAll("input").forEach(i => { i.checked = false; });

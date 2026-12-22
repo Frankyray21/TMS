@@ -118,13 +118,16 @@ test("les cases restent dans la page pour le clavier et le lecteur d'écran", ()
 for (const nom of ["app.js", "app.en.js"]) {
   test(`${nom} : cocher ne déplace pas la ligne touchée`, () => {
     const src = fs.readFileSync(path.join(__dirname, "..", nom), "utf8"), i = src.indexOf('formSim.addEventListener("change"');
-    let ecoute, haut = 182, defile = 0;
+    let ecoute, haut = 182, defile = 0, calculs = 0;
     const ligne = { getBoundingClientRect: () => ({ top: haut - defile }) };
     vm.runInNewContext(src.slice(i, src.indexOf("\n});", i) + 4), {
-      formSim: { addEventListener: (t, f) => { ecoute = f; } }, calculerSim: () => { haut += 258; },
+      formSim: { addEventListener: (t, f) => { ecoute = f; } }, calculerSim: () => { haut += 258; calculs++; },
       window: { scrollBy: o => { defile += o.top; assert.equal(o.behavior, "instant"); } }
     });
     ecoute({ target: { closest: s => s === ".case" ? ligne : null } });
     assert.equal(ligne.getBoundingClientRect().top, 182);
+    /* evaluation/plan.js remet les cases gardées d'un coup : l'événement part du formulaire, pas d'une ligne */
+    ecoute({ target: { closest: () => null } });
+    assert.equal(calculs, 2, "le bilan est recalculé quand même");
   });
 }

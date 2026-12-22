@@ -1908,9 +1908,9 @@ function calculerSim() {
 /* Checking a box makes the summary above grow (258 px on a phone the first time):
    the row just touched stays under the finger, so the next touch lands where it should. */
 formSim.addEventListener("change", e => {
-  const ligne = e.target.closest(".case"), haut = ligne.getBoundingClientRect().top;
+  const ligne = e.target.closest(".case"), haut = ligne && ligne.getBoundingClientRect().top;   /* no row: the plan puts the saved boxes back all at once */
   calculerSim();
-  window.scrollBy({ top: ligne.getBoundingClientRect().top - haut, behavior: "instant" });
+  if (ligne) window.scrollBy({ top: ligne.getBoundingClientRect().top - haut, behavior: "instant" });
 });
 $("#sim-raz").addEventListener("click", () => {
   formSim.querySelectorAll("input").forEach(i => { i.checked = false; });
