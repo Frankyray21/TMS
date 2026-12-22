@@ -270,7 +270,7 @@ const REGLES = {
     },
     cou: {
       repere: "Mesuré par rapport au tronc, pas à la verticale. Penché en avant, quelqu'un qui garde la tête droite est donc en extension du cou. C'est bien ce que subit la nuque.",
-      seuils: "Au-delà de 20° de flexion, ou dès l'extension : score 2 au lieu de 1. Une torsion ou une inclinaison ajoute 1."
+      seuils: "Au-delà de 20° de flexion, ou dès 5° d'extension : score 2 au lieu de 1. Une torsion ou une inclinaison ajoute 1."
     },
     jambes: {
       repere: "Flexion du genou le plus fléchi. Le score de base vient de l'appui : 1 sur deux pieds, 2 sur un seul ou en équilibre instable.",
@@ -296,7 +296,7 @@ const REGLES = {
     },
     cou: {
       repere: "Mesuré par rapport au tronc, pas à la verticale. Penché en avant, quelqu'un qui garde la tête droite est donc en extension du cou.",
-      seuils: "De 10 à 20° : score 2. Au-delà de 20° : 3. En extension : 4, le score le plus fort. Torsion +1, inclinaison +1."
+      seuils: "De 10 à 20° : score 2. Au-delà de 20° : 3. Dès 5° d'extension : 4, le score le plus fort. Torsion +1, inclinaison +1."
     },
     jambes: {
       repere: "Jambes appuyées et équilibrées, ou non. RULA ne mesure pas l'angle du genou.",

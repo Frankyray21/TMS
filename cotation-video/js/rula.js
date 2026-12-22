@@ -128,10 +128,13 @@ export function cotePronosupination({ finDeCourse = false } = {}) {
 
 /* ---------- Groupe B : cou, tronc, jambes ---------- */
 
+/* Tête droite : comme pour le tronc, un angle lu par caméra n'est jamais 0 exact. À moins de 5°
+   vers l'arrière, la tête compte comme droite. C'est un choix de l'outil, pas un seuil publié. */
+const TOLERANCE_TETE_DROITE = 5;
 /** Cou : quatre bandes, l'extension étant traitée à part et cotée au maximum. */
 export function coteCou({ flexion = 0, torsion = false, inclinaison = false } = {}) {
   let base;
-  if (flexion < 0) base = 4;              // en extension
+  if (flexion <= -TOLERANCE_TETE_DROITE) base = 4;   // en extension
   else if (flexion > 20) base = 3;
   else if (flexion > 10) base = 2;
   else base = 1;

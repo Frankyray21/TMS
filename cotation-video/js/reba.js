@@ -107,9 +107,12 @@ export function coteTronc({ flexion = 0, torsion = false, inclinaison = false } 
   return { base, ajust, cote: borne(base + ajust, 1, 5), max: 5 };
 }
 
+/* Tête droite : comme pour le tronc, un angle lu par caméra n'est jamais 0 exact. À moins de 5°
+   vers l'arrière, la tête compte comme droite. C'est un choix de l'outil, pas un seuil publié. */
+const TOLERANCE_TETE_DROITE = 5;
 /** Cou. `flexion` positif = flexion avant, négatif = extension. */
 export function coteCou({ flexion = 0, torsion = false, inclinaison = false } = {}) {
-  const base = (flexion > 20 || flexion < 0) ? 2 : 1;
+  const base = (flexion > 20 || flexion <= -TOLERANCE_TETE_DROITE) ? 2 : 1;
   const ajust = (torsion || inclinaison) ? 1 : 0;
   return { base, ajust, cote: borne(base + ajust, 1, 3), max: 3 };
 }

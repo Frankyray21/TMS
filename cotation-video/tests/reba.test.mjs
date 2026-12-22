@@ -45,6 +45,7 @@ eq("tronc plafonné à 5",         coteTronc({ flexion: 90, torsion: true, incli
 eq("cou neutre",                 coteCou({ flexion: 10 }).cote, 1);
 eq("cou fléchi 30°",             coteCou({ flexion: 30 }).cote, 2);
 eq("cou en extension",           coteCou({ flexion: -5 }).cote, 2);
+eq("tête droite, lue à −2°",     coteCou({ flexion: -2 }).cote, 1);
 eq("cou fléchi + torsion",       coteCou({ flexion: 30, torsion: true }).cote, 3);
 
 eq("appui bilatéral",            coteJambes({ appuiBilateral: true }).cote, 1);

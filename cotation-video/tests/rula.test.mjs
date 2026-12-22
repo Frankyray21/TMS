@@ -39,6 +39,7 @@ eq("cou 5°",                 coteCou({ flexion: 5 }).cote, 1);
 eq("cou 15°",                coteCou({ flexion: 15 }).cote, 2);
 eq("cou 30°",                coteCou({ flexion: 30 }).cote, 3);
 eq("cou en extension",       coteCou({ flexion: -5 }).cote, 4);
+eq("tête droite, lue à −2°", coteCou({ flexion: -2 }).cote, 1);
 eq("cou 30° + torsion + inclinaison", coteCou({ flexion: 30, torsion: true, inclinaison: true }).cote, 5);
 
 eq("tronc droit",            coteTronc({ flexion: 0 }).cote, 1);
