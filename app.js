@@ -434,7 +434,7 @@ const DETAILS = {
 
   /* ----- Situations à risque : famille biomécanique ----- */
   "manutention": {
-    image: { src: "images/posture_p2.webp", alt: "2. Dos en position naturelle : garder le dos aligné réduit la pression sur les disques et les ligaments" },
+    image: { src: "images/posture-2-oui.webp", alt: "Accroupie, genoux pliés, une personne soulève une boîte. Son dos n'est pas arrondi." },
     categorie: "Sous-facteur biomécanique", titre: "Manutention", icone: "📦", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Soulever, transporter, pousser ou tirer des charges sollicite fortement ton dos, tes épaules et tes bras.",
     exemples: [
@@ -451,7 +451,7 @@ const DETAILS = {
     voirAussi: ["charges", "efforts", "torsion"]
   },
   "bras-leves": {
-    image: { src: "images/positions-contraignantes-angles.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
+    image: { src: "images/position-bras-leve.webp", alt: "Bras levé plus haut que l'épaule. De 0 à 20° : zone verte. De 20 à 45° : zone jaune. Au-delà : zone rouge. Ce bras est loin dans le rouge." },
     categorie: "Situation à risque · famille biomécanique", titre: "Travail bras levés", icone: "🙆", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Travailler les mains au-dessus des épaules garde les tendons de ton épaule en tension et les irrigue mal.",
     exemples: [
@@ -468,7 +468,7 @@ const DETAILS = {
     voirAussi: ["hauteur-travail", "postures"]
   },
   "mouvements-repetes": {
-    image: { src: "images/moyens_controle.webp", alt: "Moyens de contrôle : micro-pauses, rotation des tâches, étirements, alterner les postures" },
+    image: { src: "images/moyens-controle.svg", alt: "Quatre moyens de contrôle : micro-pauses, rotation des tâches, étirements, alterner les postures." },
     categorie: "Situation à risque · famille biomécanique", titre: "Gestes rapides en continu", icone: "⏱️", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Répéter le même geste sans pause empêche tes tissus de récupérer, et c'est l'accumulation qui blesse.",
     exemples: [
@@ -485,7 +485,7 @@ const DETAILS = {
     voirAussi: ["recuperation", "prise-serree"]
   },
   "posture-statique": {
-    image: { src: "images/travail_statique.jpg", alt: "Le travail statique prolongé : ce qui se passe dans le muscle et les effets" },
+    image: { src: "images/statique-muscle.webp", alt: "Un vaisseau sanguin serré par un muscle contracté : peu de sang passe." },
     categorie: "Situation à risque · famille biomécanique", titre: "Posture statique", icone: "🪑", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Rester longtemps dans la même position, assis ou debout, contracte tes muscles en continu et ralentit ta circulation.",
     exemples: [
@@ -502,7 +502,7 @@ const DETAILS = {
     voirAussi: ["postures", "espace-travail"]
   },
   "prise-serree": {
-    image: { src: "images/positions-contraignantes-angles.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
+    image: { src: "images/position-doigts.webp", alt: "Main posée sur le bord d'une planche, les doigts très écartés." },
     categorie: "Situation à risque · famille biomécanique", titre: "Prise serrée", icone: "✊", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Serrer fort un outil, surtout du bout des doigts, sollicite intensément les tendons de ta main et de ton avant-bras.",
     exemples: [
@@ -566,7 +566,7 @@ const DETAILS = {
     voirAussi: ["outils", "froid", "prise-serree"]
   },
   "hauteur-travail": {
-    image: { src: "images/posture_p4.webp", alt: "4. Hauteur de travail adaptée : garder la charge entre la hauteur des hanches et des épaules" },
+    image: { src: "images/posture-4-oui.webp", alt: "Une personne travaille debout. La boîte est sur une table, entre ses hanches et ses épaules, tout près d'elle." },
     categorie: "Situation à risque · famille environnement", titre: "Niveau de travail", icone: "↕️", couleur: "#74b62e", famille: "environnement",
     description: "Quand le plan de travail est trop bas ton dos se courbe, et trop haut tes épaules montent, ton corps force pour rien dans les deux cas.",
     exemples: [
@@ -633,7 +633,7 @@ const DETAILS = {
     voirAussi: ["manutention", "charges", "prise-serree"]
   },
   "postures": {
-    image: { src: "images/positions-contraignantes-angles.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
+    image: { src: "images/position-tronc.webp", alt: "Personne penchée vers l'avant. De 0 à 20° : zone verte. De 20 à 45° : zone jaune. De 45 à 90° : zone rouge." },
     categorie: "Sous-facteur biomécanique", titre: "Posture", icone: "🧘", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Une articulation qui s'éloigne de sa position neutre, comme un dos courbé ou un cou fléchi, se surcharge vite.",
     exemples: [
@@ -650,7 +650,7 @@ const DETAILS = {
     voirAussi: ["posture-statique", "hauteur-travail"]
   },
   "charges": {
-    image: { src: "images/posture_p1.webp", alt: "1. Charge près du corps : plus la charge est près du corps, moins le dos force" },
+    image: { src: "images/posture-1-oui.webp", alt: "Debout, une personne tient une boîte collée à son ventre." },
     categorie: "Situation à risque · famille biomécanique", titre: "Boîte loin du corps", icone: "📦", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Plus une charge est portée loin de ton tronc, plus l'effort réel sur ton dos explose, bien au-delà du poids réel.",
     exemples: [
@@ -666,7 +666,7 @@ const DETAILS = {
     voirAussi: ["manutention", "efforts", "torsion"]
   },
   "torsion": {
-    image: { src: "images/posture_p3.webp", alt: "3. Pivoter avec les pieds : tourner avec les pieds, pas avec le tronc" },
+    image: { src: "images/posture-3-oui.webp", alt: "Une personne qui porte une boîte tourne tout son corps. Ses pieds suivent, son dos reste droit." },
     categorie: "Sous-facteur biomécanique", titre: "Torsion", icone: "🌀", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Tourner ton tronc ou tes poignets pendant un effort écrase et cisaille tes disques et tes tendons, surtout charge en main.",
     exemples: [
@@ -1585,6 +1585,26 @@ if (champ) {
     b.addEventListener("focus", () => litZone(b.dataset.zone, true));
     b.addEventListener("blur", () => litZone(b.dataset.zone, false));
   });
+
+  /* Au téléphone, les mots gravés dans la planche font 5 px et ses points 19 px :
+     la même carte existe donc aussi en gros boutons (styles.css, .cp-liste). */
+  const sousPlanche = document.querySelector("#corps .corps-flex");
+  if (!sousPlanche) return;
+  const liste = document.createElement("div");
+  liste.className = "cp-liste";
+  liste.setAttribute("role", "group");
+  liste.setAttribute("aria-label", "Zones du corps");
+  Object.keys(ZONES).forEach(z => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.zone = z;
+    b.innerHTML = "<span aria-hidden='true'></span><span></span>";
+    b.children[0].textContent = ZONES[z].icone;
+    b.children[1].textContent = ZONES[z].nom;
+    b.addEventListener("click", () => ouvrirZone(z, b));
+    liste.appendChild(b);
+  });
+  sousPlanche.insertBefore(liste, sousPlanche.firstChild);
 })();
 $$("#corps-svg .zone").forEach(g => {
   const z = g.dataset.zone;

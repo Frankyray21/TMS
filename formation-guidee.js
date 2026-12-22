@@ -43,11 +43,11 @@
           points: [ { title: 'Repère ta zone', text: "Entre « facile » et « un peu dur », tu tiens la durée. Au-delà de « dur », le risque grimpe vite." } ] },
         { id: 'fatigue', title: 'La fatigue musculaire', extra: 'fatigue', intro: "Un muscle fatigué protège moins l'articulation et se blesse plus facilement.",
           points: [ { title: "Ça s'accumule", text: "La fatigue monte sur le quart et sur la semaine si la récupération manque." }, { title: 'Écoute les signaux', text: "Souffle court, muscles qui brûlent, gestes moins précis : ce sont des alertes." }, { title: 'Varie les efforts', text: "Changer de tâche ou de prise répartit la charge sur le corps." }, { title: 'Alterne', text: "Des micro-pauses régulières valent mieux qu'un long effort sans relâche." }, { title: 'Récupère vraiment', text: "Pauses, eau et sommeil font partie du travail de prévention." } ] },
-        { id: 'assis', title: 'Le travail statique', extra: 'statique', intro: "Rester figé, assis ou debout, fatigue aussi : le sang circule moins et les muscles posturaux se crispent en continu.",
+        { id: 'assis', title: 'Le travail statique', extra: 'diapo', intro: "Rester figé, assis ou debout, fatigue aussi : le sang circule moins et les muscles posturaux se crispent en continu.",
           points: [ { title: 'Pourquoi ça fatigue', text: "Sans mouvement, les mêmes muscles restent contractés et mal irrigués : la tension s'accumule." }, { title: 'Bouge', text: "Lève-toi ou change de position toutes les 20 à 30 minutes." }, { title: 'Varie les appuis', text: "Alterne assis/debout et change de point d'appui pour répartir la charge." } ] },
-        { id: 'disque', title: 'Bouger nourrit tes disques', extra: 'disque', intro: "Les disques de la colonne se nourrissent par le mouvement : varier la pression y fait entrer l'eau, les nutriments et l'oxygène, alors qu'une pression statique prolongée les prive et les fragilise." },
+        { id: 'disque', title: 'Bouger nourrit tes disques', extra: 'diapo', intro: "Les disques de la colonne se nourrissent par le mouvement : varier la pression y fait entrer l'eau, les nutriments et l'oxygène, alors qu'une pression statique prolongée les prive et les fragilise." },
         { id: 'source', title: 'D\'abord, réduire l\'effort', custom: 'cSource' },
-        { id: 'controle', title: 'Moyens de contrôle', extra: 'controle', intro: "Des gestes simples pour limiter la fatigue musculaire et récupérer au fil de la journée.",
+        { id: 'controle', title: 'Moyens de contrôle', extra: 'diapo', intro: "Des gestes simples pour limiter la fatigue musculaire et récupérer au fil de la journée.",
           cards: [ { num: 1, title: 'Micro-pauses', text: "15 à 30 secondes, 3 à 4 fois par heure, pour relâcher les muscles." }, { num: 2, title: 'Rotation des tâches', text: "Alterner les tâches pour varier les muscles sollicités." }, { num: 3, title: 'Étirements', text: "S'échauffer et s'étirer avant et pendant le travail." }, { num: 4, title: 'Alterner les postures', text: "Éviter de rester trop longtemps dans la même position." } ] }
       ],
       quiz: [
@@ -109,12 +109,12 @@
       ] },
     { id: 'reflexes', num: '05', title: 'Bons réflexes au poste',
       notions: [
-        { id: 'contraignantes', title: 'Positions contraignantes', extra: 'gallery', images: [ { src: 'images/posture_positions-angles.jpg', alt: 'Positions contraignantes des épaules, poignets et mains : zones de confort (0-20°), à surveiller (20-45°) et contraignante (au-delà de 45°)' } ], intro: "Plus une position s'éloigne du neutre, plus la contrainte sur l'épaule, le poignet et la main augmente. Repère les angles à surveiller." },
-        { id: 'principes', title: "Les 4 principes d'une bonne posture", extra: 'gallery', images: [ { src: 'images/posture_intro.jpg', alt: "Les 4 principes d'une bonne posture : réduire les contraintes sur le dos et prévenir les TMS" } ], intro: "Quatre gestes simples à adopter pour soulever et travailler en protégeant ton dos. On les voit un par un." },
-        { id: 'principe1', title: '1. Charge près du corps', extra: 'gallery', images: [ { src: 'images/posture_p1.webp', alt: '1. Charge près du corps : plus la charge est près du corps, moins le dos force' } ], intro: "Garder la charge près du corps réduit la tension sur le bas du dos." },
-        { id: 'principe2', title: '2. Dos en position naturelle', extra: 'gallery', images: [ { src: 'images/posture_p2.webp', alt: "2. Dos en position naturelle : garder les courbures naturelles du dos pendant l'effort ; un dos arrondi augmente la pression sur les disques et les ligaments" } ], intro: "Garder le dos dans sa position naturelle pendant l'effort aide à mieux répartir la pression sur les disques et les ligaments." },
-        { id: 'principe3', title: '3. Pivoter avec les pieds', extra: 'gallery', images: [ { src: 'images/posture_p3.webp', alt: '3. Pivoter avec les pieds : tourner avec les pieds, pas avec le tronc' } ], intro: "Quand tu changes de direction, tourne avec les pieds, pas avec le tronc." },
-        { id: 'principe4', title: '4. Hauteur de travail adaptée', extra: 'gallery', images: [ { src: 'images/posture_p4.webp', alt: '4. Hauteur de travail adaptée : garder la charge entre la hauteur des hanches et des épaules' } ], intro: "Travailler entre la hauteur des hanches et des épaules limite les contraintes sur le dos, le cou et les épaules." },
+        { id: 'contraignantes', title: 'Positions contraignantes', extra: 'diapo', intro: "Plus une position s'éloigne du neutre, plus la contrainte sur l'épaule, le poignet et la main augmente. Repère les angles à surveiller." },
+        { id: 'principes', title: "Les 4 principes d'une bonne posture", extra: 'diapo', intro: "Quatre gestes simples à adopter pour soulever et travailler en protégeant ton dos. On les voit un par un." },
+        { id: 'principe1', title: '1. Charge près du corps', extra: 'diapo', intro: "Garder la charge près du corps réduit la tension sur le bas du dos." },
+        { id: 'principe2', title: '2. Dos en position naturelle', extra: 'diapo', intro: "Garder le dos dans sa position naturelle pendant l'effort aide à mieux répartir la pression sur les disques et les ligaments." },
+        { id: 'principe3', title: '3. Pivoter avec les pieds', extra: 'diapo', intro: "Quand tu changes de direction, tourne avec les pieds, pas avec le tronc." },
+        { id: 'principe4', title: '4. Hauteur de travail adaptée', extra: 'diapo', intro: "Travailler entre la hauteur des hanches et des épaules limite les contraintes sur le dos, le cou et les épaules." },
         { id: 'pousser', title: 'Pousser plutôt que tirer', custom: 'cPousser' },
         { id: 'signaler', title: 'Signaler tôt : à qui, comment', custom: 'cSignaler' }
       ],
@@ -412,7 +412,7 @@
       var numGlyph = isDone ? '✓' : m.num;
       var numBg = isDone ? 'linear-gradient(135deg,#047857,#065f46)' : (isCur ? 'rgba(210,35,37,.16)' : '#1a2332');
       var numBorder = isDone ? 'transparent' : (isCur ? 'rgba(210,35,37,.5)' : '#1e293b');
-      var numColor = isDone ? '#fff' : (isCur ? '#ef5a5c' : '#64748b');
+      var numColor = isDone ? '#fff' : (isCur ? '#ef5a5c' : '#8694ad');
       var cardBg = isDone ? 'rgba(16,185,129,.05)' : (isCur ? 'rgba(17,24,39,.8)' : 'rgba(17,24,39,.5)');
       var cardBorder = isDone ? 'rgba(16,185,129,.3)' : (isCur ? 'rgba(210,35,37,.4)' : '#1e293b');
       var statusLabel = isDone ? 'Quiz validé' : (isStarted ? 'En cours' : 'À commencer');
@@ -430,7 +430,7 @@
         + '<div style="flex:0 0 auto;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.35rem;background:' + numBg + ';border:1px solid ' + numBorder + ';color:' + numColor + '">' + numGlyph + '</div>'
         + '<div style="flex:1 1 auto;min-width:0"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
         + '<span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.28rem;color:#fff">' + esc(m.title) + '</span>'
-        + '<span style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:' + pillBg + ';color:' + pillColor + '">' + statusLabel + '</span></div>'
+        + '<span style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:' + pillBg + ';color:' + pillColor + '">' + statusLabel + '</span></div>'
         + '<div style="color:#8694ad;font-size:.86rem">' + m.notions.length + ' notions · 1 quiz</div></div></div>'
         + '<div style="display:flex;flex-direction:column;gap:7px;padding-left:4px">' + items + '</div></div>';
     }).join('');
@@ -441,7 +441,7 @@
     var attTitle = allDone ? attText('Formation réussie', 'Training passed') : 'Termine les 5 modules pour débloquer';
     var attDesc = allDone ? attStatusDescription() : "Parcours les notions et réussis le quiz de chaque module pour générer ton attestation.";
     var attBtnBg = allDone ? 'linear-gradient(135deg,#047857,#065f46)' : '#1a2332';
-    var attBtnColor = allDone ? '#fff' : '#64748b';
+    var attBtnColor = allDone ? '#fff' : '#9aa7bd';
     var att = '<div id="attestation" tabindex="-1" style="margin-top:18px;border-radius:18px;border:1px solid ' + attBorder + ';background:' + attBg + ';padding:28px">'
       + '<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between">'
       + '<div class="fg-att-summary" style="flex:1 1 360px;min-width:260px">'
@@ -537,7 +537,7 @@
       + '<div style="color:#555;font-size:.92rem;margin:4px 0 20px">Prévention des troubles musculosquelettiques · Mine souterraine</div>'
       + '<div style="font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:#888">Décerné à</div>'
       + '<div id="certName" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.6rem;color:#111;border-bottom:2px solid #d22325;display:inline-block;margin:8px auto 12px;padding:2px 18px 4px">' + (esc(state.certName) || '—') + '</div>'
-      + '<div id="certSigBox" style="' + (state.sigData ? '' : 'display:none;') + 'margin:0 auto 14px"><img id="certSig" src="' + (state.sigData || '') + '" alt="Signature" style="height:52px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:#999;margin-top:2px">Signature</div></div>'
+      + '<div id="certSigBox" style="' + (state.sigData ? '' : 'display:none;') + 'margin:0 auto 14px"><img id="certSig" src="' + (state.sigData || '') + '" alt="Signature" style="height:52px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#999;margin-top:2px">Signature</div></div>'
       + '<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:#333;font-size:.9rem;margin-bottom:14px"><span>5 modules validés</span><span>' + d + '</span></div>'
       + (receipt.signatureConfirmed ? '<p style="font-size:.75rem;color:#555">' + attText('Signature transmise au service de formation.', 'Signature received by the training service.') + '</p>' : '')
       + '<div style="font-weight:700;color:#111;font-size:.86rem">Machines Roger International</div></div>'
@@ -546,9 +546,9 @@
       + '<p style="color:#8694ad;font-size:.88rem;margin:0 0 18px">Ta réussite doit être <strong style="color:#cbd5e1">enregistrée</strong> pour être transmise à Machines Roger International.</p>'
       + '<div class="att-emp" style="position:relative;margin:0 0 18px">'
       + '<label for="attName" style="display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e2e8f0;margin-bottom:8px"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#d22325;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800">1</span> Choisis ton nom dans la liste</label>'
-      + '<input id="attName" type="text" autocomplete="off" placeholder="Prénom et nom" value="' + esc(state.certName) + '" style="width:100%;background:#0d1320;border:1px solid #1e293b;border-radius:10px;padding:.7rem .9rem;color:#f1f5f9;font:inherit;font-size:1rem">'
-      + '<div id="empSugg" class="emp-sugg" hidden></div>'
-      + '<p id="empHint" style="color:#8694ad;font-size:.82rem;margin:.5rem 0 0">Commence à taper ton nom, puis choisis-le dans la liste.</p></div>'
+      + '<input id="attName" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="empSugg" aria-describedby="empHint" placeholder="Prénom et nom" value="' + esc(state.certName) + '" style="width:100%;background:#0d1320;border:1px solid #1e293b;border-radius:10px;padding:.7rem .9rem;color:#f1f5f9;font:inherit;font-size:1rem">'
+      + '<div id="empSugg" class="emp-sugg" role="listbox" aria-label="Noms trouvés" hidden></div>'
+      + '<p id="empHint" role="status" style="color:#8694ad;font-size:.82rem;margin:.5rem 0 0">Commence à taper ton nom, puis choisis-le dans la liste.</p></div>'
       + appSignBlock()
       + '<details style="margin-bottom:20px"><summary style="cursor:pointer;padding:8px 0">' + attText('Donner un avis (facultatif)', 'Leave feedback (optional)') + '</summary>' + appSurveyBlock() + '</details>'
       + '<label style="display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e2e8f0;margin-bottom:8px"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#d22325;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800">3</span> Enregistre ta formation</label>'
@@ -609,63 +609,29 @@
       + '<button class="fg-cta" data-act="next" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.95rem;color:#fff;background:' + nextBg + ';border:none;border-radius:999px;padding:12px 24px;cursor:pointer">' + nextLabel + '</button></div></main></div>';
   }
 
-  function renderGeneric(n) {
-    // Maquette Claude Design : les notions génériques n'affichent que le visuel
-    // (échelle de Borg, infographies, images…), sans intro ni cartes de points.
-    // Le message d'une diapo reste écrit pour le lecteur d'écran, qui ne lit pas l'image.
-    var diapos = ['statique', 'disque', 'controle', 'gallery'].indexOf(n.extra) >= 0;
-    return renderExtra(n) + (diapos ? '<div class="fg-lu">' + texteDiapo(n) + '</div>' : '');
-  }
-  function texteDiapo(n) {
-    return '<p>' + esc(n.intro) + '</p><ul>' + (n.points || n.cards || []).map(function (p) { return '<li>' + esc(p.title) + ' : ' + esc(p.text) + '</li>'; }).join('') + '</ul>';
-  }
+  function renderGeneric(n) { return renderExtra(n); }
 
-  function imgBlock(src, alt) { return '<div style="margin-top:24px">' + diapo(src, alt) + '</div>'; }
-  /* Sur un téléphone, le texte d'une diapo est trop petit : la toucher l'ouvre en grand. */
-  function diapo(src, alt) {
-    return '<button type="button" class="fg-diapo" data-zoom><img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"><span class="fg-diapo-t">🔍 Agrandir</span></button>';
-  }
-  function ouvrirDiapo(el) {
-    var img = el.querySelector('img'), ov = document.createElement('div'), defile = document.body.style.overflow;
-    ov.className = 'fg-zoom'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Image agrandie');
-    ov.innerHTML = '<button type="button" class="fg-zoom-x">Fermer ✕</button><img src="' + esc(img.getAttribute('src')) + '" alt="' + esc(img.getAttribute('alt') || '') + '">';
-    var x = ov.querySelector('.fg-zoom-x');
-    function fermer() {
-      document.removeEventListener('keydown', touche, true); ov.remove(); document.body.style.overflow = defile;
-      try { el.focus({ preventScroll: true }); } catch (e) {}
-    }
-    function touche(e) {
-      if (e.key === 'Escape') { e.preventDefault(); fermer(); }
-      else if (e.key === 'Tab') { e.preventDefault(); x.focus(); }
-    }
-    x.addEventListener('click', fermer);
-    document.addEventListener('keydown', touche, true);
-    document.body.appendChild(ov); document.body.style.overflow = 'hidden';
-    x.focus();
+  /* Diapo écrite dans la page (diapos.js) : un dessin sans mots et du vrai texte, lisible au téléphone et par le lecteur d'écran.
+     Si diapos.js manque (page gardée d'une ancienne version), le message de la leçon s'affiche quand même. */
+  function diapo(n) {
+    return (window.TMSDiapos && window.TMSDiapos.html(n.id, 'fr')) || '<div class="fg-kb"><p class="lead">' + esc(n.intro) + '</p><ul class="plainlist">'
+      + (n.points || n.cards || []).map(function (p) { return '<li>' + esc(p.title) + ' : ' + esc(p.text) + '</li>'; }).join('') + '</ul></div>';
   }
 
   function renderExtra(n) {
     var x = n.extra;
     if (x === 'borg') return borgWidget();
     if (x === 'fatigue') return fatigueWidget();
-    if (x === 'statique') return imgBlock('images/travail_statique.jpg', 'Le travail statique prolongé : ce qui se passe dans le muscle et les effets');
-    if (x === 'disque') return imgBlock('images/pression_disque.jpg', 'Variations de pression vs pression statique : effet sur la nutrition du disque intervertébral');
-    if (x === 'controle') return controleWidget(n);
+    if (x === 'diapo') return diapo(n);
     if (x === 'balance') return balanceWidget();
     if (x === 'sommeil') return sommeilWidget();
     if (x === 'nuit') return nuitWidget();
     if (x === 'leviers12' || x === 'leviers34') return leviersWidget(x);
-    if (x === 'gallery') return galleryWidget(n);
     return '';
   }
 
-  function controleWidget(n) {
-    // Maquette Claude Design : « moyens de contrôle » = image seule (pas de cartes).
-    return imgBlock('images/moyens_controle.webp', 'Moyens de contrôle : micro-pauses, rotation des tâches, étirements, alterner les postures');
-  }
-
   /* Le détail s'ouvre juste sous le niveau touché : au bas de la liste, il était hors de l'écran d'un téléphone. */
-  var BORG_DETAIL = '<div id="borgDetail">';
+  var BORG_DETAIL = '<div id="borgDetail" aria-live="polite">';
   function borgWidget() {
     var rows = BORG_LEVELS.map(function (l) {
       var on = state.borgSel === l.num;
@@ -676,7 +642,7 @@
     }).join('');
     return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;color:#ef5a5c;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px">Échelle de l\'effort perçu <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(échelle de Borg)</span></div>'
       + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Choisis un niveau : tu verras ce qu\'il veut dire au travail, et quoi faire.</p>'
-      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(48px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Intensité<br>faible</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">Intensité<br>élevée</span></div>'
+      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(58px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Intensité<br>faible</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">Intensité<br>élevée</span></div>'
       + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + (state.borgSel == null ? BORG_DETAIL + '</div>' : '') + '</div></div></div>';
   }
   function borgDetail() {
@@ -752,17 +718,6 @@
     return '<div style="margin-top:24px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.86rem;color:#ef5a5c;margin-bottom:4px">' + esc(g.kicker) + '</div><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;font-size:clamp(1.6rem,3.2vw,2.2rem);color:#fff;line-height:1.02;margin-bottom:20px">' + esc(g.title) + '</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">' + cards + '</div></div>';
   }
 
-  function galleryWidget(n) {
-    return '<div style="margin-top:24px;display:flex;flex-direction:column;gap:18px">' + (n.images || []).map(function (g) {
-      return diapo(g.src, g.alt);
-    }).join('') + '</div>' + (n.id === 'principes' ? listePrincipes() : '');
-  }
-  /* La diapo d'ouverture ne montre qu'un titre : les 4 règles qui suivent sont nommées dessous. */
-  function listePrincipes() {
-    var regles = [].concat.apply([], MODULES.map(function (m) { return m.notions; })).filter(function (n) { return /^principe\d$/.test(n.id); });
-    return '<div class="fg-kb" style="margin-top:18px"><div class="card green" style="border-color:rgba(16,185,129,.4)"><ul class="plainlist">' + regles.map(function (n) { return '<li>' + esc(n.title) + '</li>'; }).join('') + '</ul></div></div>';
-  }
-
   /* ---------- Module 1 : notions « base de connaissances » ---------- */
   function renderCustom(n) {
     if (n.custom === 'cSource') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>Commence par réduire l\'effort.</strong> Ensuite, organise le travail. Enfin, soigne tes gestes.</div></div><div class="grid g2" style="margin-top:18px">'
@@ -778,7 +733,7 @@
       + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>À qui en parler</h4><ul class="plainlist"><li>Ton superviseur immédiat, en premier</li><li>Le conseiller ou comité santé-sécurité</li><li>Les secouristes du site au besoin</li><li>N\'attends pas que ça empire</li></ul></div>' + '</div></div>';
     if (n.custom === 'cIntro') return '<div class="fg-kb"><p class="lead">Un trouble musculosquelettique (TMS), c\'est une atteinte des <strong>muscles</strong>, des <strong>tendons</strong>, des <strong>nerfs</strong>, des <strong>ligaments</strong> ou des <strong>articulations</strong>. Le travail la cause ou l\'aggrave.</p><p class="lead">Elle vient rarement d\'un seul accident : elle <strong style="color:var(--accent-l)">s\'installe progressivement</strong>. Les gestes répétés, les efforts et les postures s\'accumulent. Ton corps <strong>ne récupère plus assez</strong>.</p><p class="lead">Ça commence par un simple <strong style="color:var(--accent-l)">inconfort</strong>. Ça peut finir en <strong style="color:var(--accent-l)">lésion durable</strong>.</p><div class="alert"><div class="i">' + svg('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2, 22) + '</div><div>Un TMS n\'a pas une seule cause : effort, posture, répétition, fatigue et environnement se cumulent. Agir dès le premier inconfort évite que le problème s\'installe.</div></div></div>';
     if (n.custom === 'cTypes') return '<div class="fg-kb"><p class="lead">Les formes de TMS les plus fréquentes chez les travailleurs. <strong style="color:var(--accent-l)">Le bas du dos est de loin la zone la plus touchée.</strong></p><div class="icards tms-c">'
-      + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="Voir la fiche : Lombalgie" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Le plus fréquent</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Lombalgie" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Lombalgie</h4><p>Douleur du bas du dos : <strong style="color:#e2e8f0">la zone la plus atteinte</strong> chez les travailleurs.</p></div></article>'
+      + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="Voir la fiche : Lombalgie" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Le plus fréquent</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Lombalgie" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Lombalgie</h4><p>Douleur du bas du dos : <strong style="color:#e2e8f0">la zone la plus atteinte</strong> chez les travailleurs.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="tendinite" role="button" tabindex="0" aria-label="Voir la fiche : Tendinite" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_tendinite.jpeg" alt="Tendinite" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Tendinite</h4><p>Inflammation d\'un tendon : épaule, coude, poignet.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="bursite" role="button" tabindex="0" aria-label="Voir la fiche : Bursite" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_bursite.jpeg" alt="Bursite" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Bursite</h4><p>Inflammation des petits coussins des articulations&nbsp;: genoux, épaules.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="carpien" role="button" tabindex="0" aria-label="Voir la fiche : Canal carpien" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_carpien.jpeg" alt="Canal carpien" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Canal carpien</h4><p>Un nerf est comprimé au poignet&nbsp;: le nerf médian.</p></div></article></div></div>';
@@ -1027,9 +982,9 @@
         if (answered) { cursor = 'default';
           if (isAns) { bg = 'rgba(16,185,129,.14)'; border = 'rgba(16,185,129,.55)'; color = '#d1fae5'; dot = '#34d399'; mark = '✓'; }
           else if (selected) { bg = 'rgba(239,68,68,.13)'; border = 'rgba(239,68,68,.55)'; color = '#fecaca'; dot = '#f87171'; mark = '✗'; }
-          else { color = '#64748b'; border = '#1e293b'; }
+          else { color = '#8694ad'; border = '#1e293b'; }
         } else if (selected) { bg = 'rgba(210,35,37,.14)'; border = 'rgba(210,35,37,.6)'; color = '#fff'; dot = '#ef5a5c'; mark = isMulti ? '✓' : '●'; }
-        return '<button class="fg-opt" data-q="' + qi + '" data-opt="' + oi + '" data-multi="' + (isMulti ? 1 : 0) + '"' + (answered ? ' disabled' : '') + ' style="display:flex;align-items:center;gap:11px;text-align:left;cursor:' + cursor + ';font-family:\'Barlow\',sans-serif;font-size:.97rem;color:' + color + ';background:' + bg + ';border:1px solid ' + border + ';border-radius:10px;padding:12px 15px"><span style="flex:0 0 auto;width:20px;height:20px;border-radius:' + (isMulti ? '5px' : '50%') + ';border:2px solid ' + dot + ';display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:' + dot + '">' + mark + '</span><span>' + esc(label) + '</span></button>';
+        return '<button class="fg-opt" data-q="' + qi + '" data-opt="' + oi + '" data-multi="' + (isMulti ? 1 : 0) + '"' + (answered ? ' disabled' : '') + ' style="display:flex;align-items:center;gap:11px;text-align:left;cursor:' + cursor + ';font-family:\'Barlow\',sans-serif;font-size:.97rem;color:' + color + ';background:' + bg + ';border:1px solid ' + border + ';border-radius:10px;padding:12px 15px"><span style="flex:0 0 auto;width:20px;height:20px;border-radius:' + (isMulti ? '5px' : '50%') + ';border:2px solid ' + dot + ';display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:800;color:' + dot + '">' + mark + '</span><span>' + esc(label) + '</span></button>';
       }).join('');
       var validate = (isMulti && !answered && selArr.length > 0) ? '<button class="fg-cta" data-validate="' + qi + '" style="margin-top:12px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.86rem;color:#fff;background:linear-gradient(135deg,#e23a3c,#a81a1c);border:none;border-radius:999px;padding:10px 20px;cursor:pointer">Valider ma réponse</button>' : '';
       var fb = '';
@@ -1170,9 +1125,10 @@
     var det = document.getElementById('borgDetail');
     if (det) {
       var ligne = document.querySelector('[data-borg="' + n + '"]'), avant = ligne ? ligne.getBoundingClientRect().top : 0;
-      det.innerHTML = borgDetail();
+      det.innerHTML = '';
+      if (ligne) ligne.after(det);
+      det.innerHTML = borgDetail(); // écrit une fois en place : le lecteur d'écran le dit
       if (ligne) {
-        ligne.after(det);
         window.scrollBy({ top: ligne.getBoundingClientRect().top - avant, behavior: 'instant' }); // le niveau touché reste sous le doigt
         if (state.borgSel != null) det.scrollIntoView({ block: 'nearest' });
       }
@@ -1317,6 +1273,12 @@
     var recu = app.querySelector('.fg-receipt'); if (!recu) return;
     try { recu.scrollIntoView({ block: 'center', behavior: 'instant' }); recu.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* L'état a changé tout seul (réseau revenu, envoi parti) : la personne qui lisait le reçu y reste. */
+  function redessinerRecu() {
+    var ici = document.activeElement, surRecu = !!(ici && ici.closest && ici.closest('.fg-receipt'));
+    render(true);
+    if (surRecu) montrerRecu();
+  }
   function resetAttestation(clear) {
     attRevision++; attSending = false; attMemory = null;
     if (attCaptureCancel) { attCaptureCancel(); attCaptureCancel = null; }
@@ -1346,13 +1308,10 @@
       var d = event.detail || {}, person = attPerson();
       if (d.name !== person.name || (d.employeeId || '') !== person.employeeId) return;
       if (d.receipt) attMemory = d.receipt;
-      if (attSending || state.view !== 'sommaire') return;
-      var ici = document.activeElement, surRecu = !!(ici && ici.closest && ici.closest('.fg-receipt'));
-      render(true);
-      if (surRecu) montrerRecu();
+      if (!attSending && state.view === 'sommaire') redessinerRecu();
     });
     ['online', 'offline'].forEach(function (type) {
-      window.addEventListener(type, function () { if (!attSending && state.view === 'sommaire' && attStatus().status === 'queued') render(true); });
+      window.addEventListener(type, function () { if (!attSending && state.view === 'sommaire' && attStatus().status === 'queued') redessinerRecu(); });
     });
   }
   /* « Envoyer maintenant » : l'essai qui se fait déjà tout seul, sans attendre la minute. */
@@ -1468,7 +1427,7 @@
       + '<div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#888">Décerné à</div>'
       + '<div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.5rem;color:#111;border-bottom:2px solid #d22325;display:inline-block;margin:6px auto 8px;padding:2px 18px 4px">' + (esc(state.certName) || '—') + '</div>'
       + '<div style="color:#333;font-size:.86rem;margin-bottom:10px">Le ' + d + '</div>'
-      + (state.sigData ? '<div style="margin:0 auto 12px"><img src="' + state.sigData + '" alt="Signature" style="height:54px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:#999">Signature du travailleur</div></div>' : '')
+      + (state.sigData ? '<div style="margin:0 auto 12px"><img src="' + state.sigData + '" alt="Signature" style="height:54px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#999">Signature du travailleur</div></div>' : '')
       + '</div>'
       + '<table style="width:100%;border-collapse:collapse;margin:0">'
       + '<thead><tr><th style="' + th + ';text-align:left">Section</th><th style="' + th + ';text-align:right">Temps consacré</th><th style="' + th + ';text-align:right">Quiz</th></tr></thead>'
@@ -1597,7 +1556,20 @@
     var sugg = document.getElementById('empSugg'), hint = document.getElementById('empHint');
     var pickedId = '', pickedName = '', tmr = null, lastReq = 0;
     function db(s) { try { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { return s; } }
-    function hideSugg() { if (sugg) { sugg.hidden = true; sugg.innerHTML = ''; } }
+    /* Au clavier : les flèches parcourent la liste, Entrée choisit, Échap ferme. Le focus reste dans le champ. */
+    var noms = [], actif = -1;
+    function hideSugg() {
+      if (sugg) { sugg.hidden = true; sugg.innerHTML = ''; }
+      noms = []; actif = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
+    }
+    function surligner(i) {
+      actif = i; input.setAttribute('aria-activedescendant', 'empOpt' + i);
+      Array.prototype.forEach.call(sugg.children, function (o, k) { o.classList.toggle('active', k === i); o.setAttribute('aria-selected', String(k === i)); if (k === i) o.scrollIntoView({ block: 'nearest' }); });
+    }
+    function choisir(it) {
+      pickedId = it.id; pickedName = it.name; input.value = it.name; input.dataset.empId = it.id; upd(); setHint('Relié à ton dossier employé ✓'); hideSugg();
+      try { if (window.TMSSession) window.TMSSession.set({ name: it.name, empId: it.id }); } catch (e) {}
+    }
     function setHint(t) { if (hint) hint.textContent = t; }
     function upd() {
       setCertName((input.value || '').trim());
@@ -1613,11 +1585,14 @@
       if (!sugg) return;
       if (!list.length) { hideSugg(); setHint('Aucune correspondance : ton nom sera enregistré tel quel.'); return; }
       sugg.innerHTML = '';
-      list.forEach(function (it) {
+      list.forEach(function (it, i) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'emp-item'; b.innerHTML = hl(it.name, term);
-        b.addEventListener('mousedown', function (e) { e.preventDefault(); pickedId = it.id; pickedName = it.name; input.value = it.name; input.dataset.empId = it.id; upd(); setHint('Relié à ton dossier employé ✓'); hideSugg(); try { if (window.TMSSession) window.TMSSession.set({ name: it.name, empId: it.id }); } catch (e2) {} });
+        b.id = 'empOpt' + i; b.tabIndex = -1; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', 'false');
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); choisir(it); });
+        b.addEventListener('click', function () { choisir(it); });
         sugg.appendChild(b);
       });
+      noms = list; actif = -1; input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', 'true');
       sugg.hidden = false;
     }
     function search() {
@@ -1631,7 +1606,13 @@
     }
     input.addEventListener('input', function () { upd(); if (tmr) clearTimeout(tmr); tmr = setTimeout(search, 220); });
     input.addEventListener('blur', function () { setTimeout(hideSugg, 150); });
-    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideSugg(); });
+    input.addEventListener('keydown', function (e) {
+      if (!noms.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); surligner(Math.min(actif + 1, noms.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); surligner(Math.max(actif - 1, 0)); }
+      else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); choisir(noms[actif]); }
+      else if (e.key === 'Escape') { e.preventDefault(); hideSugg(); }
+    });
   }
 
   /* ---------------- LIAISON D'ÉVÉNEMENTS ---------------- */
@@ -1649,9 +1630,6 @@
         else if (a === 'printCert' && allModulesDone() && attRecorded()) window.print();
         else if (a === 'renvoyer') renvoyer();
       });
-    });
-    app.querySelectorAll('[data-zoom]').forEach(function (el) {
-      el.addEventListener('click', function () { ouvrirDiapo(el); });
     });
     app.querySelectorAll('[data-open]').forEach(function (el) {
       el.addEventListener('click', function () { var i = +el.getAttribute('data-open'); if (i >= 0) go('viewer', i); });

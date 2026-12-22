@@ -43,11 +43,11 @@
           points: [ { title: 'Find your zone', text: "Between “easy” and “somewhat hard”, you can keep going. Past “hard”, the risk climbs fast." } ] },
         { id: 'fatigue', title: 'Muscle fatigue', extra: 'fatigue', intro: "A tired muscle protects the joint less and gets injured more easily.",
           points: [ { title: "It builds up", text: "Fatigue rises over the shift and over the week if recovery is lacking." }, { title: 'Listen to the signals', text: "Short of breath, burning muscles, less precise movements: these are warning signs." }, { title: 'Vary your efforts', text: "Switching task or grip spreads the load across the body." }, { title: 'Alternate', text: "Regular micro-breaks beat one long effort without letup." }, { title: 'Recover for real', text: "Breaks, water and sleep are part of the prevention work." } ] },
-        { id: 'assis', title: 'Static work', extra: 'statique', intro: "Staying frozen, sitting or standing, is tiring too: blood circulates less and the postural muscles stay tensed nonstop.",
+        { id: 'assis', title: 'Static work', extra: 'diapo', intro: "Staying frozen, sitting or standing, is tiring too: blood circulates less and the postural muscles stay tensed nonstop.",
           points: [ { title: 'Why it tires you out', text: "Without movement, the same muscles stay contracted and poorly supplied with blood: tension builds up." }, { title: 'Move', text: "Stand up or change position every 20 to 30 minutes." }, { title: 'Vary your support', text: "Alternate sitting/standing and change your point of support to spread the load." } ] },
-        { id: 'disque', title: 'Moving feeds your discs', extra: 'disque', intro: "The discs in your spine are fed through movement: varying the pressure draws in water, nutrients and oxygen, whereas prolonged static pressure starves them and weakens them." },
+        { id: 'disque', title: 'Moving feeds your discs', extra: 'diapo', intro: "The discs in your spine are fed through movement: varying the pressure draws in water, nutrients and oxygen, whereas prolonged static pressure starves them and weakens them." },
         { id: 'source', title: 'First, reduce the effort', custom: 'cSource' },
-        { id: 'controle', title: 'Control measures', extra: 'controle', intro: "Simple actions to limit muscle fatigue and recover as the day goes on.",
+        { id: 'controle', title: 'Control measures', extra: 'diapo', intro: "Simple actions to limit muscle fatigue and recover as the day goes on.",
           cards: [ { num: 1, title: 'Micro-breaks', text: "15 to 30 seconds, 3 to 4 times an hour, to relax the muscles." }, { num: 2, title: 'Task rotation', text: "Alternate tasks to vary the muscles being used." }, { num: 3, title: 'Stretching', text: "Warm up and stretch before and during work." }, { num: 4, title: 'Alternate postures', text: "Avoid staying too long in the same position." } ] }
       ],
       quiz: [
@@ -109,13 +109,13 @@
       ] },
     { id: 'reflexes', num: '05', title: 'Good habits on the job',
       notions: [
-        { id: 'contraignantes', title: 'Awkward positions', extra: 'gallery', images: [ { src: 'images/posture_positions-angles.jpg', alt: 'Awkward positions of the shoulders, wrists and hands: comfort zones (0-20°), to watch (20-45°) and awkward (beyond 45°)' } ], intro: "The further a position moves from neutral, the more strain on the shoulder, wrist and hand. Spot the angles to watch.",
+        { id: 'contraignantes', title: 'Awkward positions', extra: 'diapo', intro: "The further a position moves from neutral, the more strain on the shoulder, wrist and hand. Spot the angles to watch.",
           points: [ { title: 'Arm too far', text: "An arm held far from the body puts more strain on the shoulder." }, { title: 'Arm raised', text: "Working with a raised arm puts more strain on the shoulder and neck." }, { title: 'Trunk bent', text: "A bent trunk puts more strain on the back and the muscles." }, { title: 'Fingers spread', text: "A grip with the fingers wide apart takes more effort. Keep them closer together." }, { title: 'The angles', text: "0 to 20°: comfort zone. 20 to 45°: zone to watch. Over 45°: awkward zone. In sustained work over 60°, the risk rises sharply." } ] },
-        { id: 'principes', title: "The 4 principles of good posture", extra: 'gallery', images: [ { src: 'images/posture_intro.jpg', alt: "The 4 principles of good posture: reduce the strain on your back and prevent MSDs" } ], intro: "Four simple habits to adopt so you lift and work while protecting your back. We'll go through them one by one." },
-        { id: 'principe1', title: '1. Load close to the body', extra: 'gallery', images: [ { src: 'images/posture_p1.webp', alt: '1. Load close to the body: the closer the load is to the body, the less the back has to work' } ], intro: "Keeping the load close to the body reduces the strain on your lower back.", points: [ { title: 'Protects', text: "Load close: less tension on your lower back." }, { title: 'Avoid', text: "Load far away: more leverage and more pressure on your back." } ] },
-        { id: 'principe2', title: '2. Back in its natural position', extra: 'gallery', images: [ { src: 'images/posture_p2.webp', alt: "2. Back in its natural position: keep the back's natural curves during effort. A rounded back puts more pressure on the discs and ligaments" } ], intro: "Keeping your back in its natural position during effort helps spread the pressure across the discs and ligaments.", points: [ { title: 'Protects', text: "Natural back: less pressure on the discs and ligaments." }, { title: 'Avoid', text: "Rounded back: more pressure on the discs and ligaments." } ] },
-        { id: 'principe3', title: '3. Pivot with your feet', extra: 'gallery', images: [ { src: 'images/posture_p3.webp', alt: '3. Pivot with your feet: turn with your feet, not with your trunk' } ], intro: "When you change direction, turn with your feet, not with your trunk.", points: [ { title: 'Protects', text: "Pivoting with your feet: less twisting and less risk for your back." }, { title: 'Avoid', text: "Twisting your trunk: more risk of back injury." } ] },
-        { id: 'principe4', title: '4. Suitable working height', extra: 'gallery', images: [ { src: 'images/posture_p4.webp', alt: '4. Suitable working height: keep the load between hip and shoulder height' } ], intro: "Working between hip and shoulder height limits the strain on your back, neck and shoulders.", points: [ { title: 'Protects', text: "Right height: less tension on your back, neck and shoulders." }, { title: 'Avoid', text: "Arms held out for a long time: more tension on your shoulders, neck and upper back." } ] },
+        { id: 'principes', title: "The 4 principles of good posture", extra: 'diapo', intro: "Four simple habits to adopt so you lift and work while protecting your back. We'll go through them one by one." },
+        { id: 'principe1', title: '1. Load close to the body', extra: 'diapo', intro: "Keeping the load close to the body reduces the strain on your lower back.", points: [ { title: 'Protects', text: "Load close: less tension on your lower back." }, { title: 'Avoid', text: "Load far away: more leverage and more pressure on your back." } ] },
+        { id: 'principe2', title: '2. Back in its natural position', extra: 'diapo', intro: "Keeping your back in its natural position during effort helps spread the pressure across the discs and ligaments.", points: [ { title: 'Protects', text: "Natural back: less pressure on the discs and ligaments." }, { title: 'Avoid', text: "Rounded back: more pressure on the discs and ligaments." } ] },
+        { id: 'principe3', title: '3. Pivot with your feet', extra: 'diapo', intro: "When you change direction, turn with your feet, not with your trunk.", points: [ { title: 'Protects', text: "Pivoting with your feet: less twisting and less risk for your back." }, { title: 'Avoid', text: "Twisting your trunk: more risk of back injury." } ] },
+        { id: 'principe4', title: '4. Suitable working height', extra: 'diapo', intro: "Working between hip and shoulder height limits the strain on your back, neck and shoulders.", points: [ { title: 'Protects', text: "Right height: less tension on your back, neck and shoulders." }, { title: 'Avoid', text: "Arms held out for a long time: more tension on your shoulders, neck and upper back." } ] },
         { id: 'pousser', title: 'Push rather than pull', custom: 'cPousser' },
         { id: 'signaler', title: 'Report early: who to tell, and how', custom: 'cSignaler' }
       ],
@@ -413,7 +413,7 @@
       var numGlyph = isDone ? '✓' : m.num;
       var numBg = isDone ? 'linear-gradient(135deg,#047857,#065f46)' : (isCur ? 'rgba(210,35,37,.16)' : '#1a2332');
       var numBorder = isDone ? 'transparent' : (isCur ? 'rgba(210,35,37,.5)' : '#1e293b');
-      var numColor = isDone ? '#fff' : (isCur ? '#ef5a5c' : '#64748b');
+      var numColor = isDone ? '#fff' : (isCur ? '#ef5a5c' : '#8694ad');
       var cardBg = isDone ? 'rgba(16,185,129,.05)' : (isCur ? 'rgba(17,24,39,.8)' : 'rgba(17,24,39,.5)');
       var cardBorder = isDone ? 'rgba(16,185,129,.3)' : (isCur ? 'rgba(210,35,37,.4)' : '#1e293b');
       var statusLabel = isDone ? 'Quiz passed' : (isStarted ? 'In progress' : 'Not started');
@@ -431,7 +431,7 @@
         + '<div style="flex:0 0 auto;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.35rem;background:' + numBg + ';border:1px solid ' + numBorder + ';color:' + numColor + '">' + numGlyph + '</div>'
         + '<div style="flex:1 1 auto;min-width:0"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
         + '<span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.28rem;color:#fff">' + esc(m.title) + '</span>'
-        + '<span style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:' + pillBg + ';color:' + pillColor + '">' + statusLabel + '</span></div>'
+        + '<span style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:' + pillBg + ';color:' + pillColor + '">' + statusLabel + '</span></div>'
         + '<div style="color:#8694ad;font-size:.86rem">' + m.notions.length + ' topics · 1 quiz</div></div></div>'
         + '<div style="display:flex;flex-direction:column;gap:7px;padding-left:4px">' + items + '</div></div>';
     }).join('');
@@ -442,7 +442,7 @@
     var attTitle = allDone ? attText('Formation réussie', 'Training passed') : 'Complete all 5 modules to unlock';
     var attDesc = allDone ? attStatusDescription() : "Read the notions and pass each module quiz to generate your certificate.";
     var attBtnBg = allDone ? 'linear-gradient(135deg,#047857,#065f46)' : '#1a2332';
-    var attBtnColor = allDone ? '#fff' : '#64748b';
+    var attBtnColor = allDone ? '#fff' : '#9aa7bd';
     var att = '<div id="attestation" tabindex="-1" style="margin-top:18px;border-radius:18px;border:1px solid ' + attBorder + ';background:' + attBg + ';padding:28px">'
       + '<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between">'
       + '<div class="fg-att-summary" style="flex:1 1 360px;min-width:260px">'
@@ -538,7 +538,7 @@
       + '<div style="color:#555;font-size:.92rem;margin:4px 0 20px">Prevention of musculoskeletal disorders · Underground mine</div>'
       + '<div style="font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:#888">Awarded to</div>'
       + '<div id="certName" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.6rem;color:#111;border-bottom:2px solid #d22325;display:inline-block;margin:8px auto 12px;padding:2px 18px 4px">' + (esc(state.certName) || '—') + '</div>'
-      + '<div id="certSigBox" style="' + (state.sigData ? '' : 'display:none;') + 'margin:0 auto 14px"><img id="certSig" src="' + (state.sigData || '') + '" alt="Signature" style="height:52px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:#999;margin-top:2px">Signature</div></div>'
+      + '<div id="certSigBox" style="' + (state.sigData ? '' : 'display:none;') + 'margin:0 auto 14px"><img id="certSig" src="' + (state.sigData || '') + '" alt="Signature" style="height:52px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#999;margin-top:2px">Signature</div></div>'
       + '<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:#333;font-size:.9rem;margin-bottom:14px"><span>5 modules passed</span><span>' + d + '</span></div>'
       + (receipt.signatureConfirmed ? '<p style="font-size:.75rem;color:#555">' + attText('Signature transmise au service de formation.', 'Signature received by the training service.') + '</p>' : '')
       + '<div style="font-weight:700;color:#111;font-size:.86rem">Machines Roger International</div></div>'
@@ -547,9 +547,9 @@
       + '<p style="color:#8694ad;font-size:.88rem;margin:0 0 18px">Your completion must be <strong style="color:#cbd5e1">saved</strong> to be sent to Machines Roger International.</p>'
       + '<div class="att-emp" style="position:relative;margin:0 0 18px">'
       + '<label for="attName" style="display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e2e8f0;margin-bottom:8px"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#d22325;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800">1</span> Pick your name from the list</label>'
-      + '<input id="attName" type="text" autocomplete="off" placeholder="First and last name" value="' + esc(state.certName) + '" style="width:100%;background:#0d1320;border:1px solid #1e293b;border-radius:10px;padding:.7rem .9rem;color:#f1f5f9;font:inherit;font-size:1rem">'
-      + '<div id="empSugg" class="emp-sugg" hidden></div>'
-      + '<p id="empHint" style="color:#8694ad;font-size:.82rem;margin:.5rem 0 0">Start typing your name, then pick it from the list.</p></div>'
+      + '<input id="attName" type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="empSugg" aria-describedby="empHint" placeholder="First and last name" value="' + esc(state.certName) + '" style="width:100%;background:#0d1320;border:1px solid #1e293b;border-radius:10px;padding:.7rem .9rem;color:#f1f5f9;font:inherit;font-size:1rem">'
+      + '<div id="empSugg" class="emp-sugg" role="listbox" aria-label="Names found" hidden></div>'
+      + '<p id="empHint" role="status" style="color:#8694ad;font-size:.82rem;margin:.5rem 0 0">Start typing your name, then pick it from the list.</p></div>'
       + appSignBlock()
       + '<details style="margin-bottom:20px"><summary style="cursor:pointer;padding:8px 0">' + attText('Donner un avis (facultatif)', 'Leave feedback (optional)') + '</summary>' + appSurveyBlock() + '</details>'
       + '<label style="display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e2e8f0;margin-bottom:8px"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#d22325;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800">3</span> Save your training</label>'
@@ -610,64 +610,29 @@
       + '<button class="fg-cta" data-act="next" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.95rem;color:#fff;background:' + nextBg + ';border:none;border-radius:999px;padding:12px 24px;cursor:pointer">' + nextLabel + '</button></div></main></div>';
   }
 
-  function renderGeneric(n) {
-    // Claude Design mock-up: generic topics show the visual only (Borg scale, infographics, pictures…).
-    // The pictures are in French, so here their message follows in English.
-    var picture = ['statique', 'disque', 'controle', 'gallery'].indexOf(n.extra) >= 0;
-    return renderExtra(n) + (picture ? pictureText(n) : '');
-  }
+  function renderGeneric(n) { return renderExtra(n); }
 
-  function pictureText(n) {
-    var lines = (n.points || n.cards || []).map(function (p) { return '<li><b style="color:#fff">' + esc(p.title) + ':</b> ' + esc(p.text) + '</li>'; }).join('');
-    return '<div class="fg-kb" style="margin-top:18px"><p class="lead">' + esc(n.intro) + '</p>' + (lines ? '<ul class="plainlist">' + lines + '</ul>' : '') + '</div>';
-  }
-
-  function imgBlock(src, alt) { return '<div style="margin-top:24px">' + diapo(src, alt) + '</div>'; }
-  /* Sur un téléphone, le texte d'une diapo est trop petit : la toucher l'ouvre en grand. */
-  function diapo(src, alt) {
-    return '<button type="button" class="fg-diapo" data-zoom><img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"><span class="fg-diapo-t">🔍 Enlarge</span></button>';
-  }
-  function ouvrirDiapo(el) {
-    var img = el.querySelector('img'), ov = document.createElement('div'), defile = document.body.style.overflow;
-    ov.className = 'fg-zoom'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Enlarged picture');
-    ov.innerHTML = '<button type="button" class="fg-zoom-x">Close ✕</button><img src="' + esc(img.getAttribute('src')) + '" alt="' + esc(img.getAttribute('alt') || '') + '">';
-    var x = ov.querySelector('.fg-zoom-x');
-    function fermer() {
-      document.removeEventListener('keydown', touche, true); ov.remove(); document.body.style.overflow = defile;
-      try { el.focus({ preventScroll: true }); } catch (e) {}
-    }
-    function touche(e) {
-      if (e.key === 'Escape') { e.preventDefault(); fermer(); }
-      else if (e.key === 'Tab') { e.preventDefault(); x.focus(); }
-    }
-    x.addEventListener('click', fermer);
-    document.addEventListener('keydown', touche, true);
-    document.body.appendChild(ov); document.body.style.overflow = 'hidden';
-    x.focus();
+  /* Slide written in the page (diapos.js): a picture without words and real text, readable on a phone and by a screen reader.
+     If diapos.js is missing (page kept from an older version), the lesson's message still shows. */
+  function diapo(n) {
+    return (window.TMSDiapos && window.TMSDiapos.html(n.id, 'en')) || '<div class="fg-kb"><p class="lead">' + esc(n.intro) + '</p><ul class="plainlist">'
+      + (n.points || n.cards || []).map(function (p) { return '<li>' + esc(p.title) + ': ' + esc(p.text) + '</li>'; }).join('') + '</ul></div>';
   }
 
   function renderExtra(n) {
     var x = n.extra;
     if (x === 'borg') return borgWidget();
     if (x === 'fatigue') return fatigueWidget();
-    if (x === 'statique') return imgBlock('images/travail_statique.jpg', 'Prolonged static work: what happens in the muscle and the effects');
-    if (x === 'disque') return imgBlock('images/pression_disque.jpg', 'Pressure variations vs static pressure: effect on the nutrition of the intervertebral disc');
-    if (x === 'controle') return controleWidget(n);
+    if (x === 'diapo') return diapo(n);
     if (x === 'balance') return balanceWidget();
     if (x === 'sommeil') return sommeilWidget();
     if (x === 'nuit') return nuitWidget();
     if (x === 'leviers12' || x === 'leviers34') return leviersWidget(x);
-    if (x === 'gallery') return galleryWidget(n);
     return '';
   }
 
-  function controleWidget(n) {
-    // Claude Design mockup: "control measures" = image only (no cards).
-    return imgBlock('images/moyens_controle.webp', 'Control measures: micro-breaks, task rotation, stretching, alternating postures');
-  }
-
   /* Le détail s'ouvre juste sous le niveau touché : au bas de la liste, il était hors de l'écran d'un téléphone. */
-  var BORG_DETAIL = '<div id="borgDetail">';
+  var BORG_DETAIL = '<div id="borgDetail" aria-live="polite">';
   function borgWidget() {
     var rows = BORG_LEVELS.map(function (l) {
       var on = state.borgSel === l.num;
@@ -678,7 +643,7 @@
     }).join('');
     return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;color:#ef5a5c;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px">Perceived exertion scale <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(Borg scale)</span></div>'
       + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Pick a level: you will see what it means at work, and what to do.</p>'
-      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(48px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Low<br>intensity</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">High<br>intensity</span></div>'
+      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(58px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Low<br>intensity</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">High<br>intensity</span></div>'
       + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + (state.borgSel == null ? BORG_DETAIL + '</div>' : '') + '</div></div></div>';
   }
   function borgDetail() {
@@ -754,17 +719,6 @@
     return '<div style="margin-top:24px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.86rem;color:#ef5a5c;margin-bottom:4px">' + esc(g.kicker) + '</div><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;font-size:clamp(1.6rem,3.2vw,2.2rem);color:#fff;line-height:1.02;margin-bottom:20px">' + esc(g.title) + '</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">' + cards + '</div></div>';
   }
 
-  function galleryWidget(n) {
-    return '<div style="margin-top:24px;display:flex;flex-direction:column;gap:18px">' + (n.images || []).map(function (g) {
-      return diapo(g.src, g.alt);
-    }).join('') + '</div>' + (n.id === 'principes' ? listePrincipes() : '');
-  }
-  /* La diapo d'ouverture ne montre qu'un titre : les 4 règles qui suivent sont nommées dessous. */
-  function listePrincipes() {
-    var regles = [].concat.apply([], MODULES.map(function (m) { return m.notions; })).filter(function (n) { return /^principe\d$/.test(n.id); });
-    return '<div class="fg-kb" style="margin-top:18px"><div class="card green" style="border-color:rgba(16,185,129,.4)"><ul class="plainlist">' + regles.map(function (n) { return '<li>' + esc(n.title) + '</li>'; }).join('') + '</ul></div></div>';
-  }
-
   /* ---------- Module 1 : notions « base de connaissances » ---------- */
   function renderCustom(n) {
     if (n.custom === 'cSource') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>Start by reducing the effort.</strong> Then organize the work. Last, take care of your movements.</div></div><div class="grid g2" style="margin-top:18px">'
@@ -780,7 +734,7 @@
       + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>Who to talk to</h4><ul class="plainlist"><li>Your immediate supervisor, first</li><li>The health and safety advisor or committee</li><li>The on-site first-aiders if needed</li><li>Don\'t wait for it to get worse</li></ul></div>' + '</div></div>';
     if (n.custom === 'cIntro') return '<div class="fg-kb"><p class="lead">A musculoskeletal disorder (MSD) is an injury to the <strong>muscles</strong>, <strong>tendons</strong>, <strong>nerves</strong>, <strong>ligaments</strong> or <strong>joints</strong>. Work causes it or makes it worse.</p><p class="lead">It rarely comes from a single accident: it <strong style="color:var(--accent-l)">sets in gradually</strong>. Repeated movements, efforts and postures add up. Your body <strong>no longer recovers enough</strong>.</p><p class="lead">It starts with simple <strong style="color:var(--accent-l)">discomfort</strong>. It can end in <strong style="color:var(--accent-l)">lasting injury</strong>.</p><div class="alert"><div class="i">' + svg('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2, 22) + '</div><div>An MSD has no single cause: effort, posture, repetition, fatigue and environment add up. Acting at the very first discomfort keeps the problem from setting in.</div></div></div>';
     if (n.custom === 'cTypes') return '<div class="fg-kb"><p class="lead">The most common forms of MSD in workers. <strong style="color:var(--accent-l)">The lower back is by far the most affected area.</strong></p><div class="icards tms-c">'
-      + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="View details: Low-back pain" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Most common</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Low-back pain" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Low-back pain</h4><p>Pain in the lower back: <strong style="color:#e2e8f0">the most affected area</strong> in workers.</p></div></article>'
+      + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="View details: Low-back pain" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Most common</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Low-back pain" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Low-back pain</h4><p>Pain in the lower back: <strong style="color:#e2e8f0">the most affected area</strong> in workers.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="tendinite" role="button" tabindex="0" aria-label="View details: Tendinitis" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_tendinite.jpeg" alt="Tendinitis" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Tendinitis</h4><p>Inflammation of a tendon: shoulder, elbow, wrist.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="bursite" role="button" tabindex="0" aria-label="View details: Bursitis" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_bursite.jpeg" alt="Bursitis" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Bursitis</h4><p>Inflammation of the small cushions in the joints: knees, shoulders.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="carpien" role="button" tabindex="0" aria-label="View details: Carpal tunnel" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_carpien.jpeg" alt="Carpal tunnel syndrome" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Carpal tunnel syndrome</h4><p>A nerve is squeezed at the wrist: the median nerve.</p></div></article></div></div>';
@@ -1029,9 +983,9 @@
         if (answered) { cursor = 'default';
           if (isAns) { bg = 'rgba(16,185,129,.14)'; border = 'rgba(16,185,129,.55)'; color = '#d1fae5'; dot = '#34d399'; mark = '✓'; }
           else if (selected) { bg = 'rgba(239,68,68,.13)'; border = 'rgba(239,68,68,.55)'; color = '#fecaca'; dot = '#f87171'; mark = '✗'; }
-          else { color = '#64748b'; border = '#1e293b'; }
+          else { color = '#8694ad'; border = '#1e293b'; }
         } else if (selected) { bg = 'rgba(210,35,37,.14)'; border = 'rgba(210,35,37,.6)'; color = '#fff'; dot = '#ef5a5c'; mark = isMulti ? '✓' : '●'; }
-        return '<button class="fg-opt" data-q="' + qi + '" data-opt="' + oi + '" data-multi="' + (isMulti ? 1 : 0) + '"' + (answered ? ' disabled' : '') + ' style="display:flex;align-items:center;gap:11px;text-align:left;cursor:' + cursor + ';font-family:\'Barlow\',sans-serif;font-size:.97rem;color:' + color + ';background:' + bg + ';border:1px solid ' + border + ';border-radius:10px;padding:12px 15px"><span style="flex:0 0 auto;width:20px;height:20px;border-radius:' + (isMulti ? '5px' : '50%') + ';border:2px solid ' + dot + ';display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:' + dot + '">' + mark + '</span><span>' + esc(label) + '</span></button>';
+        return '<button class="fg-opt" data-q="' + qi + '" data-opt="' + oi + '" data-multi="' + (isMulti ? 1 : 0) + '"' + (answered ? ' disabled' : '') + ' style="display:flex;align-items:center;gap:11px;text-align:left;cursor:' + cursor + ';font-family:\'Barlow\',sans-serif;font-size:.97rem;color:' + color + ';background:' + bg + ';border:1px solid ' + border + ';border-radius:10px;padding:12px 15px"><span style="flex:0 0 auto;width:20px;height:20px;border-radius:' + (isMulti ? '5px' : '50%') + ';border:2px solid ' + dot + ';display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:800;color:' + dot + '">' + mark + '</span><span>' + esc(label) + '</span></button>';
       }).join('');
       var validate = (isMulti && !answered && selArr.length > 0) ? '<button class="fg-cta" data-validate="' + qi + '" style="margin-top:12px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.86rem;color:#fff;background:linear-gradient(135deg,#e23a3c,#a81a1c);border:none;border-radius:999px;padding:10px 20px;cursor:pointer">Submit my answer</button>' : '';
       var fb = '';
@@ -1170,9 +1124,10 @@
     var det = document.getElementById('borgDetail');
     if (det) {
       var ligne = document.querySelector('[data-borg="' + n + '"]'), avant = ligne ? ligne.getBoundingClientRect().top : 0;
-      det.innerHTML = borgDetail();
+      det.innerHTML = '';
+      if (ligne) ligne.after(det);
+      det.innerHTML = borgDetail(); // written once in place, so the screen reader says it
       if (ligne) {
-        ligne.after(det);
         window.scrollBy({ top: ligne.getBoundingClientRect().top - avant, behavior: 'instant' }); // le niveau touché reste sous le doigt
         if (state.borgSel != null) det.scrollIntoView({ block: 'nearest' });
       }
@@ -1317,6 +1272,12 @@
     var recu = app.querySelector('.fg-receipt'); if (!recu) return;
     try { recu.scrollIntoView({ block: 'center', behavior: 'instant' }); recu.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* L'état a changé tout seul (réseau revenu, envoi parti) : la personne qui lisait le reçu y reste. */
+  function redessinerRecu() {
+    var ici = document.activeElement, surRecu = !!(ici && ici.closest && ici.closest('.fg-receipt'));
+    render(true);
+    if (surRecu) montrerRecu();
+  }
   function resetAttestation(clear) {
     attRevision++; attSending = false; attMemory = null;
     if (attCaptureCancel) { attCaptureCancel(); attCaptureCancel = null; }
@@ -1346,13 +1307,10 @@
       var d = event.detail || {}, person = attPerson();
       if (d.name !== person.name || (d.employeeId || '') !== person.employeeId) return;
       if (d.receipt) attMemory = d.receipt;
-      if (attSending || state.view !== 'sommaire') return;
-      var ici = document.activeElement, surRecu = !!(ici && ici.closest && ici.closest('.fg-receipt'));
-      render(true);
-      if (surRecu) montrerRecu();
+      if (!attSending && state.view === 'sommaire') redessinerRecu();
     });
     ['online', 'offline'].forEach(function (type) {
-      window.addEventListener(type, function () { if (!attSending && state.view === 'sommaire' && attStatus().status === 'queued') render(true); });
+      window.addEventListener(type, function () { if (!attSending && state.view === 'sommaire' && attStatus().status === 'queued') redessinerRecu(); });
     });
   }
   /* « Envoyer maintenant » : l'essai qui se fait déjà tout seul, sans attendre la minute. */
@@ -1468,7 +1426,7 @@
       + '<div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#888">Awarded to</div>'
       + '<div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.5rem;color:#111;border-bottom:2px solid #d22325;display:inline-block;margin:6px auto 8px;padding:2px 18px 4px">' + (esc(state.certName) || '—') + '</div>'
       + '<div style="color:#333;font-size:.86rem;margin-bottom:10px">On ' + d + '</div>'
-      + (state.sigData ? '<div style="margin:0 auto 12px"><img src="' + state.sigData + '" alt="Signature" style="height:54px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:#999">Worker\'s signature</div></div>' : '')
+      + (state.sigData ? '<div style="margin:0 auto 12px"><img src="' + state.sigData + '" alt="Signature" style="height:54px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#999">Worker\'s signature</div></div>' : '')
       + '</div>'
       + '<table style="width:100%;border-collapse:collapse;margin:0">'
       + '<thead><tr><th style="' + th + ';text-align:left">Section</th><th style="' + th + ';text-align:right">Time spent</th><th style="' + th + ';text-align:right">Quiz</th></tr></thead>'
@@ -1595,7 +1553,20 @@
     var sugg = document.getElementById('empSugg'), hint = document.getElementById('empHint');
     var pickedId = '', pickedName = '', tmr = null, lastReq = 0;
     function db(s) { try { return s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { return s; } }
-    function hideSugg() { if (sugg) { sugg.hidden = true; sugg.innerHTML = ''; } }
+    /* With the keyboard: arrows move through the list, Enter picks, Escape closes. Focus stays in the field. */
+    var noms = [], actif = -1;
+    function hideSugg() {
+      if (sugg) { sugg.hidden = true; sugg.innerHTML = ''; }
+      noms = []; actif = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
+    }
+    function surligner(i) {
+      actif = i; input.setAttribute('aria-activedescendant', 'empOpt' + i);
+      Array.prototype.forEach.call(sugg.children, function (o, k) { o.classList.toggle('active', k === i); o.setAttribute('aria-selected', String(k === i)); if (k === i) o.scrollIntoView({ block: 'nearest' }); });
+    }
+    function choisir(it) {
+      pickedId = it.id; pickedName = it.name; input.value = it.name; input.dataset.empId = it.id; upd(); setHint('Linked to your employee record ✓'); hideSugg();
+      try { if (window.TMSSession) window.TMSSession.set({ name: it.name, empId: it.id }); } catch (e) {}
+    }
     function setHint(t) { if (hint) hint.textContent = t; }
     function upd() {
       setCertName((input.value || '').trim());
@@ -1611,11 +1582,14 @@
       if (!sugg) return;
       if (!list.length) { hideSugg(); setHint('No match: your name will be saved as entered.'); return; }
       sugg.innerHTML = '';
-      list.forEach(function (it) {
+      list.forEach(function (it, i) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'emp-item'; b.innerHTML = hl(it.name, term);
-        b.addEventListener('mousedown', function (e) { e.preventDefault(); pickedId = it.id; pickedName = it.name; input.value = it.name; input.dataset.empId = it.id; upd(); setHint('Linked to your employee record ✓'); hideSugg(); try { if (window.TMSSession) window.TMSSession.set({ name: it.name, empId: it.id }); } catch (e2) {} });
+        b.id = 'empOpt' + i; b.tabIndex = -1; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', 'false');
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); choisir(it); });
+        b.addEventListener('click', function () { choisir(it); });
         sugg.appendChild(b);
       });
+      noms = list; actif = -1; input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', 'true');
       sugg.hidden = false;
     }
     function search() {
@@ -1629,7 +1603,13 @@
     }
     input.addEventListener('input', function () { upd(); if (tmr) clearTimeout(tmr); tmr = setTimeout(search, 220); });
     input.addEventListener('blur', function () { setTimeout(hideSugg, 150); });
-    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideSugg(); });
+    input.addEventListener('keydown', function (e) {
+      if (!noms.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); surligner(Math.min(actif + 1, noms.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); surligner(Math.max(actif - 1, 0)); }
+      else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); choisir(noms[actif]); }
+      else if (e.key === 'Escape') { e.preventDefault(); hideSugg(); }
+    });
   }
 
   /* ---------------- LIAISON D'ÉVÉNEMENTS ---------------- */
@@ -1647,9 +1627,6 @@
         else if (a === 'printCert' && allModulesDone() && attRecorded()) window.print();
         else if (a === 'renvoyer') renvoyer();
       });
-    });
-    app.querySelectorAll('[data-zoom]').forEach(function (el) {
-      el.addEventListener('click', function () { ouvrirDiapo(el); });
     });
     app.querySelectorAll('[data-open]').forEach(function (el) {
       el.addEventListener('click', function () { var i = +el.getAttribute('data-open'); if (i >= 0) go('viewer', i); });

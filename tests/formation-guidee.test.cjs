@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function formation(langue) {
+function formation(langue, diapos = true) {
   const nom = langue === 'fr' ? 'formation-guidee.js' : 'formation-guidee.en.js';
   const cible = { focus: 0, sel: '' };
   let source = fs.readFileSync(path.join(__dirname, '..', nom), 'utf8');
@@ -28,6 +28,7 @@ function formation(langue) {
     setInterval: () => 1, clearInterval() {}, setTimeout: (f, ms) => { minuteries.push(ms); return 1; }, clearTimeout() {},
     fetch: () => { throw new Error('aucun envoi pendant un essai'); }
   });
+  if (diapos) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'diapos.js'), 'utf8'), ctx, { filename: 'diapos.js' });
   vm.runInContext(source, ctx, { filename: nom });
   return { f: ctx.f, app, cible, minuteries };
 }
@@ -179,18 +180,27 @@ for (const langue of ['fr', 'en']) {
   });
 }
 
-/* Sur téléphone, une diapo mesure 300 px de large : chacune doit pouvoir s'ouvrir en grand. */
-for (const [langue, mot] of [['fr', 'Agrandir'], ['en', 'Enlarge']]) {
-  test(`${langue} : chaque diapo de leçon a un bouton pour l'agrandir`, () => {
-    const { f } = formation(langue);
-    let vues = 0;
-    f.MODULES.forEach(m => m.notions.filter(n => n.extra && !n.custom).forEach(n => {
-      const html = f.renderGeneric(n);
-      const boutons = [...html.matchAll(/<button type="button" class="fg-diapo" data-zoom><img src="([^"]+)" alt="([^"]+)"[^>]*><span class="fg-diapo-t">🔍 (\w+)<\/span><\/button>/g)];
-      for (const [, src, , texte] of boutons) { vues++; assert.equal(texte, mot); assert.ok(fs.existsSync(path.join(__dirname, '..', src)), src); }
-      assert.equal(boutons.length, (html.match(/fg-diapo"/g) || []).length);
-    }));
-    assert.ok(vues >= 9, 'diapos : ' + vues);
+/* Sur téléphone, le texte d'une diapo en image mesurait 4 à 6 px : chaque leçon l'écrit dans la page (diapos.js). */
+const DIAPOS = ['assis', 'disque', 'controle', 'contraignantes', 'principes', 'principe1', 'principe2', 'principe3', 'principe4'];
+for (const langue of ['fr', 'en']) {
+  test(`${langue} : chaque diapo de leçon est du vrai texte, plus une image à agrandir`, () => {
+    const { f } = formation(langue), notions = f.MODULES.flatMap(m => m.notions);
+    assert.deepEqual([...notions.filter(n => n.extra === 'diapo').map(n => n.id)], DIAPOS);
+    for (const id of DIAPOS) {
+      const html = f.renderGeneric(notions.find(n => n.id === id));
+      assert.ok(html.startsWith(`<div class="dp dp-${id}">`), id);
+      assert.ok(texte(html).length > 200, `${id} : ${texte(html).length} caractères visibles`);
+      assert.doesNotMatch(html, /fg-lu|data-zoom/, id);
+    }
+  });
+
+  test(`${langue} : sans diapos.js (page gardée d'une ancienne version), la leçon dit quand même son message`, () => {
+    const { f } = formation(langue, false), notions = f.MODULES.flatMap(m => m.notions);
+    for (const id of DIAPOS) {
+      const n = notions.find(x => x.id === id), html = f.renderGeneric(n);
+      assert.ok(texte(html).length > 60 && !/undefined|<img/.test(html), id);
+      for (const p of n.points || n.cards || []) assert.ok(html.includes(p.title), `${id} : ${p.title}`);
+    }
   });
 }
 
@@ -234,6 +244,14 @@ for (const langue of ['fr', 'en']) {
     }
   });
 
+  test(`${langue} : échelle de l'effort, le détail est annoncé au lecteur d'écran`, () => {
+    const { f } = formation(langue), src = fs.readFileSync(path.join(__dirname, '..', langue === 'fr' ? 'formation-guidee.js' : 'formation-guidee.en.js'), 'utf8');
+    for (const n of [null, 4]) { f.state.borgSel = n; assert.match(f.renderGeneric({ id: 'borg', extra: 'borg' }), /<div id="borgDetail" aria-live="polite">/); }
+    const code = src.slice(src.indexOf('  function pickBorg(n) {')), place = code.indexOf('ligne.after(det)'), ecrit = code.indexOf('det.innerHTML = borgDetail()');
+    assert.ok(place > 0 && place < ecrit, 'le texte arrive une fois la zone en place, sinon rien n\'est dit');
+    assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '..', 'formation-parcours.css'), 'utf8'), /#borgDetail:empty\{display:none/);
+  });
+
   test(`${langue} : le quiz dit combien de bonnes réponses il faut, sans pourcentage`, () => {
     const { f, app } = formation(langue);
     f.MODULES.forEach((m, mi) => {
@@ -247,15 +265,10 @@ for (const langue of ['fr', 'en']) {
   test(`${langue} : la diapo d'ouverture des principes nomme les 4 règles qui suivent`, () => {
     const { f } = formation(langue), notions = f.MODULES.flatMap(m => m.notions);
     const html = f.renderGeneric(notions.find(n => n.id === 'principes'));
-    for (const id of ['principe1', 'principe2', 'principe3', 'principe4']) assert.ok(html.includes(`<li>${notions.find(n => n.id === id).title}</li>`), id);
+    const regles = [...html.matchAll(/<li><img [^>]*><span>([^<]+)<\/span><\/li>/g)].map(m => m[1]);
+    assert.deepEqual(regles, ['principe1', 'principe2', 'principe3', 'principe4'].map(id => notions.find(n => n.id === id).title));
   });
 }
-
-test('fr : le lecteur d\'écran lit le message de chaque diapo, comme en anglais', () => {
-  const { f } = formation('fr');
-  for (const n of f.MODULES.flatMap(m => m.notions).filter(n => ['statique', 'disque', 'controle', 'gallery'].includes(n.extra)))
-    assert.match(f.renderGeneric(n), /<div class="fg-lu"><p>[^<]{20,}<\/p>/, n.id);
-});
 
 test('un corps 3D qui ne vient pas ne laisse pas de cadre vide au-dessus de la liste', () => {
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'formation-parcours.css'), 'utf8'), /\.corps-3d\.mv-absent\{display:none!important\}/);
@@ -268,6 +281,7 @@ test('la barre du module se colle sous l\'en-tête, jamais dessous à moitié', 
   assert.match(css, /\.fg-barre-fixe\{position:sticky;top:77px\}/);
   assert.match(css, /max-width:980px\)\{\.fg-barre-fixe\{top:103px\}/);
   assert.match(css, /max-width:640px\),\(max-height:520px\)\{\.fg-barre-fixe\{position:static\}/);
+  assert.match(css, /max-height:520px\)\{\.fg-header\{position:relative\}/, 'téléphone couché : l\'en-tête (103 px sur 360) défile avec la page');
   for (const nom of ['formation-guidee.js', 'formation-guidee.en.js']) {
     const src = fs.readFileSync(path.join(__dirname, '..', nom), 'utf8');
     assert.equal(src.split('class="fg-barre-fixe"').length, 2, nom); assert.doesNotMatch(src, /position:sticky;top:59px/, nom);
