@@ -57,6 +57,16 @@ function angleSigne(vec, ref, sens) {
   return enDeg(Math.atan2(dot(vec, sens), dot(vec, ref)));
 }
 
+/**
+ * Écart d'un segment par rapport à un plan, donné par sa normale (0 à 90°).
+ * Une projection ne convient pas ici : elle grossit l'écart dès que le segment s'éloigne de son
+ * repos, et un bras levé droit devant à 85° passait pour écarté du corps à 45°.
+ */
+function angleHorsPlan(vec, normale) {
+  const n = norme(vec);
+  return n < 1e-9 ? 0 : enDeg(Math.asin(Math.min(1, Math.abs(dot(vec, normale)) / n)));
+}
+
 /** Angle intérieur en B dans la chaîne A–B–C (180° = segment tendu). */
 export function angleArticulaire(a, b, c) {
   return angleEntre(sub(a, b), sub(c, b));
@@ -82,12 +92,13 @@ export function repereDuCorps(pts) {
   const tete = sub(milieu(v(pts[P.OREILLE_G]), v(pts[P.OREILLE_D])), midEpaules);
   const nez = sub(v(pts[P.NEZ]), midEpaules);
   const versage = projPlan(sub(nez, mul(unite(tete), dot(nez, unite(tete)))), haut);
-  if (dot(versage, avant) < 0) avant = mul(avant, -1);
+  const sens = dot(versage, avant) < 0 ? -1 : 1;
+  avant = mul(avant, sens);
 
   /* Verticale gravitaire : dans le repère MediaPipe, y croît vers le bas. */
   const vertical = { x: 0, y: -1, z: 0 };
 
-  return { haut, droite, avant, vertical, midEpaules, midHanches, axeEpaules,
+  return { haut, droite, avant, sens, vertical, midEpaules, midHanches, axeEpaules,
            axeHanches: sub(hancheD, hancheG) };
 }
 
@@ -95,19 +106,19 @@ export function repereDuCorps(pts) {
 export function anglesTronc(pts, R) {
   const T = sub(R.midEpaules, R.midHanches);
 
-  /* Flexion mesurée par rapport à la verticale, dans le plan sagittal. */
-  const avantH = unite(projPlan(R.avant, R.vertical));
+  /* Flexion mesurée par rapport à la verticale, dans le plan sagittal. L'avant horizontal vient de
+     la ligne des épaules : tiré de l'avant du tronc, il se retournerait passé 90°, et un dos plié à
+     100° se lirait comme un dos cambré. */
+  const droiteH = unite(projPlan(R.droite, R.vertical));
+  const avantH = mul(unite(cross(droiteH, R.vertical)), R.sens);
   const flexion = angleSigne(T, R.vertical, avantH);
 
-  /* Inclinaison latérale : même mesure, mais dans le plan frontal. */
-  const droiteH = unite(projPlan(R.droite, R.vertical));
-  const inclinaisonDeg = Math.abs(angleSigne(T, R.vertical, droiteH));
+  /* Inclinaison latérale : ce qui sort du plan sagittal. */
+  const inclinaisonDeg = angleHorsPlan(T, droiteH);
 
-  /* Torsion : décalage entre la ligne des épaules et celle des hanches,
-     vues du dessus. */
-  const epaulesH = projPlan(R.axeEpaules, R.vertical);
-  const hanchesH = projPlan(R.axeHanches, R.vertical);
-  const torsionDeg = angleEntre(epaulesH, hanchesH);
+  /* Torsion : décalage entre la ligne des épaules et celle des hanches, vues dans l'axe du tronc.
+     Vue du dessus, la torsion disparaît quand le dos est plié : c'est là qu'elle est la plus dure. */
+  const torsionDeg = angleEntre(projPlan(R.axeEpaules, R.haut), projPlan(R.axeHanches, R.haut));
 
   return { flexion, inclinaisonDeg, torsionDeg };
 }
@@ -117,7 +128,7 @@ export function anglesTronc(pts, R) {
 export function anglesCou(pts, R) {
   const tete = sub(milieu(v(pts[P.OREILLE_G]), v(pts[P.OREILLE_D])), R.midEpaules);
   const flexion = angleSigne(tete, R.haut, R.avant);
-  const inclinaisonDeg = Math.abs(angleSigne(tete, R.haut, R.droite));
+  const inclinaisonDeg = angleHorsPlan(tete, R.droite);
 
   /* Torsion : le regard part-il de côté par rapport aux épaules ? */
   const axeOreilles = sub(v(pts[P.OREILLE_D]), v(pts[P.OREILLE_G]));
@@ -163,12 +174,12 @@ export function anglesBras(pts, R, cote /* 'G' | 'D' */) {
   const auric   = v(pts[g ? P.AURICULAIRE_G : P.AURICULAIRE_D]);
 
   const bas = mul(R.haut, -1);                       // bras au repos = vers le bas
-  const versExterieur = g ? mul(R.droite, -1) : R.droite;
 
-  /* Bras : flexion sagittale (positive vers l'avant) et abduction latérale. */
+  /* Bras : flexion sagittale (positive vers l'avant) et abduction latérale. Au-dessus de l'épaule,
+     c'est l'angle avec le bras au repos : un bras levé de côté à 95° n'est pas à 180°. */
   const U = sub(coude, epaule);
-  const flexionBras = angleSigne(U, bas, R.avant);
-  const abductionDeg = Math.abs(angleSigne(U, bas, versExterieur));
+  const flexionBras = dot(U, bas) < 0 ? angleEntre(U, bas) : angleSigne(U, bas, R.avant);
+  const abductionDeg = angleHorsPlan(U, R.droite);
 
   /* Avant-bras : angle du coude, 180° = tendu → on renvoie la flexion. */
   const flexionCoude = 180 - angleArticulaire(epaule, coude, poignet);

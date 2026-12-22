@@ -136,6 +136,17 @@ for (const deg of [0, 15, 30, 45, 60, 75]) {
   proche("torsion 35°", anglesTronc(pts, repereDuCorps(pts)).torsionDeg, 35, 3);
   proche("torsion seule : pas de flexion", anglesTronc(pts, repereDuCorps(pts)).flexion, 0, 2);
 }
+for (const deg of [91, 100, 115]) {
+  /* Mains au sol, bassin haut : le tronc passe sous l'horizontale. C'est toujours une flexion. */
+  const pts = corps({ troncDeg: deg }), a = anglesTronc(pts, repereDuCorps(pts));
+  proche(`dos plié à ${deg}°, pas cambré`, a.flexion, deg, 2);
+  proche(`dos plié à ${deg}°, pas penché de côté`, a.inclinaisonDeg, 0, 2);
+}
+for (const deg of [0, 45, 60, 80, 100]) {
+  /* La torsion se juge dans l'axe du tronc : vue du dessus, elle s'efface à mesure que le dos plie. */
+  const pts = corps({ troncDeg: deg, torsionDeg: 35 });
+  proche(`torsion 35°, dos plié à ${deg}°`, anglesTronc(pts, repereDuCorps(pts)).torsionDeg, 35, 1);
+}
 
 /* ---------- Cou ---------- */
 console.log("Cou");
@@ -173,6 +184,18 @@ for (const deg of [0, 30, 60, 100]) {
   const pts = corps({ brasDAbdDeg: 60 });
   proche("abduction 60°", anglesBras(pts, repereDuCorps(pts), "D").abductionDeg, 60, 4);
 }
+for (const deg of [45, 85, 90, 120, 150]) {
+  /* Un bras levé devant, à 5° de l'axe, n'est pas écarté du corps, même au-dessus de l'épaule. */
+  const pts = corps({ brasDDeg: deg, brasDAbdDeg: 5 });
+  proche(`bras levé devant à ${deg}° : abduction 5°`, anglesBras(pts, repereDuCorps(pts), "D").abductionDeg, 5, 1);
+  vrai(`bras levé devant à ${deg}° : pas d'abduction comptée`, !extraireAngles(pts, { cote: "D" }).versREBA.bras.abduction);
+}
+{
+  const pts = corps({ brasDAbdDeg: 95 }), a = anglesBras(pts, repereDuCorps(pts), "D");
+  proche("bras levé de côté à 95°, pas à 180°", a.flexionBras, 95, 1);
+  vrai("bras levé de côté : abduction comptée", extraireAngles(pts, { cote: "D" }).versREBA.bras.abduction);
+}
+
 for (const deg of [0, 60, 90]) {
   const pts = corps({ coudeDDeg: deg });
   proche(`coude ${deg}°`, anglesBras(pts, repereDuCorps(pts), "D").flexionCoude, deg, 4);
