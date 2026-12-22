@@ -41,7 +41,7 @@
     pdfPage: function (n, t) { return "Page " + n + " of " + t; },
     nomL: "Your name (optional)", anonyme: "Anonymous",
     nomPh: "Start typing your name…",
-    nomRelie: "✓ Linked to the employee list",
+    nomRelie: "✓ Linked to the employee list", pasToi: "Not you? Change the name.",
     enreg: "✓ PDF ready on this device.",
     pdfErreur: "The PDF could not be created on this device. Try again, or use Share.",
     ENV: {
@@ -71,6 +71,7 @@
     fini: "✓ I'm done: clear the screen",
     avisFini: "🔒 Cleared. The next worker won't see anything from your plan. If it hasn't been sent yet, it will be sent automatically.",
     avisInactif: "🔒 Screen cleared after 30 minutes without activity, to protect the previous worker's information. A saved plan will still be sent.",
+    avisSession: "🔒 Someone has just signed in on the site. The previous answers are cleared from this screen. A saved plan will still be sent.",
     docT: "My action plan",
     docApp: "MSD self-assessment · Machines Roger International",
     docNiveau: "Risk level",
@@ -110,7 +111,7 @@
     pdfPage: function (n, t) { return "Page " + n + " sur " + t; },
     nomL: "Ton nom (facultatif)", anonyme: "Anonyme",
     nomPh: "Commence à taper ton nom…",
-    nomRelie: "✓ Relié à la liste des employés",
+    nomRelie: "✓ Relié à la liste des employés", pasToi: "Ce n'est pas toi ? Change le nom.",
     enreg: "✓ PDF prêt sur l'appareil.",
     pdfErreur: "Le PDF n'a pas pu être créé sur cet appareil. Réessaie, ou utilise Partager.",
     ENV: {
@@ -140,6 +141,7 @@
     fini: "✓ J'ai fini : effacer l'écran",
     avisFini: "🔒 C'est effacé. Le prochain travailleur ne verra rien de ton plan. S'il n'est pas encore parti, il sera transmis automatiquement.",
     avisInactif: "🔒 Écran effacé après 30 minutes sans activité, pour protéger les infos du travailleur précédent. Un plan déjà enregistré sera quand même transmis.",
+    avisSession: "🔒 Quelqu'un vient de s'identifier sur le site. Les réponses d'avant sont effacées de cet écran. Un plan déjà enregistré sera quand même transmis.",
     docT: "Mon plan d'action",
     docApp: "Autoévaluation TMS · Machines Roger International",
     docNiveau: "Niveau de risque",
@@ -183,11 +185,16 @@
   function avertirMemoire() {
     if (averti || !document.body) return;
     averti = true;
+    bandeau("⚠ " + T.memoire);
+  }
+  /* Message visible où que l'on soit dans la page, jusqu'à ce qu'on le ferme */
+  function bandeau(texte) {
     var a = document.createElement("div"); a.className = "sess-alerte"; a.setAttribute("role", "alert");
-    var p = document.createElement("p"); p.textContent = "⚠ " + T.memoire;
+    var p = document.createElement("p"); p.textContent = texte;
     var x = document.createElement("button"); x.type = "button"; x.className = "sess-x"; x.textContent = "×"; x.setAttribute("aria-label", T.memoireX);
     x.addEventListener("click", function () { a.remove(); });
     a.appendChild(p); a.appendChild(x); document.body.appendChild(a);
+    return a;
   }
 
   /* plan = { "s-efforts": [ { t: "texte", qui: 0, quand: 0, perso: false }, … ], … } */
@@ -1051,16 +1058,16 @@
      relié par correspondance exacte au moment de l'envoi.
      ================================================================ */
   var ENDPOINT = "https://attestations-tms.frankyray-21.workers.dev";
-  var CLE_IDENT = "tms-eval-identite";      /* { name, empId, manual } */
+  /* { name, empId, manual } ; « session » : nom repris du site (date d'ouverture de cette session) ;
+     « anonyme » : nom retiré par la personne, ou écran effacé par la précédente. Celui de la session
+     ne vient pas s'y mettre tant que l'évaluation est en cours. */
+  var CLE_IDENT = "tms-eval-identite";
   var CLE_REF = "tms-plan-ref";             /* identifiant du plan en cours (une ligne Airtable par plan) */
   var CLE_ENVOI = "tms-plan-envois";        /* file d'envoi : { ref: { ref, payload, etat, empreinte, maj, envoyeLe, id } } */
 
+  /* La personne identifiée sur le site est suivie plus bas (suivreSession), une fois effacé ce qui a trop attendu */
   var identite = lire(CLE_IDENT, null);
-  if (!identite) {
-    /* même appareil que le site : reprendre l'identité déjà choisie dans la formation */
-    var sess = lire("tms_session", null);
-    identite = sess && sess.name ? { name: String(sess.name), empId: sess.empId || "", manual: !sess.empId } : { name: "", empId: "", manual: false };
-  }
+  if (!identite || typeof identite !== "object") identite = { name: "", empId: "", manual: false };
   var champNom, aideNom, listeNom;
 
   function enLigne() { return navigator.onLine !== false; }
@@ -1109,7 +1116,7 @@
     var t = plat(identite.name);
     var memes = employes.liste.filter(function (r) { return plat(r.name) === t; });
     if (memes.length !== 1) return false;
-    identite = { name: memes[0].name, empId: memes[0].id, manual: false };  /* orthographe de la liste */
+    identite = { name: memes[0].name, empId: memes[0].id, manual: false, session: identite.session };  /* orthographe de la liste */
     ecrire(CLE_IDENT, identite); majAideNom(); if (typeof rendreEnvoi === "function") rendreEnvoi();
     return true;
   }
@@ -1119,8 +1126,9 @@
     aideNom.className = "pl-nom-aide";
     /* v2.81 : les pastilles d'aide (nom, hors ligne, signatures) sont retirées à la demande de François ;
        seule la confirmation « ✓ Relié à la liste » reste quand un nom de la liste est choisi. */
-    aideNom.textContent = identite.empId ? T.nomRelie : "";
-    aideNom.hidden = !identite.empId;
+    /* nom repris de la session du site : sur une tablette partagée, ce n'est pas toujours celui de la personne présente */
+    aideNom.textContent = [identite.empId ? T.nomRelie : "", identite.session ? T.pasToi : ""].filter(Boolean).join(". ");
+    aideNom.hidden = !aideNom.textContent;
     if (identite.empId) aideNom.classList.add("ok");
   }
 
@@ -1165,7 +1173,7 @@
     }
     champNom.addEventListener("input", function () {
       var v = champNom.value.replace(/\s+/g, " ").trim();
-      identite = { name: v, empId: "", manual: !!v };
+      identite = v ? { name: v, empId: "", manual: true } : { name: "", empId: "", manual: false, anonyme: true };
       ecrire(CLE_IDENT, identite); majAideNom(); rendreEnvoi();
       clearTimeout(minuterie);
       if (requete) { try { requete.abort(); } catch (e) {} requete = null; }
@@ -1546,7 +1554,7 @@
     var nom = (champNom && champNom.value || "").replace(/\s+/g, " ").trim();
     /* le nom est facultatif : sans nom, le plan est enregistré et envoyé comme « Anonyme », sans lien à un dossier */
     var anonyme = !nom;
-    if (anonyme) identite = { name: "", empId: "", manual: false };
+    if (anonyme) identite = { name: "", empId: "", manual: false, anonyme: true };
     else identite.name = nom;
     ecrire(CLE_IDENT, identite);
     /* Appareil partagé : le plan déjà enregistré était celui de quelqu'un d'autre qui n'a pas touché « J'ai fini ».
@@ -1704,8 +1712,9 @@
   /* ================================================================
      APPAREIL PARTAGÉ : le plan contient des infos de santé. Le travailleur
      suivant ne doit pas voir celui du précédent. L'écran (plan, cases
-     cochées, nom) s'efface sur « J'ai fini », sur « Effacer mon plan » et
-     après 30 minutes sans activité (mesuré aussi d'une visite à l'autre).
+     cochées, nom) s'efface sur « J'ai fini », sur « Effacer mon plan »,
+     après 30 minutes sans activité (mesuré aussi d'une visite à l'autre) et
+     quand quelqu'un d'autre s'identifie sur le site (suivreSession).
      La file d'envoi n'est jamais touchée : un plan enregistré part quand même.
      ================================================================ */
   var CLE_ACTIVITE = "tms-eval-activite";
@@ -1713,17 +1722,17 @@
   var derniereActivite = 0, activiteEcrite = 0;
 
   function formEval() { return document.getElementById("form-sim"); }
-  function aDesDonnees() {
+  /* un nom repris de la session du site n'est pas une donnée laissée ici : le site l'affiche partout */
+  function aDesDonnees() { return aDesReponses() || !!(identite.name && !identite.session); }
+  function aDesReponses() {
     var f = formEval();
-    return Object.keys(plan).length > 0 || !!(identite && identite.name) ||
+    return Object.keys(plan).length > 0 ||
       (evalEnCours.coches || []).length > 0 || !!(f && f.querySelector("input:checked")) ||
       lire(CLE_COCHES, []).length > 0 ||
       Object.keys(lire("tms-plan-fr", {}) || {}).length > 0 || Object.keys(lire("tms-plan-en", {}) || {}).length > 0;
   }
-  function inactif() {
-    var t = Math.max(derniereActivite, +lire(CLE_ACTIVITE, 0) || 0);
-    return Date.now() - t > DELAI_INACTIF;
-  }
+  function dernierUsage() { return Math.max(derniereActivite, +lire(CLE_ACTIVITE, 0) || 0); }
+  function inactif() { return Date.now() - dernierUsage() > DELAI_INACTIF; }
   function noterActivite() {
     var n = Date.now();
     derniereActivite = n;
@@ -1763,7 +1772,9 @@
     carteOuverte = undefined; plusOuvert = {};
     /* les deux langues : le travailleur suivant peut ouvrir l'autre version */
     ["tms-plan-fr", "tms-plan-en", "tms-plan-auto-fr", "tms-plan-auto-en", CLE_COCHES, CLE_REF].forEach(oublier);
-    identite = { name: "", empId: "", manual: false }; ecrire(CLE_IDENT, identite);
+    var s = sessionSite();
+    sessionFinie = s && !sessionRecente(s) ? s.since : null;
+    identite = { name: "", empId: "", manual: false, anonyme: true }; ecrire(CLE_IDENT, identite);
     if (champNom) champNom.value = "";
     majAideNom();
     if (zoneEnvoi) delete zoneEnvoi.dataset.enreg;
@@ -1780,6 +1791,45 @@
     if (zoneAvis) { zoneAvis.textContent = avis || ""; zoneAvis.hidden = !avis; }
     noterActivite();
   }
+
+  /* ---- La session du site dit à qui est l'appareil ----
+     La personne identifiée sur le site retrouve son nom ici. Si quelqu'un d'autre a utilisé l'app avant
+     elle, elle trouve une app vide : les réponses restées à l'écran ne sont pas les siennes, et son plan
+     ne remplace pas celui de la personne précédente. Un nom tapé ici après l'ouverture de la session reste. */
+  var sessionFinie = null;   /* session terminée dans cette page (« J'ai fini ») : son nom ne revient pas aussitôt */
+  var avisSession = null;    /* message affiché quand les réponses d'avant ont été effacées */
+  function sessionSite() { var s = lire("tms_session", null); return s && s.name ? s : null; }
+  function sessionRecente(s) { return Date.parse(s.since) > dernierUsage(); }   /* ouverte après le dernier geste fait dans l'app */
+  function suivreSession() {
+    var s = sessionSite();
+    if (!s || (s.since && s.since === sessionFinie)) return;
+    var avant = { name: identite.name, employeeId: identite.empId }, lui = { name: s.name, employeeId: s.empId };
+    if (identite.name && memePersonne(avant, lui)) {
+      /* même personne : le dossier choisi ou le nom corrigé ensuite sur le site est repris, sauf si son plan est déjà enregistré */
+      if (identite.empId || lireFile()[lire(CLE_REF, "")] || !(s.empId || identite.session && s.name !== identite.name)) return;
+    }
+    else if (identite.name ? !identite.session && !sessionRecente(s) : identite.anonyme && aDesReponses() && !sessionRecente(s)) return;
+    else if ((identite.name || sessionRecente(s)) && aDesDonnees()) {
+      var reponses = aDesReponses();
+      toutEffacer();
+      if (reponses) avisSession = bandeau(T.avisSession);
+    }
+    identite = { name: String(s.name), empId: String(s.empId || ""), manual: !s.empId, session: s.since || "site" };
+    ecrire(CLE_IDENT, identite);
+    if (champNom) champNom.value = identite.name;
+    majAideNom(); rendreEnvoi();
+  }
+  /* Ce que cette page sait de la session : « Passer au prochain travailleur » ou une autre identification le change */
+  function cleSession() { return [lire("tms_session", null), brut("tms_session_epoch")].map(function (x) { return JSON.stringify(x); }).join("|"); }
+  function brut(cle) { try { return localStorage.getItem(cle); } catch (e) { return null; } }
+  var sessionVue = cleSession();
+  /* Page rouverte telle quelle par le bouton Retour, ou restée derrière : elle n'a pas toujours été prévenue.
+     Si l'appareil a changé de mains, elle se recharge et repart de ce qu'il garde, comme le site (session.js). */
+  function reveil() {
+    if (cleSession() !== sessionVue && !(fileVolatile && aEnvoyer(lireFile()).length)) { location.reload(); return; }
+    verifierInactivite();
+  }
+
   function verifierInactivite() {
     if (inactif() && aDesDonnees()) { toutEffacer(T.avisInactif); window.scrollTo(0, 0); return true; }
     return false;
@@ -1789,11 +1839,18 @@
     document.addEventListener(t, function () { if (!verifierInactivite()) noterActivite(); }, { capture: true, passive: true });
   });
   window.addEventListener("scroll", function () { if (Date.now() - derniereActivite > 10000) noterActivite(); }, { passive: true });
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") verifierInactivite(); else ecrire(CLE_ACTIVITE, derniereActivite || Date.now()); });
-  window.addEventListener("pageshow", function (e) { if (e.persisted) verifierInactivite(); });
-  /* « Passer au prochain travailleur » touché sur le site, dans un autre onglet (session.js) */
-  window.addEventListener("storage", function (e) { if (e.key === "tms_session_epoch" && aDesDonnees()) toutEffacer(); });
-  window.addEventListener("pagehide", function () { if (derniereActivite) ecrire(CLE_ACTIVITE, derniereActivite); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reveil(); else garderActivite(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) reveil(); });
+  /* Dans un autre onglet : « Passer au prochain travailleur », ou quelqu'un s'identifie sur le site (session.js) */
+  window.addEventListener("storage", function (e) {
+    if (e.key === "tms_session_epoch") { if (aDesDonnees() || identite.name) toutEffacer(); }
+    else if (e.key === "tms_session") suivreSession();
+    else return;
+    sessionVue = cleSession();
+  });
+  /* un autre onglet a pu servir plus récemment : garder la date la plus récente */
+  function garderActivite() { ecrire(CLE_ACTIVITE, dernierUsage() || Date.now()); }
+  window.addEventListener("pagehide", garderActivite);
   setInterval(verifierInactivite, 30000);
 
   /* ---- Branchement sur l'évaluation ---- */
@@ -1802,12 +1859,16 @@
     evalEnCours = e.detail || { coches: [] };
     ecrire(CLE_COCHES, evalEnCours.coches.map(function (c) { return c.cle; }));
     if (evalEnCours.coches.length && zoneAvis) zoneAvis.hidden = true;   /* le travailleur suivant commence */
+    if (evalEnCours.coches.length && avisSession) { avisSession.remove(); avisSession = null; }
     ajoutAuto();
     rendre();
   });
-  /* Ouverture après une longue absence (ou première visite depuis cette version) : rien du travailleur précédent */
+  /* Ouverture après une longue absence : rien du travailleur précédent. Ensuite seulement, le nom de la
+     personne identifiée sur le site : il n'a pas à s'effacer, il vient d'arriver. */
   verifierInactivite();
-  noterActivite(); ecrire(CLE_ACTIVITE, derniereActivite);
+  sessionFinie = null;
+  suivreSession();
+  noterActivite(); garderActivite();
   rendre();
 
   /* Reprendre l'évaluation là où le travailleur l'avait laissée (cases cochées mémorisées sur l'appareil) */
