@@ -92,7 +92,9 @@ const etat = {
   rapportEnCours: false,
   urlMedia: null,
   nomFichier: null,        // null pour l'exemple simulé
-  message: null,           // { cle, valeurs } : relu si la langue change
+  fichier: null,           // gardé pour reprendre l'analyse sans le rechercher
+  conserve: false,         // un rapport ou les données ont été produits
+  message: null,           // { cle, valeurs, relance } : relu si la langue change
   contexteVerifie: false
 };
 
@@ -170,7 +172,8 @@ function majInterface() {
   }
   $("#statutSession").textContent = T(etat.enCours ? "i.enCours" : demo ? "i.exemple"
     : !dispo ? "i.nouvelle" : etat.contexteVerifie ? "i.contexteVerifie" : "i.contexteACompleter");
-  document.querySelectorAll("[data-importer], #voirDemo, .methode").forEach(b => { b.disabled = etat.enCours || etat.rapportEnCours; });
+  document.querySelectorAll("[data-importer], [data-relancer], #voirDemo, .methode").forEach(b => { b.disabled = etat.enCours || etat.rapportEnCours; });
+  majReglages();
   $("#vueContexte").inert = etat.enCours || etat.rapportEnCours;
   $("#atelier").inert = etat.rapportEnCours;
   if (dispo) {
@@ -181,15 +184,49 @@ function majInterface() {
   }
 }
 
-/** Le message garde sa clé : si la langue change, il se relit. `valeurs` peut être une fonction. */
-function messageSession(cle = "", valeurs = {}) {
-  etat.message = cle ? { cle, valeurs } : null;
+/**
+ * Le message garde sa clé : si la langue change, il se relit. `valeurs` peut être une fonction.
+ * @param {object} o — { relance : propose de refaire l'analyse du même fichier,
+ *                       discret : n'amène pas la page sur le message }
+ */
+function messageSession(cle = "", valeurs = {}, { relance = false, discret = false } = {}) {
+  etat.message = cle ? { cle, valeurs, relance } : null;
   ecrireMessage();
+  /* Sur un téléphone, le bouton d'importation est loin du haut : le message resterait hors de vue. */
+  if (cle && !discret) $("#blocMessage").scrollIntoView({ block: "nearest" });
 }
 function ecrireMessage() {
   const m = etat.message;
   $("#messageSession").textContent = m ? T(m.cle, typeof m.valeurs === "function" ? m.valeurs() : m.valeurs) : "";
-  $("#messageSession").hidden = !m;
+  $("#relancer").hidden = !(m?.relance && etat.fichier);
+  $("#blocMessage").hidden = !m;
+}
+
+/* La page ne garde ni la vidéo ni les résultats. Un téléphone qui ferme l'onglet en arrière-plan, ou
+   une page rechargée, ramène donc à l'accueil : on le dit, avec le nom du fichier à reprendre. */
+const FICHIER_EN_COURS = "cotation-video-fichier";
+function noterFichier(nom) {
+  try { if (nom) sessionStorage.setItem(FICHIER_EN_COURS, nom); else sessionStorage.removeItem(FICHIER_EN_COURS); }
+  catch (_) { /* navigation privée : la page s'ouvre sur l'accueil, sans explication */ }
+}
+function direFichierPerdu() {
+  let nom = null;
+  try { nom = sessionStorage.getItem(FICHIER_EN_COURS); } catch (_) { /* idem */ }
+  noterFichier(null);
+  if (nom) messageSession("msg.rechargee", { nom });
+}
+window.addEventListener("beforeunload", e => {
+  if (!etat.fichier || etat.conserve || !(etat.enCours || etat.analyse)) return;
+  e.preventDefault();
+  e.returnValue = "";
+});
+
+/** La précision et la cadence servent à la détection : changées après coup, elles n'ont pas d'effet
+    sur les résultats affichés. On le dit, avec le bouton pour refaire l'analyse. */
+function majReglages() {
+  const p = etat.fichier && etat.analyse?.params;
+  $("#reglageAttente").hidden = !p || etat.enCours || (p.precision === $("#precision").value
+    && (etat.mode === "image" || p.echantillonnage === +$("#fps").value));
 }
 
 /* ---------- Langue ----------
@@ -235,6 +272,7 @@ function initialiserParcours() {
     majInterface();
   });
   document.querySelectorAll("[data-importer]").forEach(b => b.addEventListener("click", () => { el.fichier.value = ""; el.fichier.click(); }));
+  document.querySelectorAll("[data-relancer]").forEach(b => b.addEventListener("click", () => chargerFichier(etat.fichier)));
   $("#voirDemo").addEventListener("click", chargerDemo);
   const depot = $("#depot");
   for (const nom of ["dragenter", "dragover"]) depot.addEventListener(nom, e => { e.preventDefault(); depot.classList.add("survol"); });
@@ -424,6 +462,8 @@ function majEtat(cle, o = {}) {
   }
 }
 
+const ATTENTE_LONGUE = 120;     // secondes d'attente restantes à partir desquelles on conseille de raccourcir
+
 /* Les rappels passés à la chaîne d'analyse. */
 function suivi() {
   return {
@@ -441,6 +481,8 @@ function suivi() {
     },
     onProgres: p => {
       const reste = p.part > 0.02 ? p.ecoule / p.part - p.ecoule : null;
+      /* Dès que la vitesse de l'appareil est connue, dire comment raccourcir une longue attente. */
+      if (reste > ATTENTE_LONGUE && !etat.message) messageSession("msg.longue", { t: secondes(reste) }, { discret: true });
       majEtat("analyse", {
         libelle: T("suivi.images"),
         part: p.part,
@@ -692,9 +734,12 @@ async function chargerFichier(f) {
   const controleur = new AbortController();
   etat.abandon = controleur;
   etat.enCours = true;
-  etat.contexteVerifie = false;
+  if (f !== etat.fichier) etat.contexteVerifie = false;    // même fichier relancé : même tâche
   etat.mode = genre;
+  etat.fichier = f;
   etat.nomFichier = f.name;
+  etat.conserve = false;
+  noterFichier(f.name);
   messageSession();
   el.etatVide.hidden = true;
   el.progres.hidden = false;
@@ -759,11 +804,11 @@ async function chargerFichier(f) {
     majAvis();
     majSynthese();
     dessinerInstant(0);
+    const { arret, sauts, personnes } = etat.analyse;
     if (!etat.analyse.synthese) messageSession("msg.peuVisible");
-    else if (etat.analyse.arret) {
-      const { arret } = etat.analyse;
-      messageSession("msg.incompletePartie", () => jusquA(arret));
-    }
+    else if (arret) messageSession("msg.incompletePartie", () => jusquA(arret), { relance: true });
+    else if (sauts.length) messageSession("msg.saut", () => ({ t: secondes(sauts[0]) }));
+    else if (personnes > 1) messageSession("msg.deux");
   } catch (e) {
     if (e.name !== "AbortError") console.error(e);
     /* On efface tout : laisser le squelette et la cote de la démonstration
@@ -772,10 +817,13 @@ async function chargerFichier(f) {
     etat.analyse = null;
     effacerCalque();
     viderPanneau();
-    if (e.name === "AbortError") messageSession("msg.arretee");
-    else if (e instanceof ErreurClaire) messageSession(e.cle, e.valeurs);
-    else messageSession("msg.echec", { d: e.message });
+    /* Un fichier que le navigateur ne sait pas ouvrir ne s'ouvrira pas mieux la deuxième fois. */
+    const illisible = ["msg.videoIllisible", "msg.photoIllisible"].includes(e.cle);
+    if (e.name === "AbortError") messageSession("msg.arretee", {}, { relance: true });
+    else if (e instanceof ErreurClaire) messageSession(e.cle, e.valeurs, { relance: !illisible });
+    else messageSession("msg.echec", { d: e.message }, { relance: true });
   } finally {
+    if (etat.message?.cle === "msg.longue") messageSession();
     etat.enCours = false;
     el.progres.hidden = true;
     el.annuler.disabled = false;
@@ -817,7 +865,9 @@ function chargerDemo() {
   etat.contexteVerifie = false;
   messageSession();
   etat.mode = "demo";
+  etat.fichier = null;
   etat.nomFichier = null;
+  noterFichier(null);
   $("#atelier").hidden = false;
   $("#accueil").hidden = true;
   ajusterScene(null);
@@ -1201,7 +1251,7 @@ for (const id of ["charge", "prise", "statique", "repete", "instable", "brusque"
     dessinerInstant(etat.t);
   });
 }
-for (const id of ["fps", "precision"]) $("#" + id).addEventListener("input", majSorties);
+for (const id of ["fps", "precision"]) $("#" + id).addEventListener("input", () => { majSorties(); majReglages(); });
 
 el.exportJson.addEventListener("click", () => {
   if (!etat.analyse) return;
@@ -1214,6 +1264,7 @@ el.exportJson.addEventListener("click", () => {
     fichier: etat.nomFichier,
     contexte_verifie: etat.contexteVerifie,
     analyse_incomplete: etat.analyse.arret || null,
+    sauts_de_personne_s: etat.analyse.sauts || [],
     niosh: etat.methode === "niosh" ? { resultat: resultatNiosh(), reperes: lireReperes(),
       poids: +$("#poidsCharge").value, frequence: +$("#frequence").value, duree: $("#dureeTache").value,
       prise: $("#priseNiosh").value, controle_destination: $("#controleDestination").checked } : null,
@@ -1251,6 +1302,7 @@ el.exportJson.addEventListener("click", () => {
   document.body.append(a);
   a.click();
   a.remove();
+  etat.conserve = true;
   /* Libérée tout de suite, l'adresse peut disparaître avant le début de l'enregistrement. */
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 });
@@ -1447,7 +1499,7 @@ el.imprimer.addEventListener("click", async () => {
   cancelAnimationFrame(etat.horlogeDemo);
   majInterface();
   try {
-    if (await preparerRapport()) window.print();
+    if (await preparerRapport()) { window.print(); etat.conserve = true; }
   } finally {
     etat.rapportEnCours = false;
     etat.t = tAvant;
@@ -1473,3 +1525,4 @@ majSorties();
 choisirMethode("reba");
 majQualite();
 majInterface();
+direFichierPerdu();

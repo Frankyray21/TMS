@@ -13,7 +13,7 @@
    ============================================================================ */
 
 import { chargerDetecteur, detecterImage, detecterVideo } from "./pose.js";
-import { extraireAngles } from "./angles.js";
+import { extraireAngles, P } from "./angles.js";
 import { calculerREBA, synthetiser, NIVEAUX as NIVEAUX_REBA } from "./reba.js";
 import { calculerRULA, NIVEAUX as NIVEAUX_RULA } from "./rula.js";
 import { mesuresLevage } from "./mesures.js";
@@ -110,6 +110,28 @@ export async function parcourirVideo(video, o = {}) {
 }
 
 const VIDEO_ILLISIBLE = "msg.videoIllisible";
+
+/**
+ * À deux dans l'image, l'outil n'en suit qu'une, et peut sauter de l'une à l'autre : les scores
+ * mêlent alors deux personnes. Entre deux images proches, le bassin d'une même personne ne franchit
+ * pas le tiers de la taille qu'elle occupe à l'écran.
+ * @param {Array} releves
+ * @param {number} rapport — largeur / hauteur de l'image
+ * @returns {number[]} les instants où le squelette change de place d'un coup
+ */
+export function sautsDePersonne(releves, rapport = 1) {
+  const bassin = ({ ecran: e }) => ({
+    x: (e[P.HANCHE_G].x + e[P.HANCHE_D].x) / 2 * rapport,
+    y: (e[P.HANCHE_G].y + e[P.HANCHE_D].y) / 2
+  });
+  const etendue = v => Math.max(...v) - Math.min(...v);
+  const taille = ({ ecran: e }) => Math.max(etendue(e.map(p => p.x * rapport)), etendue(e.map(p => p.y)));
+  return releves.slice(1).filter((r, i) => {
+    const avant = releves[i], a = bassin(avant), b = bassin(r);
+    const permis = Math.max(taille(avant), taille(r)) * Math.max(0.3, 2 * (r.t - avant.t));
+    return Math.hypot(a.x - b.x, a.y - b.y) > permis;
+  }).map(r => r.t);
+}
 
 /**
  * Attend que la vidéo ait assez de données pour être déplacée.
@@ -326,12 +348,14 @@ export async function analyserVideo(video, params = {}, o = {}) {
     onProgres: o.onProgres
   });
   o.onEtape?.({ etape: "cotation", libelle: T("suivi.cotation", { n: releves.length }), part: null });
-  return { ...coter(releves, params), arret: releves.arret || null };
+  return { ...coter(releves, params), arret: releves.arret || null,
+           sauts: sautsDePersonne(releves, (video.videoWidth || 1) / (video.videoHeight || 1)) };
 }
 
 export async function analyserImage(element, params = {}, o = {}) {
   await chargerDetecteur({ mode: "IMAGE", precision: params.precision, source: params.source, onEtape: o.onEtape });
-  return coter(releverImage(element), params);
+  const releves = releverImage(element);
+  return { ...coter(releves, params), personnes: releves[0]?.personnes ?? 0 };
 }
 
 /**
@@ -341,5 +365,9 @@ export async function analyserImage(element, params = {}, o = {}) {
  */
 export function recoter(analyse, params) {
   const releves = analyse.images.map(i => ({ t: i.t, ecran: i.ecran, monde: i.monde }));
-  return { ...coter(releves, { ...analyse.params, ...params }), arret: analyse.arret || null };
+  /* La détection n'est pas refaite : la précision et la cadence restent celles de l'analyse, sinon le
+     rapport annoncerait des réglages qui n'ont pas servi. */
+  const { precision, echantillonnage } = analyse.params;
+  return { ...coter(releves, { ...analyse.params, ...params, precision, echantillonnage }),
+           arret: analyse.arret || null, sauts: analyse.sauts || [], personnes: analyse.personnes };
 }

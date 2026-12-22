@@ -106,7 +106,10 @@ select,input[type=text],input[type=date] { min-height:40px; border-radius:6px; }
 .jauge-texte strong { font-size:1.3rem; }
 .jauge-texte .etiquette { font-size:.67rem; }
 .note-photo,.message-session { padding:.85rem 1rem; border:1px solid var(--bord-fort); border-radius:8px; color:var(--texte-2); background:var(--fond-2); font-size:.87rem; }
-.message-session { border-color:#78652a; }
+.message-session { border-color:#78652a; display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; scroll-margin-top:1rem; }
+.message-session[hidden] { display:none; }
+.message-session p { flex:1 1 16rem; }
+#reglageAttente { margin-bottom:.85rem; }
 .export-barre { padding:1.2rem 1.3rem; border-top:1px solid var(--bord-fort); display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .export-barre h2 { font-size:1.3rem; margin-bottom:.3rem; }
 .export-barre p { color:var(--sourd); font-size:.85rem; }

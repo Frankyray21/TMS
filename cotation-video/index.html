@@ -64,6 +64,10 @@
     <span id="statutSession" role="status" data-t="i.nouvelle">Nouvelle évaluation</span>
   </nav>
 
+  <div class="message-session" id="blocMessage" hidden>
+    <p id="messageSession" role="status"></p>
+    <button type="button" class="bouton mince" id="relancer" data-relancer hidden data-t="bt.relancer">Recommencer l'analyse</button>
+  </div>
   <section class="accueil" id="accueil" aria-labelledby="titreAccueil">
     <div class="accueil-intro">
       <p class="surtitre" data-t="p.surtitre">OBSERVER · COMPRENDRE · PRÉVENIR</p>
@@ -83,7 +87,7 @@
         <p class="surtitre" data-t="p.cadrageSur">UNE BONNE IMAGE, D'ABORD</p>
         <h3 id="titreCadrage" data-t="p.cadrage">Préparer une prise de vue utile</h3>
         <ol class="conseils">
-          <li><b data-t="p.conseil1">Une seule personne</b><span data-t="p.conseil1t">Garde le corps entier dans le cadre, pieds et mains compris.</span></li>
+          <li><b data-t="p.conseil1">Une seule personne</b><span data-t="p.conseil1t">Garde le corps entier dans le cadre, pieds et mains compris. À deux dans l'image, l'outil n'en suit qu'une, parfois la mauvaise.</span></li>
           <li><b data-t="p.conseil2">Une vue dégagée</b><span data-t="p.conseil2t">Évite les membres cachés par les outils, les charges ou le mobilier.</span></li>
           <li><b data-t="p.conseil3">Une caméra stable</b><span data-t="p.conseil3t">Pour une vidéo, filme un cycle de travail représentatif.</span></li>
         </ol>
@@ -92,7 +96,6 @@
     </div>
     <p class="note-locale" data-t="p.note">Le moteur de détection peut être téléchargé au premier usage. Les images sont analysées dans ton navigateur.</p>
   </section>
-  <p class="message-session" id="messageSession" role="status" hidden></p>
 
   <!-- La visionneuse et le panneau forment un plateau à part : c'est lui qui
        borne le collant du panneau. Sans ce bornage, le panneau descendrait
@@ -341,6 +344,10 @@
 
       <details class="carte" id="reglagesAnalyse">
         <summary><h2 data-t="p.reglages">Réglages d'analyse</h2></summary>
+        <div class="message-session" id="reglageAttente" hidden>
+          <p role="status" data-t="msg.reglage">Ce réglage servira à la prochaine analyse. Les résultats affichés ne changent pas.</p>
+          <button type="button" class="bouton mince" data-relancer data-t="bt.relancer">Recommencer l'analyse</button>
+        </div>
         <label class="champ">
           <span data-t="p.precision">Précision du modèle</span>
           <select id="precision">
