@@ -90,3 +90,15 @@ test("durée annoncée : cocher prend 2 minutes, avec le plan environ 10, partou
     for (const m of lire(f).matchAll(/(?:environ|about) 10\b/gi)) assert.match(lire(f).slice(Math.max(0, m.index - 40), m.index + 30), /plan/, f);
   }
 });
+
+/* Conclusion : on agit d'abord à la source (aide mécanique, collègue, hauteur), les gestes viennent en dernier. */
+test("« Ce qu'il faut retenir » : l'aide d'abord, puis la rotation et les pauses, puis les gestes", () => {
+  for (const [f, ordre] of [
+    ["partie-5.html", ["aide mécanique", "collègue", "bonne hauteur", "change de tâche", "micro-pauses", "échauffement", "bons gestes"]],
+    ["partie-5.en.html", ["mechanical aid", "coworker", "right height", "switch tasks", "micro-breaks", "warm-up", "handling techniques"]]]) {
+    for (const page of [f, f.replace("partie", "formation")]) {
+      const pilier = lire(page).match(/class="pilier p1[^>]*>(.*?)<\/div>/)[1], places = ordre.map(m => pilier.indexOf(m));
+      assert.ok(places.every((p, i) => p > (i ? places[i - 1] : 0)), page + " : " + places.join(" "));
+    }
+  }
+});
