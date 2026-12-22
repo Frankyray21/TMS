@@ -77,3 +77,41 @@ for (const f of ["formation-guidee.js", "formation-guidee.en.js"]) {
     for (const q of quiz(f)) assert.doesNotMatch(JSON.stringify(q), /[—–]/, q.ou);
   });
 }
+
+/* Durée de l'autoévaluation : l'affiche promettait 2 minutes, le premier écran en annonçait 10, sans dire pourquoi. */
+test("durée annoncée : cocher prend 2 minutes, avec le plan environ 10, partout pareil", () => {
+  for (const f of ["evaluation/index.html", "evaluation/index.en.html"]) {
+    const s = lire(f), choix = s.match(/ev-choix-eval[\s\S]*?class="ev-choix-m">([^<]+)</)[1];
+    assert.match(choix, /(Cocher|Checking)\s?: 2 min · (avec le plan|with the plan)\s?: (environ|about) 10 min/, f);
+    assert.match(s, /(Cocher prend 2 minutes ; avec le plan, environ 10|Checking takes 2 minutes; with the plan, about 10)\./, f);
+  }
+  /* 10 minutes ne s'annonce jamais sans le plan */
+  for (const f of ["evaluation/index.html", "evaluation/index.en.html", "evaluation/manifest.webmanifest", "evaluation/manifest.en.webmanifest", "evaluation/evaluation.js", "evaluation/affiche.html", "index.html", "index.en.html", "formation.html", "formation.en.html"]) {
+    for (const m of lire(f).matchAll(/(?:environ|about) 10\b/gi)) assert.match(lire(f).slice(Math.max(0, m.index - 40), m.index + 30), /plan/, f);
+  }
+});
+
+/* Conclusion : on agit d'abord à la source (aide mécanique, collègue, hauteur), les gestes viennent en dernier. */
+test("« Ce qu'il faut retenir » : l'aide d'abord, puis la rotation et les pauses, puis les gestes", () => {
+  for (const [f, ordre] of [
+    ["partie-5.html", ["aide mécanique", "collègue", "bonne hauteur", "change de tâche", "micro-pauses", "échauffement", "bons gestes"]],
+    ["partie-5.en.html", ["mechanical aid", "coworker", "right height", "switch tasks", "micro-breaks", "warm-up", "handling techniques"]]]) {
+    for (const page of [f, f.replace("partie", "formation")]) {
+      const pilier = lire(page).match(/class="pilier p1[^>]*>(.*?)<\/div>/)[1], places = ordre.map(m => pilier.indexOf(m));
+      assert.ok(places.every((p, i) => p > (i ? places[i - 1] : 0)), page + " : " + places.join(" "));
+    }
+  }
+});
+
+/* La vidéo « Préserver son corps » parle français : la page anglaise le dit avant qu'on la lance, et en donne le message. */
+test("vidéo en français : chaque page anglaise l'annonce au menu et près de la vidéo, avec son message", () => {
+  const pages = fs.readdirSync(path.join(__dirname, "..")).filter(f => f.endsWith(".en.html") && /id="lecteur-video"/.test(lire(f)));
+  assert.equal(pages.length, 10);
+  for (const f of pages) {
+    const s = lire(f), fenetre = s.slice(s.indexOf('id="voile-video"'), s.indexOf('id="lecteur-video"'));
+    assert.match(s, /data-ouvrir-video>[^<]*\(in French\)</, f);
+    assert.match(fenetre, /The video is in French\.<\/strong> Its message: [^<]{100,}/, f);
+    assert.match(s, /class="video-titre">[^<]*in French</, f);
+    assert.doesNotMatch(lire(f.replace(".en.html", ".html")), /in French/, f);
+  }
+});

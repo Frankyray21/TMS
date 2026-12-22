@@ -63,7 +63,7 @@ test('mémoire refusée : le plan reste à envoyer dans la page et le travailleu
 
 // Le plan n'est « Transmis » que si son PDF signé est aussi arrivé.
 async function envoyerPlan(reponse) {
-  const code = /  function envoyerUn\(x\) \{[\s\S]*?\n  \}/.exec(source)[0];
+  const code = /    function envoyerUn\(x\) \{[\s\S]*?\n    \}/.exec(fs.readFileSync(path.join(__dirname, '..', 'evaluation', 'plan-envoi.js'), 'utf8'))[0];
   const entree = { ref: 'pa-essai', maj: 1, etat: 'attente', payload: { name: 'Test', pdf: PDF } };
   const api = new Function('fetch', 'avecDelai', 'majEntree', 'enLigne', 'ENDPOINT', code + '; return envoyerUn;');
   const envoyerUn = api(async () => ({ ok: true, json: async () => reponse }), p => p, (ref, modif) => modif(entree), () => true, 'https://exemple.test');
@@ -80,3 +80,102 @@ test('plan et PDF reçus : « Transmis », la copie du PDF est libérée', async
   const e = await envoyerPlan({ ok: true, id: 'recPLAN', pdf: true });
   assert.equal(e.etat, 'envoye'); assert.equal(e.payload.pdf, ''); assert.equal(e.id, 'recPLAN');
 });
+
+/* ---- Tablette partagée : l'app suit la personne identifiée sur le site (vrai plan.js, page simulée) ---- */
+const { app } = require('./page-simulee.cjs');
+const ALICE = { name: 'Alice Gagnon', empId: 'recALICE' }, BRUNO = { name: 'Bruno Roy', empId: 'recBRUNO' };
+const TEXTES = {
+  fr: { relie: /Relié à la liste des employés/, pasToi: /Ce n'est pas toi/, inactif: /30 minutes sans activité/, session: /Quelqu'un vient de s'identifier/ },
+  en: { relie: /Linked to the employee list/, pasToi: /Not you/, inactif: /30 minutes without activity/, session: /Someone has just signed in/ }
+};
+function tablette(lang) {
+  const o = { lang, stockage: new Map(), horloge: { t: Date.parse('2026-12-22T14:00:00Z') }, onglets: [], reseau: { ok: true } }, lignes = new Map();
+  o.repondre = async (url, q) => {
+    if (q.method === 'POST') { const c = JSON.parse(q.body); lignes.set(c.ref, c); return { ok: true, id: 'rec' + c.ref, pdf: true }; }
+    return url.endsWith('/employes') ? { ok: true, employes: [ALICE, BRUNO].map(e => ({ id: e.empId, name: e.name })) } : { plans: true };
+  };
+  return {
+    ...o, lignes: () => [...lignes.values()].map(l => [l.name, l.employeeId, l.contraintes.length]),
+    async ouvrir() { const a = app(o); await a.calme(); return a; },
+    attendre: minutes => { o.horloge.t += minutes * 60000; },
+    identifier(qui) { o.horloge.t += 1000; const v = JSON.stringify({ ...qui, since: new Date(o.horloge.t).toISOString() }); o.stockage.set('tms_session', v); o.onglets.filter(p => p.ouvert).forEach(p => p.evenement('storage', { key: 'tms_session', newValue: v })); o.horloge.t += 1000; }
+  };
+}
+
+for (const lang of ['fr', 'en']) {
+  const T = TEXTES[lang];
+
+  test(lang + ' : Alice enregistre sans session, Bruno s\'identifie sur le site : app vide, à son nom, sa propre ligne', async () => {
+    const t = tablette(lang);
+    let a = await t.ouvrir();
+    a.cocher('s-efforts', 's-postures', 's-douleur'); a.mesures(); a.ecrireNom('Alice Gagnon'); await a.enregistrer();
+    assert.deepEqual(t.lignes(), [['Alice Gagnon', 'recALICE', 3]]);
+    a.fermer(); t.identifier(BRUNO);
+    a = await t.ouvrir();
+    assert.deepEqual(a.coches(), [], 'les réponses d\'Alice, douleur comprise, ne sont plus là');
+    assert.equal(a.nom(), 'Bruno Roy'); assert.match(a.aide(), T.relie); assert.match(a.bandeau(), T.session);
+    assert.equal([...t.stockage].filter(([k]) => /^tms-(eval|plan)/.test(k) && k !== 'tms-plan-envois').some(([, v]) => /Alice|douleur/.test(v)), false);
+    a.cocher('s-efforts'); assert.equal(a.bandeau(), '', 'le message s\'en va dès que Bruno commence');
+    a.mesures(); await a.enregistrer();
+    assert.deepEqual(t.lignes(), [['Alice Gagnon', 'recALICE', 3], ['Bruno Roy', 'recBRUNO', 1]]);
+  });
+
+  test(lang + ' : réponses laissées sans nom, puis quelqu\'un s\'identifie sur le site : elles ne sont pas à lui', async () => {
+    const t = tablette(lang);
+    let a = await t.ouvrir(); a.cocher('s-douleur'); a.fermer(); t.identifier(BRUNO);
+    a = await t.ouvrir();
+    assert.deepEqual(a.coches(), []); assert.equal(a.nom(), 'Bruno Roy'); assert.match(a.bandeau(), T.session);
+  });
+
+  test(lang + ' : personne identifiée sur le site, première ouverture, app de la veille ou app bloquée : son nom, sans message', async () => {
+    for (const garde of [{}, { 'tms-eval-activite': String(Date.parse('2026-12-21T14:00:00Z')) }, { 'tms-eval-identite': '{"name":"","empId":"","manual":false}' }]) {
+      const t = tablette(lang); Object.keys(garde).forEach(k => t.stockage.set(k, garde[k])); t.identifier(ALICE);
+      const a = await t.ouvrir();
+      assert.equal(a.nom(), 'Alice Gagnon', JSON.stringify(garde)); assert.match(a.aide(), T.relie); assert.match(a.aide(), T.pasToi);
+      assert.equal(a.avis() + a.bandeau(), '', 'rien n\'a été effacé, rien ne le dit');
+      a.minutes(40); assert.equal(a.nom(), 'Alice Gagnon'); assert.equal(a.avis(), '', 'aucune réponse à protéger');
+      a.cocher('s-efforts'); a.mesures(); await a.enregistrer();
+      assert.deepEqual(t.lignes(), [['Alice Gagnon', 'recALICE', 1]], 'le plan arrive à son nom, relié à son dossier');
+    }
+  });
+
+  test(lang + ' : « J\'ai fini » vide l\'écran ; à la prochaine ouverture, le nom de la session revient', async () => {
+    const t = tablette(lang); t.identifier(ALICE);
+    let a = await t.ouvrir(); a.cocher('s-efforts'); a.mesures(); await a.enregistrer(); a.fini();
+    assert.deepEqual([a.nom(), a.coches()], ['', []], 'rien pour la personne suivante');
+    a.cocher('s-postures'); a.fermer();
+    a = await t.ouvrir(); assert.deepEqual([a.nom(), a.coches()], ['', ['s-postures']], 'évaluation commencée par la personne suivante : pas au nom d\'Alice');
+    a.mesures(); await a.enregistrer(); a.fini(); a.fermer();
+    a = await t.ouvrir(); assert.equal(a.nom(), 'Alice Gagnon');
+  });
+
+  test(lang + ' : 30 minutes sans activité effacent encore les réponses, page ouverte ou rouverte', async () => {
+    const t = tablette(lang);
+    let a = await t.ouvrir(); a.cocher('s-douleur'); a.ecrireNom('Alice Gagnon'); a.minutes(31);
+    assert.deepEqual([a.nom(), a.coches()], ['', []]); assert.match(a.avis(), T.inactif);
+    a.cocher('s-douleur'); a.ecrireNom('Alice Gagnon'); a.fermer(); t.attendre(31);
+    a = await t.ouvrir(); assert.deepEqual([a.nom(), a.coches()], ['', []]); assert.match(a.avis(), T.inactif);
+  });
+
+  test(lang + ' : nom tapé dans l\'app, ou retiré exprès : la session plus ancienne du site ne le remplace pas', async () => {
+    const t = tablette(lang); t.identifier(ALICE);
+    let a = await t.ouvrir(); a.cocher('s-efforts'); a.ecrireNom('Bruno Roy'); a.fermer();
+    a = await t.ouvrir(); assert.deepEqual([a.nom(), a.coches()], ['Bruno Roy', ['s-efforts']]); assert.doesNotMatch(a.aide(), T.pasToi);
+    a.ecrireNom(''); a.fermer();
+    a = await t.ouvrir(); assert.deepEqual([a.nom(), a.coches()], ['', ['s-efforts']]);
+  });
+
+  test(lang + ' : la même personne s\'identifie ensuite sur le site : elle garde ses réponses', async () => {
+    const t = tablette(lang); t.reseau.ok = false;
+    let a = await t.ouvrir(); a.cocher('s-efforts'); a.ecrireNom('alice gagnon'); a.fermer(); t.identifier(ALICE);
+    a = await t.ouvrir(); assert.deepEqual([a.nom(), a.coches()], ['Alice Gagnon', ['s-efforts']]); assert.match(a.aide(), T.relie);
+  });
+
+  test(lang + ' : Bruno s\'identifie dans un autre onglet, app encore ouverte ou retrouvée par le bouton Retour', async () => {
+    const t = tablette(lang), a = await t.ouvrir(); a.cocher('s-douleur'); a.ecrireNom('Alice Gagnon'); t.identifier(BRUNO);
+    assert.deepEqual([a.nom(), a.coches()], ['Bruno Roy', []]); assert.match(a.bandeau(), T.session); assert.equal(a.rechargements, 0);
+    a.evenement('pageshow', { persisted: true }); assert.equal(a.rechargements, 0, 'déjà prévenue');
+    a.ouvert = false; t.identifier(ALICE); a.evenement('pageshow', { persisted: true });
+    assert.equal(a.rechargements, 1, 'page gelée pendant l\'identification : elle repart de ce que l\'appareil garde');
+  });
+}

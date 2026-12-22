@@ -40,6 +40,26 @@ function ordreAffiche(html) {
 }
 const texte = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
+/* La longueur ne trahit pas la réponse : la plus longue était la bonne 18 fois sur 25, et la prendre à chaque
+   question réussissait les modules 01 et 04 sans rien lire. À égalité de longueur, on compte la réponse juste ;
+   une question à plusieurs réponses compte juste aussi : c'est le pire cas. */
+for (const langue of ['fr', 'en']) {
+  for (const [laquelle, extreme] of [['longue', Math.max], ['courte', Math.min]]) {
+    test(`${langue} : choisir toujours la réponse la plus ${laquelle} ne réussit jamais un quiz`, () => {
+      const { f } = formation(langue);
+      let total = 0, simples = 0;
+      f.MODULES.forEach(m => {
+        const trouvees = m.quiz.filter(q => !q.multi && q.options[q.answer].length === extreme(...q.options.map(o => o.length))).length;
+        const multiples = m.quiz.filter(q => q.multi).length;
+        assert.ok(trouvees + multiples < f.moduleScore(m).need, `module ${m.num} : ${trouvees} bonnes réponses sur ${m.quiz.length - multiples} sont les plus ${laquelle}s`);
+        total += trouvees; simples += m.quiz.length - multiples;
+      });
+      assert.equal(simples, 25);
+      assert.ok(total <= 9, `${total} sur ${simples} : au hasard, ce serait une fois sur trois`);
+    });
+  }
+}
+
 for (const langue of ['fr', 'en']) {
   test(`${langue} : toujours cocher la même place ne réussit jamais un quiz`, () => {
     for (let essai = 0; essai < 25; essai++) {
@@ -251,5 +271,14 @@ test('la barre du module se colle sous l\'en-tête, jamais dessous à moitié', 
   for (const nom of ['formation-guidee.js', 'formation-guidee.en.js']) {
     const src = fs.readFileSync(path.join(__dirname, '..', nom), 'utf8');
     assert.equal(src.split('class="fg-barre-fixe"').length, 2, nom); assert.doesNotMatch(src, /position:sticky;top:59px/, nom);
+  }
+});
+
+/* Caché mais encore en place, le reste de la page donnait trois feuilles blanches avant l'attestation. */
+test('imprimer l\'attestation : le reste de la page sort de la feuille, FR et EN', () => {
+  for (const nom of ['formation-guidee.html', 'formation-guidee.en.html']) {
+    const css = /@media print \{([\s\S]*?)\n  \}/.exec(fs.readFileSync(path.join(__dirname, '..', nom), 'utf8'))[1];
+    assert.match(css, /body:has\(#certDoc\) \*:not\(:has\(#certDoc\)\):not\(#certDoc\):not\(#certDoc \*\) \{ display: none !important; \}/, nom);
+    assert.doesNotMatch(css, /visibility|position: absolute/, nom);
   }
 });

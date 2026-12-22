@@ -599,6 +599,22 @@ const DETAILS = {
     voirAussi: ["temperature", "prise-serree", "outil-percussion", "outils-vibrants"]
   },
 
+  "chaleur": {
+    categorie: "Situation à risque · famille environnement", titre: "Chaleur", icone: "🌡️", couleur: "#74b62e", famille: "environnement",
+    description: "La chaleur t'épuise et accélère la fatigue de tes muscles.",
+    exemples: [
+      "Forcer dans un secteur surchauffé et mal ventilé."
+    ],
+    prevention: [
+      "Hydrate-toi souvent à la chaleur.",
+      "Prends des pauses dans un endroit tempéré.",
+      "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud).",
+      "Adapte tes vêtements de travail à la température."
+    ],
+    zones: [],
+    voirAussi: ["temperature", "fatigue", "recuperation"]
+  },
+
   /* ----- Sous-facteurs biomécaniques ----- */
   "efforts": {
     image: { src: "images/info_micro_ab.jpg", alt: "Fibres musculaires avant et après l'effort : apparition de microlésions et d'inflammation en rouge" },
@@ -778,7 +794,7 @@ const DETAILS = {
       "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud)."
     ],
     zones: ["poignets-mains"],
-    voirAussi: ["froid"]
+    voirAussi: ["froid", "chaleur"]
   },
   "espace-travail": {
     categorie: "Sous-facteur environnement", titre: "Espace", icone: "📐", couleur: "#74b62e", famille: "environnement",
@@ -1024,7 +1040,7 @@ const ZONES = {
   }
 };
 
-/* Simulateur */
+/* Simulateur. « facteur » : deux cases d'un même facteur (la température) ne comptent qu'une fois dans le résultat. */
 const SIM_ITEMS = [
   { cle: "s-efforts", libelle: "Efforts importants (pousser, tirer, forcer)", poids: 3, cat: "bio", conseil: "Réduire les efforts avec des aides mécaniques et des outils adaptés.", fiches: ["efforts", "manutention"] },
   { cle: "s-repetition", libelle: "Gestes répétés à cadence soutenue", poids: 3, cat: "bio", conseil: "Fais une rotation des tâches entre collègues.", fiches: ["mouvements-repetes", "prise-serree"] },
@@ -1038,7 +1054,8 @@ const SIM_ITEMS = [
   { cle: "s-experience", libelle: "Peu d'expérience au poste de travail", poids: 1, cat: "ind", conseil: "Prévoir parrainage, formation aux gestes et montée en cadence progressive.", fiches: ["experience"] },
   { cle: "s-condition", libelle: "Condition physique limitée ou reprise après absence", poids: 1, cat: "ind", conseil: "Reprendre graduellement et ajuster la charge de travail.", fiches: ["condition-physique"] },
   { cle: "s-pauses", libelle: "Pauses souvent écourtées ou sautées", poids: 2, cat: "ind", conseil: "Planifier les pauses comme des étapes obligatoires du travail.", fiches: ["recuperation"] },
-  { cle: "s-froid", libelle: "Froid, courants d'air ou chaleur excessive", poids: 1, cat: "env", conseil: "Adapter les vêtements et prévoir des pauses en local tempéré.", fiches: ["froid", "temperature"] },
+  { cle: "s-froid", libelle: "Froid ou courants d'air", poids: 1, cat: "env", facteur: "temperature", conseil: "Adapter les vêtements et prévoir des pauses en local tempéré.", fiches: ["froid"] },
+  { cle: "s-chaleur", libelle: "Chaleur excessive", poids: 1, cat: "env", facteur: "temperature", conseil: "Hydrate-toi souvent à la chaleur.", fiches: ["chaleur"] },
   { cle: "s-vibrations", libelle: "Outils vibrants utilisés régulièrement", poids: 2, cat: "env", conseil: "Limite le temps d'exposition par jour et alterne les tâches.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Espace de travail restreint ou encombré", poids: 1, cat: "env", conseil: "Dégager et réorganiser l'espace de travail.", fiches: ["espace-travail", "passage-etroit"] },
   { cle: "s-sol", libelle: "Sol inégal, glissant ou encombré", poids: 1, cat: "env", conseil: "Entretenir et dégager les sols.", fiches: ["sol-inegal", "surface-appui"] },
@@ -1069,7 +1086,7 @@ const SIM_SUITES = [
   { si: ["s-fatigue"], sommeil: "checklist", icone: "🌙", titre: "Bien dormir : la checklist", texte: "Les gestes à faire et à éviter pour un sommeil qui répare." },
   { si: ["s-quarts"], sommeil: "quarts", icone: "🕒", titre: "Conseils avant un quart", texte: "Routine, sieste et lumière pour mieux récupérer entre les quarts." },
   { si: ["s-charges", "s-postures", "s-bras", "s-genoux", "s-froid", "s-experience"], ouvrir: "reflexes", icone: "✅", titre: "Les bons réflexes au poste de travail", texte: "Charge près du corps, postures variées, micro-pauses, échauffement." },
-  { si: ["s-condition"], ancre: "hygiene", partie: "Partie 04", icone: "💧", titre: "L'hygiène de vie", texte: "Eau, alimentation, mouvement et habitudes : quatre leviers du quotidien." }
+  { si: ["s-condition", "s-chaleur"], ancre: "hygiene", partie: "Partie 04", icone: "💧", titre: "L'hygiène de vie", texte: "Eau, alimentation, mouvement et habitudes : quatre leviers du quotidien." }
 ];
 const SIM_TXT = {
   zones: "Zones du corps à surveiller",
@@ -1610,7 +1627,12 @@ const formSim = $("#form-sim");
   formSim.appendChild(bloc);
 });
 
-const POIDS_MAX = SIM_ITEMS.reduce((s, i) => s + i.poids, 0);
+function sommePoids(items) {
+  const parFacteur = {};
+  items.forEach(i => { const f = i.facteur || i.cle; parFacteur[f] = Math.max(parFacteur[f] || 0, i.poids); });
+  return Object.values(parFacteur).reduce((s, p) => s + p, 0);
+}
+const POIDS_MAX = sommePoids(SIM_ITEMS);
 
 /* ---- Bilan de l'évaluation (sous les cases et dans le rappel sur la page) ---- */
 /* Choix du travailleur : conseil déplié ou non (conservé quand le bilan se redessine) */
@@ -1826,7 +1848,7 @@ function rendreBilan(conteneur, e) {
 
 function calculerSim() {
   const coches = SIM_ITEMS.filter(i => formSim.querySelector("[data-cle='" + i.cle + "']").checked);
-  const brut = coches.reduce((s, i) => s + i.poids, 0);
+  const brut = sommePoids(coches);
   const cats = new Set(coches.map(i => i.cat));
   const mult = cats.size >= 3 ? 1.3 : cats.size === 2 ? 1.15 : 1;
   const pct = Math.min(100, Math.round((brut * mult) / (POIDS_MAX * 1.3) * 100));
@@ -2256,7 +2278,7 @@ if (voileSim) {
   function qesc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":"&quot;";});}
   var QUESTIONS=[
     {q:"Qu'est-ce qu'un trouble musculosquelettique (TMS) ?",
-     o:["Une blessure soudaine et unique, comme une fracture","Une atteinte des muscles, tendons, nerfs ou articulations qui s'installe surtout par usure","Une maladie contagieuse propre aux mines","Un trouble uniquement psychologique lié au stress"],
+     o:["Une blessure soudaine et unique, comme une fracture","Une usure des muscles, tendons ou articulations","Une maladie contagieuse propre aux mines","Un trouble uniquement psychologique lié au stress"],
      a:1,f:"Un TMS touche les muscles, tendons, nerfs, ligaments ou articulations. Il est rarement dû à un seul accident : il s'installe progressivement quand la charge dépasse la capacité de récupération."},
     {q:"Dans quel ordre la douleur d'un TMS évolue-t-elle si on n'agit pas ?",
      o:["Lésion, puis douleur, puis inconfort","Douleur, puis inconfort, puis guérison","Inconfort, puis douleur, puis lésion","Tout arrive d'un coup, sans étapes"],
@@ -2265,10 +2287,10 @@ if (voileSim) {
      o:["Dès les premiers inconforts","Seulement quand la douleur empêche de travailler","Quand la lésion est confirmée par un médecin","Quand un collègue le remarque"],
      a:0,f:"La fenêtre d'action, c'est le stade inconfort. À ce stade l'atteinte reste réversible : agir tôt (récupération, ajustements) évite que les microlésions s'accumulent vers la douleur puis la lésion."},
     {q:"Un TMS a généralement…",
-     o:["Une seule cause précise","Plusieurs facteurs qui se combinent et se multiplient","Toujours une cause environnementale","Une cause purement génétique"],
+     o:["Une seule cause précise","Plusieurs causes qui se combinent","Toujours une cause environnementale","Une cause purement génétique"],
      a:1,f:"Effort, posture, répétition, fatigue et environnement se cumulent. Cocher plusieurs familles de facteurs à la fois fait grimper le risque plus vite, car les facteurs se multiplient entre eux."},
     {q:"Pourquoi le travail musculaire statique (contraction maintenue) est-il plus fatigant ?",
-     o:["Parce qu'il fait transpirer davantage","Parce que le muscle contracté comprime ses vaisseaux et reçoit moins de sang","Parce qu'il demande plus de concentration","Il n'est pas plus fatigant que le travail dynamique"],
+     o:["Parce qu'il fait transpirer davantage","Parce que le muscle contracté reçoit moins de sang","Parce qu'il demande plus de concentration","Il n'est pas plus fatigant que le travail dynamique"],
      a:1,f:"Quand le muscle reste contracté, il comprime ses propres vaisseaux : le sang circule mal, l'oxygène et les nutriments arrivent moins, et la fatigue arrive plus vite. Même 2 % de la force maximale suffit à réduire l'apport sanguin."},
     {q:"À quoi sert l'échelle de l'effort perçu (échelle de Borg) ?",
      o:["À mesurer le poids exact d'une charge","À mettre un chiffre sur l'effort ressenti, de 0 à 10","À évaluer la température du milieu de travail","À noter la qualité du sommeil"],
@@ -2280,10 +2302,10 @@ if (voileSim) {
      o:["Pas du tout, le café compense","Autant qu'un taux d'alcool de 0,05","Seulement chez les personnes âgées","Uniquement la nuit"],
      a:1,f:"Une fatigue extrême dégrade les réflexes et le jugement autant qu'un taux d'alcool de 0,05. Le café ne fait que masquer la fatigue : seule la vraie solution est le sommeil."},
     {q:"Quelle est la bonne technique pour soulever une charge ?",
-     o:["Dos arrondi, jambes droites, charge loin du corps","Plier les genoux, garder le dos naturel et la charge près du corps","Tourner le tronc pour aller plus vite","Soulever d'un coup sec pour en finir"],
+     o:["Dos arrondi, jambes droites, charge loin du corps","Genoux pliés, dos naturel, charge près du corps","Tourner le tronc pour aller plus vite","Soulever d'un coup sec pour en finir"],
      a:1,f:"Charge près du corps, dos en position naturelle, on plie les genoux et on pivote avec les pieds plutôt qu'en tordant le tronc. Demander une aide mécanique n'est pas une faiblesse."},
     {q:"Que faire face à un inconfort qui revient au travail ?",
-     o:["L'ignorer, c'est normal","Le cacher pour ne pas paraître faible","Le signaler tôt à son superviseur ou au comité santé-sécurité","Attendre que ça devienne chronique"],
+     o:["L'ignorer, c'est normal","Le cacher à tes collègues pour ne pas paraître faible","Le signaler tôt : superviseur ou comité SST","Attendre que ça devienne chronique"],
      a:2,f:"Un inconfort qui revient est une information à partager vite. Pris tôt, un TMS se soigne plus facilement, on peut ajuster le poste, et ton signalement protège aussi tes collègues."}
   ];
   /* La section qui répond à chaque question : [partie, ancre, titre]. */

@@ -59,10 +59,13 @@
     .fg-ring svg { width: 104px !important; height: 104px !important; }
     .fg-pct { font-size: 1.9rem !important; }
   }
+  /* Imprimer : l'attestation seule, en haut d'une seule feuille. Le reste sort de la page (display:none) :
+     seulement invisible, il gardait sa hauteur et donnait des pages blanches. */
   @media print {
-    body * { visibility: hidden !important; }
-    #certDoc, #certDoc * { visibility: visible !important; }
-    #certDoc { position: absolute; left: 0; top: 0; margin: 0 !important; box-shadow: none !important; }
+    body:has(#certDoc) *:not(:has(#certDoc)):not(#certDoc):not(#certDoc *) { display: none !important; }
+    body:has(#certDoc), body *:has(#certDoc) { display: block !important; position: static !important; width: auto !important; max-width: none !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; overflow: visible !important; transform: none !important; }
+    body:has(#certDoc)::before, body:has(#certDoc)::after, body *:has(#certDoc)::before, body *:has(#certDoc)::after { display: none !important; }
+    #certDoc { max-width: 560px !important; margin: 0 auto !important; box-shadow: none !important; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>

@@ -83,6 +83,21 @@ for (const fichier of ["app.js", "app.en.js"]) {
   });
 }
 
+/* La bonne réponse était la plus longue 7 fois sur 10 : la forme donnait la réponse. */
+for (const fichier of ["app.js", "app.en.js"]) {
+  test(fichier + " : la bonne réponse n'est la plus longue que 3 fois sur 10 au plus", () => {
+    const q = ouvrirQuiz(fichier);
+    let longues = 0;
+    [1, 2, 0, 1, 1, 1, 2, 1, 1, 2].forEach(bonne => {
+      const b = q.boutons(), taille = x => x.texte.replace(/&\w+;/g, "&").length, bon = b.find(x => x.dataset.i === String(bonne));
+      if (taille(bon) === Math.max(...b.map(taille))) longues++;
+      bon.clic(); q.zones.qNext.clic();
+    });
+    assert.match(q.zones.qResult.innerHTML, /10 \/ 10/);
+    assert.ok(longues <= 3, longues + " fois sur 10");
+  });
+}
+
 /* À la fin, chaque question manquée mène à la section qui y répond. */
 for (const [fichier, x] of [["app.js", ""], ["app.en.js", ".en"]]) {
   for (const parcours of ["partie", "formation"]) {

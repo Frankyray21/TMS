@@ -26,15 +26,15 @@
         { id: 'evolution', title: "L'évolution de la douleur", custom: 'cEvolution' }
       ],
       quiz: [
-        { q: "Un TMS, dans la plupart des cas, c'est…", options: ["Un accident soudain et unique", "Une atteinte qui s'installe progressivement", "Une maladie contagieuse"], answer: 1,
+        { q: "Un TMS, dans la plupart des cas, c'est…", options: ["Un accident soudain, arrivé d'un seul coup", "Une atteinte qui s'installe peu à peu", "Une maladie contagieuse, attrapée au travail"], answer: 1,
           explain: "Un TMS vient rarement d'un seul geste. Il s'installe peu à peu, quand l'effort demandé dépasse ce que le corps peut récupérer.", ref: "CNESST, Les TMS (2023)" },
-        { q: "Quelle zone du corps est la plus souvent touchée chez les travailleurs ?", options: ["Le bout des doigts", "Le bas du dos (lombalgie)", "Les oreilles"], answer: 1,
+        { q: "Quelle zone du corps est la plus souvent touchée chez les travailleurs ?", options: ["Le bout des doigts des deux mains", "Le bas du dos (lombalgie)", "Les oreilles"], answer: 1,
           explain: "Le bas du dos est de loin la zone la plus touchée. La manutention, les postures contraignantes et les efforts répétés s'y concentrent.", ref: "INSPQ, Portrait des TMS" },
-        { q: "Parmi ces atteintes, laquelle est un TMS ?", options: ["La tendinite de l'épaule", "Une fracture par chute", "Une coupure"], answer: 0,
+        { q: "Parmi ces atteintes, laquelle est un TMS ?", options: ["Une tendinite à l'épaule", "Une fracture après une chute", "Une coupure à la main"], answer: 0,
           explain: "Tendinite, bursite, lombalgie et syndrome du canal carpien sont des TMS. Une fracture ou une coupure est une lésion accidentelle, pas un TMS.", ref: "CNESST, Les TMS (2023)" },
-        { q: "Le syndrome du canal carpien correspond à…", options: ["Une inflammation du genou", "Une compression du nerf médian au poignet", "Une douleur au cou"], answer: 1,
+        { q: "Le syndrome du canal carpien correspond à…", options: ["Une inflammation du genou qui reste plié", "Une compression du nerf médian au poignet", "Une douleur au cou qui dure longtemps"], answer: 1,
           explain: "Au poignet, le nerf médian passe dans un canal étroit. Les gestes répétés et les postures forcées le compriment. La main fourmille et perd de la force.", ref: "INSPQ, Fiches TMS membre supérieur" },
-        { q: "Pourquoi faut-il agir dès le premier inconfort ?", options: ["Pour être payé plus", "Parce qu'une atteinte précoce se règle plus facilement qu'une lésion installée", "Parce que c'est obligatoire chaque jour"], answer: 1,
+        { q: "Pourquoi faut-il agir dès le premier inconfort ?", options: ["Pour être payé plus à la prochaine paie", "Parce que, pris tôt, il se règle plus facilement", "Parce que c'est obligatoire de le faire chaque jour"], answer: 1,
           explain: "Plus la douleur dure, plus elle devient chronique et longue à récupérer. Agir tôt (signaler, ajuster le poste) évite la lésion durable.", ref: "CNESST, Prévention des TMS" }
       ] },
     { id: 'charge', num: '02', title: 'Fatigue & charge',
@@ -55,7 +55,7 @@
           explain: "L'échelle de Borg note l'effort que tu ressens, de « aucun effort » à « effort maximal ». C'est un repère simple pendant une tâche.", ref: "INSPQ, Évaluation de la charge physique" },
         { q: "Sur l'échelle de l'effort, à partir de quel niveau faut-il alléger la charge ou faire une pause ?", options: ["Quand l'effort reste « dur » pendant un bon moment", "Seulement à l'effort maximal, quand tu n'en peux plus", "Dès que ça devient un peu plus que « très facile »"], answer: 0,
           explain: "Entre « facile » et « un peu dur », tu tiens la durée (zones verte/jaune). Au-delà de « dur » (zones orange/rouge), le risque grimpe vite : il faut alléger, faire une micro-pause ou alterner.", ref: "INSPQ, Charge physique de travail" },
-        { q: "Un muscle fatigué…", options: ["Travaille comme d'habitude, la fatigue ne change rien", "Étant plus échauffé, il protège même mieux l'articulation", "Soutient moins bien l'articulation et se blesse plus facilement"], answer: 2,
+        { q: "Un muscle fatigué…", options: ["Travaille comme d'habitude, la fatigue ne change rien", "Protège encore mieux l'articulation, car il est échauffé", "Protège moins l'articulation et se blesse plus facilement"], answer: 2,
           explain: "Un muscle fatigué soutient et amortit moins bien : il protège moins ce qui l'entoure et la blessure devient plus probable.", ref: "INSPQ, Fatigue musculaire" },
         { q: "Quelles habitudes aident à limiter la fatigue sur un quart ?", multi: true, answers: [0, 1, 3], options: ["Prendre des micro-pauses régulières", "Varier les tâches et les postures", "Tout donner en début de quart pour finir plus tôt", "Bouger et t'hydrater entre les efforts", "Garder la même position le plus longtemps possible"],
           explain: "Micro-pauses, variation des tâches et des postures, hydratation et petits mouvements répartissent la charge et retardent la fatigue. Forcer à fond ou rester figé fait l'inverse.", ref: "CNESST, Organisation du travail" },
@@ -63,7 +63,7 @@
           explain: "Des micro-pauses de 15 à 30 secondes, 3 à 4 fois par heure, suffisent. Les muscles se relâchent et le sang circule, sans casser le rythme.", ref: "CNESST, Moyens de contrôle" },
         { q: "Rester assis ou debout sans bouger longtemps…", options: ["C'est reposant pour les muscles puisque tu ne bouges pas", "C'est sans risque tant que tu ne portes pas de charge", "Ça fatigue aussi : rester figé est une charge statique"], answer: 2,
           explain: "Rester figé crispe les muscles et ralentit la circulation du sang. Changer de position toutes les 20 à 30 minutes réduit la tension.", ref: "INSPQ, Postures statiques" },
-        { q: "Comment les disques de la colonne se nourrissent-ils principalement ?", options: ["En restant bien immobile pour ne pas les user", "Par le mouvement, qui fait varier la pression et y fait circuler l'eau et les nutriments", "Surtout en buvant beaucoup d'eau pendant le quart"], answer: 1,
+        { q: "Comment les disques de la colonne se nourrissent-ils principalement ?", options: ["En restant bien immobile pour ne pas les user", "Par le mouvement, qui y fait circuler l'eau", "Surtout en buvant beaucoup d'eau pendant le quart"], answer: 1,
           explain: "Les disques n'ont pas de vaisseaux sanguins. Ils se nourrissent par « pompage » : bouger fait entrer l'eau, les nutriments et l'oxygène. Une pression qui ne change pas les prive et les affaiblit.", ref: "INSPQ, Colonne et disques intervertébraux" }
       ] },
     { id: 'sommeil', num: '03', title: 'Sommeil & récupération',
@@ -79,7 +79,7 @@
           explain: "Après environ 17 h sans dormir, ta vigilance baisse comme avec un taux d'alcool d'environ 0,05. Tes réflexes et ton jugement ralentissent. Le risque de faux mouvement grimpe.", ref: "INSPQ, Fatigue et vigilance" },
         { q: "Combien d'heures de sommeil viser par tranche de 24 h pour bien récupérer ?", options: ["4 à 5 h si tu te sens en forme", "7 à 9 h", "Peu importe en semaine, on rattrape la fin de semaine"], answer: 1,
           explain: "La cible est de 7 à 9 h par 24 h. En dessous, la dette s'accumule et la réparation des tissus se fait mal.", ref: "INSPQ, Besoins de sommeil" },
-        { q: "Peux-tu rattraper la fatigue accumulée d'une semaine par une grosse grasse matinée ?", options: ["Oui, une longue matinée efface la dette", "Non, la fatigue s'accumule comme une dette qui ne s'efface pas d'un coup", "Oui, à condition de prendre un café au réveil"], answer: 1,
+        { q: "Peux-tu rattraper la fatigue accumulée d'une semaine par une grosse grasse matinée ?", options: ["Oui, une longue matinée au lit efface la dette", "Non, la dette ne s'efface pas d'un seul coup", "Oui, à condition de prendre un café au réveil"], answer: 1,
           explain: "La fatigue ne se rattrape pas en une fois : elle se comporte comme une dette. Seul un sommeil suffisant et régulier la résorbe vraiment.", ref: "INSPQ, Dette de sommeil" },
         { q: "Après un quart de nuit, quels réflexes protègent réellement ton sommeil de jour ?", multi: true, answers: [0, 1, 3], options: ["Chambre noire, calme et fraîche", "Pas de caféine dans les 6 h avant de dormir", "Garder la télé allumée pour le bruit de fond", "Avertir l'entourage et couper les notifications", "Boire un café juste avant de te coucher"],
           explain: "Une chambre noire, calme et fraîche imite la nuit. Couper la caféine et les notifications protège ton sommeil. La télé allumée et le café juste avant le coupent en morceaux.", ref: "INSPQ, Sommeil et horaires atypiques" },
@@ -96,13 +96,13 @@
           points: [ { title: 'Bouge hors travail', text: "Une activité physique régulière protège les articulations." }, { title: 'Échauffe-toi', text: "Quelques mouvements avant un effort intense préparent les muscles." }, { title: 'Écoute les signaux', text: "N'ignore pas les premières douleurs." } ] }
       ],
       quiz: [
-        { q: "Quand faut-il boire pour bien rester hydraté pendant le quart ?", options: ["Seulement quand tu ressens la soif", "Régulièrement, avant même d'avoir soif", "Uniquement aux pauses repas"], answer: 1,
+        { q: "Quand faut-il boire pour bien rester hydraté pendant le quart ?", options: ["Seulement quand tu commences à avoir soif", "Régulièrement, avant même d'avoir soif", "Uniquement aux pauses repas"], answer: 1,
           explain: "La soif est déjà un signe de déshydratation : à ce stade, tu as pris du retard. Boire régulièrement, avant d'avoir soif, garde les muscles performants.", ref: "CNESST, Contraintes thermiques" },
-        { q: "Pourquoi limiter les sucres rapides (boissons sucrées, friandises) pendant le quart ?", options: ["Ils hydratent moins bien que l'eau mais nourrissent le muscle", "Ils ne donnent pas d'énergie durable et favorisent fringales, fatigue et baisse de concentration", "Ils remplacent un repas complet sans inconvénient"], answer: 1,
+        { q: "Pourquoi limiter les sucres rapides (boissons sucrées, friandises) pendant le quart ?", options: ["Ils hydratent moins bien que l'eau mais nourrissent le muscle", "Ils donnent un pic d'énergie, puis fringales et fatigue", "Ils remplacent un repas complet sans inconvénient"], answer: 1,
           explain: "Le sucre rapide donne un pic d'énergie suivi d'une chute : fringales, fatigue et perte de concentration. C'est l'inverse d'une énergie stable.", ref: "INSPQ, Alimentation et travail" },
         { q: "Parmi ces habitudes, lesquelles nuisent à la récupération ou à la vigilance ?", multi: true, answers: [0, 2, 4], options: ["Le tabac", "L'activité physique régulière", "L'alcool avant de dormir", "Une bonne hydratation", "Le cannabis"],
           explain: "Le tabac réduit la circulation du sang. L'alcool coupe le sommeil profond. Le cannabis ralentit la vigilance et les réflexes. Bouger et boire de l'eau, au contraire, t'aident à récupérer.", ref: "INSPQ, Saines habitudes de vie" },
-        { q: "Le tabac ralentit la guérison des tissus parce qu'il…", options: ["Réduit la circulation sanguine vers les tissus", "Augmente la souplesse des muscles", "Améliore le sommeil profond"], answer: 0,
+        { q: "Le tabac ralentit la guérison des tissus parce qu'il…", options: ["Réduit la circulation sanguine vers les tissus", "Augmente la souplesse des muscles et tendons", "Améliore le sommeil profond"], answer: 0,
           explain: "Le tabac réduit la circulation du sang. Les tissus reçoivent moins d'oxygène et de nutriments. Les blessures et les muscles guérissent plus lentement.", ref: "INSPQ, Tabac et santé" },
         { q: "Tu travailles assis plusieurs heures d'affilée. Le mieux pour ton corps est de…", options: ["Rester immobile pour économiser ton énergie", "Bouger un peu chaque heure pour rester souple", "Attendre la fin du quart pour t'étirer"], answer: 1,
           explain: "Rester assis longtemps raidit le corps. De courts mouvements chaque heure entretiennent la souplesse et la circulation. C'est bien mieux qu'un seul étirement en fin de quart.", ref: "INSPQ, Sédentarité" }
@@ -119,13 +119,13 @@
         { id: 'signaler', title: 'Signaler tôt : à qui, comment', custom: 'cSignaler' }
       ],
       quiz: [
-        { q: "Pour soulever une charge au sol, il faut…", options: ["Plier le dos, jambes tendues", "Plier les genoux, dos en position naturelle", "Tourner le tronc en soulevant"], answer: 1,
+        { q: "Pour soulever une charge au sol, il faut…", options: ["Plier le dos en gardant les jambes bien tendues", "Plier les genoux, dos en position naturelle", "Tourner le tronc en soulevant la charge"], answer: 1,
           explain: "Plie les genoux, garde le dos en position naturelle et la charge près du corps. Ce sont tes jambes, plus fortes, qui font l'effort. Pas le bas du dos.", ref: "CNESST, Manutention sécuritaire" },
         { q: "Face à un inconfort qui persiste, le bon réflexe est de…", options: ["Le signaler tôt", "Attendre que ça empire", "Ne rien dire"], answer: 0,
           explain: "Signaler tôt permet d'ajuster le poste et d'agir avant la blessure. Cela protège aussi les collègues exposés au même risque.", ref: "CNESST, Déclaration et prévention" },
-        { q: "Entre pousser et tirer une charge lourde, mieux vaut…", options: ["Tirer, c'est toujours plus sûr", "Pousser en utilisant le poids du corps", "Peu importe, c'est pareil"], answer: 1,
+        { q: "Entre pousser et tirer une charge lourde, mieux vaut…", options: ["Tirer, parce que c'est toujours plus sûr", "Pousser en utilisant le poids du corps", "Peu importe, c'est pareil"], answer: 1,
           explain: "Pousser utilise le poids du corps et garde le dos en position neutre. Tirer force plus sur les épaules et le bas du dos.", ref: "INSPQ, Manutention de charges" },
-        { q: "Travailler les bras au-dessus des épaules longtemps…", options: ["Repose les épaules", "Augmente le risque de TMS à l'épaule", "N'a aucun effet"], answer: 1,
+        { q: "Travailler les bras au-dessus des épaules longtemps…", options: ["Repose les épaules et le haut du dos", "Augmente le risque de TMS à l'épaule", "N'a aucun effet si la charge est légère"], answer: 1,
           explain: "Les bras levés tirent sur les tendons de l'épaule et y réduisent l'arrivée de sang. C'est une cause fréquente de tendinite de l'épaule.", ref: "INSPQ, TMS de l'épaule" },
         { q: "À qui signaler en premier un inconfort lié au poste ?", options: ["À personne, ça passe", "À ton superviseur", "Seulement si c'est grave"], answer: 1,
           explain: "Le superviseur peut ajuster la tâche, le poste ou l'équipement. Le signalement précoce fait partie de la prévention.", ref: "CNESST, Rôles en SST" }

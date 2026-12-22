@@ -41,16 +41,16 @@
     pdfPage: function (n, t) { return "Page " + n + " of " + t; },
     nomL: "Your name (optional)", anonyme: "Anonymous",
     nomPh: "Start typing your name…",
-    nomRelie: "✓ Linked to the employee list",
+    nomRelie: "✓ Linked to the employee list", pasToi: "Not you? Change the name.",
     enreg: "✓ PDF ready on this device.",
     pdfErreur: "The PDF could not be created on this device. Try again, or use Share.",
     ENV: {
-      attente: "⏳ Waiting for a connection: your plan will be sent to Machines Roger automatically.",
+      attente: "⏳ No network: your plan is kept on this device. It will be sent on its own when the app or the site is open with a network.",
       envoi: "Sending to Machines Roger…",
       ok: function (d) { return "✓ Sent to Machines Roger on " + d + "."; },
       modifie: "Your plan has changed since it was sent: save it again to send the update.",
       erreur: "⚠ Sending failed. It will retry automatically as soon as possible.",
-      service: "⏳ Sending is not available yet: your plan is kept and will be sent automatically.",
+      service: "⏳ Sending is not available yet: your plan is kept on this device. It will be sent on its own when the app or the site is open with a network.",
       reessayer: "Retry now",
       autres: function (n) { return "⏳ " + n + (n > 1 ? " other saved plans are" : " other saved plan is") + " waiting to be sent."; },
       volatile: "⚠ This device cannot keep your plan. Stay on this page until you see “Sent”, or download the PDF."
@@ -69,8 +69,10 @@
     effacer: "Clear my plan",
     effacerQ: "Clear your plan, your answers and your name on this device? A saved plan will still be sent.",
     fini: "✓ I'm done: clear the screen",
-    avisFini: "🔒 Cleared. The next worker won't see anything from your plan. If it hasn't been sent yet, it will be sent automatically.",
+    avisFini: "🔒 Cleared. The next worker won't see anything from your plan.",
+    avisReste: " It has not been sent yet: it is kept on this device. It will be sent on its own when the app or the site is open with a network.",
     avisInactif: "🔒 Screen cleared after 30 minutes without activity, to protect the previous worker's information. A saved plan will still be sent.",
+    avisSession: "🔒 Someone has just signed in on the site. The previous answers are cleared from this screen. A saved plan will still be sent.",
     docT: "My action plan",
     docApp: "MSD self-assessment · Machines Roger International",
     docNiveau: "Risk level",
@@ -110,16 +112,16 @@
     pdfPage: function (n, t) { return "Page " + n + " sur " + t; },
     nomL: "Ton nom (facultatif)", anonyme: "Anonyme",
     nomPh: "Commence à taper ton nom…",
-    nomRelie: "✓ Relié à la liste des employés",
+    nomRelie: "✓ Relié à la liste des employés", pasToi: "Ce n'est pas toi ? Change le nom.",
     enreg: "✓ PDF prêt sur l'appareil.",
     pdfErreur: "Le PDF n'a pas pu être créé sur cet appareil. Réessaie, ou utilise Partager.",
     ENV: {
-      attente: "⏳ En attente de connexion : ton plan sera transmis automatiquement à Machines Roger.",
+      attente: "⏳ Pas de réseau : ton plan est gardé sur cet appareil. Il partira tout seul quand l'app ou le site sera ouvert avec du réseau.",
       envoi: "Transmission à Machines Roger…",
       ok: function (d) { return "✓ Transmis à Machines Roger le " + d + "."; },
       modifie: "Ton plan a changé depuis l'envoi : enregistre-le de nouveau pour transmettre la mise à jour.",
       erreur: "⚠ La transmission n'a pas abouti. Nouvel essai automatique dès que possible.",
-      service: "⏳ Transmission pas encore disponible : ton plan est gardé et sera envoyé automatiquement.",
+      service: "⏳ Transmission pas encore disponible : ton plan est gardé sur cet appareil. Il partira tout seul quand l'app ou le site sera ouvert avec du réseau.",
       reessayer: "Réessayer maintenant",
       autres: function (n) { return "⏳ " + n + (n > 1 ? " autres plans enregistrés attendent" : " autre plan enregistré attend") + " d'être transmis."; },
       volatile: "⚠ Cet appareil ne peut pas garder ton plan. Reste sur cette page jusqu'à « Transmis », ou télécharge le PDF."
@@ -138,8 +140,10 @@
     effacer: "Effacer mon plan",
     effacerQ: "Effacer ton plan, tes réponses et ton nom sur cet appareil ? Un plan déjà enregistré sera quand même transmis.",
     fini: "✓ J'ai fini : effacer l'écran",
-    avisFini: "🔒 C'est effacé. Le prochain travailleur ne verra rien de ton plan. S'il n'est pas encore parti, il sera transmis automatiquement.",
+    avisFini: "🔒 C'est effacé. Le prochain travailleur ne verra rien de ton plan.",
+    avisReste: " Il n'est pas encore parti : il est gardé sur cet appareil. Il partira tout seul quand l'app ou le site sera ouvert avec du réseau.",
     avisInactif: "🔒 Écran effacé après 30 minutes sans activité, pour protéger les infos du travailleur précédent. Un plan déjà enregistré sera quand même transmis.",
+    avisSession: "🔒 Quelqu'un vient de s'identifier sur le site. Les réponses d'avant sont effacées de cet écran. Un plan déjà enregistré sera quand même transmis.",
     docT: "Mon plan d'action",
     docApp: "Autoévaluation TMS · Machines Roger International",
     docNiveau: "Niveau de risque",
@@ -183,11 +187,16 @@
   function avertirMemoire() {
     if (averti || !document.body) return;
     averti = true;
+    bandeau("⚠ " + T.memoire);
+  }
+  /* Message visible où que l'on soit dans la page, jusqu'à ce qu'on le ferme */
+  function bandeau(texte) {
     var a = document.createElement("div"); a.className = "sess-alerte"; a.setAttribute("role", "alert");
-    var p = document.createElement("p"); p.textContent = "⚠ " + T.memoire;
+    var p = document.createElement("p"); p.textContent = texte;
     var x = document.createElement("button"); x.type = "button"; x.className = "sess-x"; x.textContent = "×"; x.setAttribute("aria-label", T.memoireX);
     x.addEventListener("click", function () { a.remove(); });
     a.appendChild(p); a.appendChild(x); document.body.appendChild(a);
+    return a;
   }
 
   /* plan = { "s-efforts": [ { t: "texte", qui: 0, quand: 0, perso: false }, … ], … } */
@@ -269,9 +278,13 @@
  "s-froid": [
   "Match your clothing and gloves to the temperature, and stay dry.",
   "Take warm-up breaks in a heated area.",
-  "Warm up before effort.",
+  "Warm up before effort."
+ ],
+ "s-chaleur": [
   "Drink water often in the heat.",
-  "Get used to the heat gradually (7 to 14 days, adding a bit more time in the heat each day)."
+  "Take breaks in a temperate area.",
+  "Get used to the heat gradually (7 to 14 days, adding a bit more time in the heat each day).",
+  "Match your work clothing to the temperature."
  ],
  "s-vibrations": [
   "Limit your daily exposure time and switch between tasks.",
@@ -369,9 +382,13 @@
  "s-froid": [
   "Adapte tes vêtements et tes gants à la température, et reste au sec.",
   "Prends des pauses de réchauffement dans un endroit tempéré.",
-  "Échauffe-toi avant l'effort.",
+  "Échauffe-toi avant l'effort."
+ ],
+ "s-chaleur": [
   "Hydrate-toi souvent à la chaleur.",
-  "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud)."
+  "Prends des pauses dans un endroit tempéré.",
+  "Habitue-toi à la chaleur progressivement (7 à 14 jours, en augmentant chaque jour le temps passé au chaud).",
+  "Adapte tes vêtements de travail à la température."
  ],
  "s-vibrations": [
   "Limite le temps d'exposition par jour et alterne les tâches.",
@@ -542,6 +559,14 @@
   function nouveauLibelle(cle, t) { var a = ANCIENNES[cle]; return (a && a[t]) || t; }
   (function () {
     if (!plan || typeof plan !== "object") return;
+    /* « Froid ou chaleur » était une seule case : ses mesures de chaleur passent à la case « Chaleur excessive » */
+    if (Array.isArray(plan["s-froid"])) {
+      var chaud = plan["s-froid"].filter(function (m) { return m && !m.perso && MESURES["s-chaleur"].indexOf(nouveauLibelle("s-froid", m.t)) >= 0; });
+      if (chaud.length) {
+        plan["s-froid"] = plan["s-froid"].filter(function (m) { return chaud.indexOf(m) < 0; });
+        plan["s-chaleur"] = (Array.isArray(plan["s-chaleur"]) ? plan["s-chaleur"] : []).concat(chaud.map(function (m) { m.t = nouveauLibelle("s-froid", m.t); return m; }));
+      }
+    }
     Object.keys(MESURES).forEach(function (cle) {
       if (!Array.isArray(plan[cle])) return;
       var vu = {}, out = [];
@@ -1051,16 +1076,16 @@
      relié par correspondance exacte au moment de l'envoi.
      ================================================================ */
   var ENDPOINT = "https://attestations-tms.frankyray-21.workers.dev";
-  var CLE_IDENT = "tms-eval-identite";      /* { name, empId, manual } */
+  /* { name, empId, manual } ; « session » : nom repris du site (date d'ouverture de cette session) ;
+     « anonyme » : nom retiré par la personne, ou écran effacé par la précédente. Celui de la session
+     ne vient pas s'y mettre tant que l'évaluation est en cours. */
+  var CLE_IDENT = "tms-eval-identite";
   var CLE_REF = "tms-plan-ref";             /* identifiant du plan en cours (une ligne Airtable par plan) */
   var CLE_ENVOI = "tms-plan-envois";        /* file d'envoi : { ref: { ref, payload, etat, empreinte, maj, envoyeLe, id } } */
 
+  /* La personne identifiée sur le site est suivie plus bas (suivreSession), une fois effacé ce qui a trop attendu */
   var identite = lire(CLE_IDENT, null);
-  if (!identite) {
-    /* même appareil que le site : reprendre l'identité déjà choisie dans la formation */
-    var sess = lire("tms_session", null);
-    identite = sess && sess.name ? { name: String(sess.name), empId: sess.empId || "", manual: !sess.empId } : { name: "", empId: "", manual: false };
-  }
+  if (!identite || typeof identite !== "object") identite = { name: "", empId: "", manual: false };
   var champNom, aideNom, listeNom;
 
   function enLigne() { return navigator.onLine !== false; }
@@ -1109,7 +1134,7 @@
     var t = plat(identite.name);
     var memes = employes.liste.filter(function (r) { return plat(r.name) === t; });
     if (memes.length !== 1) return false;
-    identite = { name: memes[0].name, empId: memes[0].id, manual: false };  /* orthographe de la liste */
+    identite = { name: memes[0].name, empId: memes[0].id, manual: false, session: identite.session };  /* orthographe de la liste */
     ecrire(CLE_IDENT, identite); majAideNom(); if (typeof rendreEnvoi === "function") rendreEnvoi();
     return true;
   }
@@ -1119,8 +1144,9 @@
     aideNom.className = "pl-nom-aide";
     /* v2.81 : les pastilles d'aide (nom, hors ligne, signatures) sont retirées à la demande de François ;
        seule la confirmation « ✓ Relié à la liste » reste quand un nom de la liste est choisi. */
-    aideNom.textContent = identite.empId ? T.nomRelie : "";
-    aideNom.hidden = !identite.empId;
+    /* nom repris de la session du site : sur une tablette partagée, ce n'est pas toujours celui de la personne présente */
+    aideNom.textContent = [identite.empId ? T.nomRelie : "", identite.session ? T.pasToi : ""].filter(Boolean).join(". ");
+    aideNom.hidden = !aideNom.textContent;
     if (identite.empId) aideNom.classList.add("ok");
   }
 
@@ -1165,7 +1191,7 @@
     }
     champNom.addEventListener("input", function () {
       var v = champNom.value.replace(/\s+/g, " ").trim();
-      identite = { name: v, empId: "", manual: !!v };
+      identite = v ? { name: v, empId: "", manual: true } : { name: "", empId: "", manual: false, anonyme: true };
       ecrire(CLE_IDENT, identite); majAideNom(); rendreEnvoi();
       clearTimeout(minuterie);
       if (requete) { try { requete.abort(); } catch (e) {} requete = null; }
@@ -1219,7 +1245,32 @@
   function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
   function construirePDF(JsPDF, nom, imgsEch) {
+    /* La police du PDF ne connaît que l'alphabet occidental. Le reste sortait illisible (« Nguyễn » devenait « NguyÅn ») :
+       un signe devient son équivalent simple, une lettre perd ses accents, un émoji disparaît. Le nom complet
+       reste dans la ligne transmise. */
+    var PDF_CONNUS = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ";
+    var PDF_SIGNES = { "→": "->", "←": "<-", "↔": "<->", "⇒": "=>", "➜": "->", "➔": "->", "➡": "->", "≤": "<=", "≥": ">=", "≠": "!=", "≈": "~", "−": "-", "‐": "-", "‑": "-", "―": "-", "⁄": "/", "′": "'", "″": "\"", "ʼ": "'",
+      "●": "•", "▪": "•", "■": "•", "μ": "µ", "℃": "°C", "⅓": "1/3", "⅔": "2/3", "đ": "d", "Đ": "D", "ł": "l", "Ł": "L", "ı": "i", "ħ": "h", "Ħ": "H", "ŋ": "n", "Ŋ": "N", "ŧ": "t", "Ŧ": "T", "ə": "e", "Ə": "E" };
+    function textePDF(t) {
+      var retire = false;
+      var s = Array.from(String(t == null ? "" : t).normalize("NFC")).map(function (c) {
+        var n = c.codePointAt(0);
+        if (n > 31 && n < 127 || n > 159 && n < 256 || PDF_CONNUS.indexOf(c) !== -1) return c;
+        if (PDF_SIGNES[c]) return PDF_SIGNES[c];
+        if (n < 160 || /\s/.test(c)) return " ";
+        var nue = c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (nue !== c) return nue && textePDF(nue);
+        if (n > 0xFFFF || n >= 0x200B && n <= 0x206F || n >= 0x20D0 && n <= 0x2BFF || n >= 0xE000 && n <= 0xF8FF || n >= 0xFE00 && n <= 0xFE0F || n === 0xFEFF) { retire = true; return ""; }
+        return "?";
+      }).join("");
+      return retire ? s.replace(/ {2,}/g, " ").trim() : s;
+    }
     var doc = new JsPDF({ unit: "pt", format: "letter", compress: true });
+    /* tout ce qui s'écrit dans le PDF, nom et mesures tapés compris, passe par textePDF */
+    ["text", "splitTextToSize", "getTextWidth"].forEach(function (f) {
+      var vraie = doc[f];
+      doc[f] = function (t) { arguments[0] = Array.isArray(t) ? t.map(textePDF) : textePDF(t); return vraie.apply(doc, arguments); };
+    });
     var W = 612, H = 792, M = 40, y;
     var ROUGE = [210, 35, 37], NOIR = [10, 14, 23], GRIS = [75, 85, 99], TRAIT = [154, 163, 178];
     var COL = [{ l: T.docContrainte, w: 190 }, { l: T.docMesure, w: 324 }, { l: "", w: 18 }];
@@ -1546,7 +1597,7 @@
     var nom = (champNom && champNom.value || "").replace(/\s+/g, " ").trim();
     /* le nom est facultatif : sans nom, le plan est enregistré et envoyé comme « Anonyme », sans lien à un dossier */
     var anonyme = !nom;
-    if (anonyme) identite = { name: "", empId: "", manual: false };
+    if (anonyme) identite = { name: "", empId: "", manual: false, anonyme: true };
     else identite.name = nom;
     ecrire(CLE_IDENT, identite);
     /* Appareil partagé : le plan déjà enregistré était celui de quelqu'un d'autre qui n'a pas touché « J'ai fini ».
@@ -1592,64 +1643,37 @@
     });
   }
 
-  function aEnvoyer(f) { return Object.keys(f).map(function (r) { return f[r]; }).filter(function (x) { return x && x.payload && x.etat !== "envoye"; }).sort(function (a, b) { return a.maj - b.maj; }); }
+  function aEnvoyer(f) { return Object.keys(f).map(function (r) { return f[r]; }).filter(function (x) { return x && x.payload && x.etat !== "envoye"; }); }
   function majEntree(ref, modif) { var f = lireFile(); if (!f[ref]) return; modif(f[ref]); ecrireFile(f); }
 
   /* ================================================================
      ENVOI DIFFÉRÉ vers Airtable : chaque plan reste dans la file de
      l'appareil tant que le Worker n'a pas confirmé. Réessais : au
      chargement, au retour du réseau, au retour dans l'app et toutes les
-     minutes. La même « ref » met à jour la même ligne : réessayer ne crée
-     jamais de doublon.
+     minutes. La logique est dans evaluation/plan-envoi.js, chargé au besoin :
+     les pages du site s'en servent aussi quand l'app est fermée (session.js).
      ================================================================ */
-  var envoiEnCours = false;
-  function avecDelai(promesse, ms) {
-    return Promise.race([promesse, new Promise(function (_, ko) { setTimeout(function () { ko(new Error("délai")); }, ms); })]);
-  }
+  var expedition = null, chargementEnvoi = false;
   function envoyer() {
-    if (envoiEnCours) return;
+    if (expedition) { expedition.envoyer(); return; }
     var liste = aEnvoyer(lireFile());
-    if (!liste.length) { rendreEnvoi(); return; }
-    if (!enLigne()) { liste.forEach(function (x) { majEntree(x.ref, function (e) { e.etat = "attente"; }); }); rendreEnvoi(); return; }
-    envoiEnCours = true; rendreEnvoi();
-    /* l'ancien Worker traiterait le plan comme une attestation : on vérifie d'abord qu'il connaît /plan */
-    avecDelai(fetch(ENDPOINT + "/plan", { method: "GET", cache: "no-store" }).then(function (r) { return r.json(); }), 12000)
-      .then(function (d) {
-        if (!d || d.plans !== true) { var e = new Error("service"); e.service = true; throw e; }
-        /* les plans en attente partent l'un après l'autre, du plus ancien au plus récent */
-        return liste.reduce(function (suite, x) { return suite.then(function () { return envoyerUn(x); }); }, Promise.resolve());
-      })
-      .catch(function (e) {
-        aEnvoyer(lireFile()).forEach(function (x) { majEntree(x.ref, function (g) { g.etat = e && e.service ? "service" : (enLigne() ? "erreur" : "attente"); }); });
-      })
-      .then(function () {
-        envoiEnCours = false; rendreEnvoi();
-        /* réenregistré pendant l'envoi : la nouvelle version part tout de suite */
-        if (aEnvoyer(lireFile()).some(function (x) { return x.etat === "attente"; }) && enLigne()) envoyer();
-      });
-  }
-  function envoyerUn(x) {
-    var version = x.maj;
-    return avecDelai(fetch(ENDPOINT + "/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(x.payload) }), 45000)
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }, function () { return { ok: false }; }); })
-      .then(function (res) {
-        var recu = res.ok && res.d && res.d.ok === true && res.d.id;
-        /* ligne reçue mais PDF signé non déposé : pas encore « Transmis », le plan repart avec son PDF */
-        var sansPdf = recu && res.d.pdf === false && !!x.payload.pdf, reussi = recu && !sansPdf;
-        majEntree(x.ref, function (g) {
-          if (g.maj !== version) return;   /* une version plus récente a été enregistrée entre-temps */
-          if (sansPdf) g.essaisPdf = (g.essaisPdf || 0) + 1;
-          if (reussi) { g.etat = "envoye"; g.envoyeLe = new Date().toISOString(); g.id = res.d.id; g.payload.pdf = ""; }   /* PDF libéré : il est dans Airtable et sur l'appareil */
-          else g.etat = "erreur";
-        });
-      }, function () {
-        majEntree(x.ref, function (g) { if (g.maj === version) g.etat = enLigne() ? "erreur" : "attente"; });
-      });
+    if (!liste.length || chargementEnvoi) { rendreEnvoi(); return; }
+    chargementEnvoi = true;
+    var s = document.createElement("script");
+    s.src = "evaluation/plan-envoi.js";   /* <base href="../"> : racine du site */
+    s.onload = function () {
+      chargementEnvoi = false;
+      expedition = window.TMSPlanEnvoi.creer({ ENDPOINT: ENDPOINT, lireFile: lireFile, majEntree: majEntree, enLigne: enLigne, rendre: rendreEnvoi });
+      expedition.envoyer();
+    };
+    s.onerror = function () { chargementEnvoi = false; liste.forEach(function (x) { majEntree(x.ref, function (g) { g.etat = enLigne() ? "erreur" : "attente"; }); }); rendreEnvoi(); };
+    document.head.appendChild(s);
+    rendreEnvoi();
   }
 
   function rendreEnvoi() {
     if (!zoneEnvoi) return;
-    var file = lireFile(), refCourante = lire(CLE_REF, "");
+    var file = lireFile(), refCourante = lire(CLE_REF, ""), envoiEnCours = chargementEnvoi || !!(expedition && expedition.enCours());
     var f = file[refCourante] || null;
     var autres = aEnvoyer(file).filter(function (x) { return x.ref !== refCourante; }).length;
     zoneEnvoi.innerHTML = "";
@@ -1696,7 +1720,7 @@
   window.addEventListener("offline", function () { majAideNom(); rendreEnvoi(); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") envoyer(); });
   /* un PDF refusé cinq fois ne repart plus chaque minute : seulement à l'ouverture, au retour du réseau ou avec « Réessayer » */
-  setInterval(function () { if (aEnvoyer(lireFile()).some(function (x) { return !(x.essaisPdf >= 5); }) && enLigne()) envoyer(); }, 60000);
+  setInterval(function () { if (expedition) expedition.minute(); else if (enLigne()) envoyer(); }, 60000);
 
   /* Plus de bouton « Passer à mon plan d'action » sous le bilan : le plan suit directement le bilan (v2.43). */
   var cta = null;
@@ -1704,8 +1728,9 @@
   /* ================================================================
      APPAREIL PARTAGÉ : le plan contient des infos de santé. Le travailleur
      suivant ne doit pas voir celui du précédent. L'écran (plan, cases
-     cochées, nom) s'efface sur « J'ai fini », sur « Effacer mon plan » et
-     après 30 minutes sans activité (mesuré aussi d'une visite à l'autre).
+     cochées, nom) s'efface sur « J'ai fini », sur « Effacer mon plan »,
+     après 30 minutes sans activité (mesuré aussi d'une visite à l'autre) et
+     quand quelqu'un d'autre s'identifie sur le site (suivreSession).
      La file d'envoi n'est jamais touchée : un plan enregistré part quand même.
      ================================================================ */
   var CLE_ACTIVITE = "tms-eval-activite";
@@ -1713,17 +1738,17 @@
   var derniereActivite = 0, activiteEcrite = 0;
 
   function formEval() { return document.getElementById("form-sim"); }
-  function aDesDonnees() {
+  /* un nom repris de la session du site n'est pas une donnée laissée ici : le site l'affiche partout */
+  function aDesDonnees() { return aDesReponses() || !!(identite.name && !identite.session); }
+  function aDesReponses() {
     var f = formEval();
-    return Object.keys(plan).length > 0 || !!(identite && identite.name) ||
+    return Object.keys(plan).length > 0 ||
       (evalEnCours.coches || []).length > 0 || !!(f && f.querySelector("input:checked")) ||
       lire(CLE_COCHES, []).length > 0 ||
       Object.keys(lire("tms-plan-fr", {}) || {}).length > 0 || Object.keys(lire("tms-plan-en", {}) || {}).length > 0;
   }
-  function inactif() {
-    var t = Math.max(derniereActivite, +lire(CLE_ACTIVITE, 0) || 0);
-    return Date.now() - t > DELAI_INACTIF;
-  }
+  function dernierUsage() { return Math.max(derniereActivite, +lire(CLE_ACTIVITE, 0) || 0); }
+  function inactif() { return Date.now() - dernierUsage() > DELAI_INACTIF; }
   function noterActivite() {
     var n = Date.now();
     derniereActivite = n;
@@ -1763,7 +1788,9 @@
     carteOuverte = undefined; plusOuvert = {};
     /* les deux langues : le travailleur suivant peut ouvrir l'autre version */
     ["tms-plan-fr", "tms-plan-en", "tms-plan-auto-fr", "tms-plan-auto-en", CLE_COCHES, CLE_REF].forEach(oublier);
-    identite = { name: "", empId: "", manual: false }; ecrire(CLE_IDENT, identite);
+    var s = sessionSite();
+    sessionFinie = s && !sessionRecente(s) ? s.since : null;
+    identite = { name: "", empId: "", manual: false, anonyme: true }; ecrire(CLE_IDENT, identite);
     if (champNom) champNom.value = "";
     majAideNom();
     if (zoneEnvoi) delete zoneEnvoi.dataset.enreg;
@@ -1775,11 +1802,50 @@
     else if (f) { f.querySelectorAll("input:checked").forEach(function (i) { i.checked = false; }); f.dispatchEvent(new Event("change")); }
     evalEnCours = window.TMS_EVAL && window.TMS_EVAL.coches && !window.TMS_EVAL.coches.length ? window.TMS_EVAL : { coches: [] };
     rendre();
-    /* plan gardé seulement par la page : « sera transmis automatiquement » serait faux si on la ferme */
-    if (avis === T.avisFini && fileVolatile && aEnvoyer(lireFile()).length) avis = T.avisVolatil;
+    /* plan pas encore parti : dire comment il partira. Gardé seulement par la page : il faut la laisser ouverte. */
+    if (avis === T.avisFini && aEnvoyer(lireFile()).length) avis = fileVolatile ? T.avisVolatil : T.avisFini + T.avisReste;
     if (zoneAvis) { zoneAvis.textContent = avis || ""; zoneAvis.hidden = !avis; }
     noterActivite();
   }
+
+  /* ---- La session du site dit à qui est l'appareil ----
+     La personne identifiée sur le site retrouve son nom ici. Si quelqu'un d'autre a utilisé l'app avant
+     elle, elle trouve une app vide : les réponses restées à l'écran ne sont pas les siennes, et son plan
+     ne remplace pas celui de la personne précédente. Un nom tapé ici après l'ouverture de la session reste. */
+  var sessionFinie = null;   /* session terminée dans cette page (« J'ai fini ») : son nom ne revient pas aussitôt */
+  var avisSession = null;    /* message affiché quand les réponses d'avant ont été effacées */
+  function sessionSite() { var s = lire("tms_session", null); return s && s.name ? s : null; }
+  function sessionRecente(s) { return Date.parse(s.since) > dernierUsage(); }   /* ouverte après le dernier geste fait dans l'app */
+  function suivreSession() {
+    var s = sessionSite();
+    if (!s || (s.since && s.since === sessionFinie)) return;
+    var avant = { name: identite.name, employeeId: identite.empId }, lui = { name: s.name, employeeId: s.empId };
+    if (identite.name && memePersonne(avant, lui)) {
+      /* même personne : le dossier choisi ou le nom corrigé ensuite sur le site est repris, sauf si son plan est déjà enregistré */
+      if (identite.empId || lireFile()[lire(CLE_REF, "")] || !(s.empId || identite.session && s.name !== identite.name)) return;
+    }
+    else if (identite.name ? !identite.session && !sessionRecente(s) : identite.anonyme && aDesReponses() && !sessionRecente(s)) return;
+    else if ((identite.name || sessionRecente(s)) && aDesDonnees()) {
+      var reponses = aDesReponses();
+      toutEffacer();
+      if (reponses) avisSession = bandeau(T.avisSession);
+    }
+    identite = { name: String(s.name), empId: String(s.empId || ""), manual: !s.empId, session: s.since || "site" };
+    ecrire(CLE_IDENT, identite);
+    if (champNom) champNom.value = identite.name;
+    majAideNom(); rendreEnvoi();
+  }
+  /* Ce que cette page sait de la session : « Passer au prochain travailleur » ou une autre identification le change */
+  function cleSession() { return [lire("tms_session", null), brut("tms_session_epoch")].map(function (x) { return JSON.stringify(x); }).join("|"); }
+  function brut(cle) { try { return localStorage.getItem(cle); } catch (e) { return null; } }
+  var sessionVue = cleSession();
+  /* Page rouverte telle quelle par le bouton Retour, ou restée derrière : elle n'a pas toujours été prévenue.
+     Si l'appareil a changé de mains, elle se recharge et repart de ce qu'il garde, comme le site (session.js). */
+  function reveil() {
+    if (cleSession() !== sessionVue && !(fileVolatile && aEnvoyer(lireFile()).length)) { location.reload(); return; }
+    verifierInactivite();
+  }
+
   function verifierInactivite() {
     if (inactif() && aDesDonnees()) { toutEffacer(T.avisInactif); window.scrollTo(0, 0); return true; }
     return false;
@@ -1789,11 +1855,18 @@
     document.addEventListener(t, function () { if (!verifierInactivite()) noterActivite(); }, { capture: true, passive: true });
   });
   window.addEventListener("scroll", function () { if (Date.now() - derniereActivite > 10000) noterActivite(); }, { passive: true });
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") verifierInactivite(); else ecrire(CLE_ACTIVITE, derniereActivite || Date.now()); });
-  window.addEventListener("pageshow", function (e) { if (e.persisted) verifierInactivite(); });
-  /* « Passer au prochain travailleur » touché sur le site, dans un autre onglet (session.js) */
-  window.addEventListener("storage", function (e) { if (e.key === "tms_session_epoch" && aDesDonnees()) toutEffacer(); });
-  window.addEventListener("pagehide", function () { if (derniereActivite) ecrire(CLE_ACTIVITE, derniereActivite); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") reveil(); else garderActivite(); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) reveil(); });
+  /* Dans un autre onglet : « Passer au prochain travailleur », ou quelqu'un s'identifie sur le site (session.js) */
+  window.addEventListener("storage", function (e) {
+    if (e.key === "tms_session_epoch") { if (aDesDonnees() || identite.name) toutEffacer(); }
+    else if (e.key === "tms_session") suivreSession();
+    else { if (e.key === CLE_ENVOI) rendreEnvoi(); return; }   /* plan parti depuis une page du site */
+    sessionVue = cleSession();
+  });
+  /* un autre onglet a pu servir plus récemment : garder la date la plus récente */
+  function garderActivite() { ecrire(CLE_ACTIVITE, dernierUsage() || Date.now()); }
+  window.addEventListener("pagehide", garderActivite);
   setInterval(verifierInactivite, 30000);
 
   /* ---- Branchement sur l'évaluation ---- */
@@ -1802,12 +1875,16 @@
     evalEnCours = e.detail || { coches: [] };
     ecrire(CLE_COCHES, evalEnCours.coches.map(function (c) { return c.cle; }));
     if (evalEnCours.coches.length && zoneAvis) zoneAvis.hidden = true;   /* le travailleur suivant commence */
+    if (evalEnCours.coches.length && avisSession) { avisSession.remove(); avisSession = null; }
     ajoutAuto();
     rendre();
   });
-  /* Ouverture après une longue absence (ou première visite depuis cette version) : rien du travailleur précédent */
+  /* Ouverture après une longue absence : rien du travailleur précédent. Ensuite seulement, le nom de la
+     personne identifiée sur le site : il n'a pas à s'effacer, il vient d'arriver. */
   verifierInactivite();
-  noterActivite(); ecrire(CLE_ACTIVITE, derniereActivite);
+  sessionFinie = null;
+  suivreSession();
+  noterActivite(); garderActivite();
   rendre();
 
   /* Reprendre l'évaluation là où le travailleur l'avait laissée (cases cochées mémorisées sur l'appareil) */

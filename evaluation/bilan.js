@@ -32,7 +32,7 @@
     ajouter: "＋ Add to my plan", dans: "✓ In my plan", retirer: "Remove from my plan",
     plan: function (n, t) { return n + " of " + t + " in your plan"; }, voirPlan: "Go to my action plan ↓",
     corpsIntro: "Tap an area to open its details.",
-    corpsVide: "Check the strains at your workstation: the areas to watch will show here.",
+    corpsVide: "Your answers don't point to one area of the body in particular.",
     fiche: "Open the area details", pour: function (z) { return "Tips for: " + z; },
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
@@ -55,7 +55,7 @@
     ajouter: "＋ Ajouter à mon plan", dans: "✓ Dans mon plan", retirer: "Retirer de mon plan",
     plan: function (n, t) { return n + " sur " + t + " dans ton plan"; }, voirPlan: "Aller à mon plan d'action ↓",
     corpsIntro: "Touche une zone pour ouvrir sa fiche.",
-    corpsVide: "Coche les contraintes de ton poste : les zones à surveiller s'afficheront ici.",
+    corpsVide: "Tes réponses ne visent pas une zone du corps en particulier.",
     fiche: "Ouvrir la fiche de la zone", pour: function (z) { return "Conseils pour : " + z; },
     aucun: "Aucun conseil de tes réponses ne vise directement cette zone.", voir: "Voir le conseil"
   };
@@ -452,7 +452,7 @@
       requestAnimationFrame(function () { majPrevue = false; majDecouvrir(); });
     }).observe(schemaEl, { subtree: true, attributes: true, attributeFilter: ["class"] });
   }
-  var ALIAS = { sommeil: "recuperation", fatigue: "recuperation", torsion: "postures", "posture-statique": "postures", outils: "prise-serree" };
+  var ALIAS = { froid: "temperature", chaleur: "temperature", sommeil: "recuperation", fatigue: "recuperation", torsion: "postures", "posture-statique": "postures", outils: "prise-serree" };
   var FAM = { bio: "biomecanique", ind: "individuel", env: "environnement" };
   var schemaBloc = document.querySelector(".ev-facteurs .insitu"), schemaMaison = schemaBloc ? schemaBloc.parentNode : null;
   var coquilleApp = document.querySelector(".layout.ev-app"), slot = null;
