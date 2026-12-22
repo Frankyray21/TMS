@@ -53,6 +53,9 @@
     li.appendChild(b); ol.appendChild(li); pas.push(b);
   });
   nav.appendChild(ol); barre.appendChild(nav);
+  /* téléphone couché : la première rangée de l'en-tête (titre, partage, langue) défile avec la page, les étapes restent
+     collées en haut (evaluation.css). Sa hauteur dépend de la police et de la langue : on la mesure. */
+  if (window.ResizeObserver) new ResizeObserver(function () { barre.style.setProperty("--ev-rangee", nav.offsetTop + "px"); }).observe(barre);
 
   /* ---- bouton fixe du bas ---- */
   var bas = el("div", "ev-suite"), bouton = el("button", "ev-suite-b"); bouton.type = "button";
