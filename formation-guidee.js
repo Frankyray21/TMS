@@ -430,7 +430,7 @@
         + '<div style="flex:0 0 auto;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.35rem;background:' + numBg + ';border:1px solid ' + numBorder + ';color:' + numColor + '">' + numGlyph + '</div>'
         + '<div style="flex:1 1 auto;min-width:0"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
         + '<span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.28rem;color:#fff">' + esc(m.title) + '</span>'
-        + '<span style="font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:' + pillBg + ';color:' + pillColor + '">' + statusLabel + '</span></div>'
+        + '<span style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:' + pillBg + ';color:' + pillColor + '">' + statusLabel + '</span></div>'
         + '<div style="color:#8694ad;font-size:.86rem">' + m.notions.length + ' notions · 1 quiz</div></div></div>'
         + '<div style="display:flex;flex-direction:column;gap:7px;padding-left:4px">' + items + '</div></div>';
     }).join('');
@@ -537,7 +537,7 @@
       + '<div style="color:#555;font-size:.92rem;margin:4px 0 20px">Prévention des troubles musculosquelettiques · Mine souterraine</div>'
       + '<div style="font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:#888">Décerné à</div>'
       + '<div id="certName" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.6rem;color:#111;border-bottom:2px solid #d22325;display:inline-block;margin:8px auto 12px;padding:2px 18px 4px">' + (esc(state.certName) || '—') + '</div>'
-      + '<div id="certSigBox" style="' + (state.sigData ? '' : 'display:none;') + 'margin:0 auto 14px"><img id="certSig" src="' + (state.sigData || '') + '" alt="Signature" style="height:52px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:#999;margin-top:2px">Signature</div></div>'
+      + '<div id="certSigBox" style="' + (state.sigData ? '' : 'display:none;') + 'margin:0 auto 14px"><img id="certSig" src="' + (state.sigData || '') + '" alt="Signature" style="height:52px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#999;margin-top:2px">Signature</div></div>'
       + '<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:#333;font-size:.9rem;margin-bottom:14px"><span>5 modules validés</span><span>' + d + '</span></div>'
       + (receipt.signatureConfirmed ? '<p style="font-size:.75rem;color:#555">' + attText('Signature transmise au service de formation.', 'Signature received by the training service.') + '</p>' : '')
       + '<div style="font-weight:700;color:#111;font-size:.86rem">Machines Roger International</div></div>'
@@ -631,7 +631,7 @@
   }
 
   /* Le détail s'ouvre juste sous le niveau touché : au bas de la liste, il était hors de l'écran d'un téléphone. */
-  var BORG_DETAIL = '<div id="borgDetail">';
+  var BORG_DETAIL = '<div id="borgDetail" aria-live="polite">';
   function borgWidget() {
     var rows = BORG_LEVELS.map(function (l) {
       var on = state.borgSel === l.num;
@@ -642,7 +642,7 @@
     }).join('');
     return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;color:#ef5a5c;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px">Échelle de l\'effort perçu <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(échelle de Borg)</span></div>'
       + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Choisis un niveau : tu verras ce qu\'il veut dire au travail, et quoi faire.</p>'
-      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(48px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Intensité<br>faible</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">Intensité<br>élevée</span></div>'
+      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(58px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Intensité<br>faible</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">Intensité<br>élevée</span></div>'
       + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + (state.borgSel == null ? BORG_DETAIL + '</div>' : '') + '</div></div></div>';
   }
   function borgDetail() {
@@ -733,7 +733,7 @@
       + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>À qui en parler</h4><ul class="plainlist"><li>Ton superviseur immédiat, en premier</li><li>Le conseiller ou comité santé-sécurité</li><li>Les secouristes du site au besoin</li><li>N\'attends pas que ça empire</li></ul></div>' + '</div></div>';
     if (n.custom === 'cIntro') return '<div class="fg-kb"><p class="lead">Un trouble musculosquelettique (TMS), c\'est une atteinte des <strong>muscles</strong>, des <strong>tendons</strong>, des <strong>nerfs</strong>, des <strong>ligaments</strong> ou des <strong>articulations</strong>. Le travail la cause ou l\'aggrave.</p><p class="lead">Elle vient rarement d\'un seul accident : elle <strong style="color:var(--accent-l)">s\'installe progressivement</strong>. Les gestes répétés, les efforts et les postures s\'accumulent. Ton corps <strong>ne récupère plus assez</strong>.</p><p class="lead">Ça commence par un simple <strong style="color:var(--accent-l)">inconfort</strong>. Ça peut finir en <strong style="color:var(--accent-l)">lésion durable</strong>.</p><div class="alert"><div class="i">' + svg('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2, 22) + '</div><div>Un TMS n\'a pas une seule cause : effort, posture, répétition, fatigue et environnement se cumulent. Agir dès le premier inconfort évite que le problème s\'installe.</div></div></div>';
     if (n.custom === 'cTypes') return '<div class="fg-kb"><p class="lead">Les formes de TMS les plus fréquentes chez les travailleurs. <strong style="color:var(--accent-l)">Le bas du dos est de loin la zone la plus touchée.</strong></p><div class="icards tms-c">'
-      + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="Voir la fiche : Lombalgie" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Le plus fréquent</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Lombalgie" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Lombalgie</h4><p>Douleur du bas du dos : <strong style="color:#e2e8f0">la zone la plus atteinte</strong> chez les travailleurs.</p></div></article>'
+      + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="Voir la fiche : Lombalgie" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Le plus fréquent</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Lombalgie" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Lombalgie</h4><p>Douleur du bas du dos : <strong style="color:#e2e8f0">la zone la plus atteinte</strong> chez les travailleurs.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="tendinite" role="button" tabindex="0" aria-label="Voir la fiche : Tendinite" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_tendinite.jpeg" alt="Tendinite" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Tendinite</h4><p>Inflammation d\'un tendon : épaule, coude, poignet.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="bursite" role="button" tabindex="0" aria-label="Voir la fiche : Bursite" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_bursite.jpeg" alt="Bursite" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Bursite</h4><p>Inflammation des petits coussins des articulations&nbsp;: genoux, épaules.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="carpien" role="button" tabindex="0" aria-label="Voir la fiche : Canal carpien" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_carpien.jpeg" alt="Canal carpien" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Canal carpien</h4><p>Un nerf est comprimé au poignet&nbsp;: le nerf médian.</p></div></article></div></div>';
@@ -1125,9 +1125,10 @@
     var det = document.getElementById('borgDetail');
     if (det) {
       var ligne = document.querySelector('[data-borg="' + n + '"]'), avant = ligne ? ligne.getBoundingClientRect().top : 0;
-      det.innerHTML = borgDetail();
+      det.innerHTML = '';
+      if (ligne) ligne.after(det);
+      det.innerHTML = borgDetail(); // écrit une fois en place : le lecteur d'écran le dit
       if (ligne) {
-        ligne.after(det);
         window.scrollBy({ top: ligne.getBoundingClientRect().top - avant, behavior: 'instant' }); // le niveau touché reste sous le doigt
         if (state.borgSel != null) det.scrollIntoView({ block: 'nearest' });
       }
@@ -1423,7 +1424,7 @@
       + '<div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#888">Décerné à</div>'
       + '<div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.5rem;color:#111;border-bottom:2px solid #d22325;display:inline-block;margin:6px auto 8px;padding:2px 18px 4px">' + (esc(state.certName) || '—') + '</div>'
       + '<div style="color:#333;font-size:.86rem;margin-bottom:10px">Le ' + d + '</div>'
-      + (state.sigData ? '<div style="margin:0 auto 12px"><img src="' + state.sigData + '" alt="Signature" style="height:54px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:#999">Signature du travailleur</div></div>' : '')
+      + (state.sigData ? '<div style="margin:0 auto 12px"><img src="' + state.sigData + '" alt="Signature" style="height:54px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#999">Signature du travailleur</div></div>' : '')
       + '</div>'
       + '<table style="width:100%;border-collapse:collapse;margin:0">'
       + '<thead><tr><th style="' + th + ';text-align:left">Section</th><th style="' + th + ';text-align:right">Temps consacré</th><th style="' + th + ';text-align:right">Quiz</th></tr></thead>'
@@ -1588,8 +1589,8 @@
         b.addEventListener('click', function () { choisir(it); });
         sugg.appendChild(b);
       });
-      sugg.hidden = false;
       noms = list; actif = -1; input.removeAttribute('aria-activedescendant'); input.setAttribute('aria-expanded', 'true');
+      sugg.hidden = false;
     }
     function search() {
       var v = (input.value || '').trim();

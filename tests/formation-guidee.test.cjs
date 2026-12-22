@@ -224,6 +224,14 @@ for (const langue of ['fr', 'en']) {
     }
   });
 
+  test(`${langue} : échelle de l'effort, le détail est annoncé au lecteur d'écran`, () => {
+    const { f } = formation(langue), src = fs.readFileSync(path.join(__dirname, '..', langue === 'fr' ? 'formation-guidee.js' : 'formation-guidee.en.js'), 'utf8');
+    for (const n of [null, 4]) { f.state.borgSel = n; assert.match(f.renderGeneric({ id: 'borg', extra: 'borg' }), /<div id="borgDetail" aria-live="polite">/); }
+    const code = src.slice(src.indexOf('  function pickBorg(n) {')), place = code.indexOf('ligne.after(det)'), ecrit = code.indexOf('det.innerHTML = borgDetail()');
+    assert.ok(place > 0 && place < ecrit, 'le texte arrive une fois la zone en place, sinon rien n\'est dit');
+    assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '..', 'formation-parcours.css'), 'utf8'), /#borgDetail:empty\{display:none/);
+  });
+
   test(`${langue} : le quiz dit combien de bonnes réponses il faut, sans pourcentage`, () => {
     const { f, app } = formation(langue);
     f.MODULES.forEach((m, mi) => {
@@ -253,6 +261,7 @@ test('la barre du module se colle sous l\'en-tête, jamais dessous à moitié', 
   assert.match(css, /\.fg-barre-fixe\{position:sticky;top:77px\}/);
   assert.match(css, /max-width:980px\)\{\.fg-barre-fixe\{top:103px\}/);
   assert.match(css, /max-width:640px\),\(max-height:520px\)\{\.fg-barre-fixe\{position:static\}/);
+  assert.match(css, /max-height:520px\)\{\.fg-header\{position:relative\}/, 'téléphone couché : l\'en-tête (103 px sur 360) défile avec la page');
   for (const nom of ['formation-guidee.js', 'formation-guidee.en.js']) {
     const src = fs.readFileSync(path.join(__dirname, '..', nom), 'utf8');
     assert.equal(src.split('class="fg-barre-fixe"').length, 2, nom); assert.doesNotMatch(src, /position:sticky;top:59px/, nom);

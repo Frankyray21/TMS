@@ -29,7 +29,7 @@
 @media(max-width:980px){
   .fg-header{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:10px 16px}
   .fg-brand{flex-direction:column;gap:5px;text-align:center}
-  .fg-brand span{font-size:.64rem;letter-spacing:.04em}
+  .fg-brand span{font-size:.72rem;letter-spacing:.02em}
   .legacy-training-notice{margin:24px 16px 18px}
 }
 @media(max-width:640px){
@@ -63,13 +63,15 @@
 .fg-kb .corps-3d.mv-absent{display:none!important}
 .fg-kb .fg-zone-chip{min-height:44px}
 #borgDetail{scroll-margin:9.5rem 0 1rem}
-#borgDetail:empty{display:none}
+#borgDetail:empty{margin-bottom:-7px} /* pas display:none : le lecteur d'écran n'annoncerait pas le texte qui y arrive */
 
 /* Barre du module : collée sous l'en-tête, à sa hauteur réelle. Sur un téléphone l'en-tête prend déjà
    deux lignes : la barre défile avec la page, au lieu de dépasser à moitié dessous. */
 .fg-barre-fixe{position:sticky;top:77px}
 @media (max-width:980px){.fg-barre-fixe{top:103px}}
 @media (max-width:640px),(max-height:520px){.fg-barre-fixe{position:static}}
+/* Téléphone couché : l'en-tête prend 103 px sur 360. Il défile avec la page, pour laisser voir la leçon. */
+@media (max-height:520px){.fg-header{position:relative}#borgDetail{scroll-margin:1rem 0}}
 
 /* Téléphone : le nom complet du module passe sur sa propre ligne, sous « Sommaire » et le temps. */
 @media (max-width:640px){
