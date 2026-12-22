@@ -1273,6 +1273,12 @@
     var recu = app.querySelector('.fg-receipt'); if (!recu) return;
     try { recu.scrollIntoView({ block: 'center', behavior: 'instant' }); recu.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* L'état a changé tout seul (réseau revenu, envoi parti) : la personne qui lisait le reçu y reste. */
+  function redessinerRecu() {
+    var ici = document.activeElement, surRecu = !!(ici && ici.closest && ici.closest('.fg-receipt'));
+    render(true);
+    if (surRecu) montrerRecu();
+  }
   function resetAttestation(clear) {
     attRevision++; attSending = false; attMemory = null;
     if (attCaptureCancel) { attCaptureCancel(); attCaptureCancel = null; }
@@ -1302,13 +1308,10 @@
       var d = event.detail || {}, person = attPerson();
       if (d.name !== person.name || (d.employeeId || '') !== person.employeeId) return;
       if (d.receipt) attMemory = d.receipt;
-      if (attSending || state.view !== 'sommaire') return;
-      var ici = document.activeElement, surRecu = !!(ici && ici.closest && ici.closest('.fg-receipt'));
-      render(true);
-      if (surRecu) montrerRecu();
+      if (!attSending && state.view === 'sommaire') redessinerRecu();
     });
     ['online', 'offline'].forEach(function (type) {
-      window.addEventListener(type, function () { if (!attSending && state.view === 'sommaire' && attStatus().status === 'queued') render(true); });
+      window.addEventListener(type, function () { if (!attSending && state.view === 'sommaire' && attStatus().status === 'queued') redessinerRecu(); });
     });
   }
   /* « Envoyer maintenant » : l'essai qui se fait déjà tout seul, sans attendre la minute. */
