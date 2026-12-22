@@ -301,9 +301,10 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
 ### Limites connues
 
 - **Le poignet est la cote la moins fiable.** Trois repères de main ne suffisent
-  pas à mesurer une flexion au degré près : sur les images d'essai il a produit
-  −50° et −30° là où la main était à peu près droite, et coté 3 dans trois cas
-  sur quatre. À corriger à l'œil quand elle compte.
+  pas à mesurer une flexion au degré près. À corriger à l'œil quand elle compte.
+  Les −50° et −30° relevés plus haut sur des mains à peu près droites venaient
+  surtout du calcul, corrigé depuis : flexion et déviation y étaient échangées, et
+  la longueur de l'avant-bras gonflait l'angle (10° se lisait 35°).
 - **Le tronc peut être lu en extension à tort** quand le visage est de trois
   quarts ou partiellement masqué : le sens « avant » est déduit du nez et des
   oreilles, et devient fragile si la tête est tournée.

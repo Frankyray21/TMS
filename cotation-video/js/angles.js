@@ -184,13 +184,15 @@ export function anglesBras(pts, R, cote /* 'G' | 'D' */) {
   /* Avant-bras : angle du coude, 180° = tendu → on renvoie la flexion. */
   const flexionCoude = 180 - angleArticulaire(epaule, coude, poignet);
 
-  /* Poignet : la main est approchée par le milieu index–auriculaire. */
-  const F = sub(poignet, coude);
+  /* Poignet : la main va du poignet au milieu des jointures de l'index et de l'auriculaire.
+     Fléchir ou étendre la sort du plan de la paume ; dévier la couche dans ce plan, vers l'un des
+     deux doigts. Les axes sont unitaires : sinon la longueur de l'avant-bras gonfle l'angle. */
+  const F = unite(sub(poignet, coude));
   const main = sub(milieu(index, auric), poignet);
-  const axeMain = sub(index, auric);
-  const normalePaume = unite(cross(F, axeMain));
-  const flexionPoignet = angleSigne(main, F, unite(cross(normalePaume, F)));
-  const deviationDeg = Math.abs(angleSigne(main, F, unite(normalePaume)));
+  const versIndex = unite(projPlan(sub(index, auric), F));
+  const versPaume = mul(cross(F, versIndex), g ? -R.sens : R.sens);
+  const flexionPoignet = angleSigne(main, F, versPaume);
+  const deviationDeg = angleHorsPlan(main, versIndex);
 
   /* RULA majore l'avant-bras qui travaille en travers du corps ou nettement
      à l'écart. On compare la position latérale du poignet à celle de l'épaule,

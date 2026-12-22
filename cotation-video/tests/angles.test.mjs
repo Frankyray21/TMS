@@ -196,6 +196,35 @@ for (const deg of [45, 85, 90, 120, 150]) {
   vrai("bras levé de côté : abduction comptée", extraireAngles(pts, { cote: "D" }).versREBA.bras.abduction);
 }
 
+/* ---------- Poignet ----------
+   Coude à 90°, avant-bras vers l'avant, paume en bas, comme sur la planche des méthodes. On plie la
+   main d'un angle connu : `flex` vers la paume (négatif : vers le dos de la main), `dev` vers
+   l'auriculaire (négatif : vers le pouce). Repère de MediaPipe : le sujet face à la caméra regarde vers −z. */
+console.log("Poignet");
+function avecMain({ flex = 0, dev = 0 }) {
+  const pts = corps().map(p => ({ ...p, z: -p.z }));
+  for (const [s, ep, co, po, ix, au] of [
+    [ 1, P.EPAULE_G, P.COUDE_G, P.POIGNET_G, P.INDEX_G, P.AURICULAIRE_G],
+    [-1, P.EPAULE_D, P.COUDE_D, P.POIGNET_D, P.INDEX_D, P.AURICULAIRE_D]]) {
+    const f = rad(flex), d = rad(dev), x = pts[ep].x;
+    const axe = { x: s * Math.sin(d) * Math.cos(f), y: Math.sin(f), z: -Math.cos(d) * Math.cos(f) };
+    const versAuriculaire = { x: s * Math.cos(d), y: 0, z: Math.sin(d) };
+    const doigt = k => ({ x: x + 0.09 * axe.x + k * versAuriculaire.x, y: -0.22 + 0.09 * axe.y,
+                          z: -0.25 + 0.09 * axe.z + k * versAuriculaire.z, visibility: 0.95 });
+    pts[co] = { x, y: -0.22, z: 0, visibility: 0.95 };
+    pts[po] = { x, y: -0.22, z: -0.25, visibility: 0.95 };
+    pts[ix] = doigt(-0.03); pts[au] = doigt(0.03);
+  }
+  return pts;
+}
+for (const cote of ["G", "D"]) {
+  for (const main of [{}, { flex: 10 }, { flex: 40 }, { flex: -40 }, { dev: 20 }, { dev: -20 }]) {
+    const pts = avecMain(main), a = anglesBras(pts, repereDuCorps(pts), cote);
+    const nom = `poignet ${cote} ${JSON.stringify(main)}`;
+    proche(`${nom} : flexion`, a.flexionPoignet, main.flex ?? 0, 1);
+    proche(`${nom} : déviation`, a.deviationDeg, Math.abs(main.dev ?? 0), 1);
+  }
+}
 for (const deg of [0, 60, 90]) {
   const pts = corps({ coudeDDeg: deg });
   proche(`coude ${deg}°`, anglesBras(pts, repereDuCorps(pts), "D").flexionCoude, deg, 4);
