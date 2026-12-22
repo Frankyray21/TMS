@@ -71,7 +71,7 @@ const CORE = [
   "images/posture_p2.webp",
   "images/posture_p3.webp",
   "images/posture_p4.webp",
-  "images/posture_positions.jpg",
+  "images/posture_positions-angles.jpg",
   "images/pression_disque.jpg",
   "images/sd_circulation.jpg",
   "images/sd_compression.jpg",
