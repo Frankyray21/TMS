@@ -1233,7 +1233,8 @@
   }
 
   /* ---------- ATTESTATION ---------- */
-  // Métadonnées persistantes uniquement : la signature reste dans cet onglet.
+  // localStorage ne garde que des métadonnées. Une attestation signée sans réseau attend, complète,
+  // dans la file de l'appareil (attFile, voir formation-attestation.js), puis part toute seule.
   var ATT_EN = true, attMemory = null, attSending = false, attRevision = 0, attCaptureCancel = null, attPadReset = null, attIdentityCommit = null;
   var attTransfer = window.TMSAttestation ? window.TMSAttestation.create({
     endpoint: ATTEST_ENDPOINT,
@@ -1242,6 +1243,7 @@
     online: function () { return navigator.onLine !== false; },
     isCurrent: function (person) { var session = window.TMSSession && window.TMSSession.get(); return !!session && session.name === person.name && (session.empId || '') === person.employeeId; }
   }) : null;
+  var attFile = window.TMSAttestation && window.TMSAttestation.duSite ? window.TMSAttestation.duSite(ATTEST_ENDPOINT) : null;
   function attText(fr, en) { return ATT_EN ? en : fr; }
   function attPerson() {
     var input = document.getElementById('attName'), nm = (state.certName || '').trim(), employeeId = input ? input.dataset.empId || '' : '';
@@ -1250,24 +1252,33 @@
   }
   function attStatus() {
     var person = attPerson();
-    if (attMemory && attMemory.name === person.name && (attMemory.employeeId || '') === person.employeeId) return attMemory;
-    return attTransfer ? attTransfer.status(person) : { status: 'unsigned' };
+    var garde = attFile && attFile.de(person), s = attMemory && attMemory.name === person.name && (attMemory.employeeId || '') === person.employeeId ? attMemory
+      : attTransfer ? attTransfer.status(person) : { status: 'unsigned' };
+    // Signée et gardée sur l'appareil : la personne n'a plus rien à faire.
+    if (garde && ['sent', 'incomplete', 'legacy'].indexOf(s.status) === -1) return { status: 'queued', name: garde.name, employeeId: garde.employeeId, date: garde.date };
+    return s;
   }
-  function attRecorded() { return ['sent', 'incomplete', 'legacy'].indexOf(attStatus().status) !== -1; }
+  function attRecorded() { return ['sent', 'incomplete', 'legacy', 'queued'].indexOf(attStatus().status) !== -1; }
   function attStatusLabel() {
     var s = attStatus().status;
     return s === 'sent' ? attText('Transmise', 'Sent') : s === 'incomplete' ? attText('Enregistrée, signature à vérifier', 'Recorded, check signature')
       : s === 'legacy' ? attText('Enregistrement antérieur', 'Previous submission')
+      : s === 'queued' ? (navigator.onLine === false ? attText('Signée, en attente du réseau', 'Signed, waiting for a network') : attText('Signée, pas encore reçue', 'Signed, not received yet'))
       : s === 'waiting' ? attText('En attente de connexion', 'Waiting for a connection')
       : s === 'uncertain' ? attText('Transmission à vérifier', 'Transmission to verify') : attText('À signer', 'To sign');
   }
   function attStatusDescription() {
     var receipt = attStatus(), s = receipt.status;
     if (s === 'sent') return attText('Ta formation et ta signature ont été reçues. Ce reçu reste sur cet appareil jusqu’au changement de travailleur.', 'Your training and signature were received. This receipt stays on this device until you switch worker.');
+    if (s === 'queued') return navigator.onLine === false
+      ? attText('Ton attestation est signée. Elle est gardée sur cet appareil. Elle partira toute seule quand il y aura du réseau et que ce site sera ouvert. Tu n’as rien à refaire.', 'Your certificate is signed. It is kept on this device. It will be sent on its own once there is a network and this site is open. You have nothing to redo.')
+      : attText('Ton attestation est signée. Elle est gardée sur cet appareil. Le service n’a pas encore confirmé qu’il l’a reçue. Nouvel essai chaque minute, tant que ce site est ouvert. Tu n’as rien à refaire.', 'Your certificate is signed. It is kept on this device. The service has not confirmed it yet. A new try is made every minute while this site is open. You have nothing to redo.');
+    if (s === 'incomplete' && attFile && attFile.de(attPerson())) return attText('Ta formation est enregistrée. Ta signature n’est pas encore confirmée. Elle repartira toute seule, tant que ce site est ouvert. Ton attestation ne sera pas comptée deux fois.', 'Your training is recorded. Your signature is not confirmed yet. It will be sent again on its own while this site is open. Your certificate will not be counted twice.');
     if (s === 'incomplete') return attText('La formation a été enregistrée, mais le service n’a pas confirmé la signature. Communique cette référence à ton responsable ; ne renvoie pas une deuxième attestation.', 'Your training was recorded, but the service did not confirm the signature. Give this reference to your supervisor; do not submit a second certificate.');
     if (s === 'legacy') return attText('Cet appareil conserve une ancienne confirmation d’envoi. Le détail de la signature n’est pas disponible. Aucun nouvel envoi automatique.', 'This device has a previous submission confirmation. Signature details are unavailable. Nothing is resent automatically.');
     if (s === 'waiting') return attText('Aucun envoi n’a été effectué hors ligne. Reconnecte-toi, puis signe à nouveau si tu as fermé la page et clique sur Transmettre.', 'Nothing was sent while offline. Reconnect, sign again if you closed the page, then select Send.');
     if (s === 'uncertain') return attText('La réponse du service n’est pas arrivée. Vérifie la connexion, puis transmets à nouveau. Tu peux réessayer sans risque : ton attestation ne sera pas comptée deux fois. Si tu as fermé la page, signe à nouveau.', 'The service response did not arrive. Check the connection, then send again. You can safely try again: your certificate will not be counted twice. If you closed the page, sign again.');
+    if (attFile) return attText('Ta réussite est acquise. Vérifie ton nom, signe et transmets ton attestation. Pas de réseau ? Signe quand même : elle partira plus tard. Ta signature est effacée de cet appareil une fois reçue.', 'You have passed the training. Check your name, sign and send your certificate. No network? Sign anyway: it will be sent later. Your signature is erased from this device once received.');
     return attText('Ta réussite est acquise. Vérifie ton nom, signe et transmets ton attestation. La signature n’est pas conservée sur cet appareil après fermeture.', 'You have passed the training. Check your name, sign and send your certificate. Your signature is not kept on this device after closing.');
   }
   function attReceiptBlock() {
@@ -1278,6 +1289,7 @@
       + '<strong style="display:block;color:#fff">' + esc(attStatusLabel()) + '</strong><p style="margin:6px 0">' + esc(attStatusDescription()) + '</p>'
       + (when ? '<p style="margin:6px 0">' + esc(when) + '</p>' : '')
       + (receipt.recordId ? '<p style="margin:6px 0">' + attText('Référence : ', 'Reference: ') + esc(receipt.recordId) + '</p>' : '')
+      + (receipt.status === 'queued' && navigator.onLine !== false ? '<button class="fg-ghost" data-act="renvoyer" style="font:inherit;font-weight:700;margin:0 10px 10px 0;padding:10px 16px;border:0;border-radius:8px;background:#047857;color:#fff;cursor:pointer">' + attText('Envoyer maintenant', 'Send now') + '</button>' : '')
       + (attRecorded() ? '<button class="fg-ghost" data-act="printCert" style="font:inherit;padding:10px 16px;border:1px solid #64748b;border-radius:8px;background:#111c2e;color:#fff;cursor:pointer">' + attText('Imprimer / enregistrer une copie', 'Print / save a copy') + '</button>' : '') + '</div>';
   }
   function resetAttestation(clear) {
@@ -1303,6 +1315,25 @@
       if (!committed && (next.previous || (state.certName && state.certName !== next.name))) resetAttestation(!next.external);
       state.certName = next.name || '';
       if (!committed && !next.external && state.view === 'sommaire' && next.previous) render(true);
+    });
+    // La file a bougé (envoi réussi, nom corrigé) ou le réseau a changé : l'état affiché suit.
+    window.addEventListener('tms:attestations', function (event) {
+      var d = event.detail || {}, person = attPerson();
+      if (d.name !== person.name || (d.employeeId || '') !== person.employeeId) return;
+      if (d.receipt) attMemory = d.receipt;
+      if (!attSending && state.view === 'sommaire') render(true);
+    });
+    ['online', 'offline'].forEach(function (type) {
+      window.addEventListener(type, function () { if (!attSending && state.view === 'sommaire' && attStatus().status === 'queued') render(true); });
+    });
+  }
+  /* « Envoyer maintenant » : l'essai qui se fait déjà tout seul, sans attendre la minute. */
+  function renvoyer() {
+    if (!attFile) return;
+    showSaveMsg('pending', attText('Transmission en cours…', 'Sending…'));
+    attFile.envoyer('bouton').then(function () {
+      if (state.view !== 'sommaire' || attStatus().status !== 'queued') return;
+      showSaveMsg('warn', attText('Pas de réponse du service. Ton attestation reste gardée sur cet appareil. Un nouvel essai se fera tout seul.', 'No answer from the service. Your certificate stays on this device. A new try will be made on its own.'));
     });
   }
 
@@ -1367,7 +1398,7 @@
       render(true);
       if (result.persisted === false && result.receipt) showSaveMsg('warn', attText('Enregistrement reçu, mais ce navigateur n’a pas conservé le reçu. Imprime une copie maintenant.', 'The submission was received, but this browser could not save the receipt. Print a copy now.'));
       else if (result.status === 'invalid') showSaveMsg('warn', attText('Le dossier est incomplet. Vérifie les quiz, le nom et la signature.', 'The submission is incomplete. Check the quizzes, name and signature.'));
-      else if (result.persisted === false) showSaveMsg('warn', attText('Le navigateur ne peut pas sauvegarder l’état. Garde cette page ouverte pour réessayer.', 'The browser cannot save the status. Keep this page open to retry.'));
+      else if (result.persisted === false && attStatus().status !== 'queued') showSaveMsg('warn', attText('Le navigateur ne peut pas sauvegarder l’état. Garde cette page ouverte pour réessayer.', 'The browser cannot save the status. Keep this page open to retry.'));
     });
   }
   // Le verrou réseau et le reçu sont gérés par formation-attestation.js.
@@ -1445,14 +1476,29 @@
     try { var sess = window.TMSSession && window.TMSSession.get(); if (!person.employeeId && sess && sess.manual && sess.name === person.name) payload.manualName = true; } catch (e) {}
     var done = false, node = null, timer;
     function clean() { clearTimeout(timer); if (node) { node.remove(); node = null; } }
+    // Gardée sur l'appareil avant l'envoi, signature comprise : si le réseau manque ou si la page se
+    // ferme, elle partira toute seule. Session non conservée : rien à garder, l'envoi sera refusé.
+    var session = window.TMSSession && window.TMSSession.get();
+    var fileOk = attFile && session && session.name === person.name && (session.empId || '') === person.employeeId;
+    function garder() { return fileOk ? attFile.ajouter(payload).catch(function () { return null; }) : Promise.resolve(null); }
+    if (fileOk) garder();
     function finish(image) {
       if (done || token !== attRevision) return;
       done = true; clean(); attCaptureCancel = null;
       payload.image = image || '';
-      attTransfer.send(payload).then(cb);
+      garder().then(function (dossier) {
+        if (token !== attRevision) return;
+        if (dossier) payload.date = dossier.payload.date;
+        attTransfer.send(payload).then(function (result) {
+          // Reçue avec la signature : plus rien à garder sur l'appareil.
+          var fini = dossier && result.status === 'sent' ? attFile.retirer(dossier.ref).catch(function () {}) : Promise.resolve();
+          fini.then(function () { cb(result); });
+        });
+      });
     }
     attCaptureCancel = function () { done = true; clean(); };
-    if (navigator.onLine === false) { finish(''); return; }
+    // Hors ligne aussi : la copie en image partira avec la signature.
+    if (navigator.onLine === false && !fileOk) { finish(''); return; }
     timer = setTimeout(function () { finish(''); }, 4000);
     loadShot(function () {
       if (done || token !== attRevision) return;
@@ -1569,6 +1615,7 @@
         else if (a === 'getCert') getCert();
         else if (a === 'save') saveCert();
         else if (a === 'printCert' && allModulesDone() && attRecorded()) window.print();
+        else if (a === 'renvoyer') renvoyer();
       });
     });
     app.querySelectorAll('[data-zoom]').forEach(function (el) {
@@ -1641,7 +1688,7 @@
     window.addEventListener('pagehide', _tFlush);
     window.addEventListener('beforeunload', _tFlush);
     render();
-    initAttestationEvents(); // Aucun POST automatique : signature + action volontaire requises.
+    initAttestationEvents(); // Seule une attestation déjà signée et transmise par la personne part d'elle-même (attFile).
   }
   if (document.readyState !== 'loading') init();
   else document.addEventListener('DOMContentLoaded', init);

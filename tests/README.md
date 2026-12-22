@@ -23,17 +23,23 @@ Les tests existants de calcul et de géométrie restent inchangés.
 - Notion puis rechargement, reprise exacte et changement de langue.
 - Formulaire d’attestation : signature vide refusée ; un changement de nom
   exige un nouveau tracé ; statut reçu conservé après rechargement.
-- Réseau simulé : hors ligne sans POST, réponse perdue sans relance automatique,
-  signature non confirmée distincte d’un succès complet, double clic et
-  changement de travailleur pendant un envoi.
+- Réseau simulé : hors ligne sans POST, puis une seule ligne au retour du réseau,
+  au nom de la personne qui a signé, même après un changement de travailleur ;
+  réponse perdue ; signature non confirmée distincte d’un succès complet ; double
+  clic et changement de travailleur pendant un envoi.
 - Tous les POST sont interceptés par le banc d’essai ; ne jamais tester en
   soumettant des données réelles sur le site de production.
 
 ## Limites explicites
 
-La reprise automatique a été supprimée : une signature reste uniquement dans
-l’onglet courant. Après fermeture, le travailleur signe à nouveau si un envoi
-reste nécessaire. Le reçu local contient des métadonnées, pas le tracé.
+Une attestation signée puis transmise par la personne est gardée sur l'appareil
+jusqu'à la confirmation du service (`file()` dans `formation-attestation.js`,
+rangement IndexedDB `tms-attestations`). Elle contient la signature et la copie
+en image. Elle part toute seule quand une page du site est ouverte avec du
+réseau, même si l'appareil a changé de mains, puis elle est effacée. Une
+signature tracée mais pas transmise reste seulement dans l'onglet. localStorage
+ne contient jamais le tracé (`tests/attestation-file.test.cjs`). Sans IndexedDB
+(certaines navigations privées), il faut garder la page ouverte pour transmettre.
 
 Une réponse perdue peut correspondre à un enregistrement déjà fait. Le renvoi
 est sans danger : le Worker reconnaît le même nom, la même date, le même score

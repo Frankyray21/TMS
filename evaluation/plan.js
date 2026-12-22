@@ -1818,4 +1818,11 @@
 
   /* Un plan enregistré hors ligne part dès que l'app retrouve le réseau */
   envoyer();
+  /* Une attestation de formation signée sous terre attend peut-être sur cet appareil : l'app la fait partir aussi */
+  if (lire("tms_fg_file", []).length) {
+    var fileAttestations = document.createElement("script");
+    fileAttestations.src = "formation-attestation.js";
+    fileAttestations.onload = function () { window.TMSAttestation.duSite(ENDPOINT); };
+    document.head.appendChild(fileAttestations);
+  }
 })();
