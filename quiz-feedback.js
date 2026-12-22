@@ -50,6 +50,12 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' })[c]; }); }
   function nowISO() { try { return new Date().toISOString(); } catch (e) { return ''; } }
+  /* Jour du travailleur (heure locale). En UTC, un retour du soir au Québec passait au lendemain. */
+  function jourLocal(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
   function readStore() { var r = lsGet(K_FB); if (r) { try { var o = JSON.parse(r); if (o && typeof o === 'object') return o; } catch (e) {} } return {}; }
   function writeStore(o) { lsSet(K_FB, JSON.stringify(o)); }
   function identity() { var r = lsGet(K_SESSION); if (r) { try { var o = JSON.parse(r); if (o && o.name) return { name: o.name, empId: o.empId || '' }; } catch (e) {} } return { name: '', empId: '' }; }
@@ -68,7 +74,7 @@
     var payload = {
       kind: 'quiz-feedback', key: entry.key, ref: entry.ref || '', quiz: entry.quiz || '', question: entry.q || '',
       rating: entry.rating || '', comment: entry.comment || '', lang: entry.lang || LANG.toUpperCase(),
-      authorName: id.name, authorId: id.empId, date: (entry.ts || nowISO()).slice(0, 10), voteId: entry.vid || ''
+      authorName: id.name, authorId: id.empId, date: jourLocal(entry.ts), voteId: entry.vid || ''
     };
     var ctrl = null, to = null;
     try { ctrl = new AbortController(); to = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 6000); } catch (e) {}

@@ -67,3 +67,13 @@ test('hors ligne, un envoi raté ne repart pas en boucle', async () => {
   b.voter('up'); b.envois[0].repondre(false); await tours();
   assert.equal(b.envois.length, 1);
 });
+
+test('un retour donné le soir au Québec garde la date du jour, pas celle du lendemain', async () => {
+  const fuseau = process.env.TZ;
+  process.env.TZ = 'America/Toronto';
+  try {
+    /* 22 décembre à 02 h 30 UTC : il est encore 21 h 30, le 21, au Québec */
+    const b = banc(new Map([['tms_qfb', JSON.stringify({ q: { key: 'q', rating: 'up', ts: '2026-12-22T02:30:00.000Z', vid: 'v1' } })]]));
+    assert.equal(b.envois[0].corps.date, '2026-12-21');
+  } finally { if (fuseau === undefined) delete process.env.TZ; else process.env.TZ = fuseau; }
+});
