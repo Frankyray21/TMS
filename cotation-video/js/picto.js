@@ -342,6 +342,7 @@ function boitePiece(pts, p) {
    --------------------------------------------------------------------------- */
 
 const L = 280, H = 224;                       // viewBox
+const PETIT = 11.5;                           // plus petit texte : 12 px à l'écran d'un téléphone de 360 px
 const SX = 5, SY = 8, SW = 145, SH = 208;     // la scène
 const KMAX = 50;                              // une tête ne dépasse pas 50 u
 const RX = 182, RW = 24, RY1 = 18, RY2 = 208; // la réglette
@@ -601,17 +602,17 @@ function scene(cle, methode, vb, coul, ruban) {
        posée sur la pointe ou sur la bande cacherait ce qu'elle commente. */
     const rayons = [ra + EP + 0.30, ra + EP + 0.30 + 15 / c.k, ra + EP + 0.30 + 30 / c.k];
     for (const t of [...ruban.seuils].sort((x, y) => Math.abs(y) - Math.abs(x))) {
-      const txt = `${t < 0 ? "−" + -t : t}°`, w = 6 + txt.length * 6.4;
+      const txt = `${t < 0 ? "−" + -t : t}°`, w = 6 + txt.length * 7;
       for (const rp of rayons) {
         const [qx, qy] = pt(rp, angle(t));
         const X = c.tx + c.k * qx, Y = c.ty + c.k * qy;
-        const r = [X - w / 2, Y - 7, X + w / 2, Y + 7];
+        const r = [X - w / 2, Y - 7.5, X + w / 2, Y + 7.5];
         if (r[0] < 6 || r[2] > 150 || r[1] < 9 || r[3] > 214 || !libre(r)) continue;
         places.push(r);
-        pilules += `<rect x="${f(r[0])}" y="${f(r[1])}" width="${f(w)}" height="14" rx="4"
+        pilules += `<rect x="${f(r[0])}" y="${f(r[1])}" width="${f(w)}" height="15" rx="4"
                       fill="var(--fond)" stroke="${ruban.couleurDe(t)}" stroke-width="1"/>
           <text class="pilule" x="${f(X)}" y="${f(Y)}" text-anchor="middle" dominant-baseline="central"
-                font-size="10.5" font-weight="600" fill="var(--texte)">${txt}</text>`;
+                font-size="${PETIT}" font-weight="600" fill="var(--texte)">${txt}</text>`;
         break;
       }
     }
@@ -620,7 +621,7 @@ function scene(cle, methode, vb, coul, ruban) {
   return `<g transform="translate(${f(c.tx)},${f(c.ty)}) scale(${f(c.k)})">
       ${sol}<g class="corps">${corps}</g>${fantome}${arc}${pivot}</g>
     <text x="${f(ex)}" y="${f(ey)}" text-anchor="middle" dominant-baseline="central"
-          font-size="11" fill="var(--texte-2)">0°</text>${pilules}`;
+          font-size="${PETIT}" fill="var(--texte-2)">0°</text>${pilules}`;
 }
 
 /* ---------------------------------------------------------------------------
@@ -668,13 +669,13 @@ function reglette(d, maxCote, valeur, vb, iActive, decal = 0) {
 
   /* Les bornes de plage, toutes : la première et la dernière disent l'étendue
      du domaine, les autres le point de bascule. Deux bornes voisines sont
-     séparées d'au moins 24 u de haut, un texte de 10,5 en fait 14 : elles ne
+     séparées d'au moins 24 u de haut, un texte de 11,5 en fait 15 : elles ne
      peuvent pas se rencontrer. */
   const bornes = [d.b[0][0], ...d.b.map(([, z]) => z)];
   const ys = [bas[0], ...bas.map((v, i) => v - h[i])];
   let etiq = bornes.map((v, i) =>
     `<text x="${XBORNE}" y="${f(ys[i])}" text-anchor="end" dominant-baseline="central"
-       font-size="10.5" fill="var(--texte-2)">${v < 0 ? "−" + -v : v}°</text>
+       font-size="${PETIT}" fill="var(--texte-2)">${v < 0 ? "−" + -v : v}°</text>
      <path d="M${XBORNE + 3},${f(ys[i])}H${RX}" stroke="var(--sourd)" stroke-width="1" opacity=".5"/>`).join("");
 
   /* Le 0° quand il tombe à l'intérieur d'une bande : un cran, sans texte —
@@ -683,12 +684,12 @@ function reglette(d, maxCote, valeur, vb, iActive, decal = 0) {
   if (!bornes.includes(0) && d.min < 0 && d.max > 0) {
     etiq += `<path d="M${RX},${f(yDe(0))}h6 M${RX + RW - 6},${f(yDe(0))}h6"
         stroke="var(--texte-2)" stroke-width="1.6" opacity=".9"/>`;
-    /* Et son nom, si la bande est assez haute pour qu'il ne touche pas ses
-       voisines : deux tirets que rien ne nomme ne disent pas « zéro ». */
-    const i0 = d.b.findIndex(([a, z]) => 0 >= a && 0 <= z);
-    if (i0 >= 0 && h[i0] >= 36)
+    /* Et son nom, s'il ne touche pas ceux des deux bornes de sa bande :
+       deux tirets que rien ne nomme ne disent pas « zéro ». */
+    const i0 = d.b.findIndex(([a, z]) => 0 >= a && 0 <= z), y0 = yDe(0);
+    if (i0 >= 0 && Math.min(bas[i0] - y0, y0 - (bas[i0] - h[i0])) >= 16)
       etiq += `<text x="${XBORNE}" y="${f(yDe(0))}" text-anchor="end" dominant-baseline="central"
-         font-size="10.5" fill="var(--texte-2)">0°</text>`;
+         font-size="${PETIT}" fill="var(--texte-2)">0°</text>`;
   }
 
   /* Le repère de la mesure : un trait plein en travers de la bande, une

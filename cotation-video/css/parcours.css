@@ -3,9 +3,9 @@
 body { line-height:1.55; }
 .tete { gap:1.2rem; padding:.9rem 2rem; position:relative; }
 .retour-tms { color:var(--texte); text-decoration:none; font:700 1.7rem var(--disp); line-height:1; border-right:1px solid var(--bord-fort); padding-right:1.3rem; }
-.retour-tms span { display:block; font:400 .65rem var(--corps); letter-spacing:.12em; text-transform:uppercase; margin-top:.35rem; color:var(--sourd); }
+.retour-tms span { display:block; font:400 .75rem var(--corps); letter-spacing:.06em; text-transform:uppercase; margin-top:.35rem; color:var(--sourd); }
 .tete-titre { margin-right:auto; }
-.version-beta { margin-left:.45rem; padding:.12rem .45rem; border:1px solid var(--bord-fort); border-radius:4px; font-size:.7rem; }
+.version-beta { margin-left:.45rem; padding:.12rem .45rem; border:1px solid var(--bord-fort); border-radius:4px; font-size:.75rem; }
 .tete-titre h1 { font-size:1.35rem; }
 .tete-actions .puce { border:0; background:transparent; font:500 .8rem var(--corps); text-transform:none; letter-spacing:0; }
 .langues { display:flex; border:1px solid var(--bord-fort); border-radius:7px; }
@@ -23,11 +23,11 @@ body { line-height:1.55; }
 .parcours { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.2rem 0; border-bottom:1px solid var(--bord); }
 .parcours ol { display:flex; flex-wrap:wrap; align-items:center; gap:2.6rem; padding:0; margin:0; list-style:none; }
 .parcours li { display:flex; gap:.65rem; align-items:center; color:var(--sourd); font-size:.88rem; }
-.parcours li > span:first-child { display:grid; place-items:center; border:1px solid var(--bord-fort); width:29px; height:29px; border-radius:50%; font-size:.74rem; font-variant-numeric:tabular-nums; }
+.parcours li > span:first-child { display:grid; place-items:center; border:1px solid var(--bord-fort); width:29px; height:29px; border-radius:50%; font-size:.75rem; font-variant-numeric:tabular-nums; }
 .parcours [aria-current] { color:var(--texte); }
 .parcours [aria-current] > span:first-child { border-color:var(--accent); color:var(--accent); background:var(--accent-doux); }
 #statutSession { color:var(--sourd); font-size:.8rem; }
-.surtitre { color:var(--sourd); font:600 .72rem var(--corps); letter-spacing:.12em; }
+.surtitre { color:var(--sourd); font:600 .75rem var(--corps); letter-spacing:.12em; }
 .accueil { padding:1.2rem 0 .3rem; }
 .accueil-intro { max-width:690px; margin-bottom:2.2rem; }
 .accueil-intro .surtitre { margin-bottom:1rem; color:var(--accent); }
@@ -75,7 +75,7 @@ body { line-height:1.55; }
 .onglets-panneau { display:flex; padding:4px; gap:4px; background:var(--fond-2); border:1px solid var(--bord-fort); border-radius:9px; }
 .onglets-panneau button { flex:1; border:0; border-radius:6px; padding:.65rem .4rem; background:transparent; color:var(--sourd); font:600 .87rem var(--corps); cursor:pointer; }
 .onglets-panneau [aria-selected=true] { background:var(--carte-2); color:var(--texte); }
-#pastilleContexte { display:block; margin-top:.1rem; font-size:.69rem; font-weight:400; color:var(--sourd); }
+#pastilleContexte { display:block; margin-top:.1rem; font-size:.75rem; font-weight:400; color:var(--sourd); }
 .vue-panneau { display:flex; flex-direction:column; gap:.7rem; }
 .qualite { background:var(--fond-2); }
 .qualite-tete { display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem; justify-content:space-between; }
@@ -85,7 +85,7 @@ body { line-height:1.55; }
 .qualite[data-etat=a_verifier] #qualiteEtat { color:var(--n-jaune); }
 #qualiteDescription { font-size:.82rem; color:var(--sourd); margin-top:.6rem; }
 #qualiteSegments { display:flex; flex-wrap:wrap; gap:.4rem; padding:0; margin:.6rem 0 0; list-style:none; }
-#qualiteSegments li { font-size:.72rem; background:var(--carte-2); padding:.2rem .45rem; border-radius:4px; }
+#qualiteSegments li { font-size:.75rem; background:var(--carte-2); padding:.2rem .45rem; border-radius:4px; }
 #qualiteSegments li[data-etat=a_verifier],#qualiteSegments li[data-etat=declare] { color:var(--n-jaune); }
 .qualite-note { font-size:.77rem; color:var(--texte-2); margin-top:.5rem; }
 .rappel-contexte { text-align:left; border:1px solid var(--bord-fort); background:var(--carte); color:var(--texte-2); padding:.7rem .9rem; font:500 .85rem var(--corps); cursor:pointer; border-radius:7px; }
@@ -104,7 +104,7 @@ select,input[type=text],input[type=date] { min-height:40px; border-radius:6px; }
 .syn-cote small { font-size:.8rem; font-weight:400; }
 .jauge { width:88px; height:88px; }
 .jauge-texte strong { font-size:1.3rem; }
-.jauge-texte .etiquette { font-size:.67rem; }
+.jauge-texte .etiquette { letter-spacing:.08em; }
 .note-photo,.message-session { padding:.85rem 1rem; border:1px solid var(--bord-fort); border-radius:8px; color:var(--texte-2); background:var(--fond-2); font-size:.87rem; }
 .message-session { border-color:#78652a; display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; scroll-margin-top:1rem; }
 .message-session[hidden] { display:none; }
@@ -133,24 +133,37 @@ select,input[type=text],input[type=date] { min-height:40px; border-radius:6px; }
 .detail.dessous { position:relative; width:100%; max-width:none; max-height:none; overflow:visible; padding:1rem; box-shadow:none; backdrop-filter:none; scroll-margin:.75rem; }
 .dessous .detail-titre { padding-right:3rem; }
 .dessous .detail-regle { font-size:.87rem; }
+/* L'exposant de « 9e décile » : 12 px à l'écran ; au rapport, plus petit que son texte. */
+@media screen { sup { font-size:.75rem; line-height:0; } }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media (min-width:1080px) { .plateau { grid-template-columns:minmax(0,1fr) 410px; } .visionneuse { position:sticky; top:1rem; } }
 @media (max-width:1100px) { .tete { flex-wrap:wrap; } .methodes { order:3; } .parcours ol { gap:1rem; } #statutSession { display:none; } }
+/* Au doigt, tout ce qui se touche fait au moins 44 px. */
+@media (max-width:1079px), (pointer:coarse) {
+  .bouton,.bouton.mince,.langues a,.methode,.onglets-panneau button,.segment-bouton,.rappel-contexte,.detail-x,.case,
+  select,input[type=text],input[type=date],.mesures-champs input,.navigation-temps input,.champ input[type=range],
+  details.carte summary,.limites summary { min-height:44px; }
+  .limites summary { padding:.65rem 0; margin:-.5rem 0; }
+  .langues a,.detail-x { min-width:44px; }
+  .segment-bouton { width:100%; }
+}
 @media (max-width:700px) {
   .tete { padding:1rem; gap:.8rem; } .retour-tms { padding-right:.8rem; } .tete-titre h1 { font-size:1.2rem; }
   .tete-actions { margin-left:auto; } .tete-actions .puce { display:none; } .tete-actions .bouton { font-size:.76rem; padding:.5rem; }
   .methodes { width:100%; } .methode { flex:1; padding:.5rem .7rem; }
   .parcours { padding:.9rem 0; } .parcours ol { justify-content:space-between; width:100%; gap:.5rem; align-items:flex-start; }
-  .parcours li { flex:1; flex-direction:column; align-items:flex-start; font-size:.72rem; gap:.3rem; }
+  .parcours li { flex:1; flex-direction:column; align-items:flex-start; font-size:.75rem; gap:.3rem; }
   .accueil { padding:.5rem 0; } .accueil-intro { margin-bottom:1.5rem; } .accueil-intro h2 { font-size:2.5rem; }
   .accueil-intro > p:last-child { font-size:.95rem; } .depart-grille { grid-template-columns:1fr; gap:1.2rem; }
   .depot { padding:1.8rem 1rem; } .avant-import { padding:.5rem .25rem; }
   .export-barre { flex-direction:column; align-items:flex-start; padding:1rem 0; }
-  .media-tete { align-items:flex-start; } #badgeSource { font-size:.68rem; }
-  .chrono-legende { font-size:.7rem; gap:.3rem .6rem; } .temps { font-size:.8rem; }
+  .media-tete { align-items:flex-start; }
+  .chrono-legende { font-size:.75rem; gap:.3rem .6rem; } .temps { font-size:.8rem; }
   .segments th { letter-spacing:.07em; } .segments td,.etat { font-size:.76rem; }
   .detail { min-width:0; width:calc(100% - 16px); }
   .astuce { display:none; }
 }
+/* Petit téléphone : les titres de colonne, à 12 px, se touchaient presque. */
+@media (max-width:380px) { .segments th { letter-spacing:0; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
 @media print { .parcours,.accueil,.atelier-pied,.export-barre,.message-session { display:none!important; } }
