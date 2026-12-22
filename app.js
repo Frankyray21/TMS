@@ -338,7 +338,8 @@ document.querySelectorAll('.faccard').forEach(function(c){
   input.addEventListener('input',function(){render(input.value);});
   input.addEventListener('keydown',function(e){if(e.key==='Escape'){closeK();}else if(e.key==='ArrowDown'){e.preventDefault();active=Math.min(active+1,filtered.length-1);upd();}else if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(active-1,0);upd();}else if(e.key==='Enter'){pick(active);}});
   cmdk.addEventListener('click',function(e){if(e.target===cmdk)closeK();});
-  cmdk.addEventListener('keydown',function(e){trap(cmdk,e);});
+  /* Un seul champ dans cette fenêtre (les flèches parcourent la liste) : Tab y reste. */
+  cmdk.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();input.focus();}});
   document.addEventListener('keydown',function(e){
     var tg=e.target,typing=tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable);
     if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();openK();return;}
@@ -1910,6 +1911,14 @@ calculerSim();
    ================================================================ */
 const lecteurVideo = $("#lecteur-video");
 if (lecteurVideo) {
+  /* Hors ligne, la vidéo (26 Mo) n'est pas sur l'appareil : le dire, au lieu d'un bouton Lecture qui ne fait rien. */
+  const manque = document.createElement("p");
+  manque.className = "video-manque"; manque.hidden = true; manque.setAttribute("role", "status");
+  lecteurVideo.before(manque);
+  lecteurVideo.addEventListener("error", () => {
+    manque.textContent = "Cette vidéo n'est pas encore sur ton appareil. Reviens avec du réseau pour la voir.";
+    manque.hidden = false; lecteurVideo.hidden = true;
+  }, true);
   lecteurVideo.addEventListener("ended", () => {
     toast("Vidéo terminée ! Prolonge avec les fiches Sommeil, Condition physique et Récupération juste en dessous.", "🎬");
   });

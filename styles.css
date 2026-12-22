@@ -2837,6 +2837,9 @@ body.snap .foot{scroll-snap-align:end}
 @media (max-width:420px){.ev-apk-qr{width:88px;height:88px}.ev-apk-carte{gap:.75rem}.ev-apk{padding:.45rem .8rem .45rem .6rem}.ev-apk-t b{font-size:.86rem}}
 @media (prefers-reduced-motion:reduce){.ev-apk{transition:none}}
 
+.video-manque{margin:0;padding:2rem 1.2rem;text-align:center;color:var(--text);font-size:1rem}
+.video-manque[hidden],#lecteur-video[hidden]{display:none}
+
 /* iPhone : toucher un champ de moins de 16 px agrandit toute la page, et elle reste
    agrandie. Réglage réservé à Safari iOS, les autres écrans ne changent pas. */
 @supports (-webkit-touch-callout:none){
