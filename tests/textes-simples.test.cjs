@@ -56,3 +56,18 @@ test("plan déjà enregistré : l'ancienne mesure « douleur » mène à la nouv
   assert.match(table["s-douleur"]["Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité."], /superviseur immédiat/);
   assert.match(table["s-douleur"]["Report your pain early to a coworker, a supervisor or the health and safety committee."], /immediate supervisor/);
 });
+
+/* La fenêtre « Les bons réflexes » renvoie à une partie qui existe, dans la bonne langue. */
+test("« Les bons réflexes » : le bas de la fenêtre mène à la partie qui les détaille", () => {
+  const pages = ["index", "partie-2", "partie-3", "partie-4", "partie-5", "formation", "formation-2", "formation-3", "formation-4", "formation-5", "evaluation/index"];
+  for (const nom of pages) for (const ext of [".html", ".en.html"]) {
+    const page = nom + ext, pied = lire(page).match(/<p class="refl-foot">.*?<\/p>/);
+    assert.ok(pied, page);
+    assert.doesNotMatch(pied[0], /plus bas dans la page|further down the page/, page);
+    const href = pied[0].match(/href="([^"#]*)#reflexes"/);
+    assert.ok(href, page + " : lien vers la partie");
+    const cible = href[1] || page;
+    assert.equal(/\.en\.html$/.test(cible), ext === ".en.html", page + " -> " + cible);
+    assert.match(lire(cible), /id="reflexes"/, page + " -> " + cible);
+  }
+});

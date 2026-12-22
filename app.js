@@ -2166,7 +2166,7 @@ if (voileSim) {
   document.addEventListener("click",function(e){var b=e.target.closest("[data-ouvrir-reflexes]");if(b&&vRf){e.preventDefault();ouvrirRf(b);}});
   if(vRf){
     $("#fermer-reflexes").addEventListener("click",fermerRf);
-    vRf.addEventListener("click",function(e){if(e.target===vRf)fermerRf();});
+    vRf.addEventListener("click",function(e){if(e.target===vRf||e.target.closest("a"))fermerRf();});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vRf.classList.contains("ouvert"))fermerRf();});
   }
 
