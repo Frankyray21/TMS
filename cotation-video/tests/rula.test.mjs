@@ -27,6 +27,10 @@ eq("coude 80° hors axe",     coteAvantBras({ flexion: 80, horsAxe: true }).cote
 eq("coude 30° hors axe",     coteAvantBras({ flexion: 30, horsAxe: true }).cote, 3);
 
 eq("poignet neutre",         cotePoignet({ flexion: 0 }).cote, 1);
+eq("poignet 3° : droit",     cotePoignet({ flexion: 3 }).cote, 1);
+eq("poignet −3° : droit",    cotePoignet({ flexion: -3 }).cote, 1);
+eq("poignet 6°",             cotePoignet({ flexion: 6 }).cote, 2);
+eq("poignet −6°",            cotePoignet({ flexion: -6 }).cote, 2);
 eq("poignet 10°",            cotePoignet({ flexion: 10 }).cote, 2);
 eq("poignet 25°",            cotePoignet({ flexion: 25 }).cote, 3);
 eq("poignet −25°",           cotePoignet({ flexion: -25 }).cote, 3);

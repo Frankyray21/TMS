@@ -376,7 +376,8 @@ export const TEXTES = {
     "Between 60 and 100°, score 1. Outside that range, 2. Working across the body or well out to the side adds 1."],
   "regle.rula.poignet.repere": ["Flexion de la main par rapport à l'avant-bras. RULA la découpe plus finement que REBA. Mesure la moins fiable de toutes.",
     "Flexion of the hand relative to the lower arm. RULA divides it more finely than REBA. The least reliable measurement of all."],
-  "regle.rula.poignet.seuils": ["Jusqu'à 15° : score 2. Au-delà : 3. La main pliée de côté ajoute 1.", "Up to 15°: score 2. Beyond: 3. A hand bent sideways adds 1."],
+  "regle.rula.poignet.seuils": ["Droit, à moins de 5° : score 1. Jusqu'à 15° : 2. Au-delà : 3. La main pliée de côté ajoute 1.",
+    "Straight, within 5°: score 1. Up to 15°: 2. Beyond: 3. A hand bent sideways adds 1."],
 
   /* ---------- Fiche d'un segment ---------- */
   "maj.torsion": ["torsion {deg}", "twisting {deg}"], "maj.inclinaison": ["inclinaison latérale {deg}", "side bending {deg}"],

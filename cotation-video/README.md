@@ -372,8 +372,9 @@ C'est la variable qui pèse le plus sur la justesse, avant tout réglage :
 4. **Caméra fixe**, à hauteur de hanche, à 3–5 m.
 5. **Le cycle complet**, du départ au retour : c'est le pic qui compte, et il
    dure souvent moins d'une seconde.
-- **Le tronc et la tête « droits » ont une tolérance de 5°.** REBA et RULA donnent 1
-  au tronc droit sans chiffrer l'écart, et comptent le cou en extension dès qu'il part en arrière. Sur une image, l'angle ne tombe jamais à 0° pile.
+- **Le tronc, la tête et le poignet « droits » ont une tolérance de 5°.** REBA et RULA donnent 1
+  au tronc droit sans chiffrer l'écart, et comptent le cou en extension dès qu'il part en arrière.
+  RULA donne 1 au poignet droit, là aussi sans chiffre. Sur une image, l'angle ne tombe jamais à 0° pile.
   Les deux méthodes appliquent donc la même limite ; c'est un choix de l'outil,
   pas un seuil publié.
 - **L'épaule haussée (+1) et le bras soutenu (−1)** ne sont pas détectés. REBA et RULA

@@ -107,12 +107,15 @@ export function coteAvantBras({ flexion = 90, horsAxe = false } = {}) {
   return { base, ajust, cote: borne(base + ajust, 1, 3), max: 3 };
 }
 
+/* Poignet droit : RULA donne 1 à la position neutre, sans chiffrer l'écart. Même tolérance que pour le
+   tronc et la tête, moins de 5°. C'est un choix de l'outil, pas un seuil publié. */
+const TOLERANCE_POIGNET_DROIT = 5;
 /** Poignet : RULA découpe plus finement que REBA (trois bandes au lieu de deux). */
 export function cotePoignet({ flexion = 0, deviation = false } = {}) {
   const a = Math.abs(flexion);
   let base;
   if (a > 15) base = 3;
-  else if (a > 2) base = 2;
+  else if (a >= TOLERANCE_POIGNET_DROIT) base = 2;
   else base = 1;
   const ajust = deviation ? 1 : 0;
   return { base, ajust, cote: borne(base + ajust, 1, 4), max: 4 };

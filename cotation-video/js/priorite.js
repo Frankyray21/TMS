@@ -55,7 +55,7 @@ const RAISONS = {
               e.abduction && ["bras.ecarte"], e.epauleHaussee && ["bras.epaule"]],
   avantBras: e => [e.flexion < 60 && ["avantBras.tendu", e.flexion], e.flexion > 100 && ["avantBras.plie", e.flexion],
                    e.horsAxe && ["avantBras.horsAxe"]],
-  poignet: (e, rula) => [Math.abs(e.flexion) > (rula ? 2 : 15) && ["poignet.plie", e.flexion], e.deviation && ["poignet.devie"]],
+  poignet: (e, rula) => [(rula ? Math.abs(e.flexion) >= 5 : Math.abs(e.flexion) > 15) && ["poignet.plie", e.flexion], e.deviation && ["poignet.devie"]],
   pronosupination: () => [["pronosupination"]],
   charge: e => [e.chargeKg > 0 && ["charge.poids", e.chargeKg], e.effortBrusque && ["charge.brusque"]]
 };
