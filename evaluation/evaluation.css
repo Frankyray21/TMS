@@ -723,3 +723,6 @@ html.pdfv-ouvert,html.pdfv-ouvert body{overflow:hidden}
 
 /* Mémoire pleine ou bloquée : le message reste au-dessus du bouton fixe du bas */
 .ev-body .sess-alerte{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
+
+/* Clavier : la barre fixe du bas ne cache jamais l'élément qui a le focus. */
+html{scroll-padding-bottom:110px}

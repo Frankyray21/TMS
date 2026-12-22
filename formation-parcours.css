@@ -69,3 +69,10 @@
 /* Corps 3D : pastilles cachées et message tant que le modèle n'est pas affiché. */
 .corps-3d-etat{margin:0 0 .8rem;padding:.7rem 1rem;border:1px solid #334155;border-radius:10px;background:#0d1320;color:#e2e8f0;font-size:1rem;text-align:center}
 .fg-kb .corps-3d:not(.mv-ready) .hotspot3d{visibility:hidden;animation:none}
+
+/* Téléphone : le nom complet du module passe sur sa propre ligne, sous « Sommaire » et le temps. */
+@media (max-width:640px){
+  .fg-barre{flex-wrap:wrap;gap:6px 12px!important;padding:8px 16px!important}
+  .fg-barre-t{order:3;flex:1 1 100%!important}
+  .fg-barre-t>div{white-space:normal!important;font-size:.88rem!important}
+}
