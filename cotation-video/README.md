@@ -234,12 +234,12 @@ inclinaison) sont réévalués ensuite.
 ## Les tests
 
 ```bash
-node tests/reba.test.mjs      # 110 vérifications
-node tests/rula.test.mjs      # 73 vérifications
-node tests/niosh.test.mjs     # 74 vérifications
-node tests/angles.test.mjs    # 39 vérifications
-node tests/analyse.test.mjs   # 12 vérifications
+node --test tests/*.test.mjs   # tout, depuis le dossier de l'outil
 ```
+
+`tables-publiees.test.mjs` compare **case par case** les tables REBA, RULA et NIOSH
+aux feuilles publiées, recopiées à part du code, puis refait deux cas à la main et
+les deux premiers exemples du guide NIOSH 94-110.
 
 `niosh.test.mjs` vérifie chaque multiplicateur **aux bornes de son domaine**, là
 où la méthode bascule à zéro, plus un levage complet calculé à la main.
