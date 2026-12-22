@@ -93,7 +93,6 @@ body { line-height:1.55; }
 .contexte-intro h2 { font-size:1.35rem; margin-bottom:.5rem; }
 .contexte-intro p { color:var(--sourd); font-size:.88rem; }
 .contexte-validation { border-top:1px solid var(--bord-fort); padding:1rem .25rem; display:flex; flex-direction:column; gap:.8rem; }
-.carte.accent { border-left:1px solid var(--bord); }
 .carte h2 { font-size:1.2rem; }
 details.carte[open] summary { margin-bottom:.9rem; }
 .champ > span:first-child,.champ legend { font:500 .86rem var(--corps); text-transform:none; letter-spacing:0; color:var(--texte-2); }
