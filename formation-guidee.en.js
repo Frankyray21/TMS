@@ -27,15 +27,15 @@
       ],
       quiz: [
         { q: "In most cases, an MSD is…", options: ["A sudden, one-time accident", "An injury that sets in gradually", "A contagious disease"], answer: 1,
-          explain: "An MSD is almost never the result of a single movement: it develops little by little, when the demands exceed the body's ability to recover.", ref: "CNESST – MSDs (2023)" },
+          explain: "An MSD rarely comes from one single movement. It builds up little by little, when the effort goes beyond what your body can recover from.", ref: "CNESST, MSDs (2023)" },
         { q: "Which body area is most often affected in workers?", options: ["The fingertips", "The lower back (low-back pain)", "The ears"], answer: 1,
-          explain: "The lower back is by far the most affected area: material handling, awkward postures and repeated efforts all concentrate there.", ref: "INSPQ – Overview of MSDs" },
+          explain: "The lower back is by far the most affected area. Material handling, awkward postures and repeated efforts all concentrate there.", ref: "INSPQ, Overview of MSDs" },
         { q: "Among these injuries, which one is an MSD?", options: ["Shoulder tendinitis", "A fracture from a fall", "A cut"], answer: 0,
-          explain: "Tendinitis, bursitis, low-back pain and carpal tunnel syndrome are MSDs. A fracture or a cut is an accidental injury, not an MSD.", ref: "CNESST – MSDs (2023)" },
+          explain: "Tendinitis, bursitis, low-back pain and carpal tunnel syndrome are MSDs. A fracture or a cut is an accidental injury, not an MSD.", ref: "CNESST, MSDs (2023)" },
         { q: "Carpal tunnel syndrome is…", options: ["An inflammation of the knee", "A compression of the median nerve at the wrist", "A pain in the neck"], answer: 1,
-          explain: "At the wrist, the median nerve passes through a narrow tunnel; repeated movements and forced postures compress it, which causes tingling and loss of grip strength in the hand.", ref: "INSPQ – Upper-limb MSD fact sheets" },
+          explain: "At the wrist, the median nerve passes through a narrow tunnel. Repeated movements and forced postures squeeze it. The hand tingles and loses strength.", ref: "INSPQ, Upper-limb MSD fact sheets" },
         { q: "Why should you act at the very first sign of discomfort?", options: ["To get paid more", "Because an early injury is easier to deal with than an established one", "Because it's mandatory every day"], answer: 1,
-          explain: "The longer the pain lasts, the more it becomes chronic and slow to recover from. Acting early (reporting it, adjusting the workstation) prevents lasting injury.", ref: "CNESST – MSD prevention" }
+          explain: "The longer the pain lasts, the more it becomes chronic and slow to recover from. Acting early (reporting it, adjusting the workstation) prevents lasting injury.", ref: "CNESST, MSD prevention" }
       ] },
     { id: 'charge', num: '02', title: 'Fatigue & load',
       notions: [
@@ -52,19 +52,19 @@
       ],
       quiz: [
         { q: "The Borg scale is used to…", options: ["Measure the exact weight of a load", "Count the number of breaks in your shift", "Estimate the intensity of the effort you feel"], answer: 2,
-          explain: "The Borg scale rates the perceived effort, from “no effort” to “maximal effort”. It's a simple way to gauge where you stand during a task.", ref: "INSPQ – Assessing physical load" },
+          explain: "The Borg scale rates the effort you feel, from “no effort” to “maximal effort”. It is a simple marker to use during a task.", ref: "INSPQ, Assessing physical load" },
         { q: "On the effort scale, at what level should you lighten the load or take a break?", options: ["When the effort stays “hard” for a good while", "Only at maximal effort, when you can't take any more", "As soon as it gets a bit more than “very easy”"], answer: 0,
-          explain: "Between “easy” and “somewhat hard”, you can keep going (green/yellow zones). Past “hard” (orange/red zones), the risk climbs fast: you need to lighten up, take a micro-break or alternate.", ref: "INSPQ – Physical work load" },
+          explain: "Between “easy” and “somewhat hard”, you can keep going (green/yellow zones). Past “hard” (orange/red zones), the risk climbs fast: you need to lighten up, take a micro-break or alternate.", ref: "INSPQ, Physical work load" },
         { q: "A tired muscle…", options: ["Works as usual, fatigue changes nothing", "Being warmer, it protects the joint even better", "Supports the joint less well and gets injured more easily"], answer: 2,
-          explain: "A tired muscle supports and cushions less well: it protects what surrounds it less, and injury becomes more likely.", ref: "INSPQ – Muscle fatigue" },
+          explain: "A tired muscle supports and cushions less well: it protects what surrounds it less, and injury becomes more likely.", ref: "INSPQ, Muscle fatigue" },
         { q: "Which habits help limit fatigue over a shift?", multi: true, answers: [0, 1, 3], options: ["Taking regular micro-breaks", "Varying tasks and postures", "Giving it everything at the start of the shift to finish sooner", "Moving and hydrating between efforts", "Holding the same position as long as possible"],
-          explain: "Micro-breaks, varying tasks and postures, hydration and small movements spread the load and delay fatigue. Going all out or staying frozen does the opposite.", ref: "CNESST – Work organization" },
+          explain: "Micro-breaks, varying tasks and postures, hydration and small movements spread the load and delay fatigue. Going all out or staying frozen does the opposite.", ref: "CNESST, Work organization" },
         { q: "How often should you take micro-breaks to relax the muscles?", options: ["A single long break in the middle of the shift is enough", "A few seconds (15 to 30 s), 3 to 4 times an hour", "A full five minutes, once an hour"], answer: 1,
-          explain: "Short micro-breaks of 15 to 30 seconds, 3 to 4 times an hour, are enough to relax the muscles and keep the circulation going without breaking your rhythm.", ref: "CNESST – Control measures" },
+          explain: "Micro-breaks of 15 to 30 seconds, 3 to 4 times an hour, are enough. Your muscles relax and your blood keeps moving, without breaking your rhythm.", ref: "CNESST, Control measures" },
         { q: "Sitting or standing without moving for a long time…", options: ["Is restful for the muscles since you're not moving", "Carries no risk as long as you don't carry a load", "Is tiring too: staying frozen is a static load"], answer: 2,
-          explain: "Static work tenses the postural muscles and slows circulation. Changing position every 20 to 30 minutes reduces the tension.", ref: "INSPQ – Static postures" },
+          explain: "Staying still tenses the muscles and slows blood flow. Changing position every 20 to 30 minutes reduces the tension.", ref: "INSPQ, Static postures" },
         { q: "How do the discs in your spine get nourished, mainly?", options: ["By staying very still so as not to wear them out", "Through movement, which varies the pressure and circulates water and nutrients through them", "Mainly by drinking a lot of water during the shift"], answer: 1,
-          explain: "The discs have no blood vessels: they feed by “pumping”. Varying the pressure by moving draws in water, nutrients and oxygen; prolonged static pressure starves them and weakens them.", ref: "INSPQ – The spine and intervertebral discs" }
+          explain: "The discs have no blood vessels. They feed by “pumping”: moving brings in water, nutrients and oxygen. A pressure that never changes starves and weakens them.", ref: "INSPQ, The spine and intervertebral discs" }
       ] },
     { id: 'sommeil', num: '03', title: 'Sleep & recovery',
       notions: [
@@ -76,17 +76,17 @@
       ],
       quiz: [
         { q: "You finish a shift after staying awake for about 17 hours straight. Your alertness level is…", options: ["About the same as at the start of your shift", "Comparable to a blood alcohol level of about 0.05", "Intact as long as you stay on your feet and active"], answer: 1,
-          explain: "After ~17 h awake without a break, alertness drops to the point of matching a blood alcohol level of about 0.05: reflexes and judgment are dulled, and the risk of a wrong move climbs.", ref: "INSPQ – Fatigue and alertness" },
+          explain: "After about 17 h awake, your alertness drops as it does with a blood alcohol level of about 0.05. Your reflexes and judgment slow down. The risk of a wrong move climbs.", ref: "INSPQ, Fatigue and alertness" },
         { q: "How many hours of sleep should you aim for per 24-hour period to recover well?", options: ["4 to 5 h if you feel fine", "7 to 9 h", "Doesn't matter on weekdays, you catch up on the weekend"], answer: 1,
-          explain: "The target is 7 to 9 h per 24 h. Below that, the debt builds up and tissue repair happens poorly.", ref: "INSPQ – Sleep needs" },
+          explain: "The target is 7 to 9 h per 24 h. Below that, the debt builds up and tissue repair happens poorly.", ref: "INSPQ, Sleep needs" },
         { q: "Can you make up a week's accumulated fatigue with one big sleep-in?", options: ["Yes, a long morning wipes out the debt", "No, fatigue builds up like a debt that can't be cleared all at once", "Yes, as long as you have a coffee when you wake up"], answer: 1,
-          explain: "Fatigue can't be made up all at once: it behaves like a debt. Only enough regular sleep truly clears it.", ref: "INSPQ – Sleep debt" },
+          explain: "Fatigue can't be made up all at once: it behaves like a debt. Only enough regular sleep truly clears it.", ref: "INSPQ, Sleep debt" },
         { q: "After a night shift, which habits really protect your daytime sleep?", multi: true, answers: [0, 1, 3], options: ["A dark, quiet, cool room", "No caffeine in the 6 h before sleep", "Keeping the TV on for background noise", "Letting those around you know and turning off notifications", "Having a coffee right before going to bed"],
-          explain: "Dark/quiet/cool mimics night, and cutting caffeine and notifications protects sleep. The TV on and a coffee right before, on the other hand, break it up.", ref: "INSPQ – Sleep and atypical schedules" },
-        { q: "Before a night shift, a strategic nap ideally lasts…", options: ["2 to 3 hours", "20 to 30 minutes", "As long as possible"], answer: 1,
-          explain: "A short nap of 20 to 30 min recharges alertness without dropping into deep sleep, which would be unpleasant to wake from.", ref: "INSPQ – Napping and alertness" },
+          explain: "A dark, quiet, cool room feels like night. Cutting caffeine and notifications protects your sleep. The TV on and a coffee right before bed break it up.", ref: "INSPQ, Sleep and atypical schedules" },
+        { q: "Before a night shift, a good nap lasts…", options: ["2 to 3 hours", "20 to 30 minutes", "As long as possible"], answer: 1,
+          explain: "A nap of 20 to 30 min brings back your alertness. A longer one leads to deep sleep, and waking up is hard.", ref: "INSPQ, Napping and alertness" },
         { q: "When you wake up, to quickly boost your alertness, it's best to…", options: ["Stay in the dark for a while longer", "Expose yourself to bright light", "Take another short nap"], answer: 1,
-          explain: "Bright light signals to the body that it's time to be awake and boosts alertness; staying in the dark keeps the drowsiness going.", ref: "INSPQ – Light and the circadian rhythm" }
+          explain: "Bright light tells your body it is time to be awake. Staying in the dark keeps you drowsy.", ref: "INSPQ, Light and the circadian rhythm" }
       ] },
     { id: 'hygiene', num: '04', title: 'Healthy lifestyle',
       notions: [
@@ -97,15 +97,15 @@
       ],
       quiz: [
         { q: "When should you drink to stay well hydrated during the shift?", options: ["Only when you feel thirsty", "Regularly, before you even feel thirsty", "Only at meal breaks"], answer: 1,
-          explain: "Thirst is already a sign of dehydration: by then, you've already fallen behind. Drinking regularly, before you're thirsty, keeps the muscles performing.", ref: "CNESST – Thermal stress" },
+          explain: "Thirst is already a sign of dehydration: by then, you've already fallen behind. Drinking regularly, before you're thirsty, keeps the muscles performing.", ref: "CNESST, Thermal stress" },
         { q: "Why limit fast sugars (sugary drinks, candy) during the shift?", options: ["They hydrate less well than water but feed the muscle", "They don't provide lasting energy and they trigger cravings, fatigue and a drop in focus", "They replace a full meal with no downside"], answer: 1,
-          explain: "Fast sugar gives an energy spike followed by a crash: cravings, fatigue and loss of focus. It is the opposite of stable energy.", ref: "INSPQ – Nutrition and work" },
+          explain: "Fast sugar gives an energy spike followed by a crash: cravings, fatigue and loss of focus. It is the opposite of stable energy.", ref: "INSPQ, Nutrition and work" },
         { q: "Among these habits, which ones harm recovery or alertness?", multi: true, answers: [0, 2, 4], options: ["Smoking", "Regular physical activity", "Alcohol before sleep", "Good hydration", "Cannabis"],
-          explain: "Smoking (reduced circulation), alcohol (fragmented deep sleep) and cannabis (impaired alertness and reflexes) harm recovery or alertness. Physical activity and hydration, on the other hand, help it.", ref: "INSPQ – Healthy lifestyle habits" },
+          explain: "Smoking reduces blood flow. Alcohol breaks up deep sleep. Cannabis slows your alertness and reflexes. Moving and drinking water, on the other hand, help you recover.", ref: "INSPQ, Healthy lifestyle habits" },
         { q: "Smoking slows tissue healing because it…", options: ["Reduces blood flow to the tissues", "Increases muscle flexibility", "Improves deep sleep"], answer: 0,
-          explain: "By reducing circulation, smoking starves the tissues of oxygen and nutrients: injuries and muscles heal more slowly.", ref: "INSPQ – Tobacco and health" },
+          explain: "Smoking reduces blood flow. The tissues get less oxygen and fewer nutrients. Injuries and muscles heal more slowly.", ref: "INSPQ, Tobacco and health" },
         { q: "You work sitting for several hours straight. The best thing for your body is to…", options: ["Stay still to save your energy", "Move a little each hour to stay supple", "Wait until the end of the shift to stretch"], answer: 1,
-          explain: "Sitting for a long time stiffens the body. Short movements each hour keep you supple and the blood flowing. It works far better than a single stretch at the end of the shift.", ref: "INSPQ – Sedentary behaviour" }
+          explain: "Sitting for a long time stiffens the body. Short movements each hour keep you supple and the blood flowing. It works far better than a single stretch at the end of the shift.", ref: "INSPQ, Sedentary behaviour" }
       ] },
     { id: 'reflexes', num: '05', title: 'Good habits on the job',
       notions: [
@@ -121,15 +121,15 @@
       ],
       quiz: [
         { q: "To lift a load off the ground, you should…", options: ["Bend your back, legs straight", "Bend your knees, back in its natural position", "Twist your trunk as you lift"], answer: 1,
-          explain: "You bend your knees, keep your back in its natural position and the load close to the body: it's the legs, which are stronger, that do the work, not the lower back.", ref: "CNESST – Safe material handling" },
+          explain: "Bend your knees, keep your back in its natural position and the load close to your body. Your legs are stronger: they do the work. Not your lower back.", ref: "CNESST, Safe material handling" },
         { q: "When discomfort persists, the right thing to do is to…", options: ["Report it early", "Wait for it to get worse", "Say nothing"], answer: 0,
-          explain: "Reporting early lets you adjust the workstation and act before injury; it also protects co-workers exposed to the same risk.", ref: "CNESST – Reporting and prevention" },
+          explain: "Reporting early helps adjust the workstation and act before an injury. It also protects co-workers exposed to the same risk.", ref: "CNESST, Reporting and prevention" },
         { q: "Between pushing and pulling a heavy load, it's better to…", options: ["Pull, it's always safer", "Push using your body weight", "It doesn't matter, it's the same"], answer: 1,
-          explain: "Pushing lets you engage your body weight and keep your back in a neutral position, whereas pulling puts more strain on the shoulders and lower back.", ref: "INSPQ – Handling loads" },
+          explain: "Pushing uses your body weight and keeps your back in a neutral position. Pulling puts more strain on the shoulders and lower back.", ref: "INSPQ, Handling loads" },
         { q: "Working with your arms above your shoulders for a long time…", options: ["Rests the shoulders", "Increases the risk of a shoulder MSD", "Has no effect"], answer: 1,
-          explain: "Raised arms put the rotator cuff under tension and reduce blood supply to the tendon: it's a common cause of shoulder tendinitis.", ref: "INSPQ – Shoulder MSDs" },
+          explain: "Raised arms pull on the shoulder tendons and reduce their blood supply. It is a common cause of shoulder tendinitis.", ref: "INSPQ, Shoulder MSDs" },
         { q: "Who should you report a workstation-related discomfort to first?", options: ["No one, it'll pass", "Your supervisor", "Only if it's serious"], answer: 1,
-          explain: "The supervisor can adjust the task, the workstation or the equipment. Early reporting is part of prevention.", ref: "CNESST – OHS roles" }
+          explain: "The supervisor can adjust the task, the workstation or the equipment. Early reporting is part of prevention.", ref: "CNESST, OHS roles" }
       ] }
   ];
 
@@ -163,9 +163,9 @@
   function borgZone(n) { return n <= 3 ? BORG_ZONES.vert : n <= 5 ? BORG_ZONES.jaune : n <= 7 ? BORG_ZONES.orange : BORG_ZONES.rouge; }
 
   var FATIGUE = [
-    { cause: 'Decrease in muscle strength', color: '#fbbf24', icon: '<path d="M6.5 6.5h11M6.5 17.5h11M6.5 6.5v11M17.5 6.5v11"/><rect x="3" y="9" width="3.5" height="6" rx="1"/><rect x="17.5" y="9" width="3.5" height="6" rx="1"/>', effect: "Less strength to do the same task: the body compensates by straining elsewhere." },
-    { cause: 'Change in movement biomechanics', color: '#f97316', icon: '<circle cx="13" cy="4.5" r="1.8"/><path d="M13 8l-2.5 4 3 2 1 5M10.5 12L6 11M16 14l3 1M10 21l1.5-4"/>', effect: "Less efficient movements and compensations that load the wrong structures." },
-    { cause: 'Decrease in joint stability', color: '#ef5a5c', icon: '<path d="M7 4c0 2.2 1.5 3 1.5 5S7 12 7 14M17 4c0 2.2-1.5 3-1.5 5S17 12 17 14"/><circle cx="8" cy="18.5" r="1.8"/><circle cx="16" cy="18.5" r="1.8"/>', effect: "Less control of the joints: wrong moves and a higher risk of injury." }
+    { cause: 'Your muscles have less strength', color: '#fbbf24', icon: '<path d="M6.5 6.5h11M6.5 17.5h11M6.5 6.5v11M17.5 6.5v11"/><rect x="3" y="9" width="3.5" height="6" rx="1"/><rect x="17.5" y="9" width="3.5" height="6" rx="1"/>', effect: "For the same task, your body strains somewhere else to make up for it." },
+    { cause: 'You no longer move the same way', color: '#f97316', icon: '<circle cx="13" cy="4.5" r="1.8"/><path d="M13 8l-2.5 4 3 2 1 5M10.5 12L6 11M16 14l3 1M10 21l1.5-4"/>', effect: "Your movements are less efficient and load the wrong places." },
+    { cause: 'Your joints are less stable', color: '#ef5a5c', icon: '<path d="M7 4c0 2.2 1.5 3 1.5 5S7 12 7 14M17 4c0 2.2-1.5 3-1.5 5S17 12 17 14"/><circle cx="8" cy="18.5" r="1.8"/><circle cx="16" cy="18.5" r="1.8"/>', effect: "You control them less: more wrong moves and more injuries." }
   ];
   var BALANCE = {
     load: [
@@ -183,11 +183,11 @@
   };
   var NUIT = [
     { title: 'Dark, cool room', text: "Blackout curtains, earplugs, a mask. Darkness mimics night.", icon: '<path d="M20 13.4A7 7 0 1 1 10.6 4a5.5 5.5 0 0 0 9.4 9.4z"/><path d="M18 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L16 5.5l1.5-.5z"/>' },
-    { title: 'Fixed routine', text: "Same ritual before sleep, even if it's the morning.", icon: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/><path d="M3 12a9 9 0 0 0 3 6.7"/><path d="M3 20v-4h4"/>' },
-    { title: 'Caffeine under control', text: "No coffee in the 6 h before your planned sleep.", icon: '<path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><line x1="6" y1="3" x2="6" y2="5"/><line x1="10" y1="3" x2="10" y2="5"/><line x1="14" y1="3" x2="14" y2="5"/>' },
-    { title: 'Strategic nap', text: "A short nap of 20 to 30 min before a night shift.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
-    { title: 'Light on waking', text: "Get bright light to boost your alertness.", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
-    { title: 'Protect your sleep', text: "Let those around you know, turn off notifications.", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' }
+    { title: 'Fixed routine', text: "Always do the same things before sleep, even in the morning.", icon: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/><path d="M3 12a9 9 0 0 0 3 6.7"/><path d="M3 20v-4h4"/>' },
+    { title: 'No coffee too late', text: "No coffee in the 6 h before you sleep.", icon: '<path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><line x1="6" y1="3" x2="6" y2="5"/><line x1="10" y1="3" x2="10" y2="5"/><line x1="14" y1="3" x2="14" y2="5"/>' },
+    { title: 'Short nap', text: "Sleep 20 to 30 min before a night shift.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
+    { title: 'Light on waking', text: "Get into bright light: it wakes you up.", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
+    { title: 'Protect your sleep', text: "Let those around you know. Turn off notifications.", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' }
   ];
   var IC = {
     drop: '<path d="M12 3c3.5 4.5 6 7.2 6 10.2A6 6 0 0 1 6 13.2C6 10.2 8.5 7.5 12 3z"/>',
@@ -204,29 +204,30 @@
     leaf: '<path d="M12 22V9"/><path d="M12 12c-3-1-5-4-5-8 4 0 5 3 5 5M12 12c3-1 5-4 5-8-4 0-5 3-5 5M12 16c-2-1-4-2-5-5 3 0 4 2 5 4M12 16c2-1 4-2 5-5-3 0-4 2-5 4"/>'
   };
   var LEVIERS = {
-    leviers12: { kicker: 'Levers 1 & 2', title: 'Drinking and eating to get through the shift', cards: [
+    leviers12: { kicker: 'Habits 1 and 2', title: 'Drinking and eating to get through the shift', cards: [
       { title: "Hydration", icon: IC.drop, rows: [
         { icon: IC.drop, bold: "Drink before you're thirsty", text: "thirst is already a sign of dehydration." },
         { icon: IC.bottle, bold: 'Keep a water bottle at your station', text: "within reach, you drink more often." },
-        { icon: IC.dropCheck, bold: 'Watch the colour', text: "clear urine = well hydrated, dark = drink more." } ] },
+        { icon: IC.dropCheck, bold: 'Watch the colour', text: "clear urine, all is well; dark urine, drink more." } ] },
       { title: "Nutrition", icon: IC.leaf, rows: [
-        { icon: IC.wheat, bold: 'Stable energy', text: "full meals: whole grains, vegetables, protein." },
+        { icon: IC.wheat, bold: 'Stable energy', text: "eat full meals, with whole grains, vegetables and protein." },
         { icon: IC.meat, bold: 'Protein to repair', text: "meat, fish, eggs and legumes rebuild muscle." },
-        { icon: IC.noSugar, bold: 'Limit fast sugar', text: "it doesn't provide lasting energy and triggers cravings, fatigue and a drop in focus." } ] } ] },
-    leviers34: { kicker: 'Levers 3 & 4', title: 'Move more, healthy habits', cards: [
+        { icon: IC.noSugar, bold: 'Limit fast sugar', text: "its energy doesn't last. Then you get hungry and tired, and you focus less." } ] } ] },
+    leviers34: { kicker: 'Habits 3 and 4', title: 'Move more, healthy habits', cards: [
       { title: 'Move', icon: IC.stretch, rows: [
-        { icon: IC.torso, bold: 'Strengthen your core and back', text: "a strong back and abs protect the spine during material handling." },
+        { icon: IC.torso, bold: 'Strengthen your core and back', text: "a strong back and abs protect your spine when you carry." },
         { icon: IC.stretch, bold: 'Stay flexible', text: "supple muscles move without getting injured." },
-        { icon: IC.sitting, bold: 'Counter sedentary behaviour', text: "sitting for a long time stiffens the body; move a little each hour to stay supple." } ] },
+        { icon: IC.sitting, bold: 'Move a little each hour', text: "sitting for a long time stiffens the body." } ] },
       { title: 'Habits', icon: IC.noSmoke, rows: [
-        { icon: IC.noSmoke, bold: 'Smoking', text: "reduces circulation: the tissues heal more slowly." },
-        { icon: IC.wine, bold: 'Alcohol', text: "fragments deep sleep: less repair, more fatigue." },
-        { icon: IC.leaf, bold: 'Cannabis', text: "impairs alertness and reflexes, sometimes several hours later." } ] } ] }
+        { icon: IC.noSmoke, bold: 'Smoking', text: "it reduces blood flow. Your tissues heal more slowly." },
+        { icon: IC.wine, bold: 'Alcohol', text: "it breaks up deep sleep. Your body repairs less, you are more tired." },
+        { icon: IC.leaf, bold: 'Cannabis', text: "it slows your attention and reflexes, sometimes several hours later." } ] } ] }
   };
 
   /* ---------------- ÉTAT ---------------- */
   var state = { view: 'sommaire', idx: 0, completed: [], answers: {}, certVisible: false, certName: '', appRating: 0, appComment: '', sigData: '', finished: false, borgSel: null, zonesVues: [], times: {},
-    layers: { Muscles: { on: true, op: 100 }, Os: { on: false, op: 0 }, Articulations: { on: false, op: 0 }, Nerfs: { on: false, op: 0 } } };
+    // Os sous les muscles : sans eux, la tête du modèle n'a pas de crâne.
+    layers: { Muscles: { on: true, op: 100 }, Os: { on: true, op: 100 }, Articulations: { on: false, op: 0 }, Nerfs: { on: false, op: 0 } } };
   var app, mvInterval = null, timerInterval = null;
   var resumeState = { version: 1, stepKey: null, visited: [] };
 
@@ -592,7 +593,7 @@
     } else { nextLabel = 'Next →'; nextBg = 'linear-gradient(135deg,#e23a3c,#a81a1c)'; }
     var prevDis = state.idx <= 0;
 
-    return '<div><div style="position:sticky;top:59px;z-index:30;background:rgba(13,19,32,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #1e293b">'
+    return '<div><div class="fg-barre-fixe" style="z-index:30;background:rgba(13,19,32,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #1e293b">'
       + '<div class="fg-barre" style="max-width:880px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:16px;justify-content:space-between">'
       + '<button class="fg-nav" data-act="goSommaire" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.8rem;color:#8694ad;background:none;border:1px solid #1e293b;border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap;flex:0 0 auto">☰ Contents</button>'
       + '<div class="fg-barre-t" style="flex:1 1 auto;text-align:center;min-width:0"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.74rem;color:#ef5a5c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Module ' + m.num + ' · ' + esc(m.title) + '</div></div>'
@@ -665,19 +666,20 @@
     return imgBlock('images/moyens_controle.webp', 'Control measures: micro-breaks, task rotation, stretching, alternating postures');
   }
 
+  /* Le détail s'ouvre juste sous le niveau touché : au bas de la liste, il était hors de l'écran d'un téléphone. */
+  var BORG_DETAIL = '<div id="borgDetail">';
   function borgWidget() {
     var rows = BORG_LEVELS.map(function (l) {
       var on = state.borgSel === l.num;
-      return '<button class="fg-opt" data-borg="' + l.num + '" style="display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;background:' + (on ? 'rgba(255,255,255,.06)' : 'rgba(17,24,39,.5)') + ';border:1px solid ' + (on ? l.badge : '#1e293b') + ';border-radius:11px;padding:9px 14px;width:100%">'
+      return '<button class="fg-opt" data-borg="' + l.num + '" aria-expanded="' + on + '" style="display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;background:' + (on ? 'rgba(255,255,255,.06)' : 'rgba(17,24,39,.5)') + ';border:1px solid ' + (on ? l.badge : '#1e293b') + ';border-radius:11px;padding:9px 14px;width:100%">'
         + '<span style="flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.35rem;color:#0a0e17;background:' + l.badge + '">' + l.num + '</span>'
         + '<span style="flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px"><span style="flex:0 0 auto;min-width:128px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.98rem;color:#fff">' + esc(l.name) + '</span>'
-        + '<span style="flex:1 1 180px;min-width:0;color:#9aa7bd;font-size:.9rem">' + esc(l.desc) + '</span></span></button>';
+        + '<span style="flex:1 1 180px;min-width:0;color:#9aa7bd;font-size:.9rem">' + esc(l.desc) + '</span></span></button>' + (on ? BORG_DETAIL + borgDetail() + '</div>' : '');
     }).join('');
     return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;color:#ef5a5c;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px">Perceived exertion scale <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(Borg scale)</span></div>'
-      + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Click a level: what it means at work and what to do appear just below.</p>'
+      + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Pick a level: you will see what it means at work, and what to do.</p>'
       + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(48px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Low<br>intensity</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">High<br>intensity</span></div>'
-      + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + '</div></div>'
-      + '<div id="borgDetail" style="margin-top:16px">' + borgDetail() + '</div></div>';
+      + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + (state.borgSel == null ? BORG_DETAIL + '</div>' : '') + '</div></div></div>';
   }
   function borgDetail() {
     if (state.borgSel == null) return '';
@@ -716,7 +718,7 @@
   }
   function balanceWidget() {
     var load = balanceCol('What increases the load', BALANCE.load, '#ef5a5c', '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1.5 4-1.5 6.5A4 4 0 0 0 14 12c.3-1 .2-1.8-.2-2.8 1.8.9 3.2 2.9 3.2 5.3a5 5 0 1 1-10 0c0-3.6 3.5-5 5.2-12.5z"></path></svg>', 'rgba(210,35,37,.16)', 'rgba(210,35,37,.4)');
-    var rest = balanceCol('What restores capacity', BALANCE.restore, '#34d399', svg('<path d="M3 12h3l2 5 4-10 2 5h4"></path>', 2.3, 24), 'rgba(16,185,129,.16)', 'rgba(16,185,129,.4)');
+    var rest = balanceCol('What helps you recover', BALANCE.restore, '#34d399', svg('<path d="M3 12h3l2 5 4-10 2 5h4"></path>', 2.3, 24), 'rgba(16,185,129,.16)', 'rgba(16,185,129,.4)');
     return '<div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">' + load + rest + '</div>';
   }
 
@@ -724,7 +726,7 @@
     function card(ic, t, p) { return '<div style="border:1px solid #1e293b;border-radius:14px;background:rgba(13,19,32,.6);padding:20px"><div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #1e293b;padding-bottom:13px;margin-bottom:13px"><span style="flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#d22325;display:flex;align-items:center;justify-content:center;color:#fff">' + svg(ic, 2.2, 22) + '</span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.2rem;color:#fff;line-height:1.05">' + t + '</span></div><p style="color:#cbd5e1;font-size:1rem;margin:0">' + p + '</p></div>'; }
     return '<div style="margin-top:24px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.86rem;color:#ef5a5c;margin-bottom:6px">The #1 repairer</div><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;font-size:clamp(1.6rem,3.2vw,2.2rem);color:#fff;line-height:1.02;margin-bottom:20px">While you sleep, your body repairs itself</div>'
       + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">'
-      + card('<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2 2.5-2.5z"></path>', 'The body repairs itself', 'Muscles and joints used during the day recover mainly while you sleep.')
+      + card('<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2 2.5-2.5z"></path>', 'The body repairs itself', 'Your muscles and joints recover mainly while you sleep.')
       + card('<path d="M9 12h6"></path><path d="M10 8H7a4 4 0 0 0 0 8h3"></path><path d="M14 8h3a4 4 0 0 1 0 8h-3"></path>', 'Fewer injuries', "When you're short on sleep, the risk of an accident and a wrong move rises sharply.")
       + card('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 'Alertness', "Awake for 17 h straight, your alertness is equivalent to a blood alcohol level of 0.05.")
       + '</div>'
@@ -745,7 +747,7 @@
     var g = LEVIERS[which];
     var cards = g.cards.map(function (card) {
       var rows = card.rows.map(function (row) {
-        return '<div style="display:flex;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)"><span style="flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(210,35,37,.55);display:flex;align-items:center;justify-content:center;color:#fff">' + svg(row.icon, 2, 22) + '</span><span style="flex:0 0 auto;width:2px;height:38px;background:#d22325;border-radius:2px"></span><span style="color:#9aa7bd;font-size:.97rem"><b style="color:#fff;font-weight:700">' + esc(row.bold) + '</b> ' + esc(row.text) + '</span></div>';
+        return '<div style="display:flex;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)"><span style="flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(210,35,37,.55);display:flex;align-items:center;justify-content:center;color:#fff">' + svg(row.icon, 2, 22) + '</span><span style="flex:0 0 auto;width:2px;height:38px;background:#d22325;border-radius:2px"></span><span style="color:#9aa7bd;font-size:.97rem"><b style="color:#fff;font-weight:700">' + esc(row.bold) + ':</b> ' + esc(row.text) + '</span></div>';
       }).join('');
       return '<div style="border:1px solid rgba(210,35,37,.4);border-radius:16px;overflow:hidden;background:rgba(13,19,32,.5)"><div style="display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#d22325,#a81a1c);padding:14px 18px"><span style="flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#0a0e17;display:flex;align-items:center;justify-content:center;color:#fff">' + svg(card.icon, 2, 22) + '</span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.4rem;color:#fff;line-height:1">' + esc(card.title) + '</span></div><div style="padding:8px 18px 14px">' + rows + '</div></div>';
     }).join('');
@@ -755,7 +757,12 @@
   function galleryWidget(n) {
     return '<div style="margin-top:24px;display:flex;flex-direction:column;gap:18px">' + (n.images || []).map(function (g) {
       return diapo(g.src, g.alt);
-    }).join('') + '</div>';
+    }).join('') + '</div>' + (n.id === 'principes' ? listePrincipes() : '');
+  }
+  /* La diapo d'ouverture ne montre qu'un titre : les 4 règles qui suivent sont nommées dessous. */
+  function listePrincipes() {
+    var regles = [].concat.apply([], MODULES.map(function (m) { return m.notions; })).filter(function (n) { return /^principe\d$/.test(n.id); });
+    return '<div class="fg-kb" style="margin-top:18px"><div class="card green" style="border-color:rgba(16,185,129,.4)"><ul class="plainlist">' + regles.map(function (n) { return '<li>' + esc(n.title) + '</li>'; }).join('') + '</ul></div></div>';
   }
 
   /* ---------- Module 1 : notions « base de connaissances » ---------- */
@@ -771,12 +778,12 @@
     if (n.custom === 'cSignaler') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>A discomfort that keeps coming back isn\'t a weakness to hide.</strong> It\'s information to share fast.</div></div><div class="grid g2" style="margin-top:18px">'
       + '<div class="card" style="border-color:rgba(210,35,37,.4)"><h4>Why report early</h4><ul class="plainlist"><li>An MSD caught early heals fast</li><li>The workstation or the task can be adjusted</li><li>It keeps it from becoming chronic</li><li>Your report protects your co-workers</li></ul></div>'
       + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>Who to talk to</h4><ul class="plainlist"><li>Your immediate supervisor, first</li><li>The health and safety advisor or committee</li><li>The on-site first-aiders if needed</li><li>Don\'t wait for it to get worse</li></ul></div>' + '</div></div>';
-    if (n.custom === 'cIntro') return '<div class="fg-kb"><p class="lead">A musculoskeletal disorder (MSD) is an injury to the <strong>muscles</strong>, <strong>tendons</strong>, <strong>nerves</strong>, <strong>ligaments</strong> or <strong>joints</strong>, caused or made worse by work. It is rarely the result of a single accident: it <strong style="color:var(--accent-l)">sets in gradually</strong>, when repeated movements, efforts and postures exceed the <strong>body\'s ability to recover</strong>. It starts with simple <strong style="color:var(--accent-l)">discomfort</strong> and can end in <strong style="color:var(--accent-l)">lasting injury</strong>.</p><div class="alert"><div class="i">' + svg('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2, 22) + '</div><div>An MSD has no single cause: effort, posture, repetition, fatigue and environment add up. Acting at the very first discomfort keeps the problem from setting in.</div></div></div>';
+    if (n.custom === 'cIntro') return '<div class="fg-kb"><p class="lead">A musculoskeletal disorder (MSD) is an injury to the <strong>muscles</strong>, <strong>tendons</strong>, <strong>nerves</strong>, <strong>ligaments</strong> or <strong>joints</strong>. Work causes it or makes it worse.</p><p class="lead">It rarely comes from a single accident: it <strong style="color:var(--accent-l)">sets in gradually</strong>. Repeated movements, efforts and postures add up. Your body <strong>no longer recovers enough</strong>.</p><p class="lead">It starts with simple <strong style="color:var(--accent-l)">discomfort</strong>. It can end in <strong style="color:var(--accent-l)">lasting injury</strong>.</p><div class="alert"><div class="i">' + svg('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2, 22) + '</div><div>An MSD has no single cause: effort, posture, repetition, fatigue and environment add up. Acting at the very first discomfort keeps the problem from setting in.</div></div></div>';
     if (n.custom === 'cTypes') return '<div class="fg-kb"><p class="lead">The most common forms of MSD in workers. <strong style="color:var(--accent-l)">The lower back is by far the most affected area.</strong></p><div class="icards tms-c">'
       + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="View details: Low-back pain" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Most common</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Low-back pain" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Low-back pain</h4><p>Pain in the lower back: <strong style="color:#e2e8f0">the most affected area</strong> in workers.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="tendinite" role="button" tabindex="0" aria-label="View details: Tendinitis" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_tendinite.jpeg" alt="Tendinitis" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Tendinitis</h4><p>Inflammation of a tendon: shoulder, elbow, wrist.</p></div></article>'
-      + '<article class="imgcard fg-typecard" data-type="bursite" role="button" tabindex="0" aria-label="View details: Bursitis" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_bursite.jpeg" alt="Bursitis" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Bursitis</h4><p>Inflammation of the bursae: knees, shoulders.</p></div></article>'
-      + '<article class="imgcard fg-typecard" data-type="carpien" role="button" tabindex="0" aria-label="View details: Carpal tunnel" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_carpien.jpeg" alt="Carpal tunnel syndrome" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Carpal tunnel syndrome</h4><p>Compression of the median nerve at the wrist.</p></div></article></div></div>';
+      + '<article class="imgcard fg-typecard" data-type="bursite" role="button" tabindex="0" aria-label="View details: Bursitis" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_bursite.jpeg" alt="Bursitis" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Bursitis</h4><p>Inflammation of the small cushions in the joints: knees, shoulders.</p></div></article>'
+      + '<article class="imgcard fg-typecard" data-type="carpien" role="button" tabindex="0" aria-label="View details: Carpal tunnel" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_carpien.jpeg" alt="Carpal tunnel syndrome" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Carpal tunnel syndrome</h4><p>A nerve is squeezed at the wrist: the median nerve.</p></div></article></div></div>';
     if (n.custom === 'cZones') return renderZones();
     if (n.custom === 'cFacteurs') return renderFacteurs();
     if (n.custom === 'cEvolution') return renderEvolution();
@@ -785,36 +792,36 @@
 
   var ZONE_FICHES = [
     { z: 'cou', nom: 'Neck', icone: '🧣', img: 'images/zone_cou.jpeg',
-      tms: ['Neck pain (cervicalgia)', 'Neck tension', 'Cervicogenic headaches'],
-      desc: "Your neck carries the weight of your head all day, and every time you tilt it forward the load on your neck muscles shoots up.",
+      tms: ['Neck pain (cervicalgia)', 'Neck tension', 'Headaches that start in the neck'],
+      desc: "Your neck carries your head all day. Every time you tilt it forward, its muscles work much harder.",
       conseils: ["Work between hip and shoulder height: it takes strain off your neck.", "Release your neck with short, regular movements.", "Keep your head in line rather than twisted to the side."] },
     { z: 'epaules', nom: 'Shoulders', icone: '💪', img: 'images/zone_epaules.jpeg',
-      tms: ['Rotator cuff tendinitis', 'Bursitis', 'Frozen shoulder (capsulitis)'],
-      desc: "Your shoulder is very mobile but not very stable, and working with your arms raised or away from your body quickly wears its tendons.",
+      tms: ['Shoulder tendinitis (rotator cuff)', 'Bursitis', 'Frozen shoulder (capsulitis)'],
+      desc: "Your shoulder moves in every direction, but it is not very stable. Working with your arms raised or away from your body quickly wears its tendons.",
       conseils: ["Work with your elbows close to your body.", "Keep the work surface below shoulder level.", "Alternate tasks that require working with raised arms."] },
     { z: 'haut-dos', nom: 'Upper back', icone: '🦴', img: 'images/zone_dos.jpeg',
       tms: ['Mid-back pain', 'Tension between the shoulder blades'],
-      desc: "Your upper back absorbs bent postures and working with your arms forward, and tension between the shoulder blades is the first warning sign.",
+      desc: "Your upper back strains when you bend over or work with your arms forward. First warning sign: it pulls between the shoulder blades.",
       conseils: ["Adjust the height of the work surface.", "Open your shoulders and vary your posture regularly.", "Bring the task closer so you don't work with outstretched arms."] },
     { z: 'bas-dos', nom: 'Lower back', icone: '🦴', img: 'images/zone_dos.jpeg',
       tms: ['Low-back pain', 'Herniated disc', 'Sciatica'],
-      desc: "Your lower back is the area most affected by MSDs, because your discs take enormous pressure as soon as you bend or twist under load.",
+      desc: "Your lower back is the area most affected by MSDs. Your discs take enormous pressure as soon as you bend or twist with a load.",
       conseils: ["Bend your knees and keep the load close to your body.", "Pivot with your feet rather than your trunk.", "Use the mechanical aids available."] },
     { z: 'coudes', nom: 'Elbows', icone: '🦾', img: 'images/zone_coudes.jpeg',
-      tms: ['Lateral epicondylitis (tennis elbow)', 'Medial epicondylitis'],
+      tms: ['Tennis elbow (lateral epicondylitis)', 'Medial epicondylitis (inner elbow)'],
       desc: "Your elbows flare up when you grip, screw and twist repeatedly. This is the well-known tennis elbow.",
       conseils: ["Reduce your gripping force with better tools.", "Avoid repeated wrist rotations under effort.", "Take breaks before the burning sensation sets in."] },
     { z: 'poignets-mains', nom: 'Wrists / hands', icone: '✋', img: 'images/zone_poignets.jpeg',
-      tms: ['Carpal tunnel syndrome', "De Quervain's tendinitis", 'Hand-arm vibration (white fingers)'],
-      desc: "Your wrists route tendons and a nerve through a narrow tunnel, where repeated movements, pinch grips, vibration and cold quickly add up.",
+      tms: ['Carpal tunnel syndrome', "Thumb tendinitis (De Quervain)", 'Hand-arm vibration (white fingers)'],
+      desc: "In your wrist, tendons and a nerve go through a narrow tunnel. Repeated movements, pinch grips, vibration and cold quickly add up.",
       conseils: ["Keep your wrist aligned with your forearm.", "Alternate hands and types of grip.", "Report tingling and night numbness early."] },
     { z: 'genoux', nom: 'Knees', icone: '🦵', img: 'images/zone_genoux.jpeg',
-      tms: ['Knee bursitis', 'Meniscus injury', 'Patellofemoral syndrome'],
-      desc: "Your knees aren't made to be used as a support, and repeated kneeling or squatting wears down their structures.",
+      tms: ['Knee bursitis', 'Meniscus injury', 'Kneecap pain (patellofemoral syndrome)'],
+      desc: "Your knees aren't made to lean on. Working on your knees or squatting often wears them down.",
       conseils: ["Wear knee pads suited to your job.", "Use a mat or a low bench.", "Stand up and stretch your legs often."] },
     { z: 'chevilles-pieds', nom: 'Ankles / feet', icone: '🦶', img: '',
-      tms: ['Achilles tendinitis', 'Plantar fasciitis', 'Recurring sprains'],
-      desc: "Your feet and Achilles tendon tire from standing on hard floors, and an uneven or slippery floor adds missteps.",
+      tms: ['Achilles tendinitis', 'Pain under the foot (plantar fasciitis)', 'Recurring sprains'],
+      desc: "Your feet and Achilles tendon get tired when you stand on hard floors. An uneven or slippery floor adds missteps.",
       conseils: ["Wear cushioned work shoes suited to the job.", "Keep walkways flat and clear."] }
   ];
   function zoneByKey(k) { for (var i = 0; i < ZONE_FICHES.length; i++) { if (ZONE_FICHES[i].z === k) return ZONE_FICHES[i]; } return null; }
@@ -880,7 +887,7 @@
     lombalgie: { title: 'Low-back pain', img: 'images/tms_lombalgie.jpeg', desc: "A lower-back problem affecting the lumbar vertebrae, the discs and the muscles. It's the most common musculoskeletal disorder in the workplace.", risk: ['Handling heavy loads', 'Repeated bending and twisting of the trunk', 'Prolonged leaning or sitting postures', 'Whole-body vibration'], prev: ['Bend your knees, back in its natural position', 'Keep the load close to your body', "Don't twist your trunk while lifting", 'Use a mechanical aid or ask for help'] },
     tendinite: { title: 'Tendinitis', img: 'images/tms_tendinite.jpeg', desc: "Inflammation of a tendon, most often in the shoulder, elbow or wrist. It shows up when the tendon is overworked without enough recovery.", risk: ['Repetitive movements', 'Intense or prolonged effort', 'Frequent gripping and clamping', 'Tool vibration'], prev: ['Alternate your tasks and movements', 'Take micro-breaks', 'Warm up before effort', 'Adjust the tool and the working height'] },
     bursite: { title: 'Bursitis', img: 'images/tms_bursite.jpeg', desc: "Inflammation of the bursae, the small cushions that absorb shock in the joints. Common in the knees and shoulders.", risk: ['Prolonged kneeling', 'Repeated pressure and rubbing', 'Direct impacts or pressure', 'Working with arms raised'], prev: ['Wear knee pads', 'Vary your postures regularly', 'Avoid prolonged pressure', 'Set up a support under your knees'] },
-    carpien: { title: 'Carpal tunnel', img: 'images/tms_carpien.jpeg', desc: "Compression of the median nerve in the wrist. Causes numbness, tingling and loss of strength in the hand.", risk: ['Repetitive wrist movements', 'High gripping force', 'Wrist bent for a long time', 'Tool vibration'], prev: ['Keep your wrist in a neutral position', 'Use ergonomic tools', 'Reduce your gripping force', 'Take breaks and stretches'] }
+    carpien: { title: 'Carpal tunnel', img: 'images/tms_carpien.jpeg', desc: "Compression of the median nerve in the wrist. Causes numbness, tingling and loss of strength in the hand.", risk: ['Repetitive wrist movements', 'Gripping hard with your hand', 'Wrist bent for a long time', 'Tool vibration'], prev: ['Keep your wrist straight', 'Use ergonomic tools', 'Reduce your gripping force', 'Take breaks and stretches'] }
   };
   /* The type fiche has its OWN persistent container: type cards live in the
      "types" notion, where the zone modal isn't rendered. */
@@ -953,8 +960,8 @@
     return '<div class="fg-kb"><p class="lead">Underground, the most exposed areas range from the neck to the ankles. <strong style="color:#e2e8f0">Rotate the 3D model</strong> and display the structures (muscles, bones, joints, nerves):</p>'
       + '<p class="corps-3d-etat" id="corps3dEtat" role="status">Loading the 3D model…</p><div class="corps-3d"><model-viewer id="corps3d" src="' + MODEL_SRC + '" loading="eager" reveal="auto" alt="3D anatomical model: rotate it to explore the at-risk areas" camera-controls touch-action="pan-y" interaction-prompt="none" auto-rotate environment-image="neutral" tone-mapping="aces" shadow-intensity="0.85" shadow-softness="0.75" exposure="1.05" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" style="width:100%;max-width:560px;height:min(64vh,560px)">' + hot + '</model-viewer>'
       + '<div class="corps-layers" role="group" aria-label="Body structures to display"><p class="cl-title">Structures</p>' + layers + '</div>'
-      + '<p class="corps-3d-note corps-3d-note-lg">Rotate the body, display the structures, then <strong>click an area</strong> to open its card.</p></div>'
-      + '<div class="fg-zone-pick"><p class="fg-zone-pick-t">The most affected body areas: click an area to see the frequent MSDs and the good reflexes. <span class="fg-zone-prog" id="fgZoneProg"></span></p><div class="fg-zone-chips">' + chips + '</div></div>'
+      + '<p class="corps-3d-note corps-3d-note-lg">Rotate the body, display the structures, then <strong>pick an area</strong> to open its card.</p></div>'
+      + '<div class="fg-zone-pick"><p class="fg-zone-pick-t">The most affected body areas: pick an area to see the frequent MSDs and the good reflexes. <span class="fg-zone-prog" id="fgZoneProg"></span></p><div class="fg-zone-chips">' + chips + '</div></div>'
       + '<div id="zoneFiche" class="zfm-overlay" hidden></div>'
       + '</div>';
   }
@@ -973,12 +980,12 @@
   function renderEvolution() {
     return '<div class="fg-kb"><p class="lead">An MSD sets in by stages. The same injury goes from simple <strong style="color:var(--accent-l)">discomfort</strong> to nagging <strong style="color:var(--accent-l)">pain</strong>, then to lasting <strong style="color:var(--accent-l)">injury</strong>. The longer the pain lasts, the longer the recovery. That is why acting early matters.</p>'
       + '<div class="evo3"><div class="evo-banner">'
-      + '<div class="eb-stage eb1"><span class="eb-num" aria-hidden="true">1</span><div><span class="eb-name">Discomfort</span><span class="eb-phase">Acute phase · 0 to 6 weeks</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
-      + '<div class="eb-stage eb2"><span class="eb-num" aria-hidden="true">2</span><div><span class="eb-name">Pain</span><span class="eb-phase">Subacute phase · 6 to 12 weeks</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
-      + '<div class="eb-stage eb3"><span class="eb-num" aria-hidden="true">3</span><div><span class="eb-name">Injury</span><span class="eb-phase">Chronic phase · 12+ weeks</span></div></div></div>'
+      + '<div class="eb-stage eb1"><span class="eb-num" aria-hidden="true">1</span><div><span class="eb-name">Discomfort</span><span class="eb-phase">During effort, then it eases off</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
+      + '<div class="eb-stage eb2"><span class="eb-num" aria-hidden="true">2</span><div><span class="eb-name">Pain</span><span class="eb-phase">Even when you\'re not working</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
+      + '<div class="eb-stage eb3"><span class="eb-num" aria-hidden="true">3</span><div><span class="eb-name">Injury</span><span class="eb-phase">Even at rest</span></div></div></div>'
       + '<div class="evo-cols"><div class="evo-col ev1"><h4>The right time to act</h4><p>It pulls or burns <b>under effort</b>, then eases off at rest. <span class="ec-act">This is when to act.</span></p></div>'
       + '<div class="evo-col ev2"><h4>The pain sets in</h4><p>It comes back faster and persists <b>even when you\'re not working</b>. Sleep suffers.</p></div>'
-      + '<div class="evo-col ev3"><h4>Risk of chronicity</h4><p>The pain stays <b>even at rest</b>: long and uncertain recovery.</p></div></div></div></div>';
+      + '<div class="evo-col ev3"><h4>The pain may stay</h4><p>The pain stays <b>even at rest</b>: long and uncertain recovery.</p></div></div></div></div>';
   }
 
   /* ---------- QUIZ ---------- */
@@ -988,7 +995,7 @@
     charge: ['borg', 'borg', 'fatigue', 'controle', 'controle', 'assis', 'disque'],
     sommeil: ['recuperation', 'recuperation', 'recuperation', 'quart', 'quart', 'quart'],
     hygiene: ['hydratation', 'hydratation', 'habitudes', 'habitudes', 'habitudes'],
-    reflexes: ['principe1', 'signaler', 'pousser', 'principe4', 'signaler']
+    reflexes: ['principe2', 'signaler', 'pousser', 'principe4', 'signaler']
   };
   /* Quiz terminé : chaque question manquée mène à sa leçon. */
   function aRevoir(m) {
@@ -1049,7 +1056,7 @@
     }
     else { resultText = 'Answer all the questions (' + sc.answered + ' / ' + sc.total + ').'; resultColor = '#8694ad'; }
 
-    return '<p class="lead">Answer the ' + sc.total + ' questions in the <b style="color:#fff">' + esc(m.title) + '</b> module. <span style="color:#9aa7bd">The correction and explanation appear as soon as you choose an answer</span>; score at least 80 % correct in each module to unlock your certificate.</p>'
+    return '<p class="lead">Choose an answer: you see right away if it is correct. You need <b style="color:#fff">' + sc.need + ' correct answers out of ' + sc.total + '</b>. <span style="color:#9aa7bd">Pass the ' + MODULES.length + ' quizzes to get your certificate.</span></p>'
       + '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px"><div style="flex:1 1 200px;max-width:340px;height:9px;border-radius:999px;background:#1a2332;overflow:hidden"><div style="height:100%;width:' + barPct + '%;border-radius:999px;background:' + barColor + ';transition:width .4s"></div></div><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:.92rem;color:' + statColor + '">' + statText + '</span></div>'
       + '<div style="display:flex;flex-direction:column;gap:22px">' + qs + '</div>'
       + '<div style="margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-weight:700;font-size:1rem;color:' + resultColor + '">' + resultText + '</span>' + retryBtn + '</div>'
@@ -1161,12 +1168,21 @@
     state.borgSel = state.borgSel === n ? null : n;
     // mise à jour ciblée (évite de recharger le modèle/widgets)
     var det = document.getElementById('borgDetail');
-    if (det) det.innerHTML = borgDetail();
+    if (det) {
+      var ligne = document.querySelector('[data-borg="' + n + '"]'), avant = ligne ? ligne.getBoundingClientRect().top : 0;
+      det.innerHTML = borgDetail();
+      if (ligne) {
+        ligne.after(det);
+        window.scrollBy({ top: ligne.getBoundingClientRect().top - avant, behavior: 'instant' }); // le niveau touché reste sous le doigt
+        if (state.borgSel != null) det.scrollIntoView({ block: 'nearest' });
+      }
+    }
     document.querySelectorAll('[data-borg]').forEach(function (b) {
       var on = +b.getAttribute('data-borg') === state.borgSel;
       var badge = BORG_LEVELS[+b.getAttribute('data-borg')].badge;
       b.style.background = on ? 'rgba(255,255,255,.06)' : 'rgba(17,24,39,.5)';
       b.style.borderColor = on ? badge : '#1e293b';
+      b.setAttribute('aria-expanded', on);
     });
   }
 
@@ -1200,14 +1216,17 @@
      coin) et un message dit ce qui se passe. La liste des zones sous le cadre marche toujours. */
   function etatModele(pret) {
     var cadre = document.querySelector('.corps-3d'), msg = document.getElementById('corps3dEtat');
-    if (cadre) cadre.classList.toggle('mv-ready', pret);
-    if (msg) { msg.hidden = pret; if (!pret) msg.textContent = 'The 3D model is not showing. Pick an area in the list below the frame.'; }
+    if (cadre) { cadre.classList.toggle('mv-ready', pret); cadre.classList.toggle('mv-absent', !pret); }
+    if (msg) { msg.hidden = pret; if (!pret) msg.textContent = 'The 3D model is not showing. Pick an area in the list below.'; }
   }
   function initModel() {
     ensureModelViewer();
     if (mvInterval) clearInterval(mvInterval);
     var tries = 0, mv0 = document.getElementById('corps3d');
-    if (mv0) mv0.addEventListener('error', function () { etatModele(false); });
+    if (mv0) {
+      mv0.addEventListener('error', function () { etatModele(false); });
+      mv0.addEventListener('load', function () { applyLayers(); etatModele(true); }); // réseau lent : arrivé après l'abandon
+    }
     // attend que le modèle soit chargé, applique les calques UNE fois, puis s'arrête
     // (avant : ré-application de tous les matériaux toutes les 700 ms, indéfiniment)
     mvInterval = setInterval(function () {
@@ -1233,7 +1252,8 @@
   }
 
   /* ---------- ATTESTATION ---------- */
-  // Métadonnées persistantes uniquement : la signature reste dans cet onglet.
+  // localStorage ne garde que des métadonnées. Une attestation signée sans réseau attend, complète,
+  // dans la file de l'appareil (attFile, voir formation-attestation.js), puis part toute seule.
   var ATT_EN = true, attMemory = null, attSending = false, attRevision = 0, attCaptureCancel = null, attPadReset = null, attIdentityCommit = null;
   var attTransfer = window.TMSAttestation ? window.TMSAttestation.create({
     endpoint: ATTEST_ENDPOINT,
@@ -1242,6 +1262,7 @@
     online: function () { return navigator.onLine !== false; },
     isCurrent: function (person) { var session = window.TMSSession && window.TMSSession.get(); return !!session && session.name === person.name && (session.empId || '') === person.employeeId; }
   }) : null;
+  var attFile = window.TMSAttestation && window.TMSAttestation.duSite ? window.TMSAttestation.duSite(ATTEST_ENDPOINT) : null;
   function attText(fr, en) { return ATT_EN ? en : fr; }
   function attPerson() {
     var input = document.getElementById('attName'), nm = (state.certName || '').trim(), employeeId = input ? input.dataset.empId || '' : '';
@@ -1250,35 +1271,51 @@
   }
   function attStatus() {
     var person = attPerson();
-    if (attMemory && attMemory.name === person.name && (attMemory.employeeId || '') === person.employeeId) return attMemory;
-    return attTransfer ? attTransfer.status(person) : { status: 'unsigned' };
+    var garde = attFile && attFile.de(person), s = attMemory && attMemory.name === person.name && (attMemory.employeeId || '') === person.employeeId ? attMemory
+      : attTransfer ? attTransfer.status(person) : { status: 'unsigned' };
+    // Signée et gardée sur l'appareil : la personne n'a plus rien à faire.
+    if (garde && ['sent', 'incomplete', 'legacy'].indexOf(s.status) === -1) return { status: 'queued', name: garde.name, employeeId: garde.employeeId, date: garde.date };
+    return s;
   }
-  function attRecorded() { return ['sent', 'incomplete', 'legacy'].indexOf(attStatus().status) !== -1; }
+  function attRecorded() { return ['sent', 'incomplete', 'legacy', 'queued'].indexOf(attStatus().status) !== -1; }
   function attStatusLabel() {
     var s = attStatus().status;
     return s === 'sent' ? attText('Transmise', 'Sent') : s === 'incomplete' ? attText('Enregistrée, signature à vérifier', 'Recorded, check signature')
       : s === 'legacy' ? attText('Enregistrement antérieur', 'Previous submission')
+      : s === 'queued' ? (navigator.onLine === false ? attText('Signée, en attente du réseau', 'Signed, waiting for a network') : attText('Signée, pas encore reçue', 'Signed, not received yet'))
       : s === 'waiting' ? attText('En attente de connexion', 'Waiting for a connection')
       : s === 'uncertain' ? attText('Transmission à vérifier', 'Transmission to verify') : attText('À signer', 'To sign');
   }
   function attStatusDescription() {
     var receipt = attStatus(), s = receipt.status;
     if (s === 'sent') return attText('Ta formation et ta signature ont été reçues. Ce reçu reste sur cet appareil jusqu’au changement de travailleur.', 'Your training and signature were received. This receipt stays on this device until you switch worker.');
+    if (s === 'queued') return navigator.onLine === false
+      ? attText('Ton attestation est signée. Elle est gardée sur cet appareil. Elle partira toute seule quand il y aura du réseau et que ce site sera ouvert. Tu n’as rien à refaire.', 'Your certificate is signed. It is kept on this device. It will be sent on its own once there is a network and this site is open. You have nothing to redo.')
+      : attText('Ton attestation est signée. Elle est gardée sur cet appareil. Le service n’a pas encore confirmé qu’il l’a reçue. Nouvel essai chaque minute, tant que ce site est ouvert. Tu n’as rien à refaire.', 'Your certificate is signed. It is kept on this device. The service has not confirmed it yet. A new try is made every minute while this site is open. You have nothing to redo.');
+    if (s === 'incomplete' && attFile && attFile.de(attPerson())) return attText('Ta formation est enregistrée. Ta signature n’est pas encore confirmée. Elle repartira toute seule, tant que ce site est ouvert. Ton attestation ne sera pas comptée deux fois.', 'Your training is recorded. Your signature is not confirmed yet. It will be sent again on its own while this site is open. Your certificate will not be counted twice.');
     if (s === 'incomplete') return attText('La formation a été enregistrée, mais le service n’a pas confirmé la signature. Communique cette référence à ton responsable ; ne renvoie pas une deuxième attestation.', 'Your training was recorded, but the service did not confirm the signature. Give this reference to your supervisor; do not submit a second certificate.');
     if (s === 'legacy') return attText('Cet appareil conserve une ancienne confirmation d’envoi. Le détail de la signature n’est pas disponible. Aucun nouvel envoi automatique.', 'This device has a previous submission confirmation. Signature details are unavailable. Nothing is resent automatically.');
     if (s === 'waiting') return attText('Aucun envoi n’a été effectué hors ligne. Reconnecte-toi, puis signe à nouveau si tu as fermé la page et clique sur Transmettre.', 'Nothing was sent while offline. Reconnect, sign again if you closed the page, then select Send.');
     if (s === 'uncertain') return attText('La réponse du service n’est pas arrivée. Vérifie la connexion, puis transmets à nouveau. Tu peux réessayer sans risque : ton attestation ne sera pas comptée deux fois. Si tu as fermé la page, signe à nouveau.', 'The service response did not arrive. Check the connection, then send again. You can safely try again: your certificate will not be counted twice. If you closed the page, sign again.');
+    if (attFile) return attText('Ta réussite est acquise. Vérifie ton nom, signe et transmets ton attestation. Pas de réseau ? Signe quand même : elle partira plus tard. Ta signature est effacée de cet appareil une fois reçue.', 'You have passed the training. Check your name, sign and send your certificate. No network? Sign anyway: it will be sent later. Your signature is erased from this device once received.');
     return attText('Ta réussite est acquise. Vérifie ton nom, signe et transmets ton attestation. La signature n’est pas conservée sur cet appareil après fermeture.', 'You have passed the training. Check your name, sign and send your certificate. Your signature is not kept on this device after closing.');
   }
   function attReceiptBlock() {
     var receipt = attStatus();
     var date = receipt.sentAt ? new Date(receipt.sentAt) : receipt.date ? new Date(receipt.date + 'T12:00:00') : null;
     var when = date && !isNaN(date.getTime()) ? date.toLocaleString(ATT_EN ? 'en-CA' : 'fr-CA', receipt.sentAt ? {} : { year: 'numeric', month: 'long', day: 'numeric' }) : '';
-    return '<div class="fg-receipt" role="status" style="margin:16px 0;padding:16px;border:1px solid #334155;border-radius:12px;color:#cbd5e1;overflow-wrap:anywhere">'
+    return '<div class="fg-receipt" role="status" tabindex="-1" style="margin:16px 0;padding:16px;border:1px solid #334155;border-radius:12px;color:#cbd5e1;overflow-wrap:anywhere">'
       + '<strong style="display:block;color:#fff">' + esc(attStatusLabel()) + '</strong><p style="margin:6px 0">' + esc(attStatusDescription()) + '</p>'
       + (when ? '<p style="margin:6px 0">' + esc(when) + '</p>' : '')
       + (receipt.recordId ? '<p style="margin:6px 0">' + attText('Référence : ', 'Reference: ') + esc(receipt.recordId) + '</p>' : '')
+      + (receipt.status === 'queued' && navigator.onLine !== false ? '<button class="fg-ghost" data-act="renvoyer" style="font:inherit;font-weight:700;margin:0 10px 10px 0;padding:10px 16px;border:0;border-radius:8px;background:#047857;color:#fff;cursor:pointer">' + attText('Envoyer maintenant', 'Send now') + '</button>' : '')
       + (attRecorded() ? '<button class="fg-ghost" data-act="printCert" style="font:inherit;padding:10px 16px;border:1px solid #64748b;border-radius:8px;background:#111c2e;color:#fff;cursor:pointer">' + attText('Imprimer / enregistrer une copie', 'Print / save a copy') + '</button>' : '') + '</div>';
+  }
+  /* The send has just answered: the receipt ("Sent", "Kept on this device") comes on screen and the keyboard lands on it.
+     Otherwise, on a phone, the person stays at the bottom of the certificate, not knowing whether it went through. */
+  function montrerRecu() {
+    var recu = app.querySelector('.fg-receipt'); if (!recu) return;
+    try { recu.scrollIntoView({ block: 'center', behavior: 'instant' }); recu.focus({ preventScroll: true }); } catch (e) {}
   }
   function resetAttestation(clear) {
     attRevision++; attSending = false; attMemory = null;
@@ -1303,6 +1340,28 @@
       if (!committed && (next.previous || (state.certName && state.certName !== next.name))) resetAttestation(!next.external);
       state.certName = next.name || '';
       if (!committed && !next.external && state.view === 'sommaire' && next.previous) render(true);
+    });
+    // La file a bougé (envoi réussi, nom corrigé) ou le réseau a changé : l'état affiché suit.
+    window.addEventListener('tms:attestations', function (event) {
+      var d = event.detail || {}, person = attPerson();
+      if (d.name !== person.name || (d.employeeId || '') !== person.employeeId) return;
+      if (d.receipt) attMemory = d.receipt;
+      if (attSending || state.view !== 'sommaire') return;
+      var ici = document.activeElement, surRecu = !!(ici && ici.closest && ici.closest('.fg-receipt'));
+      render(true);
+      if (surRecu) montrerRecu();
+    });
+    ['online', 'offline'].forEach(function (type) {
+      window.addEventListener(type, function () { if (!attSending && state.view === 'sommaire' && attStatus().status === 'queued') render(true); });
+    });
+  }
+  /* « Envoyer maintenant » : l'essai qui se fait déjà tout seul, sans attendre la minute. */
+  function renvoyer() {
+    if (!attFile) return;
+    showSaveMsg('pending', attText('Transmission en cours…', 'Sending…'));
+    attFile.envoyer('bouton').then(function () {
+      if (state.view !== 'sommaire' || attStatus().status !== 'queued') return;
+      showSaveMsg('warn', attText('Pas de réponse du service. Ton attestation reste gardée sur cet appareil. Un nouvel essai se fera tout seul.', 'No answer from the service. Your certificate stays on this device. A new try will be made on its own.'));
     });
   }
 
@@ -1367,7 +1426,8 @@
       render(true);
       if (result.persisted === false && result.receipt) showSaveMsg('warn', attText('Enregistrement reçu, mais ce navigateur n’a pas conservé le reçu. Imprime une copie maintenant.', 'The submission was received, but this browser could not save the receipt. Print a copy now.'));
       else if (result.status === 'invalid') showSaveMsg('warn', attText('Le dossier est incomplet. Vérifie les quiz, le nom et la signature.', 'The submission is incomplete. Check the quizzes, name and signature.'));
-      else if (result.persisted === false) showSaveMsg('warn', attText('Le navigateur ne peut pas sauvegarder l’état. Garde cette page ouverte pour réessayer.', 'The browser cannot save the status. Keep this page open to retry.'));
+      else if (result.persisted === false && attStatus().status !== 'queued') showSaveMsg('warn', attText('Le navigateur ne peut pas sauvegarder l’état. Garde cette page ouverte pour réessayer.', 'The browser cannot save the status. Keep this page open to retry.'));
+      else montrerRecu();
     });
   }
   // Le verrou réseau et le reçu sont gérés par formation-attestation.js.
@@ -1445,15 +1505,31 @@
     try { var sess = window.TMSSession && window.TMSSession.get(); if (!person.employeeId && sess && sess.manual && sess.name === person.name) payload.manualName = true; } catch (e) {}
     var done = false, node = null, timer;
     function clean() { clearTimeout(timer); if (node) { node.remove(); node = null; } }
+    // Gardée sur l'appareil avant l'envoi, signature comprise : si le réseau manque ou si la page se
+    // ferme, elle partira toute seule. Session non conservée : rien à garder, l'envoi sera refusé.
+    var session = window.TMSSession && window.TMSSession.get();
+    var fileOk = attFile && session && session.name === person.name && (session.empId || '') === person.employeeId;
+    function garder() { return fileOk ? attFile.ajouter(payload).catch(function () { return null; }) : Promise.resolve(null); }
+    if (fileOk) garder();
     function finish(image) {
       if (done || token !== attRevision) return;
       done = true; clean(); attCaptureCancel = null;
       payload.image = image || '';
-      attTransfer.send(payload).then(cb);
+      garder().then(function (dossier) {
+        if (token !== attRevision) return;
+        if (dossier) payload.date = dossier.payload.date;
+        attTransfer.send(payload).then(function (result) {
+          // Reçue avec la signature : plus rien à garder sur l'appareil.
+          var fini = dossier && result.status === 'sent' ? attFile.retirer(dossier.ref).catch(function () {}) : Promise.resolve();
+          fini.then(function () { cb(result); });
+        });
+      });
     }
     attCaptureCancel = function () { done = true; clean(); };
-    if (navigator.onLine === false) { finish(''); return; }
-    timer = setTimeout(function () { finish(''); }, 4000);
+    // Hors ligne aussi : la copie en image partira avec la signature.
+    if (navigator.onLine === false && !fileOk) { finish(''); return; }
+    // Sans réseau, rien ne presse : un vieux téléphone peut prendre plus de 4 s pour la copie.
+    timer = setTimeout(function () { finish(''); }, navigator.onLine === false ? 15000 : 4000);
     loadShot(function () {
       if (done || token !== attRevision) return;
       var ms = window.modernScreenshot;
@@ -1569,6 +1645,7 @@
         else if (a === 'getCert') getCert();
         else if (a === 'save') saveCert();
         else if (a === 'printCert' && allModulesDone() && attRecorded()) window.print();
+        else if (a === 'renvoyer') renvoyer();
       });
     });
     app.querySelectorAll('[data-zoom]').forEach(function (el) {
@@ -1641,7 +1718,7 @@
     window.addEventListener('pagehide', _tFlush);
     window.addEventListener('beforeunload', _tFlush);
     render();
-    initAttestationEvents(); // Aucun POST automatique : signature + action volontaire requises.
+    initAttestationEvents(); // Seule une attestation déjà signée et transmise par la personne part d'elle-même (attFile).
   }
   if (document.readyState !== 'loading') init();
   else document.addEventListener('DOMContentLoaded', init);

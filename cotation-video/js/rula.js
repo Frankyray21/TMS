@@ -2,7 +2,7 @@
    rula.js — Le modèle de cotation RULA
    Rapid Upper Limb Assessment (McAtamney & Corlett, Applied Ergonomics 24, 1993)
 
-   Même contrat que reba.js : module pur, aucune dépendance, aucun DOM.
+   Même contrat que reba.js : module pur, aucun DOM, libellés dans textes.js.
    Il consomme les mêmes angles et rend un score 1–7 sur quatre niveaux d'action.
 
    RULA n'est pas un REBA allégé : il pèse davantage le membre supérieur, découpe
@@ -11,6 +11,8 @@
    et du travail de précision, là où REBA, conçu pour le corps entier en
    manutention, est mal placé.
    ============================================================================ */
+
+import { avecTextes } from "./textes.js";
 
 /* ---------- Tables officielles ----------------------------------------------
    Indexées à partir de 1, la case [0] laissée vide pour se lire comme la
@@ -69,15 +71,11 @@ const TABLE_C = [null,
 
 /* Les quatre niveaux d'action de la méthode. */
 export const NIVEAUX = [
-  { min: 1, max: 2, niveau: 1, libelle: "Acceptable",
-    action: "Posture acceptable si elle n'est pas tenue longtemps ni répétée.", couleur: "vert" },
-  { min: 3, max: 4, niveau: 2, libelle: "À investiguer",
-    action: "Examen plus poussé nécessaire ; des changements peuvent s'imposer.", couleur: "jaune" },
-  { min: 5, max: 6, niveau: 3, libelle: "À corriger bientôt",
-    action: "Examen et modifications requis à brève échéance.", couleur: "orange" },
-  { min: 7, max: 7, niveau: 4, libelle: "À corriger immédiatement",
-    action: "Examen et modifications requis sans délai.", couleur: "rouge" }
-];
+  { min: 1, max: 2, niveau: 1, couleur: "vert" },     // acceptable
+  { min: 3, max: 4, niveau: 2, couleur: "jaune" },    // à investiguer
+  { min: 5, max: 6, niveau: 3, couleur: "orange" },   // à corriger bientôt
+  { min: 7, max: 7, niveau: 4, couleur: "rouge" }     // à corriger immédiatement
+].map(n => avecTextes(n, { libelle: `rula.n${n.niveau}`, action: `rula.a${n.niveau}` }));
 
 export function niveauDeRisque(rula) {
   return NIVEAUX.find(n => rula >= n.min && rula <= n.max) || NIVEAUX[NIVEAUX.length - 1];

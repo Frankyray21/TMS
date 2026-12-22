@@ -1,0 +1,79 @@
+/* Textes que lit une personne peu à l'aise en lecture : exacts d'abord, puis courts et en mots courants. */
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const lire = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+
+/* Inconfort, douleur, lésion : les signes disent où on en est. Une durée (« 0 à 6 semaines ») faisait croire
+   à une personne qui a mal au repos depuis deux semaines qu'elle en était au premier stade. */
+for (const f of ["index.html", "index.en.html", "formation.html", "formation.en.html", "formation-guidee.js", "formation-guidee.en.js"]) {
+  test(f + " : les trois étapes montrent un signe, jamais une durée", () => {
+    const etapes = [...lire(f).matchAll(/class="eb-phase">([^<]+)</g)].map(m => m[1]);
+    assert.equal(etapes.length, 3);
+    for (const e of etapes) assert.doesNotMatch(e, /\d|semaine|week|phase/i, e);
+  });
+}
+
+/* Le quiz de la formation guidée est lu dans son vrai code. */
+function quiz(fichier) {
+  const s = lire(fichier), i = s.indexOf("var MODULES = ["), j = s.indexOf("\n  ];", i);
+  return new Function("return " + s.slice(i + 14, j + 4))().flatMap(m => m.quiz.map((q, n) => ({ ou: m.id + " " + (n + 1), ...q })));
+}
+const mots = t => t.split(/\s+/).filter(x => /[\p{L}\d]/u.test(x)).length;
+
+for (const f of ["formation-guidee.js", "formation-guidee.en.js"]) {
+  test(f + " : aucune phrase d'explication du quiz ne dépasse 20 mots", () => {
+    for (const q of quiz(f)) for (const phrase of q.explain.split(/(?<=[.!?…])\s+/)) {
+      assert.ok(mots(phrase) <= 20, `${q.ou} : ${mots(phrase)} mots : ${phrase}`);
+    }
+  });
+}
+
+test("titres du bilan, familles de contraintes et leçons : des mots courants", () => {
+  const savants = /chronicisation|chronicité|chronicity|biomécanique des mouvements|movement biomechanics|biomechanics of your movements|\((?:biomécanique|individuel|environnement|biomechanical|individual|environmental)\)/i;
+  for (const f of ["evaluation/bilan.js", "index.html", "index.en.html", "partie-2.html", "partie-2.en.html", "formation.html", "formation.en.html",
+    "formation-2.html", "formation-2.en.html", "formation-guidee.js", "formation-guidee.en.js", "app.js", "app.en.js"]) {
+    assert.doesNotMatch(lire(f), savants, f);
+  }
+});
+
+/* Un même conseil partout : à qui parler d'une douleur, et à quelle hauteur travailler. */
+test("douleur : le superviseur d'abord, jamais « un collègue » ; bras levés : entre les hanches et les épaules", () => {
+  for (const f of ["app.js", "app.en.js", "evaluation/plan.js"]) {
+    /* plan.js garde les anciens libellés à gauche des deux-points, pour retrouver les mesures déjà enregistrées */
+    const textes = lire(f).split("\n").map(l => l.replace(/^\s*"[^"]+": /, "")).join("\n");
+    assert.doesNotMatch(textes, /à un collègue, un supérieur|to a coworker, a supervisor|travailler à hauteur d'épaule|work at shoulder height/, f);
+    assert.match(textes, /superviseur immédiat, puis au conseiller|immediate supervisor, then to the health and safety advisor/, f);
+  }
+});
+
+test("plan déjà enregistré : l'ancienne mesure « douleur » mène à la nouvelle, sans doublon", () => {
+  const s = lire("evaluation/plan.js"), i = s.indexOf("var ANCIENNES = "), table = new Function("return " + s.slice(i + 16, s.indexOf("\n};", i) + 2))();
+  for (const [vieux, neuf] of Object.entries(table["s-douleur"])) assert.ok(!(neuf in table["s-douleur"]), vieux);
+  assert.match(table["s-douleur"]["Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité."], /superviseur immédiat/);
+  assert.match(table["s-douleur"]["Report your pain early to a coworker, a supervisor or the health and safety committee."], /immediate supervisor/);
+});
+
+/* La fenêtre « Les bons réflexes » renvoie à une partie qui existe, dans la bonne langue. */
+test("« Les bons réflexes » : le bas de la fenêtre mène à la partie qui les détaille", () => {
+  const pages = ["index", "partie-2", "partie-3", "partie-4", "partie-5", "formation", "formation-2", "formation-3", "formation-4", "formation-5", "evaluation/index"];
+  for (const nom of pages) for (const ext of [".html", ".en.html"]) {
+    const page = nom + ext, pied = lire(page).match(/<p class="refl-foot">.*?<\/p>/);
+    assert.ok(pied, page);
+    assert.doesNotMatch(pied[0], /plus bas dans la page|further down the page/, page);
+    const href = pied[0].match(/href="([^"#]*)#reflexes"/);
+    assert.ok(href, page + " : lien vers la partie");
+    const cible = href[1] || page;
+    assert.equal(/\.en\.html$/.test(cible), ext === ".en.html", page + " -> " + cible);
+    assert.match(lire(cible), /id="reflexes"/, page + " -> " + cible);
+  }
+});
+
+for (const f of ["formation-guidee.js", "formation-guidee.en.js"]) {
+  test(f + " : le quiz, sa correction et sa source s'écrivent sans tiret long", () => {
+    for (const q of quiz(f)) assert.doesNotMatch(JSON.stringify(q), /[—–]/, q.ou);
+  });
+}

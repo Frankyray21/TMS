@@ -199,3 +199,57 @@ for (const [langue, debut] of [['fr', 'À la fin, tu sauras'], ['en', 'By the en
     });
   });
 }
+
+/* Au téléphone, la liste des 11 niveaux dépasse l'écran : le détail s'ouvre sous le niveau choisi. */
+for (const langue of ['fr', 'en']) {
+  test(`${langue} : échelle de l'effort, le détail suit le niveau choisi`, () => {
+    const { f } = formation(langue), borg = { id: 'borg', extra: 'borg' };
+    for (const n of [0, 7, 10]) {
+      f.state.borgSel = n;
+      const html = f.renderGeneric(borg), ici = html.indexOf('id="borgDetail"');
+      assert.equal(html.split('id="borgDetail"').length, 2, 'un seul détail');
+      assert.ok(html.indexOf(`data-borg="${n}"`) < ici && (n === 10 || ici < html.indexOf(`data-borg="${n + 1}"`)), 'niveau ' + n);
+      assert.match(html, new RegExp(`data-borg="${n}" aria-expanded="true"`));
+      assert.equal((html.match(/aria-expanded="true"/g) || []).length, 1);
+    }
+  });
+
+  test(`${langue} : le quiz dit combien de bonnes réponses il faut, sans pourcentage`, () => {
+    const { f, app } = formation(langue);
+    f.MODULES.forEach((m, mi) => {
+      f.go('viewer', quizDe(f, mi));
+      const s = f.moduleScore(m), debut = texte(app.innerHTML);
+      assert.ok(debut.includes(langue === 'fr' ? `${s.need} bonnes réponses sur ${s.total}` : `${s.need} correct answers out of ${s.total}`), m.id);
+      assert.doesNotMatch(debut, /80 %/, m.id);
+    });
+  });
+
+  test(`${langue} : la diapo d'ouverture des principes nomme les 4 règles qui suivent`, () => {
+    const { f } = formation(langue), notions = f.MODULES.flatMap(m => m.notions);
+    const html = f.renderGeneric(notions.find(n => n.id === 'principes'));
+    for (const id of ['principe1', 'principe2', 'principe3', 'principe4']) assert.ok(html.includes(`<li>${notions.find(n => n.id === id).title}</li>`), id);
+  });
+}
+
+test('fr : le lecteur d\'écran lit le message de chaque diapo, comme en anglais', () => {
+  const { f } = formation('fr');
+  for (const n of f.MODULES.flatMap(m => m.notions).filter(n => ['statique', 'disque', 'controle', 'gallery'].includes(n.extra)))
+    assert.match(f.renderGeneric(n), /<div class="fg-lu"><p>[^<]{20,}<\/p>/, n.id);
+});
+
+test('un corps 3D qui ne vient pas ne laisse pas de cadre vide au-dessus de la liste', () => {
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'formation-parcours.css'), 'utf8'), /\.corps-3d\.mv-absent\{display:none!important\}/);
+  for (const nom of ['formation-guidee.js', 'formation-guidee.en.js']) assert.match(fs.readFileSync(path.join(__dirname, '..', nom), 'utf8'), /classList\.toggle\('mv-absent', !pret\)/, nom);
+});
+
+/* En-tête du site mesuré : 123 px jusqu'à 640 px de large, 103 px jusqu'à 980, 77 px au-delà. */
+test('la barre du module se colle sous l\'en-tête, jamais dessous à moitié', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'formation-parcours.css'), 'utf8');
+  assert.match(css, /\.fg-barre-fixe\{position:sticky;top:77px\}/);
+  assert.match(css, /max-width:980px\)\{\.fg-barre-fixe\{top:103px\}/);
+  assert.match(css, /max-width:640px\),\(max-height:520px\)\{\.fg-barre-fixe\{position:static\}/);
+  for (const nom of ['formation-guidee.js', 'formation-guidee.en.js']) {
+    const src = fs.readFileSync(path.join(__dirname, '..', nom), 'utf8');
+    assert.equal(src.split('class="fg-barre-fixe"').length, 2, nom); assert.doesNotMatch(src, /position:sticky;top:59px/, nom);
+  }
+});

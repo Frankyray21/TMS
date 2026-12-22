@@ -147,11 +147,25 @@ eq("déplacement donné directement",
 console.log("Mains au ras du sol");
 const pose = sequenceDemo()[0].monde.map(p => ({ ...p }));
 const sol = Math.max(...[P.TALON_G, P.TALON_D, P.PIED_G, P.PIED_D].map(i => pose[i].y));
-for (const i of [P.POIGNET_G, P.POIGNET_D]) pose[i].y = sol + 0.04;
+for (const i of [P.POIGNET_G, P.POIGNET_D, P.INDEX_G, P.INDEX_D, P.AURICULAIRE_G, P.AURICULAIRE_D]) pose[i].y = sol + 0.04;
 const auSol = mesuresLevage(pose);
 eq("la hauteur des mains ne descend pas sous le sol", auSol.V, 0);
 vrai("un levage au sol reste dans le domaine de la méthode",
      calculerNIOSH({ origine: { H: 30, V: auSol.V, A: 0 }, destination: { V: 75 }, poids: 5, frequence: 1 }).plr > 0);
+
+/* H et V se prennent à la jointure du milieu de la main, là où la charge est tenue, pas au poignet. */
+console.log("Prise mesurée à la main");
+{
+  const p = sequenceDemo()[0].monde.map(q => ({ ...q })), z = (p[P.CHEVILLE_G].z + p[P.CHEVILLE_D].z) / 2;
+  for (const [po, ix, au, x] of [[P.POIGNET_G, P.INDEX_G, P.AURICULAIRE_G, 0.2], [P.POIGNET_D, P.INDEX_D, P.AURICULAIRE_D, -0.2]]) {
+    p[po] = { ...p[po], x, y: sol - 0.80, z: z + 0.40 };          // poignets à 40 cm devant les chevilles, à 80 cm du sol
+    p[ix] = { ...p[ix], x: x * 0.85, y: sol - 0.74, z: z + 0.48 };  // jointures 8 cm plus loin et 6 cm plus bas
+    p[au] = { ...p[au], x: x * 1.15, y: sol - 0.74, z: z + 0.48 };
+  }
+  const m = mesuresLevage(p);
+  proche("H à la prise", m.H, 48, 0.1);
+  proche("V à la prise", m.V, 74, 0.1);
+}
 
 console.log("Niveaux");
 eq("IL 0,8 → acceptable",     niveauDeRisque(0.8).niveau, 1);

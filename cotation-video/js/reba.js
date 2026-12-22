@@ -2,13 +2,16 @@
    reba.js — Le modèle de cotation REBA
    Rapid Entire Body Assessment (Hignett & McAtamney, Applied Ergonomics 31, 2000)
 
-   Module pur : aucune dépendance, aucun DOM, aucune notion de vidéo.
+   Module pur : aucun DOM, aucune notion de vidéo. Seuls les libellés viennent
+   d'ailleurs (textes.js), pour exister en français et en anglais.
    Entrée  : des angles articulaires (degrés) + les paramètres non observables.
    Sortie  : le score REBA détaillé, décomposé, traçable.
 
    C'est volontairement séparé de l'estimation de pose : le jour où l'on change
    de détecteur, ce fichier ne bouge pas. Et il se teste sans navigateur.
    ============================================================================ */
+
+import { avecTextes } from "./textes.js";
 
 /* ---------- Tables officielles ----------------------------------------------
    Recopiées de la feuille REBA publiée. Indexées à partir de 1 : la case [0]
@@ -73,12 +76,12 @@ const TABLE_C = [null,
 
 /* Les cinq niveaux de risque de la méthode. */
 export const NIVEAUX = [
-  { min:  1, max:  1, niveau: 0, libelle: "Négligeable",  action: "Aucune intervention nécessaire.",                     couleur: "vert" },
-  { min:  2, max:  3, niveau: 1, libelle: "Faible",       action: "Une intervention peut être nécessaire.",              couleur: "vert" },
-  { min:  4, max:  7, niveau: 2, libelle: "Moyen",        action: "Intervention nécessaire.",                            couleur: "jaune" },
-  { min:  8, max: 10, niveau: 3, libelle: "Élevé",        action: "Intervention nécessaire rapidement.",                 couleur: "orange" },
-  { min: 11, max: 15, niveau: 4, libelle: "Très élevé",   action: "Intervention immédiate.",                             couleur: "rouge" }
-];
+  { min:  1, max:  1, niveau: 0, couleur: "vert" },     // négligeable
+  { min:  2, max:  3, niveau: 1, couleur: "vert" },     // faible
+  { min:  4, max:  7, niveau: 2, couleur: "jaune" },    // moyen
+  { min:  8, max: 10, niveau: 3, couleur: "orange" },   // élevé
+  { min: 11, max: 15, niveau: 4, couleur: "rouge" }     // très élevé
+].map(n => avecTextes(n, { libelle: `reba.n${n.niveau}`, action: `reba.a${n.niveau}` }));
 
 export function niveauDeRisque(reba) {
   return NIVEAUX.find(n => reba >= n.min && reba <= n.max) || NIVEAUX[NIVEAUX.length - 1];
@@ -267,7 +270,7 @@ export function severite(cote, max) {
   return 3;                                // rouge
 }
 
-export const ETIQUETTES_SEVERITE = ["Confort", "À surveiller", "Élevé", "Contraignant"];
+export const ETIQUETTES_SEVERITE = avecTextes([], { 0: "sev.0", 1: "sev.1", 2: "sev.2", 3: "sev.3" });
 
 /* ---------- Agrégation sur une séquence ------------------------------------
    Une cote décrit un instant. Une tâche, non. Ces fonctions résument une suite

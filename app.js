@@ -228,6 +228,18 @@ if('IntersectionObserver' in window){
 window.addEventListener('resize',function(){var a=document.querySelector('.toc-link.active');if(a)moveInd(a);});
 // en-tete mobile auto-masquant : se cache au scroll vers le bas, reapparait au scroll vers le haut (passif + rAF, zero cout)
 (function(){var toc=document.querySelector('.toc');if(!toc)return;var last=0,ticking=false;function upd(){var y=window.scrollY||document.documentElement.scrollTop||0;if(window.innerWidth>980){toc.classList.remove('toc-hidden');last=y;ticking=false;return;}if(y>last&&y>240)toc.classList.add('toc-hidden');else if(y<last-4)toc.classList.remove('toc-hidden');last=y<0?0:y;ticking=false;}window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});})();
+// Téléphone et tablette : le sommaire se range derrière « Menu ». Déplié, il remplissait le premier écran.
+(function(){
+  var toc=document.querySelector('.toc'),nav=document.getElementById('tocNav'),loupe=document.getElementById('searchOpen');if(!toc||!nav)return;
+  var b=document.createElement('button');b.type='button';b.className='toc-menu';b.setAttribute('aria-controls','tocNav');b.innerHTML='<span aria-hidden="true">☰</span> Menu';
+  function ouvrir(o){toc.classList.toggle('menu-ouvert',o);b.setAttribute('aria-expanded',String(o));}
+  ouvrir(false);toc.insertBefore(b,loupe||nav);
+  b.addEventListener('click',function(){ouvrir(!toc.classList.contains('menu-ouvert'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))ouvrir(false);});
+  document.addEventListener('click',function(e){if(!toc.contains(e.target))ouvrir(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toc.classList.contains('menu-ouvert')){ouvrir(false);b.focus();}});
+  window.addEventListener('scroll',function(){if(toc.classList.contains('toc-hidden'))ouvrir(false);},{passive:true});
+})();
 // bascule FR/EN : memoriser la langue choisie au clic (ex-script inline du <head>)
 document.querySelectorAll('.langswitch a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('tms_lang',a.getAttribute('lang'));}catch(e){}});});
 // FR/EN (.langswitch) ET sélecteur Base/Formation (.switch) : ne restent pas affichés -> visibles près du sommet (y<=140), se masquent ensemble au scroll vers le bas, reviennent au scroll vers le haut (passif + rAF, desktop ET mobile)
@@ -322,12 +334,15 @@ document.querySelectorAll('.faccard').forEach(function(c){
   ITEMS.push({k:'Section',label:'Quiz prévention TMS',sub:'#quiz',go:'#quiz',kw:'quiz test questions connaissances évaluation'});
   ITEMS.push({k:'Page',label:'Ma formation : quiz et attestation',sub:'formation-guidee.html',go:'formation-guidee.html',kw:'quiz attestation certificat formation guidée score'});
   var filtered=[],active=0;
+  /* Le lecteur d'écran annonce le résultat où sont les flèches ; le clavier reste dans le champ. */
+  [['role','combobox'],['aria-autocomplete','list'],['aria-expanded','true'],['aria-controls','cmdkList']].forEach(function(p){input.setAttribute(p[0],p[1]);});
+  function dire(){input.setAttribute('aria-activedescendant',filtered.length?'cmdk-'+active:'');}
   function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
-  function render(q){q=norm((q||'').trim());filtered=ITEMS.filter(function(it){return !q||norm(it.label).indexOf(q)>-1||norm(it.kw).indexOf(q)>-1;});active=0;
+  function render(q){q=norm((q||'').trim());filtered=ITEMS.filter(function(it){return !q||norm(it.label).indexOf(q)>-1||norm(it.kw).indexOf(q)>-1;});active=0;dire();
     if(!filtered.length){list.innerHTML='<div class="cmdk-empty">Aucun résultat. Essaie « dos », « sommeil », « genoux »…</div>';return;}
-    list.innerHTML=filtered.map(function(it,i){return '<div class="cmdk-item'+(i===0?' active':'')+'" data-i="'+i+'" role="option" aria-selected="'+(i===0)+'"><span class="ci-k">'+it.k+'</span><span>'+it.label+'</span>'+(it.sub?'<span class="ci-sub">'+it.sub+'</span>':'')+'</div>';}).join('');
+    list.innerHTML=filtered.map(function(it,i){return '<div class="cmdk-item'+(i===0?' active':'')+'" id="cmdk-'+i+'" data-i="'+i+'" role="option" aria-selected="'+(i===0)+'"><span class="ci-k">'+it.k+'</span><span>'+it.label+'</span>'+(it.sub?'<span class="ci-sub">'+it.sub+'</span>':'')+'</div>';}).join('');
     Array.prototype.forEach.call(list.children,function(el){el.addEventListener('click',function(){pick(+el.dataset.i);});});}
-  function upd(){Array.prototype.forEach.call(list.children,function(el,i){el.classList.toggle('active',i===active);el.setAttribute('aria-selected',i===active);});var a=list.children[active];if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});}
+  function upd(){dire();Array.prototype.forEach.call(list.children,function(el,i){el.classList.toggle('active',i===active);el.setAttribute('aria-selected',i===active);});var a=list.children[active];if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});}
   function openK(){lastFocus=document.activeElement;lockScroll();bgInert(true);cmdk.classList.add('open');input.value='';render('');setTimeout(function(){input.focus();},40);}
   function closeK(){if(!cmdk.classList.contains('open'))return;cmdk.classList.remove('open');bgInert(false);unlockScroll();if(lastFocus)lastFocus.focus();}
   function pick(i){var it=filtered[i];if(!it)return;closeK();
@@ -336,7 +351,7 @@ document.querySelectorAll('.faccard').forEach(function(c){
     var t=document.querySelector(it.go);if(t){t.scrollIntoView({behavior:RM?'auto':'smooth'});t.setAttribute('tabindex','-1');setTimeout(function(){t.focus({preventScroll:true});},RM?0:450);}}
   openBtn.addEventListener('click',openK);
   input.addEventListener('input',function(){render(input.value);});
-  input.addEventListener('keydown',function(e){if(e.key==='Escape'){closeK();}else if(e.key==='ArrowDown'){e.preventDefault();active=Math.min(active+1,filtered.length-1);upd();}else if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(active-1,0);upd();}else if(e.key==='Enter'){pick(active);}});
+  input.addEventListener('keydown',function(e){if(e.key==='Escape'){closeK();}else if(e.key==='ArrowDown'){e.preventDefault();active=Math.min(active+1,filtered.length-1);upd();}else if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(active-1,0);upd();}else if(e.key==='Enter'){e.preventDefault();pick(active);}});
   cmdk.addEventListener('click',function(e){if(e.target===cmdk)closeK();});
   /* Un seul champ dans cette fenêtre (les flèches parcourent la liste) : Tab y reste. */
   cmdk.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();input.focus();}});
@@ -436,7 +451,7 @@ const DETAILS = {
     voirAussi: ["charges", "efforts", "torsion"]
   },
   "bras-leves": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
     categorie: "Situation à risque · famille biomécanique", titre: "Travail bras levés", icone: "🙆", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Travailler les mains au-dessus des épaules garde les tendons de ton épaule en tension et les irrigue mal.",
     exemples: [
@@ -445,7 +460,7 @@ const DETAILS = {
       "Poser des panneaux ou des fixations au plafond."
     ],
     prevention: [
-      "Utilise une plateforme pour travailler à hauteur d'épaule.",
+      "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
       "Limite la durée des tâches bras levés et alterne (moins de 2 h par jour au total, en courtes séquences).",
       "Prépare le matériel à portée de main avant de monter."
     ],
@@ -487,7 +502,7 @@ const DETAILS = {
     voirAussi: ["postures", "espace-travail"]
   },
   "prise-serree": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
     categorie: "Situation à risque · famille biomécanique", titre: "Prise serrée", icone: "✊", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Serrer fort un outil, surtout du bout des doigts, sollicite intensément les tendons de ta main et de ton avant-bras.",
     exemples: [
@@ -602,7 +617,7 @@ const DETAILS = {
     voirAussi: ["manutention", "charges", "prise-serree"]
   },
   "postures": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
     categorie: "Sous-facteur biomécanique", titre: "Posture", icone: "🧘", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Une articulation qui s'éloigne de sa position neutre, comme un dos courbé ou un cou fléchi, se surcharge vite.",
     exemples: [
@@ -903,7 +918,7 @@ const DETAILS = {
     ],
     prevention: [
       "Prends au sérieux les premiers signaux : gêne, raideur, fourmillements.",
-      "Parles-en tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
+      "Signale ta douleur tôt à ton superviseur immédiat, puis au conseiller ou au comité santé-sécurité.",
       "Ajuste vite ton poste ou ton rythme, et consulte sans attendre."
     ],
     zones: [],
@@ -1029,7 +1044,7 @@ const SIM_ITEMS = [
   { cle: "s-sol", libelle: "Sol inégal, glissant ou encombré", poids: 1, cat: "env", conseil: "Entretenir et dégager les sols.", fiches: ["sol-inegal", "surface-appui"] },
   { cle: "s-outils", libelle: "Outils mal adaptés ou mal entretenus", poids: 2, cat: "env", conseil: "Privilégie la prise pleine main plutôt que la pince.", fiches: ["outils", "prise-serree"] }
 ];
-const SIM_CATS = { bio: "Contraintes de la tâche (biomécanique)", ind: "La personne (individuel)", env: "Le poste de travail et le milieu (environnement)" };
+const SIM_CATS = { bio: "La tâche", ind: "La personne", env: "Le poste et le milieu" };
 
 /* Bilan de l'évaluation : le contenu vient des fiches (DETAILS), des zones (ZONES) et des parties du site.
    Chaque case de SIM_ITEMS pointe vers ses fiches ; la première fournit le « pourquoi » et les pistes. */
@@ -1848,7 +1863,7 @@ function calculerSim() {
 
   const combo = $("#sim-combo");
   if (cats.size >= 2 && coches.length) {
-    combo.textContent = "⚠️ Facteurs présents dans " + cats.size + " familles : la combinaison multiplie le risque (score majoré de " + Math.round((mult - 1) * 100) + " %).";
+    combo.textContent = "⚠️ Cases cochées dans " + cats.size + " familles : ensemble, elles augmentent le risque (score plus haut de " + Math.round((mult - 1) * 100) + " %).";
   } else if (coches.length) {
     combo.textContent = "Facteurs d'une seule famille : le risque grimpe dès que plusieurs familles se combinent.";
   } else {
@@ -1890,7 +1905,13 @@ function calculerSim() {
   };
   document.dispatchEvent(new CustomEvent("tms:evaluation", { detail: window.TMS_EVAL }));
 }
-formSim.addEventListener("change", calculerSim);
+/* Cocher fait grandir le résumé au-dessus des cases (258 px au téléphone à la première) :
+   la ligne touchée reste sous le doigt, et le toucher suivant tombe au bon endroit. */
+formSim.addEventListener("change", e => {
+  const ligne = e.target.closest(".case"), haut = ligne && ligne.getBoundingClientRect().top;   /* sans ligne : le plan remet d'un coup les cases gardées */
+  calculerSim();
+  if (ligne) window.scrollBy({ top: ligne.getBoundingClientRect().top - haut, behavior: "instant" });
+});
 $("#sim-raz").addEventListener("click", () => {
   formSim.querySelectorAll("input").forEach(i => { i.checked = false; });
   Object.keys(conseilsOuverts).forEach(k => { delete conseilsOuverts[k]; });
@@ -1989,6 +2010,15 @@ if (voileSim) {
   var $=function(s){return document.querySelector(s);};
   /* Surcouche ouverte depuis le bilan de l'évaluation : l'évaluation reste ouverte dessous */
   function simOuvert(){var s=document.getElementById("voile-sim");return !!(s&&s.classList.contains("ouvert"));}
+  /* Tab reste dans la fenêtre du dessus : sinon le clavier passe derrière, dans une page qu'on ne voit plus.
+     La fiche (.voile) a déjà la sienne ; les boutons d'une vidéo restent atteignables. */
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Tab"||document.querySelector(".voile.ouvert"))return;
+    var v=document.querySelector(".voile-sim.ouvert:not(#voile-sim)")||document.querySelector(".voile-sim.ouvert");if(!v)return;
+    var f=[].filter.call(v.querySelectorAll("a[href],button:not([disabled]),input,select,textarea,video,[tabindex]:not([tabindex='-1'])"),function(x){return x.getClientRects().length;});
+    var a=document.activeElement,vers=!v.contains(a)?f[0]:e.shiftKey?(a===f[0]&&f[f.length-1]):(a===f[f.length-1]&&a.tagName!=="VIDEO"&&f[0]);
+    if(vers){e.preventDefault();vers.focus();}
+  });
   /* ---- Échelle de Borg ---- */
   var BORG=[
     ["Aucun effort","Pas d'effort."],
@@ -2033,7 +2063,7 @@ if (voileSim) {
     })(i);}
   }
   function majRows(){
-    document.querySelectorAll(".borg-row").forEach(function(el){el.classList.toggle("on",+el.getAttribute("data-n")===BORG_SEL);});
+    document.querySelectorAll(".borg-row").forEach(function(el){var on=+el.getAttribute("data-n")===BORG_SEL;el.classList.toggle("on",on);el.setAttribute("aria-expanded",on);});
   }
   var BORG_CONSEIL=[
     "Tu peux soutenir ce rythme aussi longtemps que nécessaire.",
@@ -2052,11 +2082,15 @@ if (voileSim) {
     var d=$("#borgDetail"); if(!d) return;
     var c=BORG_COUL[n],z=borgZone(n);
     d.hidden=false;
+    /* Juste sous le niveau touché : au bas de la liste, il était hors de l'écran d'un téléphone. */
+    var r=document.querySelector('.borg-row[data-n="'+n+'"]');
+    if(r){var y=r.getBoundingClientRect().top;r.after(d);vBorg.scrollTop+=r.getBoundingClientRect().top-y;}
     var bn=$("#bdN");bn.textContent=n;bn.style.background=c;bn.style.color="#06140d";
     $("#bdL").textContent=BORG[n][0];
     $("#bdE").textContent=BORG[n][1];
     var zl=$("#bdZone");zl.textContent=z[0];zl.style.background=z[1];zl.style.color=z[2];
     $("#bdConseil").textContent=BORG_CONSEIL[n];
+    d.scrollIntoView({block:"nearest"});
   }
   function ouvrirBorg(d){declB=d;majRows();if(BORG_SEL>=0)detailBorg(BORG_SEL);else{var bd=$("#borgDetail");if(bd)bd.hidden=true;}vBorg.classList.add("ouvert");document.body.style.overflow="hidden";$("#fermer-borg").focus();}
   function fermerBorg(){vBorg.classList.remove("ouvert");document.body.style.overflow=simOuvert()?"hidden":"";if(declB&&declB.focus)declB.focus();}
@@ -2154,7 +2188,7 @@ if (voileSim) {
   document.addEventListener("click",function(e){var b=e.target.closest("[data-ouvrir-reflexes]");if(b&&vRf){e.preventDefault();ouvrirRf(b);}});
   if(vRf){
     $("#fermer-reflexes").addEventListener("click",fermerRf);
-    vRf.addEventListener("click",function(e){if(e.target===vRf)fermerRf();});
+    vRf.addEventListener("click",function(e){if(e.target===vRf||e.target.closest("a"))fermerRf();});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vRf.classList.contains("ouvert"))fermerRf();});
   }
 
@@ -2226,7 +2260,7 @@ if (voileSim) {
      a:1,f:"Un TMS touche les muscles, tendons, nerfs, ligaments ou articulations. Il est rarement dû à un seul accident : il s'installe progressivement quand la charge dépasse la capacité de récupération."},
     {q:"Dans quel ordre la douleur d'un TMS évolue-t-elle si on n'agit pas ?",
      o:["Lésion, puis douleur, puis inconfort","Douleur, puis inconfort, puis guérison","Inconfort, puis douleur, puis lésion","Tout arrive d'un coup, sans étapes"],
-     a:2,f:"La même atteinte passe d'un simple inconfort (phase aiguë) à une douleur tenace, puis à une lésion durable. Plus on attend, plus la récupération est longue : c'est pourquoi il faut agir dès l'inconfort."},
+     a:2,f:"La même atteinte passe d'un simple inconfort à une douleur tenace, puis à une lésion durable. Plus on attend, plus la récupération est longue : c'est pourquoi il faut agir dès l'inconfort."},
     {q:"À quel moment faut-il agir pour éviter qu'un TMS s'installe ?",
      o:["Dès les premiers inconforts","Seulement quand la douleur empêche de travailler","Quand la lésion est confirmée par un médecin","Quand un collègue le remarque"],
      a:0,f:"La fenêtre d'action, c'est le stade inconfort. À ce stade l'atteinte reste réversible : agir tôt (récupération, ajustements) évite que les microlésions s'accumulent vers la douleur puis la lésion."},

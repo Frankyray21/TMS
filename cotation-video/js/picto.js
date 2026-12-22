@@ -22,6 +22,7 @@
 
 import { severite } from "./reba.js";
 import { COULEURS } from "./rendu.js";
+import { t } from "./textes.js";
 
 /* Les bandes d'angle de chaque segment, telles que les fonctions de cotation
    les appliquent réellement. Ce sont des données : copiées telles quelles. */
@@ -201,8 +202,7 @@ const PLANCHES = {
     contre: [["epaule", 1], ["c7", 0.35, 22]],
     fixe: [PC.cuisse, PC.genouB, PC.jambe, PC.pied],
     mobile: [PC.torse, PC.cou, PC.tete, PC.epauleB, PC.bras, PC.coudeB, PC.avantBras, PC.main],
-    avant: ["torse"],
-    vue: "tronc de profil · pointillé : 0° · en avant = +"
+    avant: ["torse"]
   },
 
   /* Le cou bascule sur C7 ; le tronc reste la référence — c'est bien ce que
@@ -213,8 +213,7 @@ const PLANCHES = {
     pose: [["epaule", -14], ["coude", -30]],
     fixe: [PC.cuisseC, PC.torse, PC.epauleB, PC.bras, PC.coudeB, PC.avantBras, PC.main],
     mobile: [PC.cou, PC.tete],
-    avant: ["cou", "tete"],
-    vue: "cou de profil · pointillé : 0° · tête baissée = +"
+    avant: ["cou", "tete"]
   },
 
   /* Le bras s'élève sur l'épaule, coude tendu : c'est la vignette des feuilles
@@ -224,8 +223,7 @@ const PLANCHES = {
     pivot: "epaule", sens: -1, ref: "coude", derriere: true, ecart0: 1.05,
     fixe: [PC.cuisseC, PC.torse, PC.cou, PC.tete, PC.epauleB],
     mobile: [PC.bras, PC.coudeB, PC.avantBras, PC.main],
-    avant: ["bras"],
-    vue: "bras de profil · pointillé : 0° · levé devant = +"
+    avant: ["bras"]
   },
 
   /* Le coude ferme l'avant-bras ; l'humérus, porté un peu en avant pour qu'il
@@ -236,8 +234,7 @@ const PLANCHES = {
     pose: [["epaule", -20]],
     fixe: [PC.cuisseC, PC.torse, PC.cou, PC.tete, PC.epauleB, PC.bras, PC.coudeB],
     mobile: [PC.avantBras, PC.main],
-    avant: ["avantBras"],
-    vue: "coude de profil · pointillé : 0°, bras tendu"
+    avant: ["avantBras"]
   },
 
   /* Le poignet se juge coude fléchi à 90°, avant-bras vers l'avant, paume vers
@@ -248,8 +245,7 @@ const PLANCHES = {
     pivot: "poignet", sens: 1, ref: "mainBout", pose: [["coude", -90]], ra: 0.88,
     fixe: [PC.brasBas, PC.coudeB, PC.avantBras],
     mobile: [PC.mainP],
-    avant: ["main"],
-    vue: "paume en bas · pointillé : 0° · main baissée = +"
+    avant: ["main"]
   },
 
   /* Le genou plie ; la cuisse reste l'axe de référence, car l'angle du genou
@@ -261,8 +257,7 @@ const PLANCHES = {
     pivot: "genou", sens: 1, ref: "cheville",
     fixe: [PC.bassin, PC.cuisse, PC.genouB],
     mobile: [PC.jambe, PC.pied],
-    avant: ["jambe"],
-    vue: "genou de profil · pointillé : 0°, jambe tendue"
+    avant: ["jambe"]
   }
 };
 
@@ -783,9 +778,9 @@ export function pictogramme(cle, methode, valeur, maxCote, { base, cote } = {}) 
   const ruban = { sections, seuils: coupes.slice(1, -1), couleurDe: t => couleurDe(t + (vb > 0 ? 0.01 : -0.01)) };
 
   return `<svg class="picto" viewBox="0 0 ${L} ${H}" role="img"
-      aria-label="Le corps dans la posture mesurée, ${Math.round(valeur)} degrés, et les plages de score du segment">
+      aria-label="${t("picto.aria", { deg: Math.round(valeur) })}">
     ${scene(cle, methode, vb, coul, ruban)}
     ${reglette(d, maxCote, valeur, vb, iBande, decal)}
   </svg>
-  <p class="picto-vue">${pl.vue}</p>`;
+  <p class="picto-vue">${t("picto." + cle)}</p>`;
 }

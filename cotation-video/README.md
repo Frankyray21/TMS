@@ -23,6 +23,20 @@ charge déclarée dépasse ce seuil.
 de l'accueil, en français et en anglais, avec la mention « bêta ». Il n'entre pas
 dans le cache hors ligne du site : il demande du réseau.
 
+### En français et en anglais
+
+`index.html` et `index.en.html` sont jumelles. Tous les textes sont dans
+`js/textes.js`, une ligne par texte avec ses deux langues ; le calcul, lui,
+n'existe qu'une fois. Changer de langue (FR / EN en haut) réécrit les mots sur
+place : la vidéo, l'analyse et le contexte saisi restent.
+
+Pour changer un texte ou la page : modifier `js/textes.js` ou `index.html`, puis
+
+```bash
+node outils/pages.mjs             # remplit index.html et refait index.en.html
+node --test tests/textes.test.mjs # mêmes clés, mêmes pages, rien d'oublié
+```
+
 ---
 
 ## Faire tourner
@@ -145,11 +159,14 @@ vidéo → estimation de pose ┤   (angles.js)          (reba, rula)
 | `js/niosh.js` | **L'équation révisée du NIOSH.** Les six multiplicateurs, la table des fréquences, le poids limite recommandé et l'indice de levage. |
 | `js/mesures.js` | Les distances du levage — hauteur des mains, éloignement de la charge, angle d'asymétrie — en centimètres, étalonnées sur la taille du travailleur. |
 | `js/angles.js` | Géométrie : des 33 repères 3D aux angles du tronc, du cou, des genoux, du bras, du coude et du poignet. |
+| `js/priorite.js` | « À corriger en premier » : refait le calcul en remettant au repos un seul élément à la fois, et classe ceux qui font le plus baisser le score. Aucune règle ajoutée aux méthodes. |
 | `js/pose.js` | La seule dépendance à MediaPipe. Changer de détecteur ne toucherait que ce fichier. |
 | `js/analyse.js` | Parcours de la vidéo, lissage, cotation, recotation. |
 | `js/rendu.js` | Squelette coloré, jauge, chronologie. |
 | `js/demo.js` | Le cycle de levage simulé de l'écran d'accueil. |
 | `js/app.js` | Interface. Ne contient aucune règle de cotation. |
+| `js/textes.js` | Tous les textes, en français et en anglais, et l'écriture des nombres. |
+| `outils/pages.mjs` | Remplit `index.html` et refait `index.en.html`. |
 
 ### Les trois lectures ensemble — mais pas de score composite
 
@@ -218,12 +235,12 @@ inclinaison) sont réévalués ensuite.
 ## Les tests
 
 ```bash
-node tests/reba.test.mjs      # 110 vérifications
-node tests/rula.test.mjs      # 73 vérifications
-node tests/niosh.test.mjs     # 74 vérifications
-node tests/angles.test.mjs    # 39 vérifications
-node tests/analyse.test.mjs   # 12 vérifications
+node --test tests/*.test.mjs   # tout, depuis le dossier de l'outil
 ```
+
+`tables-publiees.test.mjs` compare **case par case** les tables REBA, RULA et NIOSH
+aux feuilles publiées, recopiées à part du code, puis refait deux cas à la main et
+les deux premiers exemples du guide NIOSH 94-110.
 
 `niosh.test.mjs` vérifie chaque multiplicateur **aux bornes de son domaine**, là
 où la méthode bascule à zéro, plus un levage complet calculé à la main.
@@ -285,17 +302,20 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
 ### Limites connues
 
 - **Le poignet est la cote la moins fiable.** Trois repères de main ne suffisent
-  pas à mesurer une flexion au degré près : sur les images d'essai il a produit
-  −50° et −30° là où la main était à peu près droite, et coté 3 dans trois cas
-  sur quatre. À corriger à l'œil quand elle compte.
+  pas à mesurer une flexion au degré près. À corriger à l'œil quand elle compte.
+  Les −50° et −30° relevés plus haut sur des mains à peu près droites venaient
+  surtout du calcul, corrigé depuis : flexion et déviation y étaient échangées, et
+  la longueur de l'avant-bras gonflait l'angle (10° se lisait 35°).
 - **Le tronc peut être lu en extension à tort** quand le visage est de trois
   quarts ou partiellement masqué : le sens « avant » est déduit du nez et des
   oreilles, et devient fragile si la tête est tournée.
 - **Jambes hors cadre.** Elles ne sont plus cotées depuis des repères
   extrapolés : l'interface bascule sur la position déclarée par l'opérateur et
   l'indique. Filmer le corps entier reste préférable de loin.
-- **Un seul sujet à la fois.** S'il y a deux personnes dans le cadre, seule la
-  plus proéminente est suivie.
+- **Un seul sujet à la fois.** S'il y a deux personnes dans le cadre, une seule est
+  suivie. L'outil prévient quand le squelette saute d'une personne à l'autre
+  (`sautsDePersonne`, `js/analyse.js`), ou quand il en trouve deux sur une photo.
+  Il ne voit pas tout : deux personnes côte à côte peuvent passer sans avis.
 - **Le parcours se fait par déplacements, pas en lecture.** La lecture semblait
   naturelle, mais `requestVideoFrameCallback` ne se déclenche que lorsqu'une
   image est *présentée à l'écran* : il se tait dans un onglet en arrière-plan ou

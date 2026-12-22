@@ -147,7 +147,7 @@ html.tms-loading{overflow:hidden!important}
         <!-- Full-bleed 3D multi-system background (AnatomyHeroModel component, decorative).
              Layers revealed on scroll (and auto-played at rest): Muscles → Bones → Nerves → Joints. -->
         <div class="hero-anatomy" aria-hidden="true">
-          <anatomy-hero-model data-src="models/corps-anatomie-mobile.glb" data-poster="images/hero-systems.webp" data-systems="Muscles,Os,Nerfs,Articulations" data-labels="Muscles|Skeleton|Nervous system|Joints|At-risk zones"></anatomy-hero-model>
+          <anatomy-hero-model data-src="models/corps-anatomie-mobile.glb" data-poster="images/hero-corps.webp" data-systems="Muscles,Os,Nerfs,Articulations" data-labels="Muscles|Skeleton|Nervous system|Joints|At-risk zones"></anatomy-hero-model>
         </div>
         <div class="hero-scrim"></div>
       </div>
@@ -162,7 +162,7 @@ html.tms-loading{overflow:hidden!important}
         <div class="wrap">
         <div class="hero-more">
         <div class="eyebrow reveal">Knowledge base &middot; MSD prevention &middot; Underground mine</div>
-        <p class="reveal d2">A broken tool gets replaced. Your back, shoulders and knees have to last. Two clearly separate sections, depending on what you need:</p>
+        <p class="reveal d2">A broken tool gets replaced. Your back, shoulders and knees have to last. <span class="deux-voies">Two clearly separate sections, depending on what you need:</span></p>
         <div class="paths reveal d3">
           <a class="path-card here" id="ctaFormation" href="formation-guidee.en.html">
             <span class="badge-ici" id="ctaFormationBadge">Recommended</span>
@@ -207,7 +207,7 @@ html.tms-loading{overflow:hidden!important}
       <div class="wrap">
         <div class="eyebrow reveal">Part 01</div>
         <h2 class="title reveal d1">Understanding MSDs</h2>
-        <p class="lead reveal d2">A musculoskeletal disorder (MSD) is damage to your <strong>muscles</strong>, <strong>tendons</strong>, <strong>nerves</strong>, <strong>ligaments</strong> or <strong>joints</strong>, caused or made worse by work. It's rarely the result of a single accident: it <strong style="color:var(--accent-l)">builds up gradually</strong>, when repeated movements, efforts and postures go beyond your <strong>body's ability to recover</strong>. It starts with simple <strong style="color:var(--accent-l)">discomfort</strong> and can end in a <strong style="color:var(--accent-l)">lasting injury</strong>, which is why it's so important to <strong style="color:var(--accent-l)">act early</strong>.</p>
+        <p class="lead reveal d2">A musculoskeletal disorder (MSD) is damage to your <strong>muscles</strong>, <strong>tendons</strong>, <strong>nerves</strong>, <strong>ligaments</strong> or <strong>joints</strong>. Work causes it or makes it worse. It rarely comes from a single accident: it <strong style="color:var(--accent-l)">builds up gradually</strong>. Repeated movements, efforts and postures add up. Your body <strong>no longer recovers enough</strong>. It starts with simple <strong style="color:var(--accent-l)">discomfort</strong>. It can end in a <strong style="color:var(--accent-l)">lasting injury</strong>. <strong style="color:var(--accent-l)">Act early</strong>.</p>
 
         <h3 id="types" class="sub-h reveal">Types of MSDs <span style="font-weight:400;font-size:.85rem;color:var(--dim)"> : click a card</span></h3>
         <div class="icards tms-c">
@@ -238,7 +238,7 @@ html.tms-loading{overflow:hidden!important}
             <div class="corps-layers" id="corps3dLayers" hidden role="group" aria-label="Body structures to display">
               <p class="cl-title">Structures</p>
               <div class="cl-row on" data-mat="Muscles"><button class="cl-tog" type="button" aria-pressed="true" aria-label="Show/hide Muscles"></button><span class="cl-name">Muscles</span><input class="cl-op" type="range" min="0" max="100" value="100" aria-label="Muscles opacity"></div>
-              <div class="cl-row" data-mat="Os"><button class="cl-tog" type="button" aria-pressed="false" aria-label="Show/hide Bones"></button><span class="cl-name">Bones</span><input class="cl-op" type="range" min="0" max="100" value="0" aria-label="Bones opacity"></div>
+              <div class="cl-row on" data-mat="Os"><button class="cl-tog" type="button" aria-pressed="true" aria-label="Show/hide Bones"></button><span class="cl-name">Bones</span><input class="cl-op" type="range" min="0" max="100" value="100" aria-label="Bones opacity"></div>
               <div class="cl-row" data-mat="Articulations"><button class="cl-tog" type="button" aria-pressed="false" aria-label="Show/hide Joints"></button><span class="cl-name">Joints</span><input class="cl-op" type="range" min="0" max="100" value="0" aria-label="Joints opacity"></div>
               <div class="cl-row" data-mat="Nerfs"><button class="cl-tog" type="button" aria-pressed="false" aria-label="Show/hide Nerves"></button><span class="cl-name">Nerves</span><input class="cl-op" type="range" min="0" max="100" value="0" aria-label="Nerves opacity"></div>
             </div>
@@ -526,17 +526,17 @@ html.tms-loading{overflow:hidden!important}
           <div class="evo-banner">
             <div class="eb-stage eb1">
               <span class="eb-num" aria-hidden="true">1</span>
-              <div><span class="eb-name">Discomfort</span><span class="eb-phase">Acute phase &middot; 0 to 6 weeks</span></div>
+              <div><span class="eb-name">Discomfort</span><span class="eb-phase">During effort, then it eases off</span></div>
             </div>
             <svg class="eb-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             <div class="eb-stage eb2">
               <span class="eb-num" aria-hidden="true">2</span>
-              <div><span class="eb-name">Pain</span><span class="eb-phase">Subacute phase &middot; 6 to 12 weeks</span></div>
+              <div><span class="eb-name">Pain</span><span class="eb-phase">Even when you're not working</span></div>
             </div>
             <svg class="eb-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             <div class="eb-stage eb3">
               <span class="eb-num" aria-hidden="true">3</span>
-              <div><span class="eb-name">Injury</span><span class="eb-phase">Chronic phase &middot; 12+ weeks (3+ months)</span></div>
+              <div><span class="eb-name">Injury</span><span class="eb-phase">Even at rest</span></div>
             </div>
           </div>
           <div class="evo-cols">
@@ -554,13 +554,13 @@ html.tms-loading{overflow:hidden!important}
               <div class="ec-card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Don't ignore it = avoid making it worse.</span></div>
             </div>
             <div class="evo-col ev3">
-              <h4>Risk of becoming chronic</h4>
+              <h4>The pain may stay</h4>
               <p>The pain stays <b>even at rest</b>, the injury is set in: functional trouble, long and uncertain recovery.</p>
               <div class="ec-card"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>Act now = limit the damage and get your capacity back.</span></div>
             </div>
           </div>
         </div>
-        <div class="alert reveal"><div class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><p><strong>The right time to act is as soon as the discomfort shows up</strong> (the acute phase, the green stage). The longer you wait, the more you slide toward pain and then injury. Chronic injuries are rare but have a poor outlook: past that stage, proper care becomes necessary.</p></div>
+        <div class="alert reveal"><div class="i" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><p><strong>The right time to act is as soon as the discomfort shows up</strong> (the green stage). The longer you wait, the more you slide toward pain and then injury. Lasting injuries are rare, but they heal poorly. At that stage, you need proper care.</p></div>
 
 
       </div>
@@ -600,8 +600,8 @@ html.tms-loading{overflow:hidden!important}
           <div>
             <h5>Tools in development</h5>
             <ul>
-              <li><a href="cotation-video/">Video ergonomic scoring <span class="foot-labo">beta</span> &rarr;</a></li>
-              <li class="foot-desc">Scores a job with REBA, RULA or NIOSH from a video. The file never leaves the device. Interface in French.</li>
+              <li><a href="cotation-video/index.en.html">Video ergonomic scoring <span class="foot-labo">beta</span> &rarr;</a></li>
+              <li class="foot-desc">Scores a job with REBA, RULA or NIOSH from a video. The file never leaves the device.</li>
             </ul>
           </div>
           <div class="foot-qr">
@@ -620,7 +620,7 @@ html.tms-loading{overflow:hidden!important}
           <span>Updated: July 2026</span>
           <span>Awareness document. Does not replace medical advice.</span>
           <span class="foot-credit">Anatomy model: <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a> licence.</span>
-          <span class="foot-ver" id="footVer" title="Site version">v2.85</span>
+          <span class="foot-ver" id="footVer" title="Site version">v2.86</span>
         </div>
       </div>
     </footer>
@@ -730,7 +730,7 @@ html.tms-loading{overflow:hidden!important}
         <div><h5>Report early</h5><p>A discomfort that keeps coming back isn't a weakness to hide: caught early, an MSD gets sorted out fast. Talk to your supervisor about it.</p></div>
       </div>
     </div>
-    <p class="refl-foot">You'll find all these habits in detail (the 4 rules, the postures to avoid, reporting) in the <strong>"Good habits at the workstation"</strong> part, further down the page.</p>
+    <p class="refl-foot">You'll find all these habits in detail (the 4 rules, the postures to avoid, reporting) in the <a href="partie-5.en.html#reflexes">"Good habits at the workstation"</a> part.</p>
   </div>
 </div>
 

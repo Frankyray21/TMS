@@ -366,6 +366,7 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 .borg-open{display:inline-flex;align-items:center;gap:.55rem;flex-shrink:0;background:var(--g-red);border:none;color:#fff;font-family:inherit;font-weight:800;font-size:.98rem;padding:.85rem 1.5rem;border-radius:50px;cursor:pointer;box-shadow:0 8px 22px rgba(210,35,37,.32);transition:transform .15s,filter .2s,box-shadow .2s}
 .borg-open:hover,.borg-open:focus-visible{transform:translateY(-3px);filter:brightness(1.1);box-shadow:0 12px 30px rgba(210,35,37,.45);outline:none}
 .panneau-borg{max-width:760px}
+.borg-rows .borg-detail{margin:.2rem 0 .6rem}
 .borg-detail{margin-top:1rem;background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem}
 .bd-head{display:flex;align-items:center;gap:.9rem;margin-bottom:.7rem}
 .bd-n{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:#06140d}
@@ -778,7 +779,8 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 
 /* ===== modal ===== */
 .modal-ov{position:fixed;inset:0;z-index:2000;background:rgba(5,7,12,.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility .3s}
-.modal-ov.open{opacity:1;pointer-events:auto;visibility:visible}
+/* La fenêtre est « visible » dès l'ouverture (seule l'opacité s'anime) : sinon le clavier et le lecteur d'écran ne peuvent pas y entrer. */
+.modal-ov.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .3s,visibility 0s}
 .modal{position:relative;background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:860px;width:100%;max-height:88dvh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .modal-ov.open .modal{transform:none}
 .modal .mimg{background:#000;min-height:320px}
@@ -795,15 +797,15 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 .modal .sec li{padding:.3rem 0 .3rem 1.4rem;position:relative;font-size:.92rem}
 .modal .sec li::before{content:'';position:absolute;left:2px;top:.75rem;width:6px;height:6px;border-radius:50%}
 .modal .risk li::before{background:var(--danger)}.modal .prev li::before{background:var(--success)}
-.mclose{position:absolute;top:1rem;right:1rem;z-index:5;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:1.5rem;cursor:pointer;transition:all .2s}
+.mclose{position:absolute;top:1rem;right:1rem;z-index:5;width:44px;height:44px;border-radius:50%;border:none;background:rgba(0,0,0,.55);color:#fff;font-size:1.5rem;cursor:pointer;transition:background .2s,transform .2s}
 .mclose:hover{background:var(--brand);transform:rotate(90deg)}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:2100;background:rgba(3,5,10,.93);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,visibility .3s}
-.lb.open{opacity:1;pointer-events:auto;visibility:visible}
+.lb.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .3s,visibility 0s}
 .lb img{max-width:96vw;max-height:90dvh;border-radius:10px;box-shadow:0 20px 70px rgba(0,0,0,.6);transform:scale(.96);transition:transform .35s}
 .lb.open img{transform:none}
-.lbclose{position:absolute;top:1.2rem;right:1.4rem;width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:1.7rem;cursor:pointer;transition:all .2s}
+.lbclose{position:absolute;top:1.2rem;right:1.4rem;width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:1.7rem;cursor:pointer;transition:background .2s,transform .2s}
 .lbclose:hover{background:var(--brand);transform:rotate(90deg)}
 
 /* sélecteur segmenté des deux parcours */
@@ -850,9 +852,10 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
 /* ===== recherche (TOC + palette) ===== */
 .toc-search{display:flex;align-items:center;gap:.5rem;width:100%;margin-top:1rem;background:var(--card-2);border:1px solid var(--border);color:var(--dim);padding:.55rem .8rem;border-radius:10px;cursor:pointer;font-family:inherit;font-size:.84rem;font-weight:600;transition:border-color .2s,color .2s;min-height:44px}
 .toc-search:hover{border-color:var(--brand);color:var(--text)}
+.toc-menu{display:none}  /* bouton « Menu » : petits écrans seulement */
 .toc-search kbd{margin-left:auto;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:.05rem .45rem;font-size:.84rem;font-family:inherit;color:var(--dim)}
 .cmdk{position:fixed;inset:0;z-index:2200;background:rgba(3,5,10,.7);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding-top:11vh;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,visibility .2s}
-.cmdk.open{opacity:1;pointer-events:auto;visibility:visible}
+.cmdk.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .2s,visibility 0s}
 .cmdk-box{width:min(560px,92vw);background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(-12px);transition:transform .25s}
 .cmdk.open .cmdk-box{transform:none}
 #cmdkInput{width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--text);font-family:inherit;font-size:1.05rem;padding:1rem 1.2rem;outline:none}
@@ -922,17 +925,23 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
   .toc-brand img{max-width:118px}.toc-brand .sub{display:none}
   .toc-search{width:auto;margin:0;padding:.55rem;min-width:44px;min-height:44px;justify-content:center;flex-shrink:0;border-radius:50%}
   .toc-search .ts-lbl,.toc-search kbd{display:none}
-  .toc-nav{flex:1 0 100%;flex-direction:row;flex-wrap:wrap;overflow:visible;margin:0;gap:.3rem}
+  /* Sommaire rangé derrière « Menu » (app.js) : déplié, il remplissait le premier écran. Sans JavaScript, il reste affiché. */
+  .toc-menu{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.4rem 1.2rem;border-radius:999px;border:1px solid var(--border);background:var(--card-2);color:var(--text);font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+  .toc.menu-ouvert .toc-menu{border-color:var(--brand);background:rgba(210,35,37,.22);color:#fff}
+  .toc-menu:focus-visible,.toc-search:focus-visible{outline:2px solid var(--accent-l);outline-offset:2px}
+  .toc-nav{flex:1 0 100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));overflow-y:auto;max-height:calc(100dvh - 8.5rem);margin:0;padding:.15rem 0;gap:.4rem}
+  html:not(.no-js) .toc:not(.menu-ouvert) .toc-nav{display:none}
   .toc-ind{display:none}
-  .toc-link{white-space:nowrap;border-left:none;border:1px solid var(--border);border-radius:999px;padding:.4rem .7rem;min-height:44px;font-size:.72rem;font-weight:600;display:inline-flex;align-items:center;gap:.3rem;color:var(--text)}
+  .toc-link{border-left:none;border:1px solid var(--border);border-radius:12px;padding:.4rem .7rem;min-height:46px;font-size:.92rem;font-weight:600;line-height:1.2;display:flex;align-items:center;gap:.45rem;color:var(--text)}
   .toc-link.sub{display:none}
   /* « Installer l'app » : seule sur sa ligne (pleine largeur, centrée), mise en avant */
-  .toc-link[data-pwa-install]{flex:0 0 100%;justify-content:center;margin-top:.2rem;border-color:rgba(210,35,37,.55);color:#fff}
+  .toc-link[data-pwa-install]{grid-column:1/-1;justify-content:center;border-color:rgba(210,35,37,.55);color:#fff}
+  body:has(.toc.menu-ouvert) .switch{visibility:hidden}
   /* barre de progression formation : pleine largeur dans l'en-tête mobile */
   .form-prog{flex:0 0 100%;margin:.2rem 0;padding:.5rem .65rem}
   .toc-link.active{border-color:var(--brand);background:rgba(210,35,37,.22);color:#fff;font-weight:700}
   .toc-link .dot{display:none}
-  .toc-link .tnum{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;font-size:.66rem;padding:.05em .25em;line-height:1.2}
+  .toc-link .tnum{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;font-size:.8rem;padding:.05em .25em;line-height:1.2}
   .toc-foot{display:none}
   .toc-cta{display:none}
   .main{margin-left:0;width:100%}
@@ -969,7 +978,7 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
   .lbclose{top:max(1rem,env(safe-area-inset-top))}
   /* sélecteur de parcours en pilule flottante (bas droite) */
   .switch{top:auto;right:max(1rem,env(safe-area-inset-right));bottom:calc(1rem + env(safe-area-inset-bottom));left:auto;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:160}
-  .switch .seg{min-height:44px;padding:.5rem .9rem}
+  .switch .seg{min-height:44px;padding:.5rem .9rem;white-space:nowrap}
   /* mobile : le sélecteur est ancré en bas -> il se masque en glissant vers le bas */
   .switch.chr-hidden{transform:translateY(180%)}
   /* bascule FR/EN : discrète en HAUT à droite (dans le coin libre de l'en-tête), cible tactile un peu plus grande ; se masque au scroll */
@@ -1623,6 +1632,7 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
   .sim-cat.c-ind h3 { border-color: var(--orange-clair); color: #ffb567; }
   .sim-cat.c-env h3 { border-color: var(--vert-clair); color: #a4d96c; }
   .case {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -1636,7 +1646,12 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
     font-size: .92rem;
   }
   .case:hover { border-color: #555; }
-  .case input { display: none; }
+  /* La vraie case couvre toute la ligne, transparente : le clavier et le lecteur d'écran la trouvent, le carré visible reste .boite. */
+  .case input {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+    -webkit-appearance: none; appearance: none; background: none; border: 0; border-radius: 12px; cursor: pointer;
+  }
+  .case input:focus-visible { outline-offset: -2px; }
   .case .boite {
     width: 22px; height: 22px;
     border: 2px solid #555;
@@ -2518,7 +2533,23 @@ html.no-js .hero-more{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.hero-more{opacity:1!important;transform:none!important}}
 @media (max-width:980px){
   .hero-pin{position:relative;height:82vh;margin-bottom:-82vh}  /* pas d'épinglage sur mobile, mais corps en fond */
-  .hero-headline{min-height:78vh}
+  /* Premier écran : le haut du corps, le titre, puis « Commencer la formation guidée » au-dessus de la barre du bas. */
+  .hero-anatomy{opacity:.95}
+  .hero-anatomy .ahm-poster{object-position:center top}
+  .hero-intro .hero-scrim{background:linear-gradient(0deg,rgba(7,9,15,.95),rgba(7,9,15,.8) 42%,rgba(7,9,15,.1) 72%,rgba(7,9,15,.25))}
+  .hero-headline{min-height:clamp(0px,calc(100svh - 27rem),60vh);justify-content:flex-end}
+  .hero-more{display:flex;flex-direction:column;padding:.9rem 0 2rem}
+  .hero-more .paths{order:-1;margin-bottom:1.4rem}
+  .hero-more .deux-voies{display:none}  /* une seule carte ici : la phrase qui en annonce deux n'a plus de sens */
+}
+/* Téléphone couché : une seule ligne d'en-tête, titre sur une ligne, bouton sans ses détails. */
+@media (max-width:980px) and (max-height:520px){
+  .toc-nav{max-height:calc(100dvh - 5rem)}
+  .hero h1{font-size:1.75rem;margin-bottom:.4rem}
+  .hero-more{padding-top:.5rem}
+  .path-card{padding:.8rem 1rem}
+  .path-card .pmeta{display:none}
+  .hero-more .paths{max-width:30rem}
 }
 
 /* Accessibilité (audit axe) : le déclencheur clavier des cercles est le titre (vrai bouton,
@@ -2669,14 +2700,14 @@ body.snap .foot{scroll-snap-align:end}
 .sess-ov{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;
   background:rgba(4,7,12,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
-.sess-ov.open{opacity:1;visibility:visible}
-.sess-panel{width:min(440px,94vw);max-height:92vh;overflow:auto;background:linear-gradient(180deg,var(--card-2),var(--card));
+.sess-ov.open{opacity:1;visibility:visible;transition:opacity .25s ease,visibility 0s}
+.sess-panel{width:min(440px,100%);max-height:92vh;overflow:auto;background:linear-gradient(180deg,var(--card-2),var(--card));
   border:1px solid var(--border);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6);
   transform:translateY(14px) scale(.985);transition:transform .28s var(--ease-mech,ease)}
 .sess-ov.open .sess-panel{transform:none}
 .sess-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 6px}
 .sess-panel-title{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.28rem;color:var(--text)}
-.sess-x{flex:0 0 auto;width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:1.35rem;line-height:1;cursor:pointer;transition:all .18s}
+.sess-x{flex:0 0 auto;width:44px;height:44px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:1.35rem;line-height:1;cursor:pointer;transition:color .18s,border-color .18s,background .18s}
 .sess-x:hover{color:#fff;border-color:var(--accent-l);background:rgba(210,35,37,.1)}
 .sess-x:focus-visible{outline:2px solid var(--accent-l);outline-offset:2px}
 .sess-bar{display:block;width:44px;height:4px;margin:0 20px 14px;border-radius:4px;background:var(--g-red,linear-gradient(135deg,#e23a3c,#a81a1c))}
@@ -2718,6 +2749,7 @@ body.snap .foot{scroll-snap-align:end}
 .sess-btn-danger{background:transparent;color:#f7a6a7;border-color:rgba(239,68,68,.5)}
 .sess-btn-danger:hover{background:rgba(239,68,68,.14);color:#fff;border-color:var(--danger);transform:translateY(-1px)}
 .sess-note{margin:14px 0 0;color:var(--dim);font-size:.8rem;line-height:1.5}
+.sess-note[role="status"]{color:var(--text);font-size:.92rem}
 
 /* Confirmation « changer d'utilisateur » */
 .sess-confirm-t{margin:2px 0 8px;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.1rem;color:var(--text)}
@@ -2746,7 +2778,7 @@ body.snap .foot{scroll-snap-align:end}
 
 /* ---- Visite guidée (coachmarks) ---- */
 .tour-root{position:fixed;inset:0;z-index:420;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
-.tour-root.open{opacity:1;visibility:visible}
+.tour-root.open{opacity:1;visibility:visible;transition:opacity .25s ease,visibility 0s}
 .tour-catch{position:absolute;inset:0;background:transparent}
 .tour-root.tour-centered .tour-catch{background:rgba(4,7,12,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .tour-hi{position:fixed;border-radius:12px;border:2px solid var(--accent-l);box-shadow:0 0 0 9999px rgba(4,7,12,.8),0 0 22px 2px rgba(239,90,92,.45);pointer-events:none;transition:all .3s var(--ease-mech,ease)}
@@ -2772,14 +2804,19 @@ body.snap .foot{scroll-snap-align:end}
 .tour-arrow.down{border-left:none;border-top:none}
 
 /* Mobile */
+@media(min-width:641px) and (max-width:980px){.sess-chip-name{max-width:24vw}}  /* une seule ligne : ne pas couvrir la loupe */
 @media(max-width:640px){
-  .sess-chip-name{max-width:min(11rem,44vw)}
-  /* La loupe descend sur la ligne du menu : en haut, la pastille du nom la recouvrait et
-     toucher la loupe ouvrait la session. */
+  /* Première ligne : le logo, puis la pastille du nom et FR/EN (fixes). Le nom se coupe avant de couvrir le logo. */
+  .sess-chip-name{max-width:min(11rem,calc(100vw - 16.6rem))}
   .toc-brand{flex:1 0 100%}
-  /* Elle suit les pastilles, au bout de la dernière ligne : aucune ligne de plus, le titre reste haut. */
-  .toc-nav{display:contents}
-  .toc-search{order:1}
+  .toc-brand img{max-width:104px}
+  /* Deuxième ligne : « Menu » et la loupe. En haut, la pastille du nom recouvrait la loupe et
+     toucher la loupe ouvrait la session. */
+  .toc-menu{flex:1 1 auto}
+  /* Barre du bas entière à l'écran dès 360 px, et l'étiquette « Recommandé » ne couvre plus la ligne d'en dessous. */
+  .switch{right:max(.5rem,env(safe-area-inset-right))}
+  .switch .seg{font-size:.8rem;padding:.45rem .55rem}
+  .path-card .badge-ici{top:-.7rem}
   .sess-actions .sess-btn{flex:1 1 100%}
   .tour-pop{width:calc(100vw - 20px)}
 }

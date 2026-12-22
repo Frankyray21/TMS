@@ -67,13 +67,14 @@
   // muscles de face, squelette en 3/4, nerfs de dos (plexus et moelle), articulations
   // de profil arrière, puis FINALE « zones à risque » : retour de face (+360°, tour
   // complet bouclé) sur les muscles, où les 8 pastilles rouges s'allument une à une.
-  // On garde un squelette discret en fond pour les nerfs et les articulations (sinon ils « flottent »).
+  // On garde un squelette discret en fond pour les nerfs et les articulations (sinon ils « flottent »),
+  // et le squelette entier sous les muscles : sans lui, la tête n'a pas de crâne (aucun muscle ne le recouvre).
   var SYS_SCENES = [
-    { theta: 18,  zones: false, alphas: { Muscles: 1, Os: 0, Nerfs: 0, Articulations: 0 } },
+    { theta: 18,  zones: false, alphas: { Muscles: 1, Os: 1, Nerfs: 0, Articulations: 0 } },
     { theta: 100, zones: false, alphas: { Muscles: 0, Os: 1, Nerfs: 0, Articulations: 0 } },
     { theta: 205, zones: false, alphas: { Muscles: 0, Os: 0.18, Nerfs: 1, Articulations: 0 } },
     { theta: 288, zones: false, alphas: { Muscles: 0, Os: 0.30, Nerfs: 0, Articulations: 1 } },
-    { theta: 378, zones: true,  alphas: { Muscles: 1, Os: 0, Nerfs: 0, Articulations: 0 } }
+    { theta: 378, zones: true,  alphas: { Muscles: 1, Os: 1, Nerfs: 0, Articulations: 0 } }
   ];
   // Finale : les 8 zones TMS (positions calibrées sur ce modèle — mêmes repères que la carte du corps).
   // Clés des zones (même ordre que ZONE_DOTS) : l'app d'autoévaluation met en avant celles du travailleur (data-mine).

@@ -228,6 +228,18 @@ if('IntersectionObserver' in window){
 window.addEventListener('resize',function(){var a=document.querySelector('.toc-link.active');if(a)moveInd(a);});
 // en-tete mobile auto-masquant : se cache au scroll vers le bas, reapparait au scroll vers le haut (passif + rAF, zero cout)
 (function(){var toc=document.querySelector('.toc');if(!toc)return;var last=0,ticking=false;function upd(){var y=window.scrollY||document.documentElement.scrollTop||0;if(window.innerWidth>980){toc.classList.remove('toc-hidden');last=y;ticking=false;return;}if(y>last&&y>240)toc.classList.add('toc-hidden');else if(y<last-4)toc.classList.remove('toc-hidden');last=y<0?0:y;ticking=false;}window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});})();
+// Téléphone et tablette : le sommaire se range derrière « Menu ». Déplié, il remplissait le premier écran.
+(function(){
+  var toc=document.querySelector('.toc'),nav=document.getElementById('tocNav'),loupe=document.getElementById('searchOpen');if(!toc||!nav)return;
+  var b=document.createElement('button');b.type='button';b.className='toc-menu';b.setAttribute('aria-controls','tocNav');b.innerHTML='<span aria-hidden="true">☰</span> Menu';
+  function ouvrir(o){toc.classList.toggle('menu-ouvert',o);b.setAttribute('aria-expanded',String(o));}
+  ouvrir(false);toc.insertBefore(b,loupe||nav);
+  b.addEventListener('click',function(){ouvrir(!toc.classList.contains('menu-ouvert'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))ouvrir(false);});
+  document.addEventListener('click',function(e){if(!toc.contains(e.target))ouvrir(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toc.classList.contains('menu-ouvert')){ouvrir(false);b.focus();}});
+  window.addEventListener('scroll',function(){if(toc.classList.contains('toc-hidden'))ouvrir(false);},{passive:true});
+})();
 // bascule FR/EN : memoriser la langue choisie au clic (ex-script inline du <head>)
 document.querySelectorAll('.langswitch a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('tms_lang',a.getAttribute('lang'));}catch(e){}});});
 // FR/EN (.langswitch) ET sélecteur Base/Formation (.switch) : ne restent pas affichés -> visibles près du sommet (y<=140), se masquent ensemble au scroll vers le bas, reviennent au scroll vers le haut (passif + rAF, desktop ET mobile)
@@ -322,12 +334,15 @@ document.querySelectorAll('.faccard').forEach(function(c){
   ITEMS.push({k:'Section',label:'MSD prevention quiz',sub:'#quiz',go:'#quiz',kw:'quiz test questions knowledge evaluation'});
   ITEMS.push({k:'Page',label:'My training: quiz and certificate',sub:'formation-guidee.en.html',go:'formation-guidee.en.html',kw:'quiz certificate attestation guided training score'});
   var filtered=[],active=0;
+  /* The screen reader announces the result the arrow keys are on; the keyboard stays in the field. */
+  [['role','combobox'],['aria-autocomplete','list'],['aria-expanded','true'],['aria-controls','cmdkList']].forEach(function(p){input.setAttribute(p[0],p[1]);});
+  function dire(){input.setAttribute('aria-activedescendant',filtered.length?'cmdk-'+active:'');}
   function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
-  function render(q){q=norm((q||'').trim());filtered=ITEMS.filter(function(it){return !q||norm(it.label).indexOf(q)>-1||norm(it.kw).indexOf(q)>-1;});active=0;
+  function render(q){q=norm((q||'').trim());filtered=ITEMS.filter(function(it){return !q||norm(it.label).indexOf(q)>-1||norm(it.kw).indexOf(q)>-1;});active=0;dire();
     if(!filtered.length){list.innerHTML='<div class="cmdk-empty">No results. Try "back", "sleep", "knees"…</div>';return;}
-    list.innerHTML=filtered.map(function(it,i){return '<div class="cmdk-item'+(i===0?' active':'')+'" data-i="'+i+'" role="option" aria-selected="'+(i===0)+'"><span class="ci-k">'+it.k+'</span><span>'+it.label+'</span>'+(it.sub?'<span class="ci-sub">'+it.sub+'</span>':'')+'</div>';}).join('');
+    list.innerHTML=filtered.map(function(it,i){return '<div class="cmdk-item'+(i===0?' active':'')+'" id="cmdk-'+i+'" data-i="'+i+'" role="option" aria-selected="'+(i===0)+'"><span class="ci-k">'+it.k+'</span><span>'+it.label+'</span>'+(it.sub?'<span class="ci-sub">'+it.sub+'</span>':'')+'</div>';}).join('');
     Array.prototype.forEach.call(list.children,function(el){el.addEventListener('click',function(){pick(+el.dataset.i);});});}
-  function upd(){Array.prototype.forEach.call(list.children,function(el,i){el.classList.toggle('active',i===active);el.setAttribute('aria-selected',i===active);});var a=list.children[active];if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});}
+  function upd(){dire();Array.prototype.forEach.call(list.children,function(el,i){el.classList.toggle('active',i===active);el.setAttribute('aria-selected',i===active);});var a=list.children[active];if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest'});}
   function openK(){lastFocus=document.activeElement;lockScroll();bgInert(true);cmdk.classList.add('open');input.value='';render('');setTimeout(function(){input.focus();},40);}
   function closeK(){if(!cmdk.classList.contains('open'))return;cmdk.classList.remove('open');bgInert(false);unlockScroll();if(lastFocus)lastFocus.focus();}
   function pick(i){var it=filtered[i];if(!it)return;closeK();
@@ -336,7 +351,7 @@ document.querySelectorAll('.faccard').forEach(function(c){
     var t=document.querySelector(it.go);if(t){t.scrollIntoView({behavior:RM?'auto':'smooth'});t.setAttribute('tabindex','-1');setTimeout(function(){t.focus({preventScroll:true});},RM?0:450);}}
   openBtn.addEventListener('click',openK);
   input.addEventListener('input',function(){render(input.value);});
-  input.addEventListener('keydown',function(e){if(e.key==='Escape'){closeK();}else if(e.key==='ArrowDown'){e.preventDefault();active=Math.min(active+1,filtered.length-1);upd();}else if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(active-1,0);upd();}else if(e.key==='Enter'){pick(active);}});
+  input.addEventListener('keydown',function(e){if(e.key==='Escape'){closeK();}else if(e.key==='ArrowDown'){e.preventDefault();active=Math.min(active+1,filtered.length-1);upd();}else if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(active-1,0);upd();}else if(e.key==='Enter'){e.preventDefault();pick(active);}});
   cmdk.addEventListener('click',function(e){if(e.target===cmdk)closeK();});
   /* Un seul champ dans cette fenêtre (les flèches parcourent la liste) : Tab y reste. */
   cmdk.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();input.focus();}});
@@ -436,7 +451,7 @@ const DETAILS = {
     voirAussi: ["charges", "efforts", "torsion"]
   },
   "bras-leves": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
     categorie: "Risk situation · biomechanical family", titre: "Working with arms raised", icone: "🙆", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Working with your hands above your shoulders keeps your shoulder tendons under tension and starves them of blood.",
     exemples: [
@@ -445,7 +460,7 @@ const DETAILS = {
       "Installing panels or fixtures on the ceiling."
     ],
     prevention: [
-      "Use a platform to work at shoulder height.",
+      "Lower the work or use a platform: keep it between your hips and your shoulders.",
       "Keep arms-raised tasks short and switch them up (under 2 h a day in total, in short spells).",
       "Set up your gear within reach before you go up."
     ],
@@ -487,7 +502,7 @@ const DETAILS = {
     voirAussi: ["postures", "espace-travail"]
   },
   "prise-serree": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
     categorie: "Risk situation · biomechanical family", titre: "Tight grip", icone: "✊", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Gripping a tool hard, especially with your fingertips, puts a heavy strain on the tendons in your hand and forearm.",
     exemples: [
@@ -602,7 +617,7 @@ const DETAILS = {
     voirAussi: ["manutention", "charges", "prise-serree"]
   },
   "postures": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
     categorie: "Biomechanical sub-factor", titre: "Posture", icone: "🧘", couleur: "#2e8fc0", famille: "biomecanique",
     description: "A joint that moves away from its neutral position, like a rounded back or a bent neck, gets overloaded fast.",
     exemples: [
@@ -903,7 +918,7 @@ const DETAILS = {
     ],
     prevention: [
       "Take the first signals seriously: discomfort, stiffness, tingling.",
-      "Talk about it early to a coworker, a supervisor or the health and safety committee.",
+      "Report your pain early to your immediate supervisor, then to the health and safety advisor or committee.",
       "Adjust your workstation or pace quickly, and see someone without waiting."
     ],
     zones: [],
@@ -1029,7 +1044,7 @@ const SIM_ITEMS = [
   { cle: "s-sol", libelle: "Uneven, slippery or cluttered floor", poids: 1, cat: "env", conseil: "Maintain the floors and keep them clear.", fiches: ["sol-inegal", "surface-appui"] },
   { cle: "s-outils", libelle: "Poorly suited or poorly maintained tools", poids: 2, cat: "env", conseil: "Go for a full-hand grip instead of a pinch.", fiches: ["outils", "prise-serree"] }
 ];
-const SIM_CATS = { bio: "Task demands (biomechanical)", ind: "The person (individual)", env: "The workstation and surroundings (environmental)" };
+const SIM_CATS = { bio: "The task", ind: "The person", env: "The workstation and surroundings" };
 
 /* Assessment report: the content comes from the cards (DETAILS), the zones (ZONES) and the parts of the site.
    Each SIM_ITEMS checkbox points to its cards; the first one supplies the "why" and the prevention tips. */
@@ -1848,9 +1863,9 @@ function calculerSim() {
 
   const combo = $("#sim-combo");
   if (cats.size >= 2 && coches.length) {
-    combo.textContent = "⚠️ Factors present in " + cats.size + " families: the combination multiplies the risk (score increased by " + Math.round((mult - 1) * 100) + " %).";
+    combo.textContent = "⚠️ Boxes checked in " + cats.size + " groups: together, they raise the risk (score higher by " + Math.round((mult - 1) * 100) + " %).";
   } else if (coches.length) {
-    combo.textContent = "Factors from a single family: the risk climbs as soon as several families combine.";
+    combo.textContent = "Factors from a single group: the risk climbs as soon as several groups combine.";
   } else {
     combo.textContent = "";
   }
@@ -1890,7 +1905,13 @@ function calculerSim() {
   };
   document.dispatchEvent(new CustomEvent("tms:evaluation", { detail: window.TMS_EVAL }));
 }
-formSim.addEventListener("change", calculerSim);
+/* Checking a box makes the summary above grow (258 px on a phone the first time):
+   the row just touched stays under the finger, so the next touch lands where it should. */
+formSim.addEventListener("change", e => {
+  const ligne = e.target.closest(".case"), haut = ligne && ligne.getBoundingClientRect().top;   /* no row: the plan puts the saved boxes back all at once */
+  calculerSim();
+  if (ligne) window.scrollBy({ top: ligne.getBoundingClientRect().top - haut, behavior: "instant" });
+});
 $("#sim-raz").addEventListener("click", () => {
   formSim.querySelectorAll("input").forEach(i => { i.checked = false; });
   Object.keys(conseilsOuverts).forEach(k => { delete conseilsOuverts[k]; });
@@ -1989,6 +2010,15 @@ if (voileSim) {
   var $=function(s){return document.querySelector(s);};
   /* Overlay opened from the assessment report: the assessment stays open underneath */
   function simOuvert(){var s=document.getElementById("voile-sim");return !!(s&&s.classList.contains("ouvert"));}
+  /* Tab stays in the window on top: otherwise the keyboard goes behind it, into a page you can no longer see.
+     The card (.voile) already has its own; the buttons of a video stay reachable. */
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Tab"||document.querySelector(".voile.ouvert"))return;
+    var v=document.querySelector(".voile-sim.ouvert:not(#voile-sim)")||document.querySelector(".voile-sim.ouvert");if(!v)return;
+    var f=[].filter.call(v.querySelectorAll("a[href],button:not([disabled]),input,select,textarea,video,[tabindex]:not([tabindex='-1'])"),function(x){return x.getClientRects().length;});
+    var a=document.activeElement,vers=!v.contains(a)?f[0]:e.shiftKey?(a===f[0]&&f[f.length-1]):(a===f[f.length-1]&&a.tagName!=="VIDEO"&&f[0]);
+    if(vers){e.preventDefault();vers.focus();}
+  });
   /* ---- Échelle de Borg ---- */
   var BORG=[
     ["No effort","No effort at all."],
@@ -2033,7 +2063,7 @@ if (voileSim) {
     })(i);}
   }
   function majRows(){
-    document.querySelectorAll(".borg-row").forEach(function(el){el.classList.toggle("on",+el.getAttribute("data-n")===BORG_SEL);});
+    document.querySelectorAll(".borg-row").forEach(function(el){var on=+el.getAttribute("data-n")===BORG_SEL;el.classList.toggle("on",on);el.setAttribute("aria-expanded",on);});
   }
   var BORG_CONSEIL=[
     "You can keep up this pace for as long as you need.",
@@ -2052,11 +2082,15 @@ if (voileSim) {
     var d=$("#borgDetail"); if(!d) return;
     var c=BORG_COUL[n],z=borgZone(n);
     d.hidden=false;
+    /* Right under the level picked: at the bottom of the list it was off a phone screen. */
+    var r=document.querySelector('.borg-row[data-n="'+n+'"]');
+    if(r){var y=r.getBoundingClientRect().top;r.after(d);vBorg.scrollTop+=r.getBoundingClientRect().top-y;}
     var bn=$("#bdN");bn.textContent=n;bn.style.background=c;bn.style.color="#06140d";
     $("#bdL").textContent=BORG[n][0];
     $("#bdE").textContent=BORG[n][1];
     var zl=$("#bdZone");zl.textContent=z[0];zl.style.background=z[1];zl.style.color=z[2];
     $("#bdConseil").textContent=BORG_CONSEIL[n];
+    d.scrollIntoView({block:"nearest"});
   }
   function ouvrirBorg(d){declB=d;majRows();if(BORG_SEL>=0)detailBorg(BORG_SEL);else{var bd=$("#borgDetail");if(bd)bd.hidden=true;}vBorg.classList.add("ouvert");document.body.style.overflow="hidden";$("#fermer-borg").focus();}
   function fermerBorg(){vBorg.classList.remove("ouvert");document.body.style.overflow=simOuvert()?"hidden":"";if(declB&&declB.focus)declB.focus();}
@@ -2154,7 +2188,7 @@ if (voileSim) {
   document.addEventListener("click",function(e){var b=e.target.closest("[data-ouvrir-reflexes]");if(b&&vRf){e.preventDefault();ouvrirRf(b);}});
   if(vRf){
     $("#fermer-reflexes").addEventListener("click",fermerRf);
-    vRf.addEventListener("click",function(e){if(e.target===vRf)fermerRf();});
+    vRf.addEventListener("click",function(e){if(e.target===vRf||e.target.closest("a"))fermerRf();});
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vRf.classList.contains("ouvert"))fermerRf();});
   }
 
@@ -2226,7 +2260,7 @@ if (voileSim) {
      a:1,f:"An MSD affects the muscles, tendons, nerves, ligaments or joints. It's rarely caused by a single accident: it builds up gradually when the load exceeds your capacity to recover."},
     {q:"In what order does the pain of an MSD develop if you don't act?",
      o:["Lesion, then pain, then discomfort","Pain, then discomfort, then healing","Discomfort, then pain, then lesion","It all hits at once, with no stages"],
-     a:2,f:"The same damage goes from simple discomfort (acute phase) to stubborn pain, then to a lasting lesion. The longer you wait, the longer recovery takes: that's why you need to act as soon as the discomfort shows up."},
+     a:2,f:"The same damage goes from simple discomfort to stubborn pain, then to a lasting lesion. The longer you wait, the longer recovery takes: that's why you need to act as soon as the discomfort shows up."},
     {q:"When should you act to keep an MSD from setting in?",
      o:["As soon as the first discomfort appears","Only when the pain keeps you from working","When the lesion is confirmed by a doctor","When a coworker notices it"],
      a:0,f:"The window to act is the discomfort stage. At this stage the damage is still reversible: acting early (recovery, adjustments) keeps the micro-injuries from building up toward pain and then a lesion."},

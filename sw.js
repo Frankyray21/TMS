@@ -91,8 +91,8 @@ const CORE = [
   "images/zones_corps.webp",
   "images/zones_corps_en.webp",
   "images/hero-anatomy.webp",
-  "images/hero-systems.webp",
-  "images/positions-contraignantes.webp",
+  "images/hero-corps.webp",
+  "images/positions-contraignantes-angles.webp",
   "videos/preserver-son-corps-affiche.jpg"
 ];
 /* pages + manifeste : doivent rester frais a chaque deploiement */

@@ -80,12 +80,13 @@
 .pl-vide-btn:hover{background:#fcd34d}.pl-vide-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (min-width:700px){.pl-vide-btn{flex:0 0 auto;padding:.5rem 1.3rem}}
 @media (prefers-reduced-motion:reduce){.pl-vide-ico{animation:none}}
-.pl-cartes{display:grid;gap:.9rem}
+/* minmax(0,1fr) : sans lui, un mot long élargit la colonne et les cartes sortent de l'écran du téléphone. */
+.pl-cartes{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem}
 
 .pl-facteur{--fam:#7cc3e8;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem 1.05rem;transition:border-color .25s}
 .pl-facteur.c-ind,.pl-famille.c-ind,.pl-resume-fam.c-ind{--fam:#ffb567}
 .pl-facteur.c-env,.pl-famille.c-env,.pl-resume-fam.c-env{--fam:#a4d96c}
-.pl-famille{--fam:#7cc3e8;display:grid;gap:.7rem}
+.pl-famille{--fam:#7cc3e8;display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
 .pl-famille + .pl-famille{margin-top:1.1rem}
 .pl-famille-t{margin:0;padding-left:.7rem;border-left:3px solid var(--fam);font-family:var(--font-display);font-weight:700;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fam);line-height:1.3}
 .pl-famille .pl-facteur,.pl-famille .pl-facteur.fait{border-left:3px solid var(--fam)}
@@ -127,7 +128,7 @@
 .pl-etat{flex-shrink:0;font-size:.78rem;font-weight:800;padding:.25rem .6rem;border-radius:50px;background:rgba(210,35,37,.12);border:1px solid rgba(210,35,37,.4);color:#fca5a5;white-space:nowrap}
 .pl-facteur.fait .pl-etat{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.45);color:#6ee7b7}
 
-.pl-mesures{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.pl-mesures{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}
 .pl-mesure{border-radius:10px;border:1px solid transparent;transition:background .2s,border-color .2s}
 .pl-mesure.on{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.3)}
 .pl-option{display:flex;align-items:flex-start;gap:.7rem;padding:.55rem .6rem;cursor:pointer;min-height:44px;border-radius:10px}
@@ -456,6 +457,8 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 #evaluation,.ev-plan,.ev-corps,.ev-facteurs{scroll-margin-top:118px}
 .ev-main .sim-page .sim-bilan{scroll-margin-top:124px}
 .pl-facteur{scroll-margin-top:130px}
+#form-sim{scroll-margin-top:130px}
+.bl-zone-puce,#sim-voir-bilan,.sim-boutons #sim-raz{min-height:44px}
 /* bilan court : diapos repliées */
 .bl-plus{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:rgba(10,14,23,.5)}
 .bl-plus>summary{display:flex;align-items:center;gap:.6rem;min-height:50px;padding:.5rem 1rem;font-weight:700;color:var(--text);cursor:pointer;list-style:none}
@@ -485,6 +488,14 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.ev-pas-b,.ev-suite-b,.bl-plus>summary::after{transition:none}}
 @media print{.ev-pas,.ev-suite{display:none!important}}
 .ev-suite[hidden]{display:none}
+/* aucune contrainte : le choix sous les cases, puis le bilan court */
+.ev-rien{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:1rem;padding:.6rem 1rem;border-radius:12px;border:2px solid #64748b;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.ev-rien:hover{border-color:var(--text)}
+.ev-rien:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ev-rien-c{margin-top:1.2rem;padding:1.1rem 1.2rem;border:1px solid rgba(52,211,153,.5);border-radius:14px;background:rgba(16,185,129,.08);scroll-margin-top:120px}
+.ev-rien-c h4{margin:0 0 .6rem;font-family:var(--font-display);font-weight:800;font-size:1.3rem;text-transform:uppercase;letter-spacing:.02em;color:#a7f3d0}
+.ev-rien-c ul{margin:0;padding-left:1.2rem;display:grid;gap:.5rem;line-height:1.45}
+.ev-rien[hidden],.ev-rien-c[hidden],.ev-plan[hidden]{display:none}
 @media (max-width:400px){.pl-cta{font-size:.95rem;letter-spacing:.03em;padding-left:.8rem;padding-right:.8rem}}
 .bl-section>.bl-panneau{padding:0 .7rem .8rem}
 .bl-section>summary{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase}

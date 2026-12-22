@@ -30,13 +30,15 @@
   var K_TOUR = 'tms_tour_done';           // '1' quand la visite guidée a été vue
   var K_AFTER_SWITCH = 'tms_after_switch';// drapeau (sessionStorage) : rouvrir le panneau en mode « identifier »
   var K_EPOCH = 'tms_session_epoch';      // identifiant de remise à zéro, partagé entre les onglets
+  var K_FILE = 'tms_fg_file';             // attestations signées qui attendent le réseau (formation-attestation.js)
 
   /* Progression de la formation, effacée quand on passe la main à un autre travailleur. */
   var PROGRESS_KEYS = ['tms_form_progress', 'tms_form_answers', 'tms_form_name', 'tms_form_zones',
     'tms_form_times', 'tms_form_quiz', 'tms_form_done', 'tms_form_sent', 'tms_fg_sent', 'tms_fg_pending',
     'tms_fg_apprec', 'tms_fg_resume', 'tms_fg_receipt',
     /* Autoévaluation (evaluation/plan.js) : cases cochées, douleur, plan et nom sont des
-       renseignements de santé. La file « tms-plan-envois » reste : un plan enregistré part quand même. */
+       renseignements de santé. La file « tms-plan-envois » reste : un plan enregistré part quand même.
+       Pareil pour « tms_fg_file » : une attestation signée part au nom de la personne qui l'a signée. */
     'tms-eval-coches', 'tms-eval-identite', 'tms-plan-fr', 'tms-plan-en', 'tms-plan-auto-fr', 'tms-plan-auto-en', 'tms-plan-ref'];
   var IDENTITY_KEYS = ['tms_form_sent', 'tms_fg_sent', 'tms_fg_pending', 'tms_fg_receipt'];
 
@@ -77,6 +79,10 @@
       fix_cancel: 'Annuler la correction',
       fix_pending: 'Un envoi n’a pas encore été confirmé. Corriger le nom annulera cette tentative locale ; vérifie ensuite ton attestation et signe de nouveau.',
       switch_pending: 'Attention : un envoi d’attestation n’a pas encore été confirmé. Passer la main supprime cette tentative locale. Si tu veux la conserver, annule et retourne à ta formation.',
+      fix_file: 'Ton attestation signée n’est pas encore partie. Si tu changes ton nom, tu devras la signer de nouveau.',
+      switch_file: 'Ton attestation signée n’est pas encore partie. Elle reste gardée sur cet appareil. Elle partira toute seule, à ton nom, quand il y aura du réseau.',
+      file_note: function (n) { return n > 1 ? n + ' attestations signées attendent le réseau sur cet appareil. Elles partiront toutes seules quand ce site sera ouvert avec du réseau.' : 'Une attestation signée attend le réseau sur cet appareil. Elle partira toute seule quand ce site sera ouvert avec du réseau.'; },
+      toast_file: 'Une attestation gardée sur cet appareil vient d’être transmise.',
       switch_title: 'Passer au prochain travailleur ?',
       switch_desc: 'La progression de la formation et l’autoévaluation en cours seront effacées de cet appareil pour laisser la place au prochain travailleur. Les attestations déjà transmises à Machines Roger International, elles, restent enregistrées.',
       switch_yes: 'Oui, passer la main',
@@ -106,6 +112,7 @@
         search_b: 'Cherche une zone du corps, un geste ou un mot-clé. Raccourci clavier : « / ».',
         install_t: 'Emporte-le sous terre',
         install_b: 'Installe l’app pour consulter la prévention même hors ligne.',
+        install_menu_b: 'Touche « Menu », puis « Installer l’app ». Tu pourras tout lire, même sans réseau.',
         end_t: 'Prêt à commencer 💪',
         end_b: 'Tu peux relancer cette visite à tout moment depuis ton menu de session, en haut à droite.'
       }
@@ -145,6 +152,10 @@
       fix_cancel: 'Cancel the correction',
       fix_pending: 'A certificate delivery has not been confirmed. Correcting the name cancels this local attempt; check your certificate and sign again afterwards.',
       switch_pending: 'Warning: a certificate delivery has not been confirmed. Handing over removes this local attempt. To keep it, cancel and return to your training.',
+      fix_file: 'Your signed certificate has not been sent yet. If you change your name, you will need to sign it again.',
+      switch_file: 'Your signed certificate has not been sent yet. It stays on this device. It will be sent on its own, under your name, once there is a network.',
+      file_note: function (n) { return n > 1 ? n + ' signed certificates are waiting for a network on this device. They will be sent on their own when this site is open with a network.' : 'A signed certificate is waiting for a network on this device. It will be sent on its own when this site is open with a network.'; },
+      toast_file: 'A certificate kept on this device has just been sent.',
       switch_title: 'Hand over to the next worker?',
       switch_desc: 'Training progress and the current self-assessment on this device will be cleared for the next worker. Certificates already sent to Machines Roger International stay on record.',
       switch_yes: 'Yes, hand over',
@@ -173,6 +184,7 @@
         search_b: 'Search a body zone, a movement or a keyword. Keyboard shortcut: “/”.',
         install_t: 'Take it underground',
         install_b: 'Install the app to read the prevention content even offline.',
+        install_menu_b: 'Tap “Menu”, then “Install app”. You can read everything, even with no signal.',
         end_t: 'Ready to go 💪',
         end_b: 'You can replay this tour anytime from your session menu, top right.'
       }
@@ -201,6 +213,21 @@
     } catch (e) { return ''; }
   }
   var USER_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4.2"/></svg>';
+
+  /* ------------------------------------- attestations qui attendent le réseau */
+  /* Signées sous terre, elles partent dès qu'une page du site est ouverte avec du réseau. */
+  function avecFile(action) {
+    function pret() { var A = window.TMSAttestation, file = A && A.duSite && A.duSite(ROSTER_ENDPOINT); if (file) action(file); }
+    if (window.TMSAttestation) { pret(); return; }
+    var s = document.createElement('script');
+    s.src = 'formation-attestation.js'; s.onload = pret;
+    document.head.appendChild(s);
+  }
+  function enAttente() { try { var l = JSON.parse(lsGet(K_FILE) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function attestationGardee() {
+    var s = TMSSession.get();
+    return !!s && enAttente().some(function (d) { return d.name === s.name && (d.employeeId || '') === (s.empId || ''); });
+  }
 
   /* ------------------------------------------------------------ session state */
   var TMSSession = (function () {
@@ -239,7 +266,10 @@
       remember();
       /* Une attestation/signature appartient à une identité précise. Les modules
          validés restent acquis lors d'une correction, pas la preuve d'envoi. */
-      if (changed && cur.name) IDENTITY_KEYS.forEach(lsDel);
+      if (changed && cur.name) {
+        IDENTITY_KEYS.forEach(lsDel);
+        if (lsGet(K_FILE)) avecFile(function (file) { file.corriger({ name: cur.name, employeeId: cur.empId }, { name: next.name, employeeId: next.empId }); });
+      }
       if (changed) emit('tms:identity', identityDetail(next, cur.name ? cur : null, false));
       notify();
       return next;
@@ -449,7 +479,7 @@
       /* ------- État B : personne n'est identifié / on (ré)identifie ------- */
       html += '<div class="sess-empty"><h3 class="sess-empty-t">' + esc(gate ? T.gate_title : correcting ? T.fix_title : T.who_none_title) + '</h3>' +
         '<p class="sess-empty-d">' + esc(gate ? T.gate_desc : correcting ? T.fix_desc : T.who_none_desc) + '</p></div>';
-      if (correcting && hasUnconfirmedCertificate()) html += '<p class="sess-note" role="status">' + esc(T.fix_pending) + '</p>';
+      if (correcting && (attestationGardee() || hasUnconfirmedCertificate())) html += '<p class="sess-note" role="status">' + esc(attestationGardee() ? T.fix_file : T.fix_pending) + '</p>';
       html += '<div class="sess-find">' +
         '<label class="sess-lbl" for="sessName">' + esc(T.identify_label) + '</label>' +
         '<div class="sess-find-wrap"><input id="sessName" type="text" autocomplete="off" spellcheck="false" placeholder="' + esc(T.identify_ph) + '" value="' + esc(correcting || (gate && s) ? (s.name || '') : '') + '">' +
@@ -459,6 +489,7 @@
       html += '<button type="button" class="sess-btn sess-btn-ghost" data-act="' + (correcting ? 'cancel-fix' : 'anon') + '">' + esc(correcting ? T.fix_cancel : gate ? T.gate_cancel : T.btn_continue_anon) + '</button>';
       html += '</div>';
     }
+    if (!correcting && enAttente().length) html += '<p class="sess-note">⏳ ' + esc(T.file_note(enAttente().length)) + '</p>';
     /* Pied commun : relancer la visite guidée. */
     html += '<div class="sess-foot"><button type="button" class="sess-tourlink" data-act="tour"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg> ' + esc(T.btn_tour) + '</button></div>';
 
@@ -568,7 +599,7 @@
     panelBody.innerHTML = '<div class="sess-confirm">' +
       '<h3 class="sess-confirm-t">' + esc(T.switch_title) + '</h3>' +
       '<p class="sess-confirm-d">' + esc(T.switch_desc) + '</p>' +
-      (hasUnconfirmedCertificate() ? '<p class="sess-note" role="status">' + esc(T.switch_pending) + '</p>' : '') +
+      (attestationGardee() || hasUnconfirmedCertificate() ? '<p class="sess-note" role="status">' + esc(attestationGardee() ? T.switch_file : T.switch_pending) + '</p>' : '') +
       '<div class="sess-actions">' +
       '<button type="button" class="sess-btn sess-btn-ghost" data-act="cancel">' + esc(T.switch_cancel) + '</button>' +
       '<button type="button" class="sess-btn sess-btn-danger" data-act="confirm">' + esc(T.switch_yes) + '</button>' +
@@ -627,10 +658,18 @@
     ];
     var root = null, hi = null, pop = null, seq = [], idx = 0, active = false, tLastFocus = null;
 
+    function visible(el) { return !!(el && el.getClientRects().length); }
     function resolve() {
       seq = STEPS.filter(function (st) {
         if (st.center) return true;
         var el = st.sel ? document.querySelector(st.sel) : null;
+        st._b = '';
+        if (el && !visible(el)) {
+          /* Petit écran : l'entrée est rangée derrière « Menu », on montre ce bouton. App déjà installée : rien à montrer. */
+          var menu = st.key === 'install' && el.style.display !== 'none' ? document.querySelector('.toc-menu') : null;
+          el = visible(menu) ? menu : null;
+          st._b = T.tour_steps.install_menu_b;
+        }
         st._el = el || null;
         return !!el;
       });
@@ -664,6 +703,7 @@
     }
     function onKey(e) {
       if (e.key === 'Escape') { e.preventDefault(); finish(); }
+      else if (e.key === 'Enter' && e.target.closest('.tour-skip,.tour-prev')) return;   // « Passer » et « Précédent » font ce qu'ils disent
       else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); if (idx >= seq.length - 1) finishToFormation(); else go(idx + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
       else if (e.key === 'Tab') { trapFocus(pop, e); }
@@ -673,7 +713,7 @@
       var st = seq[idx];
       root.querySelector('.tour-count').textContent = T.tour_step(idx + 1, seq.length);
       root.querySelector('.tour-t').textContent = st.t;
-      root.querySelector('.tour-b').textContent = st.b;
+      root.querySelector('.tour-b').textContent = st._b || st.b;
       var prev = root.querySelector('.tour-prev'), next = root.querySelector('.tour-next'), skip = root.querySelector('.tour-skip');
       prev.textContent = T.tour_prev; prev.disabled = (idx === 0); prev.style.visibility = idx === 0 ? 'hidden' : '';
       skip.textContent = T.tour_skip; skip.style.visibility = (idx === seq.length - 1) ? 'hidden' : '';
@@ -766,6 +806,10 @@
     /* Les changements inter-onglets sont traités par TMSSession : le badge et
        la formation en mémoire restent ainsi toujours rattachés au même travailleur. */
     window.addEventListener('tms:identity', function () { renderChip(); });
+
+    /* Attestations signées sous terre : les faire partir, et le dire quand c'est fait. */
+    window.addEventListener('tms:attestations', function (e) { if (e.detail && e.detail.receipt) toast(T.toast_file); });
+    if (lsGet(K_FILE)) avecFile(function () {});
 
     /* Après un « changer d'utilisateur » : rouvrir le panneau pour identifier le suivant. */
     if (ssGet(K_AFTER_SWITCH)) {
