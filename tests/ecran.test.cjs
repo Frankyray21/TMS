@@ -64,7 +64,7 @@ test('autoévaluation au téléphone couché : une seule rangée reste collée e
   assert.ok(debut > 0, 'pas de mise en page pour le téléphone couché');
   const couche = regles(css.slice(debut + '@media (max-height:500px) and (min-width:560px){'.length));
   const de = sel => couche.find(r => r.sel === sel).corps;
-  assert.match(de('.ev-bar'), /top:calc\(var\(--ev-rangee,0px\) \* -1\)/);
+  assert.match(de('.ev-bar'), /top:calc\(env\(safe-area-inset-top,0px\) - var\(--ev-rangee,0px\)\)/);
   assert.match(lire('evaluation/parcours.js'), /setProperty\("--ev-rangee", nav\.offsetTop \+ "px"\)/);
   assert.match(de('.ev-suite-b'), /min-height:44px/);
 });
