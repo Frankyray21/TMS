@@ -73,8 +73,10 @@ export function mesuresLevage(pts, o = {}) {
     ? (o.tailleCm / 100) / statureModele
     : 1;
 
-  /* V : hauteur des mains au-dessus du sol. */
-  const V = (solY - mains.y) * 100 * echelle;
+  /* V : hauteur des mains au-dessus du sol. Une caméra qui plonge place les mains un peu sous
+     les pieds : les mains sont alors au sol. Une hauteur négative sortirait du domaine de la
+     méthode, et un levage au sol passerait pour une charge inacceptable. */
+  const V = Math.max(0, (solY - mains.y) * 100 * echelle);
 
   /* H : distance horizontale entre les mains et le milieu des chevilles.
      La méthode mesure bien depuis les chevilles, pas depuis le tronc. */

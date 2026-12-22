@@ -5,7 +5,10 @@
 
 import { calculerNIOSH, calculerPLR, CONSTANTE_CHARGE,
          multiplicateurH, multiplicateurV, multiplicateurD, multiplicateurA,
-         multiplicateurF, multiplicateurC, niveauDeRisque } from "../js/niosh.js";
+         multiplicateurF, multiplicateurC, niveauDeRisque, mesuresManquantes } from "../js/niosh.js";
+import { mesuresLevage } from "../js/mesures.js";
+import { sequenceDemo } from "../js/demo.js";
+import { P } from "../js/angles.js";
 
 let ok = 0, ko = 0;
 const proche = (nom, obtenu, attendu, tol = 0.005) => {
@@ -123,6 +126,32 @@ const sansControle = calculerNIOSH({
 });
 eq("sans contrôle à la dépose, l'origine gouverne", sansControle.gouverne, "origine");
 vrai("destination non calculée", sansControle.destination === null);
+
+/* Une mesure absente n'est jamais un zéro : H = 0 donnerait le multiplicateur le plus favorable. */
+console.log("Mesures à compléter");
+const complet = { origine: { H: 40, V: 20, A: 10 }, destination: { H: 30, V: 90, A: 0 } };
+const noms = e => mesuresManquantes(e).map(m => m.point[0] + m.cle).join(" ");
+eq("tout est relevé", noms(complet), "");
+eq("H vide à la saisie", noms({ ...complet, origine: { ...complet.origine, H: NaN } }), "oH");
+eq("angle non mesuré à la saisie", noms({ ...complet, origine: { ...complet.origine, A: null } }), "oA");
+eq("dépose vide, sans contrôle : seule sa hauteur compte", noms({ origine: complet.origine }), "dV");
+eq("dépose vide, avec contrôle", noms({ origine: complet.origine, controleDestination: true }), "dH dV dA");
+eq("rien n'est relevé", noms({}), "oH oV oA dV");
+const sansDepose = calculerNIOSH({ origine: { H: 25, V: 75, A: 0 }, poids: 10, frequence: 0.2 });
+vrai("hauteur de dépose inconnue : jamais un indice rassurant", !(sansDepose.il <= 1));
+vrai("hauteur de dépose inconnue : motif rapporté", sansDepose.horsDomaine.some(x => x.nom === "DM"));
+eq("déplacement donné directement",
+   calculerNIOSH({ origine: { H: 25, V: 75, A: 0 }, D: 0, poids: 23, frequence: 0.2, prise: "bonne" }).plr, CONSTANTE_CHARGE);
+
+/* Caméra qui plonge : les mains au sol paraissent plus basses que les pieds. */
+console.log("Mains au ras du sol");
+const pose = sequenceDemo()[0].monde.map(p => ({ ...p }));
+const sol = Math.max(...[P.TALON_G, P.TALON_D, P.PIED_G, P.PIED_D].map(i => pose[i].y));
+for (const i of [P.POIGNET_G, P.POIGNET_D]) pose[i].y = sol + 0.04;
+const auSol = mesuresLevage(pose);
+eq("la hauteur des mains ne descend pas sous le sol", auSol.V, 0);
+vrai("un levage au sol reste dans le domaine de la méthode",
+     calculerNIOSH({ origine: { H: 30, V: auSol.V, A: 0 }, destination: { V: 75 }, poids: 5, frequence: 1 }).plr > 0);
 
 console.log("Niveaux");
 eq("IL 0,8 → acceptable",     niveauDeRisque(0.8).niveau, 1);

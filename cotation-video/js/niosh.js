@@ -160,6 +160,23 @@ export function calculerPLR(p = {}) {
 }
 
 /**
+ * Les mesures qu'il reste à relever avant de pouvoir calculer.
+ * Une case vide n'est pas un zéro : H = 0 donnerait le multiplicateur le plus favorable, et
+ * l'indice affiché serait rassurant à tort.
+ * @param {object} e : mêmes entrées que calculerNIOSH
+ * @returns {Array} { point: "origine" | "destination", cle: "H" | "V" | "A" }
+ */
+export function mesuresManquantes(e = {}) {
+  const besoins = [
+    ["origine", ["H", "V", "A"]],
+    /* Sans contrôle à la dépose, seule sa hauteur compte : elle donne le déplacement. */
+    ["destination", e.controleDestination ? ["H", "V", "A"] : ["V"]]
+  ];
+  return besoins.flatMap(([point, cles]) =>
+    cles.filter(cle => !Number.isFinite(e[point]?.[cle])).map(cle => ({ point, cle })));
+}
+
+/**
  * Calcul complet : la méthode s'applique à l'origine et, quand la pose demande
  * du contrôle, à la destination. L'indice retenu est le plus défavorable.
  *
@@ -171,8 +188,9 @@ export function calculerNIOSH(e = {}) {
   const d = e.destination || {};
   const commun = { frequence: e.frequence, duree: e.duree, prise: e.prise };
 
-  /* Le déplacement vertical est le même des deux côtés. */
-  const D = (Number.isFinite(o.V) && Number.isFinite(d.V)) ? Math.abs(d.V - o.V) : (e.D ?? 0);
+  /* Le déplacement vertical est le même des deux côtés. Inconnu, il reste inconnu : un zéro
+     donnerait le multiplicateur le plus favorable. */
+  const D = (Number.isFinite(o.V) && Number.isFinite(d.V)) ? Math.abs(d.V - o.V) : (e.D ?? NaN);
 
   const origine = calculerPLR({ H: o.H, V: o.V, A: o.A, D, ...commun });
   const utiliseDestination = e.controleDestination && Number.isFinite(d.H) && Number.isFinite(d.V);

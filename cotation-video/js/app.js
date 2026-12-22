@@ -10,7 +10,7 @@ import { analyserVideo, analyserImage, coter, recoter } from "./analyse.js";
 import { sequenceDemo, PARAMS_DEMO } from "./demo.js";
 import { NIVEAUX as NIVEAUX_REBA, ETIQUETTES_SEVERITE, severite } from "./reba.js";
 import { NIVEAUX as NIVEAUX_RULA } from "./rula.js";
-import { calculerNIOSH, NIVEAUX as NIVEAUX_NIOSH, ETIQUETTES as ETIQ_MULT } from "./niosh.js";
+import { calculerNIOSH, mesuresManquantes, NIVEAUX as NIVEAUX_NIOSH, ETIQUETTES as ETIQ_MULT } from "./niosh.js";
 import { suggererLevage } from "./mesures.js";
 import { dessinerHauteurMains, osAuPoint } from "./rendu.js";
 import { dessinerSquelette, dessinerJauge, dessinerChronologie,
@@ -90,6 +90,7 @@ const etat = {
   /* Les deux repères du levage, en secondes, avec les mesures relevées à ces
      instants. L'opérateur peut corriger chaque valeur à la main. */
   niosh: { origine: null, destination: null },
+  saisies: new Set(),      // les cases H, V, A corrigées à la main
   osSelectionne: null,
   focusDetail: null,
   mode: "vide",            // 'vide' | 'demo' | 'video' | 'image'
@@ -149,6 +150,7 @@ function majInterface() {
   $(".chrono-bloc").hidden = photo || !dispo;
   $("#notePhoto").hidden = !photo;
   $("#noteNioshPhoto").hidden = !(niosh && photo);
+  majManques();
   $("#panneauNiosh").hidden = !niosh || photo;
   $("#carteNiosh").hidden = !niosh || !resultatDisponible;
   $("#panneauPostural").hidden = niosh && !photo;
@@ -744,6 +746,7 @@ async function chargerFichier(f) {
      qui ne suit personne, et qui donne l'air d'un calque mal aligné. */
   etat.analyse = null;
   etat.niosh = { origine: null, destination: null };
+  etat.saisies.clear();
   ecrireReperes();
   etat.t = 0;
   etat.lecture = false;
@@ -905,48 +908,82 @@ function proposerLevage() {
   if (!sug) return;
   etat.niosh.origine = relever(sug.origine);
   etat.niosh.destination = relever(sug.destination);
+  etat.saisies.clear();
   ecrireReperes();
 }
 
 function ecrireReperes() {
   for (const [cle, prefixe] of [["origine", "o"], ["destination", "d"]]) {
     const r = etat.niosh[cle];
-    $("#" + prefixe + "H").value = r ? r.H : "";
-    $("#" + prefixe + "V").value = r ? r.V : "";
-    $("#" + prefixe + "A").value = r ? r.A : "";
+    /* Un angle non mesuré laisse la case vide : écrit quand même, il passerait pour une mesure.
+       Une valeur corrigée à la main reste celle de l'observateur. */
+    const releve = { H: r?.H, V: r?.V, A: r?.fiableA ? r.A : null };
+    for (const [m, valeur] of Object.entries(releve)) {
+      if (!etat.saisies.has(prefixe + m)) $("#" + prefixe + m).value = Number.isFinite(valeur) ? valeur : "";
+    }
     $("#" + prefixe + "T").textContent = r
-      ? `relevé à ${r.t.toFixed(1).replace(".", ",")} s${r.fiableA ? "" : " · pieds hors cadre, angle non mesuré"}`
+      ? `relevé à ${r.t.toFixed(1).replace(".", ",")} s${r.fiable ? ""
+          : r.fiableA ? " · mains peu visibles : vérifiez H, V et A"
+          : " · pieds hors cadre : entrez l'angle A, vérifiez H et V"}`
       : "non défini";
   }
+}
+
+/** Une case vide, ou un nombre impossible, est une mesure absente : jamais un zéro. */
+function lireMesure(id) {
+  const texte = $("#" + id).value.trim();
+  return texte === "" || !(+texte >= 0) ? NaN : +texte;
 }
 
 function lireReperes() {
   const lire = p => ({
     t: etat.niosh[p === "o" ? "origine" : "destination"]?.t ?? null,
-    H: +$("#" + p + "H").value, V: +$("#" + p + "V").value, A: +$("#" + p + "A").value
+    H: lireMesure(p + "H"), V: lireMesure(p + "V"), A: lireMesure(p + "A")
   });
   return { origine: lire("o"), destination: lire("d") };
 }
 
-/** Le calcul NIOSH courant, ou null tant que le levage n'est pas repéré. */
-function resultatNiosh() {
-  if (!etat.analyse || etat.mode === "image" || !etat.niosh.origine) return null;
-  const r = lireReperes();
-  return calculerNIOSH({
-    origine: r.origine, destination: r.destination,
+function entreesNiosh() {
+  return {
+    ...lireReperes(),
     controleDestination: $("#controleDestination").checked,
     poids: +$("#poidsCharge").value,
     frequence: +$("#frequence").value,
     duree: $("#dureeTache").value,
     prise: $("#priseNiosh").value
-  });
+  };
+}
+
+/** Le calcul NIOSH courant, ou null tant qu'il manque une mesure du levage. */
+function resultatNiosh() {
+  if (!etat.analyse || etat.mode === "image") return null;
+  const e = entreesNiosh();
+  return mesuresManquantes(e).length ? null : calculerNIOSH(e);
+}
+
+/** Dit quelles cases remplir, là où l'on saisit et là où l'on attend le résultat. */
+function majManques() {
+  const manque = etat.analyse && etat.mode !== "image" ? mesuresManquantes(entreesNiosh()) : [];
+  const liste = [["origine", "à la saisie"], ["destination", "à la dépose"]].map(([point, lieu]) => {
+    const cles = manque.filter(m => m.point === point).map(m => m.cle);
+    return cles.length ? `${cles.join(", ")} ${lieu}` : "";
+  }).filter(Boolean).join(" ; ");
+  $("#manqueSaisie").textContent = liste ? `À compléter pour calculer l'indice : ${liste}.` : "";
+  $("#manqueResultat").textContent = liste
+    ? `Aucun indice de levage pour l'instant. À compléter dans « Contexte de la tâche » : ${liste}.` : "";
+  $("#manqueSaisie").hidden = $("#manqueResultat").hidden = !liste || etat.methode !== "niosh";
 }
 
 function majPanneauNiosh() {
   if (!etat.analyse) return;
   const r = lireReperes();
   const res = resultatNiosh();
-  if (!res) return;
+  dessinerHauteurMains(el.chrono, etat.analyse, {
+    curseur: etat.t, origine: r.origine.t, destination: r.destination.t
+  });
+  el.noteChrono.textContent = "Hauteur des mains au-dessus du sol. Placez-vous sur une image, puis marquez la saisie ou la dépose.";
+  el.chronoLegende.innerHTML = "";
+  if (!res) return;                 // majInterface() masque alors le résultat précédent
 
   const fini = Number.isFinite(res.il);
   const texte = fini ? res.il.toFixed(1).replace(".", ",") : "∞";
@@ -963,7 +1000,7 @@ function majPanneauNiosh() {
   const MESURE = {
     HM: () => `${Math.round(r[res.gouverne].H)} cm du corps`,
     VM: () => `mains à ${Math.round(r[res.gouverne].V)} cm`,
-    DM: () => `${Math.round(res.D)} cm de montée`,
+    DM: () => `${Math.round(res.D)} cm de déplacement`,
     AM: () => `${Math.round(r[res.gouverne].A)}° de torsion`,
     FM: () => `${$("#frequence").value}/min · ${$("#dureeTache").selectedOptions[0].text.toLowerCase()}`,
     CM: () => $("#priseNiosh").selectedOptions[0].text.split(" — ")[0]
@@ -984,12 +1021,6 @@ function majPanneauNiosh() {
     `23 kg × ${Object.values(res.multiplicateurs).map(m => m.valeur.toFixed(2).replace(".", ",")).join(" × ")} `
     + `= <b>${res.plr.toFixed(1).replace(".", ",")} kg</b> · indice ${fini ? res.il.toFixed(2).replace(".", ",") : "∞"} `
     + `(point le plus défavorable : ${res.gouverne})` + horsDomaine;
-
-  dessinerHauteurMains(el.chrono, etat.analyse, {
-    curseur: etat.t, origine: r.origine.t, destination: r.destination.t
-  });
-  el.noteChrono.textContent = "Hauteur des mains au-dessus du sol. Placez-vous sur une image, puis marquez la saisie ou la dépose.";
-  el.chronoLegende.innerHTML = "";
 }
 
 /* Le poids de la charge est un fait physique unique : REBA et NIOSH le
@@ -1023,7 +1054,8 @@ function pertinence(cle, image, niosh) {
     if (assis) return "Adaptée — poste assis, membre supérieur.";
     return "Adaptée au membre supérieur et aux gestes répétés.";
   }
-  if (!niosh) return "Levage non repéré. Ouvrez l'onglet NIOSH pour poser la saisie et la dépose.";
+  if (etat.mode === "image") return "Une photo ne montre pas un levage entier. Utilisez une vidéo.";
+  if (!niosh) return "Levage à compléter. Choisissez NIOSH, puis entrez les mesures de la saisie et de la dépose.";
   if (niosh.horsDomaine.length) return "Hors domaine : " + niosh.horsDomaine[0].motif + ".";
   return `Adaptée — levage. ${niosh.plr.toFixed(1).replace(".", ",")} kg admissibles.`;
 }
@@ -1273,6 +1305,7 @@ for (const [bouton, cle] of [["#marquerOrigine", "origine"], ["#marquerDestinati
     const r = relever(etat.t);
     if (!r) return;
     etat.niosh[cle] = r;
+    for (const m of "HVA") etat.saisies.delete(cle[0] + m);
     ecrireReperes();
     majPanneauNiosh();
     majSynoptique(imageALInstant(etat.analyse, etat.t));
@@ -1283,6 +1316,7 @@ for (const [bouton, cle] of [["#marquerOrigine", "origine"], ["#marquerDestinati
 for (const id of ["oH", "oV", "oA", "dH", "dV", "dA", "poidsCharge", "frequence",
                   "dureeTache", "priseNiosh", "controleDestination"]) {
   $("#" + id).addEventListener("input", () => {
+    if (/^[od][HVA]$/.test(id)) etat.saisies.add(id);
     if (id === "poidsCharge") synchroniserPoids("niosh");
     majSorties();
     /* Le poids sert aux trois méthodes : on recote, pas seulement NIOSH. */
@@ -1426,7 +1460,7 @@ async function preparerRapport() {
       ${Object.entries(niosh.multiplicateurs).map(([k, m]) =>
         `<tr><td>${ETIQ_MULT[k]}</td><td>${k === "HM" ? Math.round(lireReperes()[niosh.gouverne].H) + " cm du corps"
           : k === "VM" ? "mains à " + Math.round(lireReperes()[niosh.gouverne].V) + " cm"
-          : k === "DM" ? Math.round(niosh.D) + " cm de montée"
+          : k === "DM" ? Math.round(niosh.D) + " cm de déplacement"
           : k === "AM" ? Math.round(lireReperes()[niosh.gouverne].A) + "° de torsion"
           : k === "FM" ? $("#frequence").value + "/min" : $("#priseNiosh").selectedOptions[0].text.split(" — ")[0]}</td>
         <td>${m.valeur.toFixed(2).replace(".", ",")}</td></tr>`).join("")}

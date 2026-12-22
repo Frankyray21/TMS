@@ -147,6 +147,7 @@
         </section>
         <button type="button" class="rappel-contexte" id="ouvrirContexte">Compléter la charge, la prise et l'activité →</button>
         <p class="note-photo" id="noteNioshPhoto" hidden>NIOSH nécessite une saisie et une dépose. Une seule photo ne permet pas de repérer le levage entier. Utilisez une vidéo pour cette méthode.</p>
+        <p class="note-photo" id="manqueResultat" role="status" hidden></p>
       </div>
       <div id="vueContexte" class="vue-panneau" role="tabpanel" aria-labelledby="ongletContexte" hidden>
         <div class="contexte-intro"><h2>Ce que l'image ne peut pas dire</h2><p>Ces renseignements modifient les scores. Vérifiez-les pour la tâche observée.</p></div>
@@ -205,29 +206,32 @@
         <p class="intro">NIOSH n'évalue pas une image mais un levage entier, entre une
         saisie et une dépose. Les distances sont mesurées sur le squelette&nbsp;: vérifiez-les,
         elles restent des estimations.</p>
+        <p class="intro"><b>H</b>&nbsp;: distance entre les mains et le milieu des chevilles.
+        <b>V</b>&nbsp;: hauteur des mains au-dessus du sol. <b>A</b>&nbsp;: angle de torsion.</p>
 
         <div class="reperes">
           <div>
             <div class="lab">Origine — la saisie</div>
-            <button class="bouton mince plein" id="marquerOrigine" title="Relever les distances sur l'image affichée">Marquer ici</button>
+            <button class="bouton mince plein" id="marquerOrigine" aria-label="Marquer ici la saisie" title="Relever les distances sur l'image affichée">Marquer ici</button>
             <div class="mesures-champs">
-              <label>H <input type="number" id="oH" min="0" max="120" step="1"> cm</label>
-              <label>V <input type="number" id="oV" min="0" max="200" step="1"> cm</label>
-              <label>A <input type="number" id="oA" min="0" max="180" step="1"> °</label>
+              <label>H <input type="number" id="oH" min="0" max="120" step="1" inputmode="numeric" aria-label="H à la saisie, distance horizontale en centimètres"> cm</label>
+              <label>V <input type="number" id="oV" min="0" max="200" step="1" inputmode="numeric" aria-label="V à la saisie, hauteur des mains en centimètres"> cm</label>
+              <label>A <input type="number" id="oA" min="0" max="180" step="1" inputmode="numeric" aria-label="A à la saisie, angle de torsion en degrés"> °</label>
             </div>
             <span class="repere-t" id="oT"></span>
           </div>
           <div>
             <div class="lab">Destination — la dépose</div>
-            <button class="bouton mince plein" id="marquerDestination" title="Relever les distances sur l'image affichée">Marquer ici</button>
+            <button class="bouton mince plein" id="marquerDestination" aria-label="Marquer ici la dépose" title="Relever les distances sur l'image affichée">Marquer ici</button>
             <div class="mesures-champs">
-              <label>H <input type="number" id="dH" min="0" max="120" step="1"> cm</label>
-              <label>V <input type="number" id="dV" min="0" max="200" step="1"> cm</label>
-              <label>A <input type="number" id="dA" min="0" max="180" step="1"> °</label>
+              <label>H <input type="number" id="dH" min="0" max="120" step="1" inputmode="numeric" aria-label="H à la dépose, distance horizontale en centimètres"> cm</label>
+              <label>V <input type="number" id="dV" min="0" max="200" step="1" inputmode="numeric" aria-label="V à la dépose, hauteur des mains en centimètres"> cm</label>
+              <label>A <input type="number" id="dA" min="0" max="180" step="1" inputmode="numeric" aria-label="A à la dépose, angle de torsion en degrés"> °</label>
             </div>
             <span class="repere-t" id="dT"></span>
           </div>
         </div>
+        <p class="avis" id="manqueSaisie" role="status" hidden></p>
 
         <label class="case"><input type="checkbox" id="controleDestination"> La dépose demande du contrôle (charge posée avec précision)</label>
 
