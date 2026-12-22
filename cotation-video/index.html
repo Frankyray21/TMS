@@ -90,7 +90,7 @@
       <div class="scene" id="scene">
         <video id="video" playsinline muted hidden></video>
         <img id="photo" alt="" hidden>
-        <canvas id="calque"></canvas>
+        <canvas id="calque" role="img" aria-label="Squelette détecté, coloré selon le score. Les mêmes valeurs sont dans le tableau « Comprendre chaque segment »."></canvas>
         <div class="detail" id="detailSegment" hidden role="dialog" aria-label="Détail du segment">
           <button class="detail-x" id="detailFermer" aria-label="Fermer">&times;</button>
           <div id="detailCorps"></div>
@@ -127,7 +127,7 @@
           <span class="etiquette" id="chronoTitre">Score REBA dans le temps</span>
           <span class="chrono-legende" id="chronoLegende"></span>
         </div>
-        <canvas id="chrono" class="chrono"></canvas>
+        <canvas id="chrono" class="chrono" role="img" aria-labelledby="chronoTitre" aria-describedby="noteChrono"></canvas>
         <p class="note-chrono" id="noteChrono"></p>
       </div>
     </section>

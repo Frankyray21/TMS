@@ -232,7 +232,7 @@ function initialiserParcours() {
     const b = e.target.closest("[data-segment]");
     if (!b) return;
     const cle = b.dataset.segment;
-    etat.focusDetail = b;
+    etat.focusDetail = cle;
     const cote = imageALInstant(etat.analyse, etat.t)?.angles.cote || "D";
     const os = ["bras", "avantBras", "poignet"].includes(cle) ? cle + cote : cle;
     afficherDetail(os, 10, el.scene.clientHeight / 2);
@@ -412,7 +412,9 @@ function afficherDetail(os, x, y) {
 function fermerDetail(rendreFocus = false) {
   $("#detailSegment").hidden = true;
   if (etat.osSelectionne) { etat.osSelectionne = null; redessinerSquelette(); }
-  if (rendreFocus && etat.focusDetail?.isConnected) etat.focusDetail.focus({ preventScroll: true });
+  if (rendreFocus && etat.focusDetail) {
+    el.corpsSegments.querySelector(`[data-segment="${etat.focusDetail}"]`)?.focus({ preventScroll: true });
+  }
   etat.focusDetail = null;
 }
 
@@ -621,6 +623,14 @@ function dessinerInstant(t) {
   majInterface();
 }
 
+/** Réécrit un bloc sans faire perdre sa place à une personne qui navigue au clavier : le bouton
+    qui avait le focus le reprend. Ces blocs changent à chaque image affichée. */
+function reecrire(bloc, donnee, html) {
+  const cle = bloc.contains(document.activeElement) ? document.activeElement.dataset[donnee] : null;
+  bloc.innerHTML = html;
+  if (cle) bloc.querySelector(`[data-${donnee}="${cle}"]`)?.focus({ preventScroll: true });
+}
+
 function majPanneau(image) {
   const r = image.resultat;
   const M = METHODES[etat.methode];
@@ -630,7 +640,7 @@ function majPanneau(image) {
   el.niveauAction.textContent = r.risque.action;
   $("#scoreAccessible").textContent = `Score ${M.nom} : ${r.score} sur ${r.echelle.max}.`;
 
-  el.corpsSegments.innerHTML = M.lignes.map(l => {
+  reecrire(el.corpsSegments, "segment", M.lignes.map(l => {
     const seg = r.segments[l.cle];
     const cote = seg.cote;
     const sev = severite(cote, seg.max);
@@ -641,7 +651,7 @@ function majPanneau(image) {
       <td class="cote">${cote}</td>
       <td><span class="etat"><i style="background:${COULEURS[sev]}"></i>${ETIQUETTES_SEVERITE[sev]}</span></td>
     </tr>`;
-  }).join("");
+  }).join(""));
 
   el.calcul.innerHTML = M.calcul(r)
     + (image.fiable ? "" : ` · <span style="color:${COULEURS[2]}">repères peu visibles</span>`);
@@ -1090,16 +1100,16 @@ function majSynoptique(image) {
       risque: niosh ? niosh.risque : null, dispo: !!niosh }
   ];
 
-  $("#synoptique").innerHTML = lignes.map(l => `
+  reecrire($("#synoptique"), "methode", lignes.map(l => `
     <button type="button" class="syn-ligne ${l.cle === etat.methode ? "actif" : ""} ${l.dispo ? "" : "syn-hs"}"
-            data-methode="${l.cle}">
+            data-methode="${l.cle}" aria-pressed="${l.cle === etat.methode}">
       <span class="syn-cote" style="${l.risque ? `color:${COULEURS_NIVEAU[l.risque.couleur]}` : ""}">${l.cote}${l.cle !== "niosh" ? `<small> / ${l.cle === "reba" ? "15" : "7"}</small>` : ""}</span>
       <span class="syn-corps">
         <span class="syn-nom"><b>${l.nom}</b> <span class="discret">· ${l.sous}</span>${
           l.risque ? ` — <span style="color:${COULEURS_NIVEAU[l.risque.couleur]}">${l.risque.libelle.toLowerCase()}</span>` : ""}</span>
         <span class="syn-note">${pertinence(l.cle, image, niosh)}</span>
       </span>
-    </button>`).join("");
+    </button>`).join(""));
 
   $("#synoptique").querySelectorAll(".syn-ligne").forEach(b =>
     b.addEventListener("click", () => choisirMethode(b.dataset.methode)));
