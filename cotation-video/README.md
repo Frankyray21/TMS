@@ -341,8 +341,11 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
   Movement*, table 4.1). Loin derrière les pieds, un siège le porte : assis. Sinon :
   accroupi, qui cote plus haut. Il pose ensuite la question, et la réponse l'emporte.
   La position choisie dans « Contexte de la tâche » l'emporte aussi, jambes visibles ou
-  non. Vérifié sur des squelettes calculés et sur l'image du site qui montre une personne
-  accroupie (`images/posture_p2.webp`) ; aucune image de personne assise n'a encore servi d'essai.
+  non. Pieds avancés sur des pédales, le genou ne plie que de 30 à 60° : la question se pose
+  aussi. Vérifié sur des squelettes calculés, sur l'image du site qui montre une personne
+  accroupie (`images/posture_p2.webp`), et sur six vues de personnes assises (photos d'essai
+  publiques) : cinq lues assises, une manquée, vue de face, genoux vers la caméra. Aucune photo
+  de conducteur, pieds sur les pédales, n'a encore servi d'essai.
 - **RULA, dos appuyé.** Le tronc à 1 suppose une personne assise et bien soutenue. L'image
   ne montre pas l'appui : une case le déclare, sinon le tronc est coté selon son angle.
 - **Un seul sujet à la fois.** S'il y a deux personnes dans le cadre, une seule est

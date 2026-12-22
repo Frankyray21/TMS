@@ -201,9 +201,11 @@ export function anglesJambes(pts, R, seuil = 0.5) {
   /* Hanches et genoux à peu près à la même hauteur, genoux fléchis : la personne est assise ou
      accroupie. L'image ne montre pas toujours le siège, donc l'interface pose la question. En
      attendant la réponse, seul un poids porté loin derrière les pieds se lit « assis » : le doute
-     reste du côté accroupi, qui cote plus haut. */
+     reste du côté accroupi, qui cote plus haut.
+     Assis, pieds avancés sur des pédales, le genou ne plie que de 30 à 60°. Sous 30°, REBA n'ajoute
+     rien aux jambes : la réponse n'y changerait rien. On garde 5° de marge. */
   const genoux = milieu(v(pts[P.GENOU_G]), v(pts[P.GENOU_D]));
-  const hanchesBasses = (Math.abs(genoux.y - R.midHanches.y) / longueurJambe < 0.25) && flexionGenou > 60;
+  const hanchesBasses = (Math.abs(genoux.y - R.midHanches.y) / longueurJambe < 0.25) && flexionGenou > 25;
   const recul = reculDuPoids(R.midEpaules, R.midHanches, genoux, milieu(chevilleG, chevilleD));
 
   return {
