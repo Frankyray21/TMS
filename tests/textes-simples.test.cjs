@@ -102,3 +102,16 @@ test("« Ce qu'il faut retenir » : l'aide d'abord, puis la rotation et les paus
     }
   }
 });
+
+/* La vidéo « Préserver son corps » parle français : la page anglaise le dit avant qu'on la lance, et en donne le message. */
+test("vidéo en français : chaque page anglaise l'annonce au menu et près de la vidéo, avec son message", () => {
+  const pages = fs.readdirSync(path.join(__dirname, "..")).filter(f => f.endsWith(".en.html") && /id="lecteur-video"/.test(lire(f)));
+  assert.equal(pages.length, 10);
+  for (const f of pages) {
+    const s = lire(f), fenetre = s.slice(s.indexOf('id="voile-video"'), s.indexOf('id="lecteur-video"'));
+    assert.match(s, /data-ouvrir-video>[^<]*\(in French\)</, f);
+    assert.match(fenetre, /The video is in French\.<\/strong> Its message: [^<]{100,}/, f);
+    assert.match(s, /class="video-titre">[^<]*in French</, f);
+    assert.doesNotMatch(lire(f.replace(".en.html", ".html")), /in French/, f);
+  }
+});
