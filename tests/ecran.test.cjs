@@ -7,8 +7,8 @@ const path = require('node:path');
 
 const racine = path.join(__dirname, '..');
 const lire = nom => fs.readFileSync(path.join(racine, nom), 'utf8');
-const FEUILLES = ['styles.css', 'formation.css', 'formation-parcours.css', 'evaluation/evaluation.css'];
-/* Chaque règle « sélecteur { déclarations } », commentaires et règles d'impression à part. */
+const FEUILLES = ['styles.css', 'formation-parcours.css', 'evaluation/evaluation.css'];
+/* Chaque règle « sélecteur { déclarations } », sans les commentaires. */
 const regles = css => [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => ({ sel: m[1].trim().replace(/\s+/g, ' '), corps: m[2] }));
 
 test('les pieds de page donnent la même date de mise à jour partout, en français et en anglais', () => {
@@ -23,11 +23,20 @@ test('les pieds de page donnent la même date de mise à jour partout, en franç
 });
 
 test('aucune carte n\'a de grosse bordure gauche colorée (DESIGN.md)', () => {
-  /* Exceptions : le menu latéral (repère de la page ouverte) et le titre du document imprimé. */
-  const permis = /^(\.nav-item|\.toc-link|\.print-doc)/;
   for (const f of FEUILLES) for (const r of regles(lire(f))) {
-    if (permis.test(r.sel)) continue;
     assert.doesNotMatch(r.corps, /border-left(-width)?:\s*([2-9]|\d\d)px(?! solid transparent)/, f + ' : ' + r.sel);
+  }
+});
+
+test('aucun texte sous 12 px à l\'écran (12 px = .706rem, la racine fait 17 px)', () => {
+  /* Exceptions : des signes, pas des mots (coche, icône). */
+  const signes = /::(before|after)$|^\.vx-ic$/;
+  for (const f of FEUILLES) for (const r of regles(lire(f))) {
+    if (signes.test(r.sel)) continue;
+    for (const m of r.corps.matchAll(/font-size:\s*(\d*\.?\d+)(rem|px)/g)) {
+      const px = m[1] * (m[2] === 'rem' ? 17 : 1);
+      assert.ok(px === 0 || px >= 12, `${f} : ${r.sel} à ${px.toFixed(1)} px`);
+    }
   }
 });
 

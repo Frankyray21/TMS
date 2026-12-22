@@ -61,7 +61,7 @@
 .corps-3d-etat{margin:0 0 .8rem;padding:.7rem 1rem;border:1px solid #334155;border-radius:10px;background:#0d1320;color:#e2e8f0;font-size:1rem;text-align:center}
 .fg-kb .corps-3d:not(.mv-ready) .hotspot3d{visibility:hidden;animation:none}
 .fg-kb .corps-3d.mv-absent{display:none!important}
-.fg-kb .fg-zone-chip{min-height:44px}
+.fg-kb .fg-zone-chip,.fg-page .fg-nav{min-height:44px}
 #borgDetail{scroll-margin:9.5rem 0 1rem}
 #borgDetail:empty{margin-bottom:-7px} /* pas display:none : le lecteur d'écran n'annoncerait pas le texte qui y arrive */
 

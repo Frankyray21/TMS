@@ -1283,7 +1283,7 @@ function ouvrirDetails(cle, declencheur) {
   const pied = $("#modale-pied");
   if (idx >= 0) {
     pied.style.display = "flex";
-    $("#modale-position").textContent = (idx + 1) + " / " + ORDRE_PRINCIPAL.length + " · fiches principales";
+    $("#modale-position").textContent = (idx + 1) + " / " + ORDRE_PRINCIPAL.length + " · main cards";
   } else {
     pied.style.display = "none";
   }
