@@ -2246,6 +2246,16 @@ if (voileSim) {
   var idx=0,score=0,answered=false;
   var stageEl=stage,progTxt=document.getElementById("qProgTxt"),progBar=document.getElementById("qProgBar"),
       scoreLive=document.getElementById("qScoreLive"),resultEl=document.getElementById("qResult");
+  /* Les choix changent de place à chaque passage : la bonne réponse ne se devine pas à sa position. */
+  function melanger(n){
+    var t=[],i,j,x;
+    for(i=0;i<n;i++)t.push(i);
+    for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=t[i];t[i]=t[j];t[j]=x;}
+    return t;
+  }
+  /* Clavier et lecteur d'écran : le bouton pressé disparaît ou se bloque, on amène donc
+     la personne au texte qui vient d'apparaître (question, correction ou résultat). */
+  function amener(el){if(el){el.tabIndex=-1;try{el.focus({preventScroll:true});}catch(e){el.focus();}}}
   function render(){
     answered=false;
     var Q=QUESTIONS[idx];
@@ -2253,8 +2263,8 @@ if (voileSim) {
     progBar.style.width=((idx+1)/QUESTIONS.length*100)+"%";
     scoreLive.textContent=score+(score>1?" bonnes réponses":" bonne réponse");
     var h="<div class='quiz-q'>"+Q.q+"</div><div class='quiz-opts'>";
-    Q.o.forEach(function(opt,i){
-      h+="<button type='button' class='quiz-opt' data-i='"+i+"'><span class='qo-mark'>"+String.fromCharCode(65+i)+"</span><span>"+opt+"</span></button>";
+    melanger(Q.o.length).forEach(function(i,place){
+      h+="<button type='button' class='quiz-opt' data-i='"+i+"'><span class='qo-mark'>"+String.fromCharCode(65+place)+"</span><span>"+Q.o[i]+"</span></button>";
     });
     h+="</div><div class='quiz-fb' id='qFb' hidden></div>";
     stageEl.innerHTML=h;
@@ -2268,8 +2278,9 @@ if (voileSim) {
     var bon=i===Q.a;if(bon)score++;
     opts.forEach(function(b){
       var bi=parseInt(b.dataset.i,10);b.disabled=true;
-      if(bi===Q.a)b.classList.add("ok");
-      else if(bi===i)b.classList.add("bad");
+      /* le signe s'ajoute à la couleur, pour qui distingue mal le vert du rouge */
+      if(bi===Q.a){b.classList.add("ok");b.querySelector(".qo-mark").textContent="✓";}
+      else if(bi===i){b.classList.add("bad");b.querySelector(".qo-mark").textContent="✕";}
     });
     scoreLive.textContent=score+(score>1?" bonnes réponses":" bonne réponse");
     var fb=document.getElementById("qFb");
@@ -2278,10 +2289,11 @@ if (voileSim) {
       "<div class=\"qfb\" data-qfb-key=\"kb:"+idx+"\" data-qfb-ref=\"Q"+(idx+1)+"\" data-qfb-quiz=\"Base de connaissances\" data-qfb-q=\""+qesc(Q.q)+"\"></div>"+
       "<div><button type='button' class='quiz-next' id='qNext'>"+(idx<QUESTIONS.length-1?"Question suivante &rarr;":"Voir mon résultat &rarr;")+"</button></div>";
     document.getElementById("qNext").addEventListener("click",suivant);
+    amener(fb);
     fb.scrollIntoView({behavior:"smooth",block:"nearest"});
   }
   function suivant(){
-    if(idx<QUESTIONS.length-1){idx++;render();stageEl.scrollIntoView({behavior:"smooth",block:"nearest"});}
+    if(idx<QUESTIONS.length-1){idx++;render();amener(stageEl.querySelector(".quiz-q"));stageEl.scrollIntoView({behavior:"smooth",block:"nearest"});}
     else fin();
   }
   function fin(){
@@ -2302,9 +2314,10 @@ if (voileSim) {
       "<button type='button' class='quiz-next' id='qRestart'>↺ Recommencer le quiz</button>"+
       "<a class='btn ghost' href='#comprendre'>Revoir les notions &uarr;</a></div>";
     document.getElementById("qRestart").addEventListener("click",function(){
-      idx=0;score=0;resultEl.hidden=true;stageEl.hidden=false;render();
+      idx=0;score=0;resultEl.hidden=true;stageEl.hidden=false;render();amener(stageEl.querySelector(".quiz-q"));
       document.getElementById("quizBox").scrollIntoView({behavior:"smooth",block:"start"});
     });
+    amener(resultEl);
   }
   render();
 })();
