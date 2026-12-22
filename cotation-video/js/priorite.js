@@ -19,7 +19,8 @@ const COUDE = { flexion: 80 };        // la bande de 60 à 100° est la moins co
 const METHODES = {
   reba: {
     calculer: calculerREBA,
-    repos: { tronc: DROIT, bras: DROIT, charge: {}, jambes: { appuiBilateral: true }, cou: DROIT,
+    /* À effet égal, l'ordre d'ici tranche : la hauteur du travail (les jambes) avant le poids. */
+    repos: { tronc: DROIT, jambes: { appuiBilateral: true }, bras: DROIT, charge: {}, cou: DROIT,
              poignet: DROIT, avantBras: COUDE, prise: {}, activite: {} }
   },
   rula: {
@@ -100,6 +101,25 @@ export function conseil(methode, cle, image, depart, apres = null) {
   return [!j.appuiBilateral && t("prio.genoux.appui"),
           apres === null ? hauteur + "." : t("prio.genoux.effet", { si: hauteur, a: depart, b: apres }),
           t("prio.genoux.sol")].filter(Boolean).join(" ");
+}
+
+/**
+ * La carte « À corriger en premier », la même à l'écran et dans le rapport.
+ * @param {"reba"|"rula"} methode
+ * @param {object} image — l'image cotée la plus dure
+ * @returns {{ lignes: Array<{cle:string, texte:string}>, hauteur: string, ensemble: boolean }}
+ *   au plus trois lignes, du plus utile au moins utile, aucune quand le score est au plus bas ;
+ *   `hauteur` : le conseil des genoux pliés, quand les jambes n'ont pas leur ligne ;
+ *   `ensemble` : aucun changement seul ne fait baisser le score
+ */
+export function carte(methode, image) {
+  const { score, echelle, dominant } = image.resultats[methode];
+  const trouves = leviers(methode, image.entrees[methode]).slice(0, 3);
+  const ensemble = !trouves.length && score > echelle.min && !!dominant;
+  const lignes = (ensemble ? [{ cle: dominant.nom, score: null }] : trouves).map(l => ({ cle: l.cle,
+    texte: [raison(methode, l.cle, image), conseil(methode, l.cle, image, score, l.score)].filter(Boolean).join(" ") }));
+  const hauteur = lignes.length && !lignes.some(l => l.cle === "jambes") ? conseil(methode, "jambes", image, score) : "";
+  return { lignes, hauteur, ensemble };
 }
 
 /**

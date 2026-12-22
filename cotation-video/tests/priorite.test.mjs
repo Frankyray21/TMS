@@ -3,7 +3,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { conseil, leviers, leviersLevage, raison } from "../js/priorite.js";
+import { carte, conseil, leviers, leviersLevage, raison } from "../js/priorite.js";
 import { coter } from "../js/analyse.js";
 import { sequenceDemo } from "../js/demo.js";
 import { calculerREBA } from "../js/reba.js";
@@ -102,31 +102,31 @@ test("chaque élément à corriger dit pourquoi, avec la valeur que la méthode 
   assert.equal(raison("rula", "jambes", accroupi), "Genoux pliés de 115°.");
 });
 
-/* La carte « À corriger en premier », ligne par ligne, telle que l'écran et le rapport la montrent. */
-const carte = (releve, params) => {
-  const image = coter([releve], { cote: "auto", lissage: 0, ...params }).images[0];
-  return leviers(params.methode, image.entrees[params.methode]).slice(0, 3)
-    .map(l => ({ ...l, texte: conseil(params.methode, l.cle, image, image.resultat.score, l.score) }));
-};
+/* La carte « À corriger en premier », telle que l'écran et le rapport la montrent. */
+const cotee = (releve, params) => coter([releve], { cote: "auto", lissage: 0, ...params }).images[0];
 
 test("lever du sol genoux pliés : on monte la charge, on ne tend pas les genoux", () => {
   const attendu = {
-    fr: [/^Monte la charge ou le travail entre les hanches et les épaules : le score passerait de (\d+) à (\d+)\./, /au sol, plier les genoux reste le bon geste\.$/],
-    en: [/^Raise the load or the work to between the hips and the shoulders: the score would go from (\d+) to (\d+)\./, /on the ground, bending the knees is still the right way to lift\.$/]
+    fr: [/Monte la charge ou le travail entre les hanches et les épaules/, / : le score passerait de (\d+) à (\d+)\./, /au sol, plier les genoux reste le bon geste\.$/],
+    en: [/Raise the load or the work to between the hips and the shoulders/, /: the score would go from (\d+) to (\d+)\./, /on the ground, bending the knees is still the right way to lift\.$/]
   };
   for (const l of ["fr", "en"]) {
     choisirLangue(l);
+    const [hauteur, effet, sol] = attendu[l];
     for (const methode of ["reba", "rula"]) for (const chargeKg of [0, 8, 12]) {
-      const jambes = carte(photo("principe2"), { methode, chargeKg }).find(x => x.cle === "jambes");
-      if (!jambes) { assert.equal(methode + chargeKg, "rula8", "les jambes manquent à la carte"); continue; }
-      const [, avant, apres] = jambes.texte.match(attendu[l][0]) || assert.fail(jambes.texte);
-      assert.equal(+apres, jambes.score);
-      assert.ok(+apres < +avant, jambes.texte);
-      assert.match(jambes.texte, attendu[l][1]);
+      const image = cotee(photo("principe2"), { methode, chargeKg }), c = carte(methode, image);
+      const cas = `${l}, ${methode}, ${chargeKg} kg : ${JSON.stringify(c)}`;
+      const jambes = c.lignes.find(x => x.cle === "jambes");
+      /* REBA cote les genoux, le conseil a sa ligne et son effet. RULA ne les cote presque pas : il suit la liste. */
+      if (methode === "reba") {
+        const [, avant, apres] = jambes.texte.match(effet);
+        assert.equal(+avant, image.resultat.score, cas);
+        assert.equal(+apres, calculerREBA({ ...image.entrees.reba, jambes: { appuiBilateral: true } }).score, cas);
+      }
+      const conseille = jambes ? jambes.texte : c.hauteur;
+      assert.match(conseille, hauteur, cas);
+      assert.match(conseille, sol, cas);
     }
-    /* Aucun changement seul ne suffit : le conseil reste le même, sans promettre d'effet. */
-    const image = coter([photo("principe2")], { cote: "auto", lissage: 0, chargeKg: 12 }).images[0];
-    assert.match(conseil("reba", "jambes", image, 9), l === "fr" ? /^Monte la charge .* épaules\. Si la charge est au sol/ : /^Raise the load .* shoulders\. If the load is on the ground/);
   }
   choisirLangue("fr");
   for (const [cle, textes] of Object.entries(TEXTES))
@@ -135,17 +135,38 @@ test("lever du sol genoux pliés : on monte la charge, on ne tend pas les genoux
 
 test("jambes : le conseil suit ce qui est coté, l'appui, les genoux, ou les deux", () => {
   const debout = corps({ tronc: 25 }), plie = corps({ tibia: 25, cuisse: 30, tronc: 25 });
-  const dire = (monde, params) => carte({ t: 0, monde, ecran: monde }, { cote: "D", chargeKg: 12, methode: "reba", ...params }).find(x => x.cle === "jambes")?.texte;
-  assert.match(dire(debout, { jambesManuel: "unilateral" }), /^Appui sur les deux pieds, le score passerait de \d+ à \d+\.$/);
-  assert.match(dire(plie), /^Monte la charge/);
-  assert.match(dire(debout, { jambesManuel: "accroupi" }), /^Monte la charge/);
-  assert.equal(dire(debout), undefined, "debout sur deux pieds, rien à dire des jambes");
-  assert.equal(dire(debout, { jambesManuel: "assis" }), undefined, "assis non plus");
+  const dire = (monde, params) => {
+    const c = carte("reba", cotee({ t: 0, monde, ecran: monde }, { cote: "D", chargeKg: 12, methode: "reba", ...params }));
+    return (c.lignes.find(x => x.cle === "jambes")?.texte ?? "") + c.hauteur;
+  };
+  assert.match(dire(debout, { jambesManuel: "unilateral" }), / Appui sur les deux pieds, le score passerait de \d+ à \d+\.$/);
+  assert.match(dire(plie), /^Genoux pliés de 55°\. Monte la charge/);
+  assert.match(dire(debout, { jambesManuel: "accroupi" }), /Monte la charge/);
+  assert.equal(dire(debout), "", "debout sur deux pieds, rien à dire des jambes");
+  assert.equal(dire(debout, { jambesManuel: "assis" }), "", "assis non plus");
   /* Un pied levé, genou plié : les deux conseils. */
   for (const nom of ["CHEVILLE_G", "TALON_G", "PIED_G", "GENOU_G"]) plie[P[nom]].y -= 0.25;
-  assert.match(dire(plie), /^Garde les deux pieds au sol\. Monte la charge/);
+  assert.match(dire(plie), /Garde les deux pieds au sol\. Monte la charge/);
   /* RULA ne compte le genou qu'à partir de 60° : à 45° sur un pied, seul l'appui est à corriger. */
   const image = { entrees: { reba: { jambes: { appuiBilateral: false, flexionGenou: 45, assis: false } } } };
   assert.match(conseil("rula", "jambes", image, 4, 3), /^Appui sur les deux pieds, /);
   assert.match(conseil("reba", "jambes", image, 4, 3), /^Garde les deux pieds au sol\. Monte la charge/);
+});
+
+test("la carte : au plus trois lignes, et rien quand le score est au plus bas", () => {
+  const debout = corps(), rien = carte("reba", cotee({ t: 0, monde: debout, ecran: debout }, { methode: "reba", cote: "D" }));
+  assert.deepEqual(rien, { lignes: [], hauteur: "", ensemble: false });
+  const c = carte("reba", cotee(photo("principe2"), { methode: "reba", chargeKg: 12 }));
+  assert.equal(c.lignes.length, 3);
+  assert.equal(c.lignes[0].cle, "tronc");
+  /* Tout est au pire : aucun élément seul ne suffit. La carte nomme le plus lourd, sans promettre d'effet. */
+  const segments = { score: 7, echelle: { min: 1, max: 7 }, dominant: { nom: "jambes" } };
+  const pire = { cou: { flexion: 60, torsion: true }, tronc: { flexion: 80, torsion: true, inclinaison: true }, jambes: { appuiEquilibre: false },
+                 bras: { flexion: 100, abduction: true }, avantBras: { flexion: 10, horsAxe: true }, poignet: { flexion: 40, deviation: true },
+                 pronosupination: { extreme: true }, charge: { chargeKg: 15 }, activite: { repete: true } };
+  assert.deepEqual(leviers("rula", pire), []);
+  const seul = carte("rula", { resultats: { rula: segments }, jambes: "mesurees",
+                               entrees: { rula: pire, reba: { jambes: { appuiBilateral: true, flexionGenou: 100, assis: false } } } });
+  assert.equal(seul.ensemble, true);
+  assert.equal(seul.lignes[0].texte, "Genoux pliés de 100°. Monte la charge ou le travail entre les hanches et les épaules. Si la charge est au sol, plier les genoux reste le bon geste.");
 });

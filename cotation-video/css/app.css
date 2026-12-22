@@ -446,6 +446,7 @@ select{
   /* Plus précis que la couleur de l'écran (.priorites li), pâle sur une feuille blanche. */
   .rap-priorite .priorites li{color:#333;margin-bottom:.15rem}
   .rap-priorite .priorites b{color:#111}
+  .rap-priorite p{color:#333;font-size:10.5pt;margin-top:.3rem}
   .rap-priorite .discret{color:#555;font-size:8.5pt;margin-top:.3rem}
   .rap-corps{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;break-inside:avoid}
   .rap-figure{margin:0;flex:0 0 52%}

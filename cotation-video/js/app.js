@@ -19,7 +19,7 @@ import { sourceActive, libererDetecteur } from "./pose.js";
 import { DEFAUTS, ErreurClaire } from "./config.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
-import { conseil, leviers, leviersLevage, raison } from "./priorite.js";
+import { carte, leviersLevage } from "./priorite.js";
 import { declarationsPosture, declarationsLevage, reglagesAnalyse } from "./declare.js";
 import { t as T, tn as TN, nombre, pourcent, secondes, dateLongue, ponctuation,
          langue, choisirLangue, ecrireTextes } from "./textes.js";
@@ -765,16 +765,10 @@ function prioriteHTML() {
                               : l.motif ? ` <i>(${l.motif})</i>` : "")])) + note(T("prio.expliqueLevage"));
   }
   if (!s) return "";
-  const image = imageALInstant(a, s.pire.t), depart = image.resultat;
-  const trouves = leviers(etat.methode, image.entrees[etat.methode]).slice(0, 3);
-  const ligne = (cle, apres) => [T("prio.nom." + cle),
-    [raison(etat.methode, cle, image), conseil(etat.methode, cle, image, depart.score, apres)].filter(Boolean).join(" ")];
-  if (!trouves.length) {
-    const premier = depart.score > depart.echelle.min ? depart.dominant?.nom : null;
-    return premier ? liste([ligne(premier)]) + note(T("prio.ensemble")) : note(T("prio.rien"));
-  }
-  return liste(trouves.map(l => ligne(l.cle, l.score)))
-    + note(etat.mode === "image" ? T("prio.expliquePhoto") : T("prio.explique", { t: nombre(s.pire.t, 1) }));
+  const { lignes, hauteur, ensemble } = carte(etat.methode, imageALInstant(a, s.pire.t));
+  if (!lignes.length) return note(T("prio.rien"));
+  return liste(lignes.map(l => [T("prio.nom." + l.cle), l.texte])) + (hauteur && `<p>${hauteur}</p>`)
+    + note(ensemble ? T("prio.ensemble") : etat.mode === "image" ? T("prio.expliquePhoto") : T("prio.explique", { t: nombre(s.pire.t, 1) }));
 }
 
 const enPhrase = texte => texte[0].toUpperCase() + texte.slice(1) + ".";

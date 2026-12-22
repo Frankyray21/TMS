@@ -312,6 +312,15 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
   Les −50° et −30° relevés plus haut sur des mains à peu près droites venaient
   surtout du calcul, corrigé depuis : flexion et déviation y étaient échangées, et
   la longueur de l'avant-bras gonflait l'angle (10° se lisait 35°).
+- **Le cou, tête droite.** L'oreille est devant l'épaule même quand la tête est droite.
+  Relevé avec le moteur de l'outil sur 16 personnes, tête jugée droite à l'œil : 13° en
+  moyenne, de −1 à 21° (15 photos d'essai publiques d'outils de vision, et la photo du
+  principe 1). L'outil retire donc 10°. Il ne compte une extension que si le visage se lève
+  aussi : la ligne de la bouche aux yeux, 13° en moyenne sur les mêmes personnes.
+  Ces 16 têtes droites reçoivent le score 1 de RULA 15 fois, contre 4 sans la correction.
+  Renversées de 20° par calcul, elles comptent toutes en extension, contre 5. Entre 10 et 15°
+  vers l'arrière, près d'une sur deux passe encore pour droite : à corriger à l'œil quand le cou compte.
+  Les tables de REBA et de RULA ne changent pas.
 - **Le tronc peut être lu en extension à tort** quand le visage est de trois
   quarts ou partiellement masqué : le sens « avant » est déduit du nez et des
   oreilles, et devient fragile si la tête est tournée.
