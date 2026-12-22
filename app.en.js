@@ -328,10 +328,10 @@ document.querySelectorAll('.faccard').forEach(function(c){
   if(!cmdk||!openBtn)return;
   document.querySelectorAll('h3.sub-h').forEach(function(h,i){if(!h.id)h.id='sujet-'+i;});
   var ITEMS=[];
-  document.querySelectorAll('.toc-link').forEach(function(l){if(!l.hash)return;ITEMS.push({k:'Section',label:l.textContent.trim(),sub:'',go:l.getAttribute('href')});});
+  /* The menu number ("01", "?") is not part of the title. The quiz only exists in part 5: the menu link leads there from any page. */
+  document.querySelectorAll('.toc-link').forEach(function(l){if(!l.hash)return;var n=l.querySelector('.tnum'),quiz=l.hash==='#quiz';ITEMS.push({k:'Section',label:quiz?'MSD prevention quiz':l.textContent.replace(n?n.textContent:'','').trim(),sub:'',go:l.getAttribute('href'),kw:quiz?'quiz test questions knowledge evaluation':''});});
   document.querySelectorAll('h3.sub-h').forEach(function(h){ITEMS.push({k:'Topic',label:h.textContent.replace(/\s+/g,' ').replace(/:.*clique.*$/i,'').trim(),sub:'',go:'#'+h.id});});
   Object.keys(MODAL_DATA).forEach(function(key){var d=MODAL_DATA[key];ITEMS.push({k:'Card',label:d.title,sub:d.tag,modal:key,kw:(d.desc+' '+d.risk.join(' ')+' '+d.prev.join(' '))});});
-  ITEMS.push({k:'Section',label:'MSD prevention quiz',sub:'#quiz',go:'#quiz',kw:'quiz test questions knowledge evaluation'});
   ITEMS.push({k:'Page',label:'My training: quiz and certificate',sub:'formation-guidee.en.html',go:'formation-guidee.en.html',kw:'quiz certificate attestation guided training score'});
   var filtered=[],active=0;
   /* The screen reader announces the result the arrow keys are on; the keyboard stays in the field. */

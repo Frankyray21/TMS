@@ -12,19 +12,19 @@ function element() {
   e.classList = { add: c => e.classes.add(c), remove: c => e.classes.delete(c), contains: c => e.classes.has(c) };
   return e;
 }
-function recherche(nom) {
+function recherche(nom, liens = []) {
   const src = fs.readFileSync(path.join(__dirname, "..", nom), "utf8");
   const debut = src.indexOf("  var cmdk=document.getElementById('cmdk')"), fin = src.indexOf("\n})();", debut);
   assert.ok(debut > 0 && fin > debut, nom);
-  const els = { cmdk: element(), cmdkInput: element(), cmdkList: element(), searchOpen: element() }, journal = [];
+  const els = { cmdk: element(), cmdkInput: element(), cmdkList: element(), searchOpen: element() }, journal = [], location = {};
   vm.runInNewContext(`(function(){ var lastFocus=null;\n${src.slice(debut, fin)}\n})();`, {
-    document: { getElementById: k => els[k], querySelectorAll: () => [], querySelector: () => null, activeElement: els.searchOpen, addEventListener() {} },
+    document: { getElementById: k => els[k], querySelectorAll: sel => sel === ".toc-link" ? liens : [], querySelector: () => null, activeElement: els.searchOpen, addEventListener() {} },
     MODAL_DATA: { lombalgie: { title: "Lombalgie", tag: "TMS", desc: "", risk: [], prev: [] }, genoux: { title: "Genoux", tag: "Zone", desc: "", risk: [], prev: [] } },
-    openModal: k => journal.push("fiche " + k), lockScroll() {}, unlockScroll() {}, bgInert() {}, setTimeout: f => f(), window: { location: {} }, RM: true
+    openModal: k => journal.push("fiche " + k), lockScroll() {}, unlockScroll() {}, bgInert() {}, setTimeout: f => f(), window: { location }, RM: true
   });
   const taper = mot => { els.cmdkInput.value = mot; els.cmdkInput.ecoute.input(); };
   els.searchOpen.ecoute.click();
-  return { els, journal, taper, touche: key => els.cmdkInput.ecoute.keydown({ key, preventDefault: () => journal.push("retenue") }) };
+  return { els, journal, location, taper, touche: key => els.cmdkInput.ecoute.keydown({ key, preventDefault: () => journal.push("retenue") }) };
 }
 
 for (const nom of ["app.js", "app.en.js"]) {
@@ -51,6 +51,30 @@ for (const nom of ["app.js", "app.en.js"]) {
 }
 
 const lire = nom => fs.readFileSync(path.join(__dirname, "..", nom), "utf8");
+
+/* « Quiz prévention TMS » cherchait #quiz dans la page : hors de la partie 5, la fenêtre se fermait et rien ne bougeait. */
+for (const x of ["", ".en"]) {
+  for (const page of ["index", "partie-2", "partie-3", "partie-4", "partie-5", "formation", "formation-2", "formation-3", "formation-4", "formation-5"]) {
+    test(`${page}${x}.html : chaque résultat de la recherche « quiz » mène à une vraie page`, () => {
+      const liens = [...lire(page + x + ".html").matchAll(/<a class="toc-link[^"]*" href="([^"#]*)(#[^"]*)?"[^>]*>(?:<span class="tnum">([^<]*)<\/span>|<span class="dot"><\/span>)?([^<]*)<\/a>/g)].map(([, adresse, ancre, numero = "", titre]) => ({
+        hash: ancre && ancre !== "#" ? ancre : "", textContent: numero + titre,
+        querySelector: () => numero ? { textContent: numero } : null, getAttribute: () => adresse + (ancre || "")
+      }));
+      const r = recherche(`app${x}.js`, liens), choix = () => [...r.els.cmdkList.innerHTML.matchAll(/data-i="\d+"[^>]*><span class="ci-k">[^<]*<\/span><span>([^<]*)<\/span>/g)].map(m => m[1]);
+      assert.deepEqual(choix().filter(t => /^[?\d✓&]/.test(t)), [], "le numéro du menu n'est pas collé au titre");
+      r.taper("quiz");
+      const titres = choix(), adresses = titres.map((t, i) => {
+        r.els.searchOpen.ecoute.click(); r.taper("quiz");
+        for (let n = 0; n < i; n++) r.touche("ArrowDown");
+        delete r.location.href; r.touche("Enter");
+        return r.location.href;
+      });
+      assert.deepEqual(titres, x ? ["MSD prevention quiz", "My training: quiz and certificate"] : ["Quiz prévention TMS", "Ma formation : quiz et attestation"]);
+      assert.deepEqual(adresses, [`${page.startsWith("formation") ? "formation" : "partie"}-5${x}.html#quiz`, `formation-guidee${x}.html`]);
+      assert.match(lire(adresses[0].split("#")[0]), /id="quiz"/);
+    });
+  }
+}
 
 /* Une visibilité qui s'anime (la sienne, ou celle dont hérite un bouton en « transition: all ») laisse la fenêtre
    « cachée » au moment du focus() : le clavier et le lecteur d'écran restaient dehors. */
