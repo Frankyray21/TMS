@@ -58,13 +58,16 @@ export function mesuresLevage(pts, o = {}) {
   const chevilleG = v(pts[P.CHEVILLE_G]), chevilleD = v(pts[P.CHEVILLE_D]);
   const talonG = v(pts[P.TALON_G]), talonD = v(pts[P.TALON_D]);
   const piedG = v(pts[P.PIED_G]), piedD = v(pts[P.PIED_D]);
-  const poignetG = v(pts[P.POIGNET_G]), poignetD = v(pts[P.POIGNET_D]);
 
   /* Le sol : le point le plus bas du pied. En convention y vers le bas, c'est
      le y le plus grand. */
   const solY = Math.max(talonG.y, talonD.y, piedG.y, piedD.y, chevilleG.y, chevilleD.y);
 
-  const mains = milieu(poignetG, poignetD);
+  /* La prise se mesure à la jointure du milieu de la main (NIOSH 94-110, « large middle knuckle »),
+     donc entre celles de l'index et de l'auriculaire. Prise au poignet, une charge tenue loin du
+     corps paraît plus proche, et l'indice de levage plus bas qu'il ne l'est. */
+  const jointure = (index, auriculaire) => milieu(v(pts[index]), v(pts[auriculaire]));
+  const mains = milieu(jointure(P.INDEX_G, P.AURICULAIRE_G), jointure(P.INDEX_D, P.AURICULAIRE_D));
   const chevilles = milieu(chevilleG, chevilleD);
 
   /* Échelle : sans taille déclarée, on garde les mètres du modèle tels quels. */
