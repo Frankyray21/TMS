@@ -228,6 +228,18 @@ if('IntersectionObserver' in window){
 window.addEventListener('resize',function(){var a=document.querySelector('.toc-link.active');if(a)moveInd(a);});
 // en-tete mobile auto-masquant : se cache au scroll vers le bas, reapparait au scroll vers le haut (passif + rAF, zero cout)
 (function(){var toc=document.querySelector('.toc');if(!toc)return;var last=0,ticking=false;function upd(){var y=window.scrollY||document.documentElement.scrollTop||0;if(window.innerWidth>980){toc.classList.remove('toc-hidden');last=y;ticking=false;return;}if(y>last&&y>240)toc.classList.add('toc-hidden');else if(y<last-4)toc.classList.remove('toc-hidden');last=y<0?0:y;ticking=false;}window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});})();
+// Téléphone et tablette : le sommaire se range derrière « Menu ». Déplié, il remplissait le premier écran.
+(function(){
+  var toc=document.querySelector('.toc'),nav=document.getElementById('tocNav'),loupe=document.getElementById('searchOpen');if(!toc||!nav)return;
+  var b=document.createElement('button');b.type='button';b.className='toc-menu';b.setAttribute('aria-controls','tocNav');b.innerHTML='<span aria-hidden="true">☰</span> Menu';
+  function ouvrir(o){toc.classList.toggle('menu-ouvert',o);b.setAttribute('aria-expanded',String(o));}
+  ouvrir(false);toc.insertBefore(b,loupe||nav);
+  b.addEventListener('click',function(){ouvrir(!toc.classList.contains('menu-ouvert'));});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))ouvrir(false);});
+  document.addEventListener('click',function(e){if(!toc.contains(e.target))ouvrir(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toc.classList.contains('menu-ouvert')){ouvrir(false);b.focus();}});
+  window.addEventListener('scroll',function(){if(toc.classList.contains('toc-hidden'))ouvrir(false);},{passive:true});
+})();
 // bascule FR/EN : memoriser la langue choisie au clic (ex-script inline du <head>)
 document.querySelectorAll('.langswitch a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('tms_lang',a.getAttribute('lang'));}catch(e){}});});
 // FR/EN (.langswitch) ET sélecteur Base/Formation (.switch) : ne restent pas affichés -> visibles près du sommet (y<=140), se masquent ensemble au scroll vers le bas, reviennent au scroll vers le haut (passif + rAF, desktop ET mobile)

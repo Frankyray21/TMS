@@ -112,6 +112,7 @@
         search_b: 'Cherche une zone du corps, un geste ou un mot-clé. Raccourci clavier : « / ».',
         install_t: 'Emporte-le sous terre',
         install_b: 'Installe l’app pour consulter la prévention même hors ligne.',
+        install_menu_b: 'Touche « Menu », puis « Installer l’app ». Tu pourras tout lire, même sans réseau.',
         end_t: 'Prêt à commencer 💪',
         end_b: 'Tu peux relancer cette visite à tout moment depuis ton menu de session, en haut à droite.'
       }
@@ -183,6 +184,7 @@
         search_b: 'Search a body zone, a movement or a keyword. Keyboard shortcut: “/”.',
         install_t: 'Take it underground',
         install_b: 'Install the app to read the prevention content even offline.',
+        install_menu_b: 'Tap “Menu”, then “Install app”. You can read everything, even with no signal.',
         end_t: 'Ready to go 💪',
         end_b: 'You can replay this tour anytime from your session menu, top right.'
       }
@@ -656,10 +658,18 @@
     ];
     var root = null, hi = null, pop = null, seq = [], idx = 0, active = false, tLastFocus = null;
 
+    function visible(el) { return !!(el && el.getClientRects().length); }
     function resolve() {
       seq = STEPS.filter(function (st) {
         if (st.center) return true;
         var el = st.sel ? document.querySelector(st.sel) : null;
+        st._b = '';
+        if (el && !visible(el)) {
+          /* Petit écran : l'entrée est rangée derrière « Menu », on montre ce bouton. App déjà installée : rien à montrer. */
+          var menu = st.key === 'install' && el.style.display !== 'none' ? document.querySelector('.toc-menu') : null;
+          el = visible(menu) ? menu : null;
+          st._b = T.tour_steps.install_menu_b;
+        }
         st._el = el || null;
         return !!el;
       });
@@ -702,7 +712,7 @@
       var st = seq[idx];
       root.querySelector('.tour-count').textContent = T.tour_step(idx + 1, seq.length);
       root.querySelector('.tour-t').textContent = st.t;
-      root.querySelector('.tour-b').textContent = st.b;
+      root.querySelector('.tour-b').textContent = st._b || st.b;
       var prev = root.querySelector('.tour-prev'), next = root.querySelector('.tour-next'), skip = root.querySelector('.tour-skip');
       prev.textContent = T.tour_prev; prev.disabled = (idx === 0); prev.style.visibility = idx === 0 ? 'hidden' : '';
       skip.textContent = T.tour_skip; skip.style.visibility = (idx === seq.length - 1) ? 'hidden' : '';
