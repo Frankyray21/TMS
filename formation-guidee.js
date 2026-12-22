@@ -1571,15 +1571,24 @@
       try { if (window.TMSSession) window.TMSSession.set({ name: it.name, empId: it.id }); } catch (e) {}
     }
     function setHint(t) { if (hint) hint.textContent = t; }
+    /* Nom déjà donné dans « Ta session » : la ligne d'aide le dit, la personne n'a rien à retaper. */
+    function dejaChoisi() {
+      var s = null, nm = (input.value || '').trim();
+      try { s = window.TMSSession && window.TMSSession.get(); } catch (e) {}
+      if (!nm || !s || s.name !== nm || !(s.empId || s.manual)) return;
+      pickedId = s.empId || ''; pickedName = nm; input.dataset.empId = pickedId;
+      setHint(pickedId ? 'Relié à ton dossier employé ✓' : 'Ton nom n\'est pas relié à un dossier : il sera enregistré tel quel.');
+    }
     function upd() {
       setCertName((input.value || '').trim());
-      if (pickedId && input.value.trim().toLowerCase() !== pickedName.toLowerCase()) { pickedId = ''; input.dataset.empId = ''; setHint('Commence à taper ton nom, puis choisis-le dans la liste.'); }
+      if (pickedName && input.value.trim().toLowerCase() !== pickedName.toLowerCase()) { pickedId = pickedName = ''; input.dataset.empId = ''; setHint('Commence à taper ton nom, puis choisis-le dans la liste.'); }
+      else if (!pickedName) dejaChoisi();
       // le nom a changé : on réarme le bouton « Enregistrer » et on masque l'ancien message
       var btn = document.getElementById('attSave');
       if (btn && btn.dataset.done) { delete btn.dataset.done; btn.textContent = '✔ Enregistrer ma formation'; btn.style.background = 'linear-gradient(135deg,#047857,#065f46)'; var msg = document.getElementById('saveMsg'); if (msg) msg.hidden = true; }
       syncSaveBtn();
     }
-    syncSaveBtn();
+    dejaChoisi(); syncSaveBtn();
     function hl(name, term) { var t = db(name.toLowerCase()), q = db((term || '').toLowerCase()), i = q ? t.indexOf(q) : -1; if (i < 0) return esc(name); return esc(name.slice(0, i)) + '<b>' + esc(name.slice(i, i + q.length)) + '</b>' + esc(name.slice(i + q.length)); }
     function renderSugg(list, term) {
       if (!sugg) return;

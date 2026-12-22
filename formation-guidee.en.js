@@ -1568,15 +1568,24 @@
       try { if (window.TMSSession) window.TMSSession.set({ name: it.name, empId: it.id }); } catch (e) {}
     }
     function setHint(t) { if (hint) hint.textContent = t; }
+    /* Name already given in "Your session": the help line says so, nothing to type again. */
+    function dejaChoisi() {
+      var s = null, nm = (input.value || '').trim();
+      try { s = window.TMSSession && window.TMSSession.get(); } catch (e) {}
+      if (!nm || !s || s.name !== nm || !(s.empId || s.manual)) return;
+      pickedId = s.empId || ''; pickedName = nm; input.dataset.empId = pickedId;
+      setHint(pickedId ? 'Linked to your employee record ✓' : 'Your name is not linked to a record: it will be saved as entered.');
+    }
     function upd() {
       setCertName((input.value || '').trim());
-      if (pickedId && input.value.trim().toLowerCase() !== pickedName.toLowerCase()) { pickedId = ''; input.dataset.empId = ''; setHint('Start typing your name, then pick it from the list.'); }
+      if (pickedName && input.value.trim().toLowerCase() !== pickedName.toLowerCase()) { pickedId = pickedName = ''; input.dataset.empId = ''; setHint('Start typing your name, then pick it from the list.'); }
+      else if (!pickedName) dejaChoisi();
       // name changed: re-arm the "Save" button and hide the previous message
       var btn = document.getElementById('attSave');
       if (btn && btn.dataset.done) { delete btn.dataset.done; btn.textContent = '✔ Save my training'; btn.style.background = 'linear-gradient(135deg,#047857,#065f46)'; var msg = document.getElementById('saveMsg'); if (msg) msg.hidden = true; }
       syncSaveBtn();
     }
-    syncSaveBtn();
+    dejaChoisi(); syncSaveBtn();
     function hl(name, term) { var t = db(name.toLowerCase()), q = db((term || '').toLowerCase()), i = q ? t.indexOf(q) : -1; if (i < 0) return esc(name); return esc(name.slice(0, i)) + '<b>' + esc(name.slice(i, i + q.length)) + '</b>' + esc(name.slice(i + q.length)); }
     function renderSugg(list, term) {
       if (!sugg) return;
