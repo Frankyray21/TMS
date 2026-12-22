@@ -127,10 +127,13 @@ const EXTRA = ["videos/preserver-son-corps.mp4",
   "vendor/draco/draco_decoder.js", "vendor/draco/draco_decoder.wasm", "vendor/draco/draco_wasm_wrapper.js"];
 const OFFLINE_ALL = Array.from(new Set(PAGES.concat(CORE, EXTRA)));
 
-/* Polices Google du site (même adresse dans toutes les pages). À la toute première visite, la page
-   n'est pas encore contrôlée par le service worker : sans préchargement, les polices ne seraient
-   jamais mises en cache, et l'app ouverte depuis le code QR perdrait sa typographie hors ligne. */
-const FONT_CSS = ["https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap"];
+/* Polices Google du site : une adresse pour toutes les pages, une autre (avec l'italique) pour la formation
+   guidée. À la toute première visite, la page n'est pas encore contrôlée par le service worker : sans
+   préchargement, les polices ne seraient jamais mises en cache, et l'app ouverte depuis le code QR perdrait
+   sa typographie hors ligne. */
+const FONT_CSS = [
+  "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap",
+  "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap"];
 async function precacheFonts(cache) {
   for (const adresse of FONT_CSS) {
     try {

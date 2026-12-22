@@ -189,3 +189,28 @@ test('serveur en panne (503) : la page vient de l\'appareil', async () => {
   assert.deepEqual((await ouvrirPage(b, 'index.html', 'A')).textes, ['v1', 'v1', 'v1']);
   assert.equal((await b.demander('inconnu.js', 'no-cors', 'B')).status, 503, 'sans copie, la réponse du serveur');
 });
+
+test('polices : chaque adresse demandée par une page est préchargée avec tous ses fichiers, et la feuille répond hors ligne', async () => {
+  const b = await installe('v1');
+  const adresses = new Set(b.ctx.LISTE.filter(u => /\.html$|\/$/.test(u)).flatMap(u => [...fs.readFileSync(path.join(racine, u.endsWith('/') ? u + 'index.html' : u), 'utf8').matchAll(/https:\/\/fonts\.googleapis\.com\/css2[^"']*/g)].map(m => m[0].replace(/&amp;/g, '&'))));
+  assert.ok(adresses.size >= 2);
+  b.reseau = panne;
+  for (const u of adresses) assert.match(await b.texte(u, 'no-cors', 'A'), /@font-face/, u);
+  for (const f of ['droit', 'italique']) assert.ok(await b.demander(FICHIER + f + '.woff2', 'cors', 'A'), f);
+});
+
+test('mise à jour sans Google : les polices de l\'ancienne version sont gardées', async () => {
+  const b = await installe('v1');
+  const n = banc(async (u) => { if (/fonts\./.test(u)) throw new TypeError('bloqué'); return site('v2')(u); }, { version: 'tms-v2', memoire: b.caches });
+  await n.installer(); await n.activer();
+  for (const u of n.ctx.POLICES) assert.ok(await n.ouvrir('tms-v2').match(u), u);
+  assert.ok(await n.ouvrir('tms-v2').match(FICHIER + 'italique.woff2'));
+});
+
+test('polices Google muettes et sans copie : la page attend 3 s une fois, puis plus du tout', async () => {
+  const b = banc(async (u, o) => /fonts\./.test(u) ? muet(u, o) : site('v1')(u), { version: 'tms-v1' });
+  const faux = { error: () => ({ erreur: true }) };
+  await b.installer(); await b.activer(); b.ctx.Response = Object.assign(function (...a) { return new Response(...a); }, faux);
+  assert.equal((await b.demander(b.ctx.POLICES[0], 'no-cors', 'A')).erreur, true); assert.equal(b.duree, 3000);
+  assert.equal((await b.demander(b.ctx.POLICES[1], 'no-cors', 'B')).erreur, true); assert.equal(b.duree, 0);
+});
