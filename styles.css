@@ -2833,3 +2833,9 @@ body.snap .foot{scroll-snap-align:end}
 .foot .ev-apk-carte{flex-direction:column;align-items:flex-start;max-width:17rem}
 @media (max-width:420px){.ev-apk-qr{width:88px;height:88px}.ev-apk-carte{gap:.75rem}.ev-apk{padding:.45rem .8rem .45rem .6rem}.ev-apk-t b{font-size:.86rem}}
 @media (prefers-reduced-motion:reduce){.ev-apk{transition:none}}
+
+/* iPhone : toucher un champ de moins de 16 px agrandit toute la page, et elle reste
+   agrandie. Réglage réservé à Safari iOS, les autres écrans ne changent pas. */
+@supports (-webkit-touch-callout:none){
+  .qfb-comment,#appComment,.pl-champ select,.pl-ajout input{font-size:16px!important}
+}

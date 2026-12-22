@@ -399,6 +399,10 @@ select{
   background:var(--carte-2);color:var(--texte);border:1px solid var(--bord-fort);
   border-radius:3px;padding:.4rem .5rem;font-family:var(--corps);font-size:.9rem;width:100%;
 }
+/* iPhone : toucher un champ de moins de 16 px agrandit toute la page. Safari iOS seulement. */
+@supports (-webkit-touch-callout:none){
+  select,.mesures-champs input,.champ input[type=text],.champ input[type=date]{font-size:16px}
+}
 
 /* ---------- Rapport imprimable ----------
    Absent de l'écran, seul visible à l'impression. Le navigateur sait déjà
