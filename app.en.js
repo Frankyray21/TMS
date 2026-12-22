@@ -1372,11 +1372,13 @@ document.addEventListener("click", e => {
   const cle = cible.dataset.cle;
   if (DETAILS[cle]) ouvrirDetails(cle, cible);
 });
-/* Clavier pour les cercles (div role="button") */
+/* Clavier pour le titre de chaque cercle (span role="button").
+   Un vrai <button> s'active tout seul : on ne prend jamais la touche à sa place,
+   sinon « Effort » ouvrirait la fiche de toute la famille. */
 document.addEventListener("keydown", e => {
   if (e.key !== "Enter" && e.key !== " ") return;
-  const cible = e.target.closest("[role='button'][data-cle]");
-  if (!cible) return;
+  const cible = e.target.closest("[data-cle]");
+  if (!cible || cible.getAttribute("role") !== "button") return;
   e.preventDefault();
   if (DETAILS[cible.dataset.cle]) ouvrirDetails(cible.dataset.cle, cible);
 });
