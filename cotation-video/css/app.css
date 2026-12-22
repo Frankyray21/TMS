@@ -332,6 +332,13 @@ details.carte summary h2{margin:0}
 .segments tr:last-child td{border-bottom:0}
 .segments td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .segments td.cote{font-family:var(--disp);font-weight:700;font-size:1rem;color:var(--texte)}
+/* Petit téléphone : le tableau tient dans la page, sans défilement de côté. */
+@media (max-width:380px){
+  .segments,#carteNiosh .segments{font-size:.78rem}
+  .segments th{letter-spacing:0;font-size:.66rem;padding-right:.25rem}
+  .segments td{padding-right:.25rem}
+  .segments td.num{white-space:normal}
+}
 .etat{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;white-space:nowrap}
 .etat i{width:9px;height:9px;border-radius:2px;flex:none}
 .calcul{
