@@ -124,3 +124,16 @@ test('en : aucune notion ne se réduit à une image en français', () => {
     assert.ok(corps.length > 60, `${s.notion.id} : ${corps.length} caractères`);
   }
 });
+
+/* Réduire l'effort vient avant les pauses et les gestes, avec un exemple de forage. */
+for (const [langue, mots, page] of [['fr', ['aide mécanique', 'tiges ou des boyaux'], 'evaluation/'], ['en', ['mechanical aid', 'rods or hoses'], 'evaluation/index.en.html']]) {
+  test(`${langue} : la formation apprend à réduire l'effort à la source, puis mène à l'autoévaluation du poste`, () => {
+    const { f } = formation(langue);
+    const notions = f.MODULES[1].notions.map(n => n.id);
+    assert.equal(notions.indexOf('source'), notions.indexOf('controle') - 1);
+    const lecon = texte(f.renderCustom(f.MODULES[1].notions.find(n => n.id === 'source')));
+    for (const m of mots) assert.ok(lecon.includes(m), m);
+    const source = fs.readFileSync(path.join(__dirname, '..', langue === 'fr' ? 'formation-guidee.js' : 'formation-guidee.en.js'), 'utf8');
+    assert.ok(source.includes(`<a href="${page}"`) && source.includes('recorded ? evalBlock()'));
+  });
+}

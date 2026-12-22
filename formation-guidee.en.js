@@ -46,6 +46,7 @@
         { id: 'assis', title: 'Static work', extra: 'statique', intro: "Staying frozen, sitting or standing, is tiring too: blood circulates less and the postural muscles stay tensed nonstop.",
           points: [ { title: 'Why it tires you out', text: "Without movement, the same muscles stay contracted and poorly supplied with blood: tension builds up." }, { title: 'Move', text: "Stand up or change position every 20 to 30 minutes." }, { title: 'Vary your support', text: "Alternate sitting/standing and change your point of support to spread the load." } ] },
         { id: 'disque', title: 'Moving feeds your discs', extra: 'disque', intro: "The discs in your spine are fed through movement: varying the pressure draws in water, nutrients and oxygen, whereas prolonged static pressure starves them and weakens them." },
+        { id: 'source', title: 'First, reduce the effort', custom: 'cSource' },
         { id: 'controle', title: 'Control measures', extra: 'controle', intro: "Simple actions to limit muscle fatigue and recover as the day goes on.",
           cards: [ { num: 1, title: 'Micro-breaks', text: "15 to 30 seconds, 3 to 4 times an hour, to relax the muscles." }, { num: 2, title: 'Task rotation', text: "Alternate tasks to vary the muscles being used." }, { num: 3, title: 'Stretching', text: "Warm up and stretch before and during work." }, { num: 4, title: 'Alternate postures', text: "Avoid staying too long in the same position." } ] }
       ],
@@ -519,6 +520,12 @@
       + '</div>';
   }
 
+  /* Une fois l'attestation reçue : passer de la formation à son propre poste. */
+  function evalBlock() {
+    return '<div style="margin-top:18px;background:#0d1320;border:1px solid #1e293b;border-radius:14px;padding:20px 22px"><h3 style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;margin:0 0 6px">What about your workstation?</h3>'
+      + '<p style="color:#cbd5e1;margin:0 0 14px">Check off what matches your work. The self-assessment shows you what to improve.</p>'
+      + '<a href="evaluation/index.en.html" style="display:inline-block;font-weight:700;color:#fff;background:#a81a1c;border-radius:10px;padding:12px 18px;text-decoration:none">Do my self-assessment →</a></div>';
+  }
   function certBlock() {
     var receipt = attStatus(), recorded = attRecorded();
     var certDate = /^\d{4}-\d{2}-\d{2}$/.test(receipt.date || '') ? new Date(receipt.date + 'T12:00:00') : new Date();
@@ -534,7 +541,7 @@
       + '<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:#333;font-size:.9rem;margin-bottom:14px"><span>5 modules passed · <b>100&nbsp;%</b></span><span>' + d + '</span></div>'
       + (receipt.signatureConfirmed ? '<p style="font-size:.75rem;color:#555">' + attText('Signature transmise au service de formation.', 'Signature received by the training service.') + '</p>' : '')
       + '<div style="font-weight:700;color:#111;font-size:.86rem">Machines Roger International</div></div>'
-      + (recorded ? '' : '<div class="att-save" style="margin-top:22px;background:#0d1320;border:1px solid #1e293b;border-radius:14px;padding:20px 22px">'
+      + (recorded ? evalBlock() : '<div class="att-save" style="margin-top:22px;background:#0d1320;border:1px solid #1e293b;border-radius:14px;padding:20px 22px">'
       + '<div style="display:inline-flex;align-items:center;gap:8px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:1.05rem;color:#fff;margin-bottom:4px">📋 Save your training</div>'
       + '<p style="color:#8694ad;font-size:.88rem;margin:0 0 18px">Your completion must be <strong style="color:#cbd5e1">saved</strong> to be sent to Machines Roger International.</p>'
       + '<div class="att-emp" style="position:relative;margin:0 0 18px">'
@@ -724,6 +731,11 @@
 
   /* ---------- Module 1 : notions « base de connaissances » ---------- */
   function renderCustom(n) {
+    if (n.custom === 'cSource') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>Start by reducing the effort.</strong> Then organize the work. Last, take care of your movements.</div></div><div class="grid g2" style="margin-top:18px">'
+      + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>1. Reduce the effort</h4><ul class="plainlist"><li>Use a mechanical aid whenever you can</li><li>Carry less at a time</li><li>Work in pairs for bulky objects</li><li>Position the work between your hips and your shoulders</li></ul></div>'
+      + '<div class="card"><h4>2. Organize the work</h4><ul class="plainlist"><li>Clear the space before you start</li><li>Keep the gear you use often within reach</li><li>Alternate tasks</li></ul></div>'
+      + '<div class="card"><h4>3. Take care of your movements</h4><ul class="plainlist"><li>Keep the load close to your body</li><li>Bend your knees</li><li>Pivot with your feet, never with your trunk</li></ul></div>'
+      + '<div class="card" style="border-color:rgba(210,35,37,.4)"><h4>Example: rods or hoses to move</h4><ul class="plainlist"><li>Is there a mechanical aid? Use it</li><li>If not, carry less at a time or ask for help</li><li>Only then: load close to your body, knees bent</li></ul></div>' + '</div></div>';
     if (n.custom === 'cPousser') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>Push a heavy load, don\'t pull it.</strong> Your body weight does the work.</div></div><div class="grid g2" style="margin-top:18px">'
       + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>When you push</h4><ul class="plainlist"><li>You use your body weight</li><li>Your back stays in a neutral position</li></ul></div>'
       + '<div class="card" style="border-color:rgba(210,35,37,.4)"><h4>When you pull</h4><ul class="plainlist"><li>Your shoulders work harder</li><li>So does your lower back</li></ul></div>' + '</div></div>';

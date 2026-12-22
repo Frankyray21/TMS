@@ -46,6 +46,7 @@
         { id: 'assis', title: 'Le travail statique', extra: 'statique', intro: "Rester figé, assis ou debout, fatigue aussi : le sang circule moins et les muscles posturaux se crispent en continu.",
           points: [ { title: 'Pourquoi ça fatigue', text: "Sans mouvement, les mêmes muscles restent contractés et mal irrigués : la tension s'accumule." }, { title: 'Bouge', text: "Lève-toi ou change de position toutes les 20 à 30 minutes." }, { title: 'Varie les appuis', text: "Alterne assis/debout et change de point d'appui pour répartir la charge." } ] },
         { id: 'disque', title: 'Bouger nourrit tes disques', extra: 'disque', intro: "Les disques de la colonne se nourrissent par le mouvement : varier la pression y fait entrer l'eau, les nutriments et l'oxygène, alors qu'une pression statique prolongée les prive et les fragilise." },
+        { id: 'source', title: 'D\'abord, réduire l\'effort', custom: 'cSource' },
         { id: 'controle', title: 'Moyens de contrôle', extra: 'controle', intro: "Des gestes simples pour limiter la fatigue musculaire et récupérer au fil de la journée.",
           cards: [ { num: 1, title: 'Micro-pauses', text: "15 à 30 secondes, 3 à 4 fois par heure, pour relâcher les muscles." }, { num: 2, title: 'Rotation des tâches', text: "Alterner les tâches pour varier les muscles sollicités." }, { num: 3, title: 'Étirements', text: "S'échauffer et s'étirer avant et pendant le travail." }, { num: 4, title: 'Alterner les postures', text: "Éviter de rester trop longtemps dans la même position." } ] }
       ],
@@ -518,6 +519,12 @@
       + '</div>';
   }
 
+  /* Une fois l'attestation reçue : passer de la formation à son propre poste. */
+  function evalBlock() {
+    return '<div style="margin-top:18px;background:#0d1320;border:1px solid #1e293b;border-radius:14px;padding:20px 22px"><h3 style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;margin:0 0 6px">Et à ton poste ?</h3>'
+      + '<p style="color:#cbd5e1;margin:0 0 14px">Coche ce qui ressemble à ton travail. L\'autoévaluation te montre quoi améliorer.</p>'
+      + '<a href="evaluation/" style="display:inline-block;font-weight:700;color:#fff;background:#a81a1c;border-radius:10px;padding:12px 18px;text-decoration:none">Faire mon autoévaluation →</a></div>';
+  }
   function certBlock() {
     var receipt = attStatus(), recorded = attRecorded();
     var certDate = /^\d{4}-\d{2}-\d{2}$/.test(receipt.date || '') ? new Date(receipt.date + 'T12:00:00') : new Date();
@@ -533,7 +540,7 @@
       + '<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:#333;font-size:.9rem;margin-bottom:14px"><span>5 modules validés · <b>100&nbsp;%</b></span><span>' + d + '</span></div>'
       + (receipt.signatureConfirmed ? '<p style="font-size:.75rem;color:#555">' + attText('Signature transmise au service de formation.', 'Signature received by the training service.') + '</p>' : '')
       + '<div style="font-weight:700;color:#111;font-size:.86rem">Machines Roger International</div></div>'
-      + (recorded ? '' : '<div class="att-save" style="margin-top:22px;background:#0d1320;border:1px solid #1e293b;border-radius:14px;padding:20px 22px">'
+      + (recorded ? evalBlock() : '<div class="att-save" style="margin-top:22px;background:#0d1320;border:1px solid #1e293b;border-radius:14px;padding:20px 22px">'
       + '<div style="display:inline-flex;align-items:center;gap:8px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:1.05rem;color:#fff;margin-bottom:4px">📋 Enregistre ta formation</div>'
       + '<p style="color:#8694ad;font-size:.88rem;margin:0 0 18px">Ta réussite doit être <strong style="color:#cbd5e1">enregistrée</strong> pour être transmise à Machines Roger International.</p>'
       + '<div class="att-emp" style="position:relative;margin:0 0 18px">'
@@ -717,6 +724,11 @@
 
   /* ---------- Module 1 : notions « base de connaissances » ---------- */
   function renderCustom(n) {
+    if (n.custom === 'cSource') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>Commence par réduire l\'effort.</strong> Ensuite, organise le travail. Enfin, soigne tes gestes.</div></div><div class="grid g2" style="margin-top:18px">'
+      + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>1. Réduis l\'effort</h4><ul class="plainlist"><li>Utilise une aide mécanique quand c\'est possible</li><li>Porte moins à la fois</li><li>Travaille à deux pour les objets encombrants</li><li>Place le travail entre tes hanches et tes épaules</li></ul></div>'
+      + '<div class="card"><h4>2. Organise le travail</h4><ul class="plainlist"><li>Dégage l\'espace avant de commencer</li><li>Garde le matériel fréquent à portée de main</li><li>Alterne les tâches</li></ul></div>'
+      + '<div class="card"><h4>3. Soigne tes gestes</h4><ul class="plainlist"><li>Garde la charge près du corps</li><li>Plie les genoux</li><li>Pivote avec tes pieds, jamais avec le tronc</li></ul></div>'
+      + '<div class="card" style="border-color:rgba(210,35,37,.4)"><h4>Exemple : des tiges ou des boyaux à déplacer</h4><ul class="plainlist"><li>Une aide mécanique est là ? Utilise-la</li><li>Sinon, porte moins à la fois ou demande de l\'aide</li><li>Ensuite seulement : charge près du corps, genoux pliés</li></ul></div>' + '</div></div>';
     if (n.custom === 'cPousser') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>Une charge lourde se pousse, elle ne se tire pas.</strong> Le poids de ton corps fait le travail.</div></div><div class="grid g2" style="margin-top:18px">'
       + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>Quand tu pousses</h4><ul class="plainlist"><li>Tu utilises le poids de ton corps</li><li>Ton dos reste en position neutre</li></ul></div>'
       + '<div class="card" style="border-color:rgba(210,35,37,.4)"><h4>Quand tu tires</h4><ul class="plainlist"><li>Tes épaules forcent davantage</li><li>Le bas de ton dos aussi</li></ul></div>' + '</div></div>';
