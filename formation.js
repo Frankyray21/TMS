@@ -46,7 +46,9 @@
   }
 
   function getDone() { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter(function (n) { return n >= 1 && n <= TOTAL; }); } catch (e) { return []; } }
-  function saveDone(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  /* Mémoire pleine ou bloquée : session.js avertit le travailleur (les 5 parties sont 5 pages). */
+  function garder(k, v) { try { localStorage.setItem(k, v); } catch (e) { try { window.dispatchEvent(new Event('tms:stockage-refuse')); } catch (e2) {} } }
+  function saveDone(a) { garder(KEY, JSON.stringify(a)); }
   function markPartDone() { var d = getDone(); if (d.indexOf(PART) < 0) { d.push(PART); saveDone(d); } renderProg(); }
   function allDone() { return getDone().length >= TOTAL; }
   function getQuiz() { try { return JSON.parse(localStorage.getItem(QKEY) || 'null'); } catch (e) { return null; } }
@@ -80,7 +82,7 @@
       var m = (live.textContent || '').match(/\d+/);
       if (!m) return;
       var rec = { score: parseInt(m[0], 10), total: 10, date: dateLocale() };
-      try { localStorage.setItem(QKEY, JSON.stringify(rec)); } catch (e) {}
+      garder(QKEY, JSON.stringify(rec));
     }
     new MutationObserver(grab).observe(res, { attributes: true, attributeFilter: ['hidden'], childList: true });
     grab();

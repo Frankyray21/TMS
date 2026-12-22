@@ -2730,6 +2730,15 @@ body.snap .foot{scroll-snap-align:end}
   box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;transition:opacity .35s ease,transform .35s var(--ease-mech,ease)}
 .sess-toast.in{opacity:1;transform:translateX(-50%)}
 
+/* Mémoire pleine ou bloquée : le message reste jusqu'à ce qu'on le ferme */
+.sess-alerte{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;display:flex;align-items:flex-start;gap:.7rem;
+  width:min(94vw,560px);box-sizing:border-box;background:#2b1a04;border:1px solid #f59e0b;border-radius:12px;padding:.8rem .9rem;color:#fff;font-size:.95rem;line-height:1.45;
+  box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.sess-alerte p{margin:0;flex:1 1 auto;color:#fff}
+.sess-alerte a{color:#fcd34d;font-weight:700;text-decoration:underline}
+.sess-alerte .sess-x{width:44px;height:44px;color:#fff;border-color:rgba(255,255,255,.4)}
+@media print{.sess-alerte{display:none}}
+
 /* ---- Visite guidée (coachmarks) ---- */
 .tour-root{position:fixed;inset:0;z-index:420;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
 .tour-root.open{opacity:1;visibility:visible}

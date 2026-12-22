@@ -80,6 +80,10 @@
       switch_cancel: 'Annuler',
       switch_failed: 'La session n’a pas pu être entièrement effacée sur cet appareil. Ne passe pas ce poste au prochain travailleur. Ferme les fenêtres de ce site, puis efface les données de ce site dans les paramètres du navigateur avant de le rouvrir. Cela ne supprime pas les attestations déjà transmises.',
       toast_reset: 'Session remise à zéro. À toi d’ouvrir la tienne.',
+      stock_msg: 'Cet appareil n’enregistre pas ta progression. Elle sera perdue si tu fermes cette page. Libère de l’espace ou quitte la navigation privée.',
+      stock_pages: 'Cet appareil n’enregistre pas ta progression. Elle sera perdue au prochain changement de page. Fais plutôt la formation guidée : elle tient sur une seule page.',
+      stock_guidee: 'Ouvrir la formation guidée',
+      stock_close: 'Fermer ce message',
       /* Visite guidée */
       tour_launch: 'Visite guidée',
       tour_prev: 'Précédent',
@@ -144,6 +148,10 @@
       switch_cancel: 'Cancel',
       switch_failed: 'This device could not fully clear the session. Do not hand it over to the next worker. Close this site’s windows, then clear this site’s data in your browser settings before reopening it. This does not delete certificates already sent.',
       toast_reset: 'Session reset. Open yours to get started.',
+      stock_msg: 'This device is not saving your progress. It will be lost if you close this page. Free up space or leave private browsing.',
+      stock_pages: 'This device is not saving your progress. It will be lost when you change page. Take the guided training instead: it stays on one single page.',
+      stock_guidee: 'Open the guided training',
+      stock_close: 'Close this message',
       tour_launch: 'Guided tour',
       tour_prev: 'Back',
       tour_next: 'Next',
@@ -170,9 +178,13 @@
   var T = STR[LANG];
 
   /* ------------------------------------------------------------------ utils */
-  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  /* Mémoire pleine ou bloquée : ce que le navigateur refuse reste dans cette page.
+     L'identité tient ainsi assez longtemps pour transmettre l'attestation. */
+  var memoire = {};
+  function lsGet(k) { if (memoire[k] !== undefined) return memoire[k]; try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); delete memoire[k]; } catch (e) { memoire[k] = String(v); alerteStockage(); } }
+  function lsDel(k) { delete memoire[k]; try { localStorage.removeItem(k); } catch (e) {} }
+  function stockageRefuse() { try { localStorage.setItem('tms_essai', '1'); localStorage.removeItem('tms_essai'); return false; } catch (e) { return true; } }
   function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function ssDel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
@@ -271,7 +283,11 @@
       setTimeout(function () { location.reload(); }, 0);
     }
     window.addEventListener('storage', function (e) {
-      if (!e || e.key === null || e.key === K_SESSION || e.key === K_EPOCH) syncExternal();
+      if (!e || e.key === null || e.key === K_SESSION || e.key === K_EPOCH) {
+        /* un autre onglet a parlé : sa version passe avant la copie gardée ici */
+        delete memoire[K_SESSION]; delete memoire[K_EPOCH];
+        syncExternal();
+      }
     });
     window.addEventListener('focus', syncExternal);
     function subscribe(fn) { if (typeof fn === 'function') subs.push(fn); }
@@ -577,6 +593,25 @@
     setTimeout(function () { t.classList.remove('in'); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 400); }, 3200);
   }
 
+  /* ------------------------------------------------- mémoire pleine ou bloquée */
+  /* Le travailleur doit le savoir avant de faire toute la formation pour rien.
+     Le message reste affiché jusqu'à ce qu'on le ferme, une seule fois par page. */
+  var alerteFaite = false;
+  function alerteStockage() {
+    if (alerteFaite || !document.body) return;
+    alerteFaite = true;
+    var pages = /^formation(-\d)?(\.en)?\.html?$/.test(location.pathname.split('/').pop() || '');
+    var a = document.createElement('div');
+    a.className = 'sess-alerte'; a.setAttribute('role', 'alert');
+    a.innerHTML = '<p><span aria-hidden="true">⚠ </span>' + esc(pages ? T.stock_pages : T.stock_msg) +
+      (pages ? ' <a href="' + formationHref() + '">' + esc(T.stock_guidee) + '</a>' : '') + '</p>' +
+      '<button type="button" class="sess-x" aria-label="' + esc(T.stock_close) + '">×</button>';
+    a.querySelector('button').addEventListener('click', function () { if (a.parentNode) a.parentNode.removeChild(a); });
+    document.body.appendChild(a);
+  }
+  /* Écriture refusée dans un autre script (formation guidée ou classique). */
+  window.addEventListener('tms:stockage-refuse', alerteStockage);
+
   /* ================================================================== TOUR */
   var Tour = (function () {
     var STEPS = [
@@ -738,7 +773,9 @@
     /* Visite guidée au 1er passage : page d'accueil uniquement, si rien n'est encore commencé. */
     var isHome = /(^|\/)(index(\.en)?\.html?)?$/.test(location.pathname) || document.querySelector('.hero-intro');
     var fresh = !lsGet(K_TOUR) && !TMSSession.get() && !lsGet('tms_form_progress');
-    if (isHome && fresh) {
+    if (/^formation/.test(location.pathname.split('/').pop() || '') && stockageRefuse()) alerteStockage();
+    /* sans mémoire, la visite reviendrait à chaque ouverture de l'accueil */
+    if (isHome && fresh && !stockageRefuse()) {
       setTimeout(function () { if (!ov || !ov.classList.contains('open')) Tour.start(); }, 900);
     }
   }

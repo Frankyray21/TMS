@@ -52,8 +52,12 @@
       erreur: "⚠ Sending failed. It will retry automatically as soon as possible.",
       service: "⏳ Sending is not available yet: your plan is kept and will be sent automatically.",
       reessayer: "Retry now",
-      autres: function (n) { return "⏳ " + n + (n > 1 ? " other saved plans are" : " other saved plan is") + " waiting to be sent."; }
+      autres: function (n) { return "⏳ " + n + (n > 1 ? " other saved plans are" : " other saved plan is") + " waiting to be sent."; },
+      volatile: "⚠ This device cannot keep your plan. Stay on this page until you see “Sent”, or download the PDF."
     },
+    memoire: "This device is not saving your choices. They will be lost if you close this page. Free up space or leave private browsing.",
+    memoireX: "Close this message",
+    avisVolatil: "🔒 Cleared from the screen. Your plan has not been sent yet: leave this page open until the network is back.",
     fichier: "msd-action-plan",
     docNom: "Worker",
     docDate: "Date",
@@ -117,8 +121,12 @@
       erreur: "⚠ La transmission n'a pas abouti. Nouvel essai automatique dès que possible.",
       service: "⏳ Transmission pas encore disponible : ton plan est gardé et sera envoyé automatiquement.",
       reessayer: "Réessayer maintenant",
-      autres: function (n) { return "⏳ " + n + (n > 1 ? " autres plans enregistrés attendent" : " autre plan enregistré attend") + " d'être transmis."; }
+      autres: function (n) { return "⏳ " + n + (n > 1 ? " autres plans enregistrés attendent" : " autre plan enregistré attend") + " d'être transmis."; },
+      volatile: "⚠ Cet appareil ne peut pas garder ton plan. Reste sur cette page jusqu'à « Transmis », ou télécharge le PDF."
     },
+    memoire: "Cet appareil n'enregistre pas tes choix. Ils seront perdus si tu fermes cette page. Libère de l'espace ou quitte la navigation privée.",
+    memoireX: "Fermer ce message",
+    avisVolatil: "🔒 C'est effacé de l'écran. Ton plan n'est pas encore parti : laisse cette page ouverte jusqu'au retour du réseau.",
     fichier: "plan-action-tms",
     docNom: "Travailleur",
     docDate: "Date",
@@ -152,8 +160,35 @@
   /* ---- Stockage : les cases cochées (communes FR/EN) et le plan (par langue, les textes diffèrent) ---- */
   var CLE_PLAN = "tms-plan-" + (EN ? "en" : "fr");
   var CLE_COCHES = "tms-eval-coches";
-  function lire(cle, defaut) { try { var v = JSON.parse(localStorage.getItem(cle)); return v == null ? defaut : v; } catch (e) { return defaut; } }
-  function ecrire(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) {} }
+  /* Mémoire pleine ou bloquée : ce que l'appareil refuse reste dans la page. Le plan peut
+     donc encore partir, et le travailleur est averti de ne pas fermer la page. */
+  var memoire = {}, fileVolatile = false;
+  function lire(cle, defaut) { try { var v = JSON.parse(memoire[cle] !== undefined ? memoire[cle] : localStorage.getItem(cle)); return v == null ? defaut : v; } catch (e) { return defaut; } }
+  function poser(cle, v) { var s = JSON.stringify(v); try { localStorage.setItem(cle, s); delete memoire[cle]; return true; } catch (e) { memoire[cle] = s; return false; } }
+  function ecrire(cle, v) { if (!poser(cle, v)) avertirMemoire(); }
+  function oublier(cle) { delete memoire[cle]; try { localStorage.removeItem(cle); } catch (e) {} }
+  function lireFile() { var f = lire(CLE_ENVOI, {}); return f && typeof f === "object" && !Array.isArray(f) ? f : {}; }
+  /* File d'envoi trop lourde : la page garde tout, l'appareil garde ce qui rentre
+     (sans le PDF du dernier plan, puis sans aucun PDF). Rien ne rentre : « volatile ». */
+  function ecrireFile(f) {
+    if (poser(CLE_ENVOI, f)) { fileVolatile = false; return; }
+    var refs = Object.keys(f).sort(function (a, b) { return f[b].maj - f[a].maj; });
+    fileVolatile = ![refs.slice(0, 1), refs].some(function (l) {
+      var leger = JSON.parse(JSON.stringify(f));
+      l.forEach(function (r) { if (leger[r].payload) leger[r].payload.pdf = ""; });
+      try { localStorage.setItem(CLE_ENVOI, JSON.stringify(leger)); return true; } catch (e) { return false; }
+    });
+  }
+  var averti = false;
+  function avertirMemoire() {
+    if (averti || !document.body) return;
+    averti = true;
+    var a = document.createElement("div"); a.className = "sess-alerte"; a.setAttribute("role", "alert");
+    var p = document.createElement("p"); p.textContent = "⚠ " + T.memoire;
+    var x = document.createElement("button"); x.type = "button"; x.className = "sess-x"; x.textContent = "×"; x.setAttribute("aria-label", T.memoireX);
+    x.addEventListener("click", function () { a.remove(); });
+    a.appendChild(p); a.appendChild(x); document.body.appendChild(a);
+  }
 
   /* plan = { "s-efforts": [ { t: "texte", qui: 0, quand: 0, perso: false }, … ], … } */
   var plan = lire(CLE_PLAN, {});
@@ -1516,7 +1551,7 @@
        Nouveau plan (nouvelle ligne), sinon le sien serait remplacé ; ses signatures ne passent pas sur celui-ci. */
     var avant = lireFile()[lire(CLE_REF, "")];
     if (avant && avant.payload && !avant.payload.anonymous && !memePersonne(avant.payload, { name: nom, employeeId: identite.empId })) {
-      try { localStorage.removeItem(CLE_REF); } catch (e) {}
+      oublier(CLE_REF);
       if (signaturesEnregistrees) signaturesEnregistrees.forEach(function (sg, k) { if (sg && sg === signatures[k] && padsSig[k]) padsSig[k](); });
     }
     var tour = effacements;
@@ -1541,7 +1576,7 @@
       var file = lireFile();
       file[payload.ref] = { ref: payload.ref, payload: payload, etat: "attente", empreinte: empreinte(), maj: Date.now() };
       Object.keys(file).forEach(function (r) { if (r !== payload.ref && file[r].etat === "envoye") delete file[r]; });   /* garder seulement les plans à envoyer */
-      if (!ecrireFile(file)) { file[payload.ref].payload.pdf = ""; ecrireFile(file); }   /* stockage plein : envoyer sans le PDF plutôt que rien */
+      ecrireFile(file);
       b.disabled = false;
       signaturesEnregistrees = signatures.slice();
       zoneEnvoi.dataset.enreg = "1";
@@ -1555,8 +1590,6 @@
     });
   }
 
-  function lireFile() { var f = lire(CLE_ENVOI, {}); return f && typeof f === "object" && !Array.isArray(f) ? f : {}; }
-  function ecrireFile(f) { try { localStorage.setItem(CLE_ENVOI, JSON.stringify(f)); return true; } catch (e) { return false; } }
   function aEnvoyer(f) { return Object.keys(f).map(function (r) { return f[r]; }).filter(function (x) { return x && x.payload && x.etat !== "envoye"; }).sort(function (a, b) { return a.maj - b.maj; }); }
   function majEntree(ref, modif) { var f = lireFile(); if (!f[ref]) return; modif(f[ref]); ecrireFile(f); }
 
@@ -1637,6 +1670,7 @@
       else if (f.etat === "erreur") { p.textContent = T.ENV.erreur; p.classList.add("erreur"); }
       else { p.textContent = enLigne() ? T.ENV.envoi : T.ENV.attente; p.classList.add("attente"); }
       zoneEnvoi.appendChild(p);
+      if (fileVolatile && f.etat !== "envoye") zoneEnvoi.appendChild(el("p", "pl-envoi-t erreur", T.ENV.volatile));
     }
     if (autres) zoneEnvoi.appendChild(el("p", "pl-envoi-t attente", T.ENV.autres(autres)));
     /* appareil partagé : une fois le plan enregistré, le travailleur libère l'écran pour le suivant */
@@ -1722,7 +1756,7 @@
     padsSig.forEach(function (vider) { if (vider) vider(); });
     carteOuverte = undefined; plusOuvert = {};
     /* les deux langues : le travailleur suivant peut ouvrir l'autre version */
-    ["tms-plan-fr", "tms-plan-en", "tms-plan-auto-fr", "tms-plan-auto-en", CLE_COCHES, CLE_REF].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    ["tms-plan-fr", "tms-plan-en", "tms-plan-auto-fr", "tms-plan-auto-en", CLE_COCHES, CLE_REF].forEach(oublier);
     identite = { name: "", empId: "", manual: false }; ecrire(CLE_IDENT, identite);
     if (champNom) champNom.value = "";
     majAideNom();
@@ -1735,6 +1769,8 @@
     else if (f) { f.querySelectorAll("input:checked").forEach(function (i) { i.checked = false; }); f.dispatchEvent(new Event("change")); }
     evalEnCours = window.TMS_EVAL && window.TMS_EVAL.coches && !window.TMS_EVAL.coches.length ? window.TMS_EVAL : { coches: [] };
     rendre();
+    /* plan gardé seulement par la page : « sera transmis automatiquement » serait faux si on la ferme */
+    if (avis === T.avisFini && fileVolatile && aEnvoyer(lireFile()).length) avis = T.avisVolatil;
     if (zoneAvis) { zoneAvis.textContent = avis || ""; zoneAvis.hidden = !avis; }
     noterActivite();
   }

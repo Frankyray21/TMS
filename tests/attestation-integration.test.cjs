@@ -59,7 +59,7 @@ function harness(language, { seed = {}, blockedStorage = false, online = false }
   source = source.replace(/  if \(document\.readyState !== 'loading'\) init\(\);/, `
     app = globalThis.testApp;
     globalThis.course = {
-      state, MODULES, load, certBlock, initSig, initAttestationEvents, resetAttestation,
+      state, MODULES, load, certBlock, renderSommaire, initSig, initAttestationEvents, resetAttestation,
       setCertName, attStatus, attStatusLabel, saveCert, transfer: attTransfer,
       setSending: function (value) { attSending = value; }
     };
@@ -162,6 +162,15 @@ for (const language of ['fr', 'en']) {
     assert.equal(env.api.attStatus().status, 'uncertain');
     assert.match(env.api.attStatusLabel(), language === 'fr' ? /Transmission à vérifier/ : /Transmission to verify/);
     assert.equal(env.network.length, 1, 'one mocked request only');
+  });
+
+  test(`${language}: refused storage is said on the summary, never "saved on this device"`, () => {
+    const refused = harness(language, { blockedStorage: true }).api.renderSommaire();
+    const normal = harness(language).api.renderSommaire();
+    const saved = language === 'fr' ? /La progression est enregistrée sur cet appareil/ : /Your progress is saved on this device/;
+    const honest = language === 'fr' ? /Cet appareil n’enregistre pas ta progression/ : /This device is not saving your progress/;
+    assert.match(normal, saved); assert.doesNotMatch(normal, honest);
+    assert.match(refused, honest); assert.doesNotMatch(refused, saved);
   });
 
   test(`${language}: explicit Send can attach an already-signed typed identity without erasing its signature`, async () => {

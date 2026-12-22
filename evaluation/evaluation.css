@@ -720,3 +720,6 @@ html.pdfv-ouvert,html.pdfv-ouvert body{overflow:hidden}
 /* v2.80 : pastilles « Coche / Ajoute la tienne » retirées ; le bouton ⓘ suit le titre du plan */
 .pl-tete{align-items:center}
 .pl-tete>.sub-h{margin:0}
+
+/* Mémoire pleine ou bloquée : le message reste au-dessus du bouton fixe du bas */
+.ev-body .sess-alerte{bottom:calc(5.4rem + env(safe-area-inset-bottom))}

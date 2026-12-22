@@ -227,6 +227,7 @@
   var resumeState = { version: 1, stepKey: null, visited: [] };
 
   function load() {
+    try { localStorage.setItem('tms_essai', '1'); localStorage.removeItem('tms_essai'); } catch (e) { stockageRefuse = true; }
     try { var p = JSON.parse(localStorage.getItem(K_PROG) || '[]'); if (Array.isArray(p)) state.completed = p; } catch (e) {}
     try { var a = JSON.parse(localStorage.getItem(K_ANS) || '{}'); if (a && typeof a === 'object') state.answers = a; } catch (e) {}
     try { state.certName = localStorage.getItem(K_NAME) || ''; } catch (e) {}
@@ -235,11 +236,18 @@
     try { var ap = JSON.parse(localStorage.getItem(K_APPR) || '{}'); if (ap && typeof ap === 'object') { state.appRating = ap.rating || 0; state.appComment = ap.comment || ''; } } catch (e) {}
     loadResume();
   }
-  function saveProg() { try { localStorage.setItem(K_PROG, JSON.stringify(state.completed)); } catch (e) {} }
-  function saveAns() { try { localStorage.setItem(K_ANS, JSON.stringify(state.answers)); } catch (e) {} }
-  function saveZones() { try { localStorage.setItem(K_ZONES, JSON.stringify(state.zonesVues)); } catch (e) {} }
-  function saveTimes() { try { localStorage.setItem(K_TIMES, JSON.stringify(state.times)); } catch (e) {} }
-  function saveAppr() { try { localStorage.setItem(K_APPR, JSON.stringify({ rating: state.appRating, comment: state.appComment })); } catch (e) {} }
+  /* Mémoire pleine ou bloquée : la formation continue dans la page, et session.js
+     avertit le travailleur de ne pas la fermer. */
+  var stockageRefuse = false;
+  function garder(k, v) {
+    try { localStorage.setItem(k, v); }
+    catch (e) { stockageRefuse = true; try { window.dispatchEvent(new Event('tms:stockage-refuse')); } catch (e2) {} }
+  }
+  function saveProg() { garder(K_PROG, JSON.stringify(state.completed)); }
+  function saveAns() { garder(K_ANS, JSON.stringify(state.answers)); }
+  function saveZones() { garder(K_ZONES, JSON.stringify(state.zonesVues)); }
+  function saveTimes() { garder(K_TIMES, JSON.stringify(state.times)); }
+  function saveAppr() { garder(K_APPR, JSON.stringify({ rating: state.appRating, comment: state.appComment })); }
 
   function loadResume() {
     resumeState = { version: 1, stepKey: null, visited: [] };
@@ -261,7 +269,7 @@
     if (!key) return;
     resumeState.stepKey = key;
     if (s.kind === 'notion' && resumeState.visited.indexOf(key) < 0) resumeState.visited.push(key);
-    try { localStorage.setItem(K_RESUME, JSON.stringify(resumeState)); } catch (e) {}
+    garder(K_RESUME, JSON.stringify(resumeState));
   }
   function resetResume() {
     resumeState = { version: 1, stepKey: null, visited: [] };
@@ -371,7 +379,7 @@
     var started = hasStarted(), resumeStep = st[resumeIndex()];
     var resumeLabel = 'module ' + (resumeStep.mi + 1) + (resumeStep.kind === 'quiz' ? ' · quiz' : ' · notion ' + (resumeStep.ni + 1));
     var startLabel = allDone ? 'Revoir la formation' : (started ? 'Reprendre' + (resumeState.stepKey ? ' : ' + resumeLabel : '') : 'Commencer la formation');
-    var progressHint = allDone ? 'Bravo, les 5 quiz sont réussis !' : (started ? 'Ta consultation est enregistrée. Les quiz valident les modules.' : 'À commencer, à ton rythme.');
+    var progressHint = allDone ? 'Bravo, les 5 quiz sont réussis !' : (started ? (stockageRefuse ? 'Garde cette page ouverte : ta progression n’est pas enregistrée.' : 'Ta consultation est enregistrée. Les quiz valident les modules.') : 'À commencer, à ton rythme.');
     var visitedCount = resumeState.visited.length;
 
     var cards = MODULES.map(function (m, mi) {
@@ -440,7 +448,7 @@
       + '<div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.5rem;display:flex;align-items:center;gap:10px;margin-bottom:22px"><span style="width:5px;height:1.25rem;background:#d22325;border-radius:3px"></span>Le parcours · ' + totalNotions + ' notions</div>'
       + '<div style="display:flex;flex-direction:column;gap:14px">' + cards + '</div>'
       + att
-      + '<p style="color:#8694ad;font-size:.82rem;margin:20px 2px 0;line-height:1.6">Formation guidée · Nouveaux travailleurs &nbsp;·&nbsp; Sources : CNESST (2023) · INSPQ. La progression est enregistrée sur cet appareil.</p>'
+      + '<p style="color:#8694ad;font-size:.82rem;margin:20px 2px 0;line-height:1.6">Formation guidée · Nouveaux travailleurs &nbsp;·&nbsp; Sources : CNESST (2023) · INSPQ. ' + (stockageRefuse ? 'Cet appareil n’enregistre pas ta progression.' : 'La progression est enregistrée sur cet appareil.') + '</p>'
       + '</section></div>';
   }
 
@@ -1193,7 +1201,7 @@
   function setCertName(v) {
     if (v !== state.certName) resetAttestation(true);
     state.certName = v;
-    try { localStorage.setItem(K_NAME, v); } catch (e) {}
+    garder(K_NAME, v);
     var cn = document.getElementById('certName'); if (cn) cn.textContent = v || '—';
   }
   /* Message de confirmation de l'enregistrement (états : en cours / succès / erreur). */

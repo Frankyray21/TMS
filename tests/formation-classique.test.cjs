@@ -46,3 +46,12 @@ test('envoi confirmé : noté une seule fois, la limite de temps est levée', as
   assert.equal(ok, 2); assert.equal(envois.length, 1);
   assert.equal(envois[0].score, '8/10');
 });
+
+test('mémoire refusée : la partie finie n\'est pas perdue en silence, l\'avertissement est demandé', () => {
+  const b = banc('formation-2.html', { refuse: true });
+  b.api.saveDone([1, 2]);
+  assert.deepEqual(b.evenements, ['tms:stockage-refuse']);
+  const normal = banc('formation-2.html');
+  normal.api.saveDone([1, 2]);
+  assert.equal(normal.evenements.length, 0); assert.equal(normal.data.get('tms_form_done'), '[1,2]');
+});
