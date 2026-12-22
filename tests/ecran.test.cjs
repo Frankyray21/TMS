@@ -30,3 +30,13 @@ test('aucune carte n\'a de grosse bordure gauche colorée (DESIGN.md)', () => {
     assert.doesNotMatch(r.corps, /border-left(-width)?:\s*([2-9]|\d\d)px(?! solid transparent)/, f + ' : ' + r.sel);
   }
 });
+
+test('la carte du corps existe aussi en gros boutons au téléphone, dans les deux langues', () => {
+  for (const [f, nom] of [['app.js', 'Zones du corps'], ['app.en.js', 'Body areas']]) {
+    const js = lire(f);
+    assert.ok(js.includes('liste.setAttribute("aria-label", "' + nom + '")'), f);
+    assert.match(js, /b\.children\[1\]\.textContent = ZONES\[z\]\.nom;\s*b\.addEventListener\("click", \(\) => ouvrirZone\(z, b\)\);/, f);
+  }
+  const bouton = regles(lire('styles.css')).find(r => r.sel === '.cp-liste button');
+  assert.ok(+bouton.corps.match(/min-height:\s*(\d+)px/)[1] >= 44);
+});

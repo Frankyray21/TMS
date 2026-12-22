@@ -1568,6 +1568,26 @@ if (champ) {
     b.addEventListener("focus", () => litZone(b.dataset.zone, true));
     b.addEventListener("blur", () => litZone(b.dataset.zone, false));
   });
+
+  /* Au téléphone, les mots gravés dans la planche font 5 px et ses points 19 px :
+     la même carte existe donc aussi en gros boutons (styles.css, .cp-liste). */
+  const sousPlanche = document.querySelector("#corps .corps-flex");
+  if (!sousPlanche) return;
+  const liste = document.createElement("div");
+  liste.className = "cp-liste";
+  liste.setAttribute("role", "group");
+  liste.setAttribute("aria-label", "Body areas");
+  Object.keys(ZONES).forEach(z => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.zone = z;
+    b.innerHTML = "<span aria-hidden='true'></span><span></span>";
+    b.children[0].textContent = ZONES[z].icone;
+    b.children[1].textContent = ZONES[z].nom;
+    b.addEventListener("click", () => ouvrirZone(z, b));
+    liste.appendChild(b);
+  });
+  sousPlanche.insertBefore(liste, sousPlanche.firstChild);
 })();
 $$("#corps-svg .zone").forEach(g => {
   const z = g.dataset.zone;

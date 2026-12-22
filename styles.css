@@ -1654,6 +1654,19 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
     align-items: flex-start;
     flex-wrap: wrap;
   }
+  /* La carte du corps en gros boutons, là où les mots de la planche sont trop petits */
+  .cp-liste { display: none; }
+  @media (max-width: 980px) {
+    .corps-flex { margin-top: 14px; }
+    .cp-liste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    .cp-liste button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; text-align: left;
+      font: inherit; font-size: .88rem; font-weight: 600; line-height: 1.25; color: #e5e7eb;
+      background: var(--carte); border: 1px solid var(--bordure); border-radius: 12px; cursor: pointer; }
+    .cp-liste button:focus-visible { outline: 2px solid #fca5a5; outline-offset: 2px; }
+    .cp-liste button.vu { border-color: rgba(34,197,94,.75); }
+    .cp-liste button.vu::after { content: "✓"; margin-left: auto; color: #4ade80; font-weight: 800; }
+  }
+  @media (max-width: 560px) { .cp-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .corps-svg-bloc {
     flex: 0 0 300px;
     background: var(--carte);
