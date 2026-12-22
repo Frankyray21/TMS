@@ -246,7 +246,7 @@
   "Listen to what your body's telling you, and speak up."
  ],
  "s-douleur": [
-  "Report your pain early to a coworker, a supervisor or the health and safety committee.",
+  "Report your pain early to your immediate supervisor, then to the health and safety advisor or committee.",
   "Take the first signals seriously: discomfort, stiffness, tingling.",
   "Adjust your task or pace right away.",
   "See a health professional."
@@ -346,7 +346,7 @@
   "Écoute les signaux de ton corps et dis-le."
  ],
  "s-douleur": [
-  "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
+  "Signale ta douleur tôt à ton superviseur immédiat, puis au conseiller ou au comité santé-sécurité.",
   "Prends au sérieux les premiers signaux : gêne, raideur, fourmillements.",
   "Ajuste vite ta tâche ou ton rythme.",
   "Consulte un professionnel de la santé."
@@ -462,12 +462,14 @@
   "Alterne tâches exigeantes et tâches légères.": "Alterne les tâches exigeantes et légères."
  },
  "s-douleur": {
-  "Signaler la douleur tôt et adapter la tâche sans attendre.": "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
-  "Signale ta douleur tôt, sans attendre qu'elle s'aggrave.": "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
-  "Parles-en tôt à un collègue, un supérieur ou le comité de santé-sécurité.": "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
-  "Report pain early and adjust the task without waiting.": "Report your pain early to a coworker, a supervisor or the health and safety committee.",
-  "Report the pain early, before it gets worse.": "Report your pain early to a coworker, a supervisor or the health and safety committee.",
-  "Talk about it early to a coworker, a supervisor or the health and safety committee.": "Report your pain early to a coworker, a supervisor or the health and safety committee.",
+  "Signaler la douleur tôt et adapter la tâche sans attendre.": "Signale ta douleur tôt à ton superviseur immédiat, puis au conseiller ou au comité santé-sécurité.",
+  "Signale ta douleur tôt, sans attendre qu'elle s'aggrave.": "Signale ta douleur tôt à ton superviseur immédiat, puis au conseiller ou au comité santé-sécurité.",
+  "Parles-en tôt à un collègue, un supérieur ou le comité de santé-sécurité.": "Signale ta douleur tôt à ton superviseur immédiat, puis au conseiller ou au comité santé-sécurité.",
+  "Report pain early and adjust the task without waiting.": "Report your pain early to your immediate supervisor, then to the health and safety advisor or committee.",
+  "Report the pain early, before it gets worse.": "Report your pain early to your immediate supervisor, then to the health and safety advisor or committee.",
+  "Talk about it early to a coworker, a supervisor or the health and safety committee.": "Report your pain early to your immediate supervisor, then to the health and safety advisor or committee.",
+  "Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité.": "Signale ta douleur tôt à ton superviseur immédiat, puis au conseiller ou au comité santé-sécurité.",
+  "Report your pain early to a coworker, a supervisor or the health and safety committee.": "Report your pain early to your immediate supervisor, then to the health and safety advisor or committee.",
   "Ajuste temporairement ta tâche ou ton rythme.": "Ajuste vite ta tâche ou ton rythme.",
   "Ajuste vite ton poste ou ton rythme, et consulte sans attendre.": "Ajuste vite ta tâche ou ton rythme.",
   "Adjust the task or the pace for a while.": "Adjust your task or pace right away.",

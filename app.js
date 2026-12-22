@@ -457,7 +457,7 @@ const DETAILS = {
       "Poser des panneaux ou des fixations au plafond."
     ],
     prevention: [
-      "Utilise une plateforme pour travailler à hauteur d'épaule.",
+      "Abaisse le travail ou monte sur une plateforme : garde-le entre tes hanches et tes épaules.",
       "Limite la durée des tâches bras levés et alterne (moins de 2 h par jour au total, en courtes séquences).",
       "Prépare le matériel à portée de main avant de monter."
     ],
@@ -915,7 +915,7 @@ const DETAILS = {
     ],
     prevention: [
       "Prends au sérieux les premiers signaux : gêne, raideur, fourmillements.",
-      "Parles-en tôt à un collègue, un supérieur ou le comité de santé-sécurité.",
+      "Signale ta douleur tôt à ton superviseur immédiat, puis au conseiller ou au comité santé-sécurité.",
       "Ajuste vite ton poste ou ton rythme, et consulte sans attendre."
     ],
     zones: [],

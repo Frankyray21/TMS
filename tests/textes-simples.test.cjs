@@ -39,3 +39,20 @@ test("titres du bilan, familles de contraintes et leçons : des mots courants", 
     assert.doesNotMatch(lire(f), savants, f);
   }
 });
+
+/* Un même conseil partout : à qui parler d'une douleur, et à quelle hauteur travailler. */
+test("douleur : le superviseur d'abord, jamais « un collègue » ; bras levés : entre les hanches et les épaules", () => {
+  for (const f of ["app.js", "app.en.js", "evaluation/plan.js"]) {
+    /* plan.js garde les anciens libellés à gauche des deux-points, pour retrouver les mesures déjà enregistrées */
+    const textes = lire(f).split("\n").map(l => l.replace(/^\s*"[^"]+": /, "")).join("\n");
+    assert.doesNotMatch(textes, /à un collègue, un supérieur|to a coworker, a supervisor|travailler à hauteur d'épaule|work at shoulder height/, f);
+    assert.match(textes, /superviseur immédiat, puis au conseiller|immediate supervisor, then to the health and safety advisor/, f);
+  }
+});
+
+test("plan déjà enregistré : l'ancienne mesure « douleur » mène à la nouvelle, sans doublon", () => {
+  const s = lire("evaluation/plan.js"), i = s.indexOf("var ANCIENNES = "), table = new Function("return " + s.slice(i + 16, s.indexOf("\n};", i) + 2))();
+  for (const [vieux, neuf] of Object.entries(table["s-douleur"])) assert.ok(!(neuf in table["s-douleur"]), vieux);
+  assert.match(table["s-douleur"]["Signale ta douleur tôt à un collègue, un supérieur ou le comité de santé-sécurité."], /superviseur immédiat/);
+  assert.match(table["s-douleur"]["Report your pain early to a coworker, a supervisor or the health and safety committee."], /immediate supervisor/);
+});

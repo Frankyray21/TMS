@@ -457,7 +457,7 @@ const DETAILS = {
       "Installing panels or fixtures on the ceiling."
     ],
     prevention: [
-      "Use a platform to work at shoulder height.",
+      "Lower the work or use a platform: keep it between your hips and your shoulders.",
       "Keep arms-raised tasks short and switch them up (under 2 h a day in total, in short spells).",
       "Set up your gear within reach before you go up."
     ],
@@ -915,7 +915,7 @@ const DETAILS = {
     ],
     prevention: [
       "Take the first signals seriously: discomfort, stiffness, tingling.",
-      "Talk about it early to a coworker, a supervisor or the health and safety committee.",
+      "Report your pain early to your immediate supervisor, then to the health and safety advisor or committee.",
       "Adjust your workstation or pace quickly, and see someone without waiting."
     ],
     zones: [],
