@@ -180,6 +180,16 @@ async function reseauPuisCache(e, enCache) {
   try { return await avecDelai(net, DELAI_RESEAU); }
   catch (_) { return (await enCache()) || net; }
 }
+/* La cotation vidéo ne marche qu'avec Internet : le dire, et offrir le retour au site (qui, lui, est sur l'appareil). */
+function pageReseauRequis() {
+  const html = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<title>Internet requis · Cotation vidéo</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0e17;color:#f1f5f9;font:18px/1.5 Barlow,system-ui,sans-serif}'
+    + 'main{max-width:34rem;padding:1.5rem}h1{font-size:1.6rem;margin:0 0 .5rem}p{margin:.3rem 0}a{display:inline-block;margin:1.2rem .6rem 0 0;padding:.8rem 1.2rem;border-radius:10px;background:#a81a1c;color:#fff;font-weight:700;text-decoration:none}'
+    + 'a+a{background:#111c2e;border:1px solid #64748b}.en{margin-top:1.4rem;color:#cbd5e1}</style></head><body><main>'
+    + '<h1>Cet outil a besoin d\'Internet.</h1><p>Reviens avec du réseau, puis réessaie.</p><p class="en" lang="en">This tool needs the Internet. Come back with a connection, then try again.</p>'
+    + '<a href="">Réessayer · Try again</a><a href="../">Retour au site · Back to the site</a></main></body></html>';
+  return new Response(html, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
 /* Page demandée hors ligne : « dossier/index.html » et « dossier » valent « dossier/ » (evaluation/ est préchargé ainsi) */
 async function pageEnCache(req) {
   const u = new URL(req.url), racine = new URL("./", self.location.href).pathname;
@@ -282,7 +292,11 @@ self.addEventListener("fetch", (e) => {
      /cotation-video/. On la laisse entièrement au réseau : sans ça, ses modules
      et surtout son modèle de pose (plusieurs mégaoctets) atterriraient dans le
      cache du site, qu'on vient justement d'assainir. */
-  if (url.origin === self.location.origin && url.pathname.includes("/cotation-video/")) return;
+  if (url.origin === self.location.origin && url.pathname.includes("/cotation-video/")) {
+    /* Sans réseau : un message clair, pas la page d'erreur du navigateur. */
+    if (req.mode === "navigate") e.respondWith(fetch(req).catch(() => pageReseauRequis()));
+    return;
+  }
 
   /* Pages : réseau d'abord (contenu frais), cache en secours */
   if (req.mode === "navigate") {
