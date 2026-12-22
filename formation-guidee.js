@@ -27,13 +27,13 @@
       ],
       quiz: [
         { q: "Un TMS, dans la plupart des cas, c'est…", options: ["Un accident soudain et unique", "Une atteinte qui s'installe progressivement", "Une maladie contagieuse"], answer: 1,
-          explain: "Le TMS n'est presque jamais le résultat d'un seul geste : il se développe peu à peu, quand les sollicitations dépassent la capacité du corps à récupérer.", ref: "CNESST – Les TMS (2023)" },
+          explain: "Un TMS vient rarement d'un seul geste. Il s'installe peu à peu, quand l'effort demandé dépasse ce que le corps peut récupérer.", ref: "CNESST – Les TMS (2023)" },
         { q: "Quelle zone du corps est la plus souvent touchée chez les travailleurs ?", options: ["Le bout des doigts", "Le bas du dos (lombalgie)", "Les oreilles"], answer: 1,
-          explain: "La région lombaire est de loin la plus atteinte : manutention, postures contraignantes et efforts répétés s'y concentrent.", ref: "INSPQ – Portrait des TMS" },
+          explain: "Le bas du dos est de loin la zone la plus touchée. La manutention, les postures contraignantes et les efforts répétés s'y concentrent.", ref: "INSPQ – Portrait des TMS" },
         { q: "Parmi ces atteintes, laquelle est un TMS ?", options: ["La tendinite de l'épaule", "Une fracture par chute", "Une coupure"], answer: 0,
           explain: "Tendinite, bursite, lombalgie et syndrome du canal carpien sont des TMS. Une fracture ou une coupure est une lésion accidentelle, pas un TMS.", ref: "CNESST – Les TMS (2023)" },
         { q: "Le syndrome du canal carpien correspond à…", options: ["Une inflammation du genou", "Une compression du nerf médian au poignet", "Une douleur au cou"], answer: 1,
-          explain: "Au poignet, le nerf médian passe dans un canal étroit ; gestes répétés et postures forcées le compriment, d'où fourmillements et perte de force dans la main.", ref: "INSPQ – Fiches TMS membre supérieur" },
+          explain: "Au poignet, le nerf médian passe dans un canal étroit. Les gestes répétés et les postures forcées le compriment. La main fourmille et perd de la force.", ref: "INSPQ – Fiches TMS membre supérieur" },
         { q: "Pourquoi faut-il agir dès le premier inconfort ?", options: ["Pour être payé plus", "Parce qu'une atteinte précoce se règle plus facilement qu'une lésion installée", "Parce que c'est obligatoire chaque jour"], answer: 1,
           explain: "Plus la douleur dure, plus elle devient chronique et longue à récupérer. Agir tôt (signaler, ajuster le poste) évite la lésion durable.", ref: "CNESST – Prévention des TMS" }
       ] },
@@ -52,7 +52,7 @@
       ],
       quiz: [
         { q: "L'échelle de Borg sert à…", options: ["Mesurer le poids exact d'une charge", "Compter le nombre de pauses dans ton quart", "Estimer l'intensité de l'effort que tu ressens"], answer: 2,
-          explain: "L'échelle de Borg cote la perception de l'effort, de « aucun effort » à « effort maximal ». C'est un repère simple pour situer où tu te trouves pendant une tâche.", ref: "INSPQ – Évaluation de la charge physique" },
+          explain: "L'échelle de Borg note l'effort que tu ressens, de « aucun effort » à « effort maximal ». C'est un repère simple pendant une tâche.", ref: "INSPQ – Évaluation de la charge physique" },
         { q: "Sur l'échelle de l'effort, à partir de quel niveau faut-il alléger la charge ou faire une pause ?", options: ["Quand l'effort reste « dur » pendant un bon moment", "Seulement à l'effort maximal, quand tu n'en peux plus", "Dès que ça devient un peu plus que « très facile »"], answer: 0,
           explain: "Entre « facile » et « un peu dur », tu tiens la durée (zones verte/jaune). Au-delà de « dur » (zones orange/rouge), le risque grimpe vite : il faut alléger, faire une micro-pause ou alterner.", ref: "INSPQ – Charge physique de travail" },
         { q: "Un muscle fatigué…", options: ["Travaille comme d'habitude, la fatigue ne change rien", "Étant plus échauffé, il protège même mieux l'articulation", "Soutient moins bien l'articulation et se blesse plus facilement"], answer: 2,
@@ -60,11 +60,11 @@
         { q: "Quelles habitudes aident à limiter la fatigue sur un quart ?", multi: true, answers: [0, 1, 3], options: ["Prendre des micro-pauses régulières", "Varier les tâches et les postures", "Tout donner en début de quart pour finir plus tôt", "Bouger et t'hydrater entre les efforts", "Garder la même position le plus longtemps possible"],
           explain: "Micro-pauses, variation des tâches et des postures, hydratation et petits mouvements répartissent la charge et retardent la fatigue. Forcer à fond ou rester figé fait l'inverse.", ref: "CNESST – Organisation du travail" },
         { q: "À quelle fréquence prendre des micro-pauses pour relâcher les muscles ?", options: ["Une seule grande pause au milieu du quart suffit", "Quelques secondes (15 à 30 s), 3 à 4 fois par heure", "Cinq minutes complètes, une fois par heure"], answer: 1,
-          explain: "De courtes micro-pauses de 15 à 30 secondes, 3 à 4 fois par heure, suffisent à relâcher les muscles et à entretenir la circulation sans casser le rythme.", ref: "CNESST – Moyens de contrôle" },
+          explain: "Des micro-pauses de 15 à 30 secondes, 3 à 4 fois par heure, suffisent. Les muscles se relâchent et le sang circule, sans casser le rythme.", ref: "CNESST – Moyens de contrôle" },
         { q: "Rester assis ou debout sans bouger longtemps…", options: ["C'est reposant pour les muscles puisque tu ne bouges pas", "C'est sans risque tant que tu ne portes pas de charge", "Ça fatigue aussi : rester figé est une charge statique"], answer: 2,
-          explain: "Le travail statique crispe les muscles posturaux et ralentit la circulation. Changer de position toutes les 20 à 30 minutes réduit la tension.", ref: "INSPQ – Postures statiques" },
+          explain: "Rester figé crispe les muscles et ralentit la circulation du sang. Changer de position toutes les 20 à 30 minutes réduit la tension.", ref: "INSPQ – Postures statiques" },
         { q: "Comment les disques de la colonne se nourrissent-ils principalement ?", options: ["En restant bien immobile pour ne pas les user", "Par le mouvement, qui fait varier la pression et y fait circuler l'eau et les nutriments", "Surtout en buvant beaucoup d'eau pendant le quart"], answer: 1,
-          explain: "Les disques n'ont pas de vaisseaux : ils se nourrissent par « pompage ». Varier la pression en bougeant y fait entrer eau, nutriments et oxygène ; une pression statique prolongée les prive et les fragilise.", ref: "INSPQ – Colonne et disques intervertébraux" }
+          explain: "Les disques n'ont pas de vaisseaux sanguins. Ils se nourrissent par « pompage » : bouger fait entrer l'eau, les nutriments et l'oxygène. Une pression qui ne change pas les prive et les affaiblit.", ref: "INSPQ – Colonne et disques intervertébraux" }
       ] },
     { id: 'sommeil', num: '03', title: 'Sommeil & récupération',
       notions: [
@@ -76,17 +76,17 @@
       ],
       quiz: [
         { q: "Tu finis un quart après être resté éveillé environ 17 h d'affilée. Ton niveau de vigilance est…", options: ["Comparable à celui du début de ton quart", "Comparable à un taux d'alcool d'environ 0,05", "Intact tant que tu restes debout et actif"], answer: 1,
-          explain: "Après ~17 h d'éveil continu, la vigilance chute au point d'équivaloir à un taux d'alcoolémie d'environ 0,05 : réflexes et jugement sont émoussés, le risque de faux mouvement grimpe.", ref: "INSPQ – Fatigue et vigilance" },
+          explain: "Après environ 17 h sans dormir, ta vigilance baisse comme avec un taux d'alcool d'environ 0,05. Tes réflexes et ton jugement ralentissent. Le risque de faux mouvement grimpe.", ref: "INSPQ – Fatigue et vigilance" },
         { q: "Combien d'heures de sommeil viser par tranche de 24 h pour bien récupérer ?", options: ["4 à 5 h si tu te sens en forme", "7 à 9 h", "Peu importe en semaine, on rattrape la fin de semaine"], answer: 1,
           explain: "La cible est de 7 à 9 h par 24 h. En dessous, la dette s'accumule et la réparation des tissus se fait mal.", ref: "INSPQ – Besoins de sommeil" },
         { q: "Peux-tu rattraper la fatigue accumulée d'une semaine par une grosse grasse matinée ?", options: ["Oui, une longue matinée efface la dette", "Non, la fatigue s'accumule comme une dette qui ne s'efface pas d'un coup", "Oui, à condition de prendre un café au réveil"], answer: 1,
           explain: "La fatigue ne se rattrape pas en une fois : elle se comporte comme une dette. Seul un sommeil suffisant et régulier la résorbe vraiment.", ref: "INSPQ – Dette de sommeil" },
         { q: "Après un quart de nuit, quels réflexes protègent réellement ton sommeil de jour ?", multi: true, answers: [0, 1, 3], options: ["Chambre noire, calme et fraîche", "Pas de caféine dans les 6 h avant de dormir", "Garder la télé allumée pour le bruit de fond", "Avertir l'entourage et couper les notifications", "Boire un café juste avant de te coucher"],
-          explain: "Noir/calme/frais imite la nuit, couper caféine et notifications protège le sommeil. La télé allumée et le café juste avant, eux, le fragmentent.", ref: "INSPQ – Sommeil et horaires atypiques" },
+          explain: "Une chambre noire, calme et fraîche imite la nuit. Couper la caféine et les notifications protège ton sommeil. La télé allumée et le café juste avant le coupent en morceaux.", ref: "INSPQ – Sommeil et horaires atypiques" },
         { q: "Avant un quart de nuit, la sieste stratégique dure idéalement…", options: ["2 à 3 heures", "20 à 30 minutes", "Le plus longtemps possible"], answer: 1,
-          explain: "Une courte sieste de 20 à 30 min recharge la vigilance sans plonger dans un sommeil profond dont le réveil serait pénible.", ref: "INSPQ – Sieste et vigilance" },
+          explain: "Une sieste de 20 à 30 min redonne de la vigilance. Plus longue, elle mène au sommeil profond, et le réveil est pénible.", ref: "INSPQ – Sieste et vigilance" },
         { q: "Au réveil, pour relancer rapidement ta vigilance, le mieux est de…", options: ["Rester dans le noir encore un moment", "T'exposer à une lumière vive", "Refaire une courte sieste"], answer: 1,
-          explain: "La lumière vive signale au corps qu'il est temps d'être éveillé et relance la vigilance ; rester dans le noir entretient la somnolence.", ref: "INSPQ – Lumière et rythme circadien" }
+          explain: "La lumière vive dit à ton corps qu'il est temps d'être éveillé. Rester dans le noir garde la somnolence.", ref: "INSPQ – Lumière et rythme circadien" }
       ] },
     { id: 'hygiene', num: '04', title: 'Hygiène de vie',
       notions: [
@@ -101,9 +101,9 @@
         { q: "Pourquoi limiter les sucres rapides (boissons sucrées, friandises) pendant le quart ?", options: ["Ils hydratent moins bien que l'eau mais nourrissent le muscle", "Ils ne donnent pas d'énergie durable et favorisent fringales, fatigue et baisse de concentration", "Ils remplacent un repas complet sans inconvénient"], answer: 1,
           explain: "Le sucre rapide donne un pic d'énergie suivi d'une chute : fringales, fatigue et perte de concentration. C'est l'inverse d'une énergie stable.", ref: "INSPQ – Alimentation et travail" },
         { q: "Parmi ces habitudes, lesquelles nuisent à la récupération ou à la vigilance ?", multi: true, answers: [0, 2, 4], options: ["Le tabac", "L'activité physique régulière", "L'alcool avant de dormir", "Une bonne hydratation", "Le cannabis"],
-          explain: "Tabac (circulation réduite), alcool (sommeil profond fragmenté) et cannabis (vigilance et réflexes altérés) nuisent à la récupération ou à la vigilance. L'activité physique et l'hydratation, elles, l'aident.", ref: "INSPQ – Saines habitudes de vie" },
+          explain: "Le tabac réduit la circulation du sang. L'alcool coupe le sommeil profond. Le cannabis ralentit la vigilance et les réflexes. Bouger et boire de l'eau, au contraire, t'aident à récupérer.", ref: "INSPQ – Saines habitudes de vie" },
         { q: "Le tabac ralentit la guérison des tissus parce qu'il…", options: ["Réduit la circulation sanguine vers les tissus", "Augmente la souplesse des muscles", "Améliore le sommeil profond"], answer: 0,
-          explain: "En réduisant la circulation, le tabac prive les tissus d'oxygène et de nutriments : les blessures et les muscles guérissent plus lentement.", ref: "INSPQ – Tabac et santé" },
+          explain: "Le tabac réduit la circulation du sang. Les tissus reçoivent moins d'oxygène et de nutriments. Les blessures et les muscles guérissent plus lentement.", ref: "INSPQ – Tabac et santé" },
         { q: "Tu travailles assis plusieurs heures d'affilée. Le mieux pour ton corps est de…", options: ["Rester immobile pour économiser ton énergie", "Bouger un peu chaque heure pour rester souple", "Attendre la fin du quart pour t'étirer"], answer: 1,
           explain: "Rester assis longtemps raidit le corps. De courts mouvements chaque heure entretiennent la souplesse et la circulation. C'est bien mieux qu'un seul étirement en fin de quart.", ref: "INSPQ – Sédentarité" }
       ] },
@@ -120,13 +120,13 @@
       ],
       quiz: [
         { q: "Pour soulever une charge au sol, il faut…", options: ["Plier le dos, jambes tendues", "Plier les genoux, dos en position naturelle", "Tourner le tronc en soulevant"], answer: 1,
-          explain: "On plie les genoux, on garde le dos en position naturelle et la charge près du corps : ce sont les jambes, plus fortes, qui font l'effort, pas le bas du dos.", ref: "CNESST – Manutention sécuritaire" },
+          explain: "Plie les genoux, garde le dos en position naturelle et la charge près du corps. Ce sont tes jambes, plus fortes, qui font l'effort. Pas le bas du dos.", ref: "CNESST – Manutention sécuritaire" },
         { q: "Face à un inconfort qui persiste, le bon réflexe est de…", options: ["Le signaler tôt", "Attendre que ça empire", "Ne rien dire"], answer: 0,
-          explain: "Signaler tôt permet d'ajuster le poste et d'intervenir avant la lésion ; cela protège aussi les collègues exposés au même risque.", ref: "CNESST – Déclaration et prévention" },
+          explain: "Signaler tôt permet d'ajuster le poste et d'agir avant la blessure. Cela protège aussi les collègues exposés au même risque.", ref: "CNESST – Déclaration et prévention" },
         { q: "Entre pousser et tirer une charge lourde, mieux vaut…", options: ["Tirer, c'est toujours plus sûr", "Pousser en utilisant le poids du corps", "Peu importe, c'est pareil"], answer: 1,
-          explain: "Pousser permet d'engager le poids du corps et de garder le dos en position neutre, alors que tirer sollicite davantage les épaules et le bas du dos.", ref: "INSPQ – Manutention de charges" },
+          explain: "Pousser utilise le poids du corps et garde le dos en position neutre. Tirer force plus sur les épaules et le bas du dos.", ref: "INSPQ – Manutention de charges" },
         { q: "Travailler les bras au-dessus des épaules longtemps…", options: ["Repose les épaules", "Augmente le risque de TMS à l'épaule", "N'a aucun effet"], answer: 1,
-          explain: "Les bras levés mettent la coiffe des rotateurs sous tension et réduisent l'irrigation du tendon : c'est une cause fréquente de tendinite d'épaule.", ref: "INSPQ – TMS de l'épaule" },
+          explain: "Les bras levés tirent sur les tendons de l'épaule et y réduisent l'arrivée de sang. C'est une cause fréquente de tendinite de l'épaule.", ref: "INSPQ – TMS de l'épaule" },
         { q: "À qui signaler en premier un inconfort lié au poste ?", options: ["À personne, ça passe", "À ton superviseur", "Seulement si c'est grave"], answer: 1,
           explain: "Le superviseur peut ajuster la tâche, le poste ou l'équipement. Le signalement précoce fait partie de la prévention.", ref: "CNESST – Rôles en SST" }
       ] }
@@ -162,9 +162,9 @@
   function borgZone(n) { return n <= 3 ? BORG_ZONES.vert : n <= 5 ? BORG_ZONES.jaune : n <= 7 ? BORG_ZONES.orange : BORG_ZONES.rouge; }
 
   var FATIGUE = [
-    { cause: 'Diminution de la force musculaire', color: '#fbbf24', icon: '<path d="M6.5 6.5h11M6.5 17.5h11M6.5 6.5v11M17.5 6.5v11"/><rect x="3" y="9" width="3.5" height="6" rx="1"/><rect x="17.5" y="9" width="3.5" height="6" rx="1"/>', effect: "Moins de force pour accomplir une même tâche : le corps compense en forçant ailleurs." },
-    { cause: 'Changement dans la biomécanique des mouvements', color: '#f97316', icon: '<circle cx="13" cy="4.5" r="1.8"/><path d="M13 8l-2.5 4 3 2 1 5M10.5 12L6 11M16 14l3 1M10 21l1.5-4"/>', effect: "Mouvements moins efficaces et compensations qui chargent les mauvaises structures." },
-    { cause: 'Diminution de la stabilité articulaire', color: '#ef5a5c', icon: '<path d="M7 4c0 2.2 1.5 3 1.5 5S7 12 7 14M17 4c0 2.2-1.5 3-1.5 5S17 12 17 14"/><circle cx="8" cy="18.5" r="1.8"/><circle cx="16" cy="18.5" r="1.8"/>', effect: "Moins de contrôle des articulations : faux mouvements et plus de risques de blessures." }
+    { cause: 'Tes muscles ont moins de force', color: '#fbbf24', icon: '<path d="M6.5 6.5h11M6.5 17.5h11M6.5 6.5v11M17.5 6.5v11"/><rect x="3" y="9" width="3.5" height="6" rx="1"/><rect x="17.5" y="9" width="3.5" height="6" rx="1"/>', effect: "Pour la même tâche, ton corps force ailleurs pour compenser." },
+    { cause: 'Tu ne bouges plus de la même façon', color: '#f97316', icon: '<circle cx="13" cy="4.5" r="1.8"/><path d="M13 8l-2.5 4 3 2 1 5M10.5 12L6 11M16 14l3 1M10 21l1.5-4"/>', effect: "Tes gestes sont moins efficaces et chargent les mauvais endroits." },
+    { cause: 'Tes articulations sont moins stables', color: '#ef5a5c', icon: '<path d="M7 4c0 2.2 1.5 3 1.5 5S7 12 7 14M17 4c0 2.2-1.5 3-1.5 5S17 12 17 14"/><circle cx="8" cy="18.5" r="1.8"/><circle cx="16" cy="18.5" r="1.8"/>', effect: "Tu les contrôles moins : plus de faux mouvements et de blessures." }
   ];
   var BALANCE = {
     load: [
@@ -972,7 +972,7 @@
       + '<div class="eb-stage eb3"><span class="eb-num" aria-hidden="true">3</span><div><span class="eb-name">Lésion</span><span class="eb-phase">Même au repos</span></div></div></div>'
       + '<div class="evo-cols"><div class="evo-col ev1"><h4>Le bon moment pour agir</h4><p>Ça tire ou ça brûle <b>à l\'effort</b>, puis ça passe au repos. <span class="ec-act">C\'est ici qu\'il faut agir.</span></p></div>'
       + '<div class="evo-col ev2"><h4>La douleur s\'installe</h4><p>Elle revient plus vite et persiste <b>même hors effort</b>. Le sommeil en souffre.</p></div>'
-      + '<div class="evo-col ev3"><h4>Risque de chronicité</h4><p>La douleur reste <b>même au repos</b> : récupération longue et incertaine.</p></div></div></div></div>';
+      + '<div class="evo-col ev3"><h4>La douleur peut rester</h4><p>La douleur reste <b>même au repos</b> : récupération longue et incertaine.</p></div></div></div></div>';
   }
 
   /* ---------- QUIZ ---------- */

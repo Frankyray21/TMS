@@ -14,11 +14,11 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     intro: "Built from your self-assessment. Your control measures follow right below.",
-    plus: ["Learn more: how pain becomes chronic", "Learn more: awkward positions"],
+    plus: ["Learn more: when pain sets in", "Learn more: awkward positions"],
     sections: ["", "", "My body: the areas to watch", "Go further"],
     postures: { t: "Awkward positions", aide: "Swipe sideways to see the whole slide (in French).",
       alt: "Slide “Awkward positions – shoulders, wrists and hands”: 1. arm too far out, 2. raised arm, 3. bent trunk, 4. fingers spread wide. 0° to 20°: comfort zone; 20° to 45°: zone to watch; over 45°: straining zone. The further the position is from neutral, the greater the strain." },
-    chrono: { sur: "Progression", t: "How pain becomes chronic",
+    chrono: { sur: "Progression", t: "When pain sets in",
       etapes: [["discomfort", "pain that comes and goes"], ["constant", "there every day"], ["chronic", "over 12 weeks (3 months)"]],
       axe: "How long the pain has lasted (weeks)",
       points: ["Discomfort can settle in, then become constant pain.", "Pain lasting more than 3 months is called chronic.", "Caught early, it is easy to manage."],
@@ -37,11 +37,11 @@
     aucun: "No tip from your answers targets this area directly.", voir: "See the tip"
   } : {
     intro: "Établi à partir de ton autoévaluation. Tes moyens de contrôle suivent juste en dessous.",
-    plus: ["En savoir plus : comment la douleur devient chronique", "En savoir plus : les positions contraignantes"],
+    plus: ["En savoir plus : quand la douleur s'installe", "En savoir plus : les positions contraignantes"],
     sections: ["", "", "Mon corps : les zones à surveiller", "Aller plus loin"],
     postures: { t: "Positions contraignantes", aide: "Glisse de côté pour voir toute la diapo.",
       alt: "Diapo « Positions contraignantes – épaules, poignets et mains » : 1. bras trop loin, 2. bras élevé, 3. tronc incliné, 4. doigts écartés. 0° à 20° : zone de confort ; 20° à 45° : zone à surveiller ; plus de 45° : zone contraignante. Plus la position s'éloigne de la position neutre, plus la contrainte augmente." },
-    chrono: { sur: "Évolution", t: "Chronicisation de la douleur",
+    chrono: { sur: "Évolution", t: "Quand la douleur s'installe",
       etapes: [["inconfort", "douleur passagère"], ["constante", "présente au quotidien"], ["chronique", "plus de 12 semaines (3 mois)"]],
       axe: "Durée de la douleur (semaines)",
       points: ["Un inconfort peut s'installer puis devenir une douleur constante.", "Une douleur de plus de 3 mois est dite chronique.", "Repérée tôt, elle se gère bien."],
@@ -282,7 +282,7 @@
 
     /* Quoi faire : action selon le niveau + combinaisons */
     panneaux[0].appendChild(blocAction);
-    /* diapo « Chronicisation de la douleur » : pourquoi agir dès les premiers signaux */
+    /* diapo « Quand la douleur s'installe » : pourquoi agir dès les premiers signaux */
     var C = T.chrono, ch = el("section", "bl-chrono");
     ch.setAttribute("aria-label", C.t);
     ch.appendChild(el("span", "bl-chrono-sur", C.sur));

@@ -1041,7 +1041,7 @@ const SIM_ITEMS = [
   { cle: "s-sol", libelle: "Sol inégal, glissant ou encombré", poids: 1, cat: "env", conseil: "Entretenir et dégager les sols.", fiches: ["sol-inegal", "surface-appui"] },
   { cle: "s-outils", libelle: "Outils mal adaptés ou mal entretenus", poids: 2, cat: "env", conseil: "Privilégie la prise pleine main plutôt que la pince.", fiches: ["outils", "prise-serree"] }
 ];
-const SIM_CATS = { bio: "Contraintes de la tâche (biomécanique)", ind: "La personne (individuel)", env: "Le poste de travail et le milieu (environnement)" };
+const SIM_CATS = { bio: "La tâche", ind: "La personne", env: "Le poste et le milieu" };
 
 /* Bilan de l'évaluation : le contenu vient des fiches (DETAILS), des zones (ZONES) et des parties du site.
    Chaque case de SIM_ITEMS pointe vers ses fiches ; la première fournit le « pourquoi » et les pistes. */

@@ -1041,7 +1041,7 @@ const SIM_ITEMS = [
   { cle: "s-sol", libelle: "Uneven, slippery or cluttered floor", poids: 1, cat: "env", conseil: "Maintain the floors and keep them clear.", fiches: ["sol-inegal", "surface-appui"] },
   { cle: "s-outils", libelle: "Poorly suited or poorly maintained tools", poids: 2, cat: "env", conseil: "Go for a full-hand grip instead of a pinch.", fiches: ["outils", "prise-serree"] }
 ];
-const SIM_CATS = { bio: "Task demands (biomechanical)", ind: "The person (individual)", env: "The workstation and surroundings (environmental)" };
+const SIM_CATS = { bio: "The task", ind: "The person", env: "The workstation and surroundings" };
 
 /* Assessment report: the content comes from the cards (DETAILS), the zones (ZONES) and the parts of the site.
    Each SIM_ITEMS checkbox points to its cards; the first one supplies the "why" and the prevention tips. */
