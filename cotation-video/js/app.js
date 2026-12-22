@@ -276,6 +276,11 @@ function initialiserParcours() {
     });
   }
   $("#ouvrirContexte").addEventListener("click", () => ouvrirPanneau("contexte", true));
+  $("#versLexique").addEventListener("click", () => {
+    $("#lexique").open = true;
+    $("#lexique summary").focus({ preventScroll: true });
+    $("#lexique").scrollIntoView({ block: "start", behavior: "instant" });
+  });
   $("#retourResultats").addEventListener("click", () => ouvrirPanneau("resultats", true));
   $("#contexteVerifie").addEventListener("change", e => { etat.contexteVerifie = e.target.checked; majInterface(); });
   contexte.addEventListener("input", e => {
@@ -353,6 +358,12 @@ function majorations(cle, entrees, angles) {
     else if (!e.assis && g > 30) ajouter("genou", 1, g);
   }
   return l;
+}
+
+/** Un angle sans signe : vers l'arrière, il change de nom. Un « −15° flexion » ne se lit pas. */
+function direAngle(ligne, angle) {
+  const nom = angle < -0.5 ? { flexion: "extension", elevation: "arriere" }[ligne.unite] || ligne.unite : ligne.unite;
+  return { valeur: Math.abs(Math.round(angle)), nom: T("u." + nom) };
 }
 
 const ANGLE_SEGMENT = {
@@ -652,7 +663,7 @@ function majPanneau(image) {
     const nom = T("seg." + l.cle);
     return `<tr>
       <td>${l.cle === "pronosupination" ? nom : `<button type="button" class="segment-bouton" data-segment="${l.cle}" aria-label="${T("r.detail", { nom })}">${nom}</button>`}</td>
-      <td class="num">${Number.isFinite(val) ? `${Math.round(val)}<span class="discret"> ° ${T("u." + l.unite)}</span>` : `<span class="discret">${T(l.cle === "jambes" && image.jambes === "supposees" ? "r.suppose" : "r.declare")}</span>`}</td>
+      <td class="num">${Number.isFinite(val) ? `${direAngle(l, val).valeur}<span class="discret"> ° ${direAngle(l, val).nom}</span>` : `<span class="discret">${T(l.cle === "jambes" && image.jambes === "supposees" ? "r.suppose" : "r.declare")}</span>`}</td>
       <td class="cote">${cote}</td>
       <td><span class="etat"><i style="background:${COULEURS[sev]}"></i>${ETIQUETTES_SEVERITE[sev]}</span></td>
     </tr>`;
@@ -1574,7 +1585,7 @@ async function preparerRapport() {
       const seg = r.segments[l.cle]; if (!seg) return "";
       const v = l.cle === "jambes" && pire.jambes !== "mesurees" ? null : l.angle(pire.angles);
       return `<tr><td>${T("seg." + l.cle)}</td>
-        <td>${Number.isFinite(v) ? `${Math.round(v)} ° ${T("u." + l.unite)}` : T(l.cle === "jambes" && pire.jambes === "supposees" ? "r.suppose" : "r.declare")}</td>
+        <td>${Number.isFinite(v) ? `${direAngle(l, v).valeur} ° ${direAngle(l, v).nom}` : T(l.cle === "jambes" && pire.jambes === "supposees" ? "r.suppose" : "r.declare")}</td>
         <td>${seg.cote} / ${seg.max}</td>
         <td>${ETIQUETTES_SEVERITE[severite(seg.cote, seg.max)]}</td></tr>`;
     }).join("")}</tbody></table>

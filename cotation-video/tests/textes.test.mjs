@@ -17,7 +17,7 @@ const variables = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 const balises = s => [...s.matchAll(/<\/?(\w+)/g)].map(m => m[0]);
 
 /* Les mots qui s'écrivent pareil dans les deux langues. Tout autre texte identique est un oubli. */
-const PAREILS = new Set(["bt.pause", "m.reba.ref", "m.rula.ref", "maj.abduction", "u.flexion", "etape.cotation",
+const PAREILS = new Set(["bt.pause", "m.reba.ref", "m.rula.ref", "u.flexion", "u.extension", "etape.cotation",
   "p.segment", "p.angle", "p.score", "q.etat.visible", "rula.n1", "niosh.n1", "point.destination", "suivi.reste", "fiche.base"]);
 
 test("chaque texte existe en français et en anglais, avec les mêmes valeurs à remplir", () => {

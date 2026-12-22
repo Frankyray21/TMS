@@ -227,9 +227,10 @@
           <div><span class="plr-v" id="poidsReel"></span><span class="plr-u" data-t="p.plrReel">kg manipulés</span></div>
         </div>
         <table class="segments">
-          <thead><tr><th data-t="p.multiplicateur">Multiplicateur</th><th data-t="p.mesure">Mesure</th><th data-t="p.valeur">Valeur</th></tr></thead>
+          <thead><tr><th data-t="p.multiplicateur">Facteur</th><th data-t="p.mesure">Mesure</th><th data-t="p.valeur">Valeur</th></tr></thead>
           <tbody id="corpsMult"></tbody>
         </table>
+        <p class="intro discret" data-t="p.multAide">Chaque facteur va de 0 à 1. Plus il est petit, plus il réduit le poids permis.</p>
         <p class="calcul" id="calculNiosh"></p>
       </div>
 
@@ -297,11 +298,12 @@
 
       <div class="carte" id="carteSegments">
         <h2 data-t="p.segments">Comprendre chaque segment</h2>
-        <p class="intro" data-t="p.segmentsTexte">Sélectionne un segment pour voir le pictogramme et la règle appliquée.</p>
+        <p class="intro" data-t="p.segmentsTexte">Choisis un segment pour voir son dessin et la règle appliquée.</p>
         <table class="segments">
           <thead><tr><th data-t="p.segment">Segment</th><th data-t="p.angle">Angle</th><th data-t="p.score">Score</th><th data-t="p.etat">État</th></tr></thead>
           <tbody id="corpsSegments"></tbody>
         </table>
+        <button type="button" class="bouton mince" id="versLexique" data-t="lex.lien">Que veulent dire ces mots ?</button>
         <p class="calcul" id="calcul"></p>
       </div>
 
@@ -333,7 +335,7 @@
           <label class="case"><input type="checkbox" id="repete"><span data-t="p.repete">Geste répété plus de 4 fois par minute</span></label>
           <label class="case"><input type="checkbox" id="instable"><span data-t="p.instable">Amplitude brusque ou appui instable</span></label>
           <label class="case"><input type="checkbox" id="brusque"><span data-t="p.brusque">Mise en charge brutale</span></label>
-          <label class="case" id="casePronosupination" hidden><input type="checkbox" id="pronosupination"><span data-t="p.prono">Avant-bras en fin de course de pronosupination</span></label>
+          <label class="case" id="casePronosupination" hidden><input type="checkbox" id="pronosupination"><span data-t="p.prono">Avant-bras tourné à fond, paume vers le haut ou vers le bas</span></label>
         </fieldset>
 
         <label class="champ">
@@ -388,7 +390,7 @@
           </span>
         </label>
         <label class="champ">
-          <span data-t="p.lissage">Lissage (médiane glissante)</span>
+          <span data-t="p.lissage">Lissage : calme les tremblements du squelette</span>
           <span class="ligne">
             <input type="range" id="lissage" min="0" max="9" step="1" value="3">
             <output id="lissageVal">3</output>
@@ -416,6 +418,28 @@
     <div class="exports"><button class="bouton mince" id="exportJson" disabled data-t="p.json">Exporter les données (JSON)</button><button class="bouton principal" id="imprimer" disabled data-t="bt.rapport">Rapport PDF</button></div>
   </section>
 
+  <details class="limites" id="lexique">
+    <summary><h2 data-t="lex.titre">Les mots de l'outil</h2></summary>
+    <ul class="lexique">
+      <li data-t="lex.reba"><b>REBA</b>&nbsp;: note la posture de tout le corps, de 1 à 15. Plus c'est haut, plus il faut agir vite.</li>
+      <li data-t="lex.rula"><b>RULA</b>&nbsp;: note surtout le bras, la main, le cou et le dos, de 1 à 7.</li>
+      <li data-t="lex.niosh"><b>NIOSH</b>&nbsp;: calcule le poids à ne pas dépasser pour un levage. L'indice compare ta charge à ce poids. Au-dessus de 1, le risque monte.</li>
+      <li data-t="lex.reperes"><b>Repères</b>&nbsp;: les points du corps que l'outil trouve sur l'image, comme les épaules, les hanches et les genoux.</li>
+      <li data-t="lex.segment"><b>Segment</b>&nbsp;: une partie du corps. Le tronc, c'est le dos, du bassin aux épaules.</li>
+      <li data-t="lex.flexion"><b>Flexion</b>&nbsp;: plier vers l'avant. Au genou et au coude, c'est de combien l'articulation est pliée.</li>
+      <li data-t="lex.extension"><b>Extension</b>&nbsp;: plier vers l'arrière. Dos penché et tête droite, la nuque est en extension.</li>
+      <li data-t="lex.elevation"><b>Élévation</b>&nbsp;: de combien le bras est levé. 0°, il est le long du corps. 90°, il est à la hauteur de l'épaule.</li>
+      <li data-t="lex.torsion"><b>Torsion</b>&nbsp;: les épaules et le bassin ne regardent pas du même côté.</li>
+      <li data-t="lex.inclinaison"><b>Inclinaison</b>&nbsp;: se pencher sur le côté.</li>
+      <li data-t="lex.deviation"><b>Déviation</b>&nbsp;: la main est pliée de côté, vers le pouce ou vers le petit doigt.</li>
+      <li data-t="lex.rotation"><b>Rotation de l'avant-bras</b>&nbsp;: tourner la paume vers le haut ou vers le bas.</li>
+      <li data-t="lex.median"><b>Score médian</b>&nbsp;: la moitié des images a ce score ou moins. C'est la posture habituelle.</li>
+      <li data-t="lex.decile"><b>9<sup>e</sup> décile</b>&nbsp;: neuf images sur dix ont ce score ou moins. Au-dessus, ce sont les moments les plus durs.</li>
+      <li data-t="lex.tables"><b>Tables et postures A, B, C</b>&nbsp;: les tableaux publiés avec la méthode. Un pour le bras et la main, un pour le dos, le cou et les jambes. Le dernier croise les deux.</li>
+      <li data-t="lex.activite"><b>Activité, muscle</b>&nbsp;: ce qui fatigue en plus de la posture, comme tenir longtemps ou répéter.</li>
+    </ul>
+  </details>
+
   <details class="limites">
     <summary><h2 data-t="p.portee">Comprendre la portée des résultats</h2></summary>
     <div class="limites-grille">
@@ -423,16 +447,17 @@
         <h3 data-t="p.mesureTitre">Mesuré depuis l'image</h3>
         <ul>
           <li data-t="p.mesure1">Angles du tronc, du cou, des genoux</li>
-          <li data-t="p.mesure2">Élévation et abduction du bras, flexion du coude</li>
+          <li data-t="p.mesure2">Bras levé ou écarté du corps, coude plié</li>
           <li data-t="p.mesure3">Torsion dès 20°, inclinaison dès 12°, bras écarté dès 45°, poignet dévié dès 15°. Ces seuils sont ceux de l'outil : les méthodes n'en donnent pas.</li>
         </ul>
       </div>
       <div>
-        <h3 data-t="p.saisiTitre">Saisi par l'opérateur</h3>
+        <h3 data-t="p.saisiTitre">Déclaré par l'observateur</h3>
         <ul>
           <li data-t="p.saisi1">Charge et brutalité de la mise en charge</li>
           <li data-t="p.saisi2">Qualité de la prise</li>
           <li data-t="p.saisi3">Caractère statique, répété ou instable</li>
+          <li data-t="p.saisi4">Siège, dos appuyé, épaule haussée, bras soutenu, avant-bras tourné à fond</li>
         </ul>
       </div>
       <div>
