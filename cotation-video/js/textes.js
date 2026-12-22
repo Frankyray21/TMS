@@ -620,7 +620,7 @@ export const TEXTES = {
   "prio.nom.cou": ["La tête et le cou", "The head and the neck"], "prio.si.cou": ["Tête dans la ligne du dos", "Head in line with the back"],
   "prio.nom.jambes": ["Les jambes", "The legs"], "prio.si.jambes": ["Appui sur les deux pieds", "Weight on both feet"],
   "prio.genoux.appui": ["Garde les deux pieds au sol.", "Keep both feet on the ground."],
-  "prio.genoux.hauteur": ["Monte la charge ou le travail entre les hanches et les épaules", "Raise the load or the work to between the hips and the shoulders"],
+  "prio.genoux.hauteur": ["Monte la charge ou le travail entre les hanches et les épaules", "Raise the load or the work to a height between the hips and the shoulders"],
   "prio.genoux.effet": ["{si} : le score passerait de {a} à {b}.", "{si}: the score would go from {a} to {b}."],
   "prio.genoux.sol": ["Si la charge est au sol, plier les genoux reste le bon geste.", "If the load is on the ground, bending the knees is still the right way to lift."],
   "prio.nom.bras": ["Le bras", "The upper arm"], "prio.si.bras": ["Bras le long du corps", "Upper arm beside the body"],

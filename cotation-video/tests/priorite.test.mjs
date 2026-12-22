@@ -108,7 +108,7 @@ const cotee = (releve, params) => coter([releve], { cote: "auto", lissage: 0, ..
 test("lever du sol genoux pliés : on monte la charge, on ne tend pas les genoux", () => {
   const attendu = {
     fr: [/Monte la charge ou le travail entre les hanches et les épaules/, / : le score passerait de (\d+) à (\d+)\./, /au sol, plier les genoux reste le bon geste\.$/],
-    en: [/Raise the load or the work to between the hips and the shoulders/, /: the score would go from (\d+) to (\d+)\./, /on the ground, bending the knees is still the right way to lift\.$/]
+    en: [/Raise the load or the work to a height between the hips and the shoulders/, /: the score would go from (\d+) to (\d+)\./, /on the ground, bending the knees is still the right way to lift\.$/]
   };
   for (const l of ["fr", "en"]) {
     choisirLangue(l);
