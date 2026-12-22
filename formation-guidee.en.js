@@ -99,8 +99,8 @@
           explain: "Thirst is already a sign of dehydration: by then, you've already fallen behind. Drinking regularly, before you're thirsty, keeps the muscles performing.", ref: "CNESST – Thermal stress" },
         { q: "Why limit fast sugars (sugary drinks, candy) during the shift?", options: ["They hydrate less well than water but feed the muscle", "They don't provide lasting energy and they trigger cravings, fatigue and a drop in focus", "They replace a full meal with no downside"], answer: 1,
           explain: "Fast sugar gives an energy spike followed by a crash: cravings, fatigue and loss of focus — the opposite of stable energy.", ref: "INSPQ – Nutrition and work" },
-        { q: "Among these habits, which ones harm recovery and tissue healing?", multi: true, answers: [0, 2, 4], options: ["Smoking", "Regular physical activity", "Alcohol before sleep", "Good hydration", "Cannabis"],
-          explain: "Smoking (reduced circulation), alcohol (fragmented deep sleep) and cannabis (impaired alertness and reflexes) harm recovery. Physical activity and hydration, on the other hand, help it.", ref: "INSPQ – Healthy lifestyle habits" },
+        { q: "Among these habits, which ones harm recovery or alertness?", multi: true, answers: [0, 2, 4], options: ["Smoking", "Regular physical activity", "Alcohol before sleep", "Good hydration", "Cannabis"],
+          explain: "Smoking (reduced circulation), alcohol (fragmented deep sleep) and cannabis (impaired alertness and reflexes) harm recovery or alertness. Physical activity and hydration, on the other hand, help it.", ref: "INSPQ – Healthy lifestyle habits" },
         { q: "Smoking slows tissue healing because it…", options: ["Reduces blood flow to the tissues", "Increases muscle flexibility", "Improves deep sleep"], answer: 0,
           explain: "By reducing circulation, smoking starves the tissues of oxygen and nutrients: injuries and muscles heal more slowly.", ref: "INSPQ – Tobacco and health" },
         { q: "You work sitting for several hours straight. The best thing for your body is to…", options: ["Stay still to save your energy", "Move a little each hour to stay supple", "Wait until the end of the shift to stretch"], answer: 1,
@@ -108,12 +108,15 @@
       ] },
     { id: 'reflexes', num: '05', title: 'Good habits on the job',
       notions: [
-        { id: 'contraignantes', title: 'Awkward positions', extra: 'gallery', images: [ { src: 'images/posture_positions.jpg', alt: 'Awkward positions of the shoulders, wrists and hands: comfort zones (0-20°), to watch (20-45°) and awkward (beyond 45°)' } ], intro: "The further a position moves from neutral, the more strain on the shoulder, wrist and hand. Spot the angles to watch." },
+        { id: 'contraignantes', title: 'Awkward positions', extra: 'gallery', images: [ { src: 'images/posture_positions.jpg', alt: 'Awkward positions of the shoulders, wrists and hands: comfort zones (0-20°), to watch (20-45°) and awkward (beyond 45°)' } ], intro: "The further a position moves from neutral, the more strain on the shoulder, wrist and hand. Spot the angles to watch.",
+          points: [ { title: 'Arm too far', text: "An arm held far from the body puts more strain on the shoulder." }, { title: 'Arm raised', text: "Working with a raised arm puts more strain on the shoulder and neck." }, { title: 'Trunk bent', text: "A bent trunk puts more strain on the back and the muscles." }, { title: 'Fingers spread', text: "A grip with the fingers wide apart takes more effort. Keep them closer together." }, { title: 'The angles', text: "0 to 20°: comfort zone. 20 to 45°: zone to watch. Over 45°: awkward zone. In sustained work over 60°, the risk rises sharply." } ] },
         { id: 'principes', title: "The 4 principles of good posture", extra: 'gallery', images: [ { src: 'images/posture_intro.jpg', alt: "The 4 principles of good posture: reduce the strain on your back and prevent MSDs" } ], intro: "Four simple habits to adopt so you lift and work while protecting your back. We'll go through them one by one." },
-        { id: 'principe1', title: '1. Load close to the body', extra: 'gallery', images: [ { src: 'images/posture_p1.webp', alt: '1. Load close to the body: the closer the load is to the body, the less the back has to work' } ], intro: "Keeping the load close to the body reduces the strain on your lower back." },
-        { id: 'principe2', title: '2. Back in its natural position', extra: 'gallery', images: [ { src: 'images/posture_p2.webp', alt: "2. Back in its natural position: keep the back's natural curves during effort — a rounded back puts more pressure on the discs and ligaments" } ], intro: "Keeping your back in its natural position during effort helps spread the pressure across the discs and ligaments." },
-        { id: 'principe3', title: '3. Pivot with your feet', extra: 'gallery', images: [ { src: 'images/posture_p3.webp', alt: '3. Pivot with your feet: turn with your feet, not with your trunk' } ], intro: "When you change direction, turn with your feet, not with your trunk." },
-        { id: 'principe4', title: '4. Suitable working height', extra: 'gallery', images: [ { src: 'images/posture_p4.webp', alt: '4. Suitable working height: keep the load between hip and shoulder height' } ], intro: "Working between hip and shoulder height limits the strain on your back, neck and shoulders." }
+        { id: 'principe1', title: '1. Load close to the body', extra: 'gallery', images: [ { src: 'images/posture_p1.webp', alt: '1. Load close to the body: the closer the load is to the body, the less the back has to work' } ], intro: "Keeping the load close to the body reduces the strain on your lower back.", points: [ { title: 'Protects', text: "Load close: less tension on your lower back." }, { title: 'Avoid', text: "Load far away: more leverage and more pressure on your back." } ] },
+        { id: 'principe2', title: '2. Back in its natural position', extra: 'gallery', images: [ { src: 'images/posture_p2.webp', alt: "2. Back in its natural position: keep the back's natural curves during effort — a rounded back puts more pressure on the discs and ligaments" } ], intro: "Keeping your back in its natural position during effort helps spread the pressure across the discs and ligaments.", points: [ { title: 'Protects', text: "Natural back: less pressure on the discs and ligaments." }, { title: 'Avoid', text: "Rounded back: more pressure on the discs and ligaments." } ] },
+        { id: 'principe3', title: '3. Pivot with your feet', extra: 'gallery', images: [ { src: 'images/posture_p3.webp', alt: '3. Pivot with your feet: turn with your feet, not with your trunk' } ], intro: "When you change direction, turn with your feet, not with your trunk.", points: [ { title: 'Protects', text: "Pivoting with your feet: less twisting and less risk for your back." }, { title: 'Avoid', text: "Twisting your trunk: more risk of back injury." } ] },
+        { id: 'principe4', title: '4. Suitable working height', extra: 'gallery', images: [ { src: 'images/posture_p4.webp', alt: '4. Suitable working height: keep the load between hip and shoulder height' } ], intro: "Working between hip and shoulder height limits the strain on your back, neck and shoulders.", points: [ { title: 'Protects', text: "Right height: less tension on your back, neck and shoulders." }, { title: 'Avoid', text: "Arms held out for a long time: more tension on your shoulders, neck and upper back." } ] },
+        { id: 'pousser', title: 'Push rather than pull', custom: 'cPousser' },
+        { id: 'signaler', title: 'Report early: who to tell, and how', custom: 'cSignaler' }
       ],
       quiz: [
         { q: "To lift a load off the ground, you should…", options: ["Bend your back, legs straight", "Bend your knees and keep your back straight", "Twist your trunk as you lift"], answer: 1,
@@ -360,6 +363,27 @@
     var score = def.quiz.filter(function (q, k) { return qCorrect(q, cur[k]); }).length;
     return { total: total, answered: answered, score: score, need: Math.ceil(0.8 * total), passed: answered === total && score >= Math.ceil(0.8 * total) };
   }
+  /* Les choix sont mélangés à chaque passage : dans l'ordre d'écriture, cocher toujours le 2e choix
+     réussissait 3 quiz sur 5. Seul l'ordre à l'écran change : les réponses gardées sont celles des
+     choix d'origine. On retire au sort tant qu'une même position suffirait à réussir le quiz. */
+  var ordres = {};
+  function melanger(liste) {
+    for (var i = liste.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = liste[i]; liste[i] = liste[j]; liste[j] = x; }
+    return liste;
+  }
+  function ordreDuQuiz(def) {
+    if (ordres[def.id]) return ordres[def.id];
+    var seuil = moduleScore(def).need, ordre, essais = 0;
+    function devinable() {
+      return [0, 1, 2, 3, 4].some(function (place) {
+        return def.quiz.filter(function (q, qi) { return !q.multi && ordre[qi][place] === q.answer; }).length >= seuil;
+      });
+    }
+    do { ordre = def.quiz.map(function (q) { return melanger(q.options.map(function (_, oi) { return oi; })); }); }
+    while (devinable() && ++essais < 100);
+    ordres[def.id] = ordre;
+    return ordre;
+  }
   function syncModulePass(def) {
     var s = moduleScore(def), i = state.completed.indexOf(def.id);
     if (s.passed && i < 0) { state.completed.push(def.id); saveProg(); }
@@ -417,7 +441,7 @@
     var attDesc = allDone ? attStatusDescription() : "Read the notions and pass each module quiz to generate your certificate.";
     var attBtnBg = allDone ? 'linear-gradient(135deg,#10b981,#0e9f6e)' : '#1a2332';
     var attBtnColor = allDone ? '#fff' : '#64748b';
-    var att = '<div id="attestation" style="margin-top:18px;border-radius:18px;border:1px solid ' + attBorder + ';background:' + attBg + ';padding:28px">'
+    var att = '<div id="attestation" tabindex="-1" style="margin-top:18px;border-radius:18px;border:1px solid ' + attBorder + ';background:' + attBg + ';padding:28px">'
       + '<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between">'
       + '<div class="fg-att-summary" style="flex:1 1 360px;min-width:260px">'
       + '<div style="display:inline-flex;align-items:center;gap:9px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.82rem;color:' + attKick + ';margin-bottom:8px"><span>' + (allDone ? '🎓' : '🔒') + '</span> Training certificate</div>'
@@ -431,7 +455,7 @@
       + '<div class="fg-hero-inner" style="position:relative;max-width:1120px;margin:0 auto;padding:52px 28px 44px;display:flex;flex-wrap:wrap;gap:44px;align-items:center;justify-content:space-between">'
       + '<div style="flex:1 1 520px;min-width:300px">'
       + '<div style="display:inline-flex;align-items:center;gap:10px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:1rem;color:#ef5a5c;margin-bottom:14px"><span style="width:7px;height:7px;border-radius:50%;background:#d22325;box-shadow:0 0 8px rgba(210,35,37,.9)"></span>Guided training · New workers</div>'
-      + '<h1 class="fg-h1" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;font-size:clamp(2.3rem,5vw,3.5rem);margin:0 0 16px">MSD prevention,<br><span class="mr-plate" style="color:#ef5a5c">step by step.</span></h1>'
+      + '<h1 class="fg-h1" id="fgTitre" tabindex="-1" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;font-size:clamp(2.3rem,5vw,3.5rem);margin:0 0 16px">MSD prevention,<br><span class="mr-plate" style="color:#ef5a5c">step by step.</span></h1>'
       + '<p class="fg-hero-sub" style="max-width:540px;color:#cbd5e1;font-size:1.1rem;margin:0 0 24px">A training course broken into <strong style="color:#fff">short topics</strong>: one page per topic, in order. At the end of each module, a mini-quiz. Your certificate is waiting at the finish.</p>'
       + '<div class="fg-hero-actions" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">'
       + '<button class="fg-cta" data-act="start" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.02rem;color:#fff;border:none;cursor:pointer;padding:14px 26px;border-radius:999px;background:linear-gradient(135deg,#e23a3c,#a81a1c);box-shadow:0 6px 20px rgba(210,35,37,.36)">' + startLabel + ' →</button>'
@@ -547,7 +571,7 @@
     var nextLabel, nextBg;
     if (cur.kind === 'quiz') {
       var sc = moduleScore(m);
-      nextLabel = last ? 'Finish →' : 'Next module →';
+      nextLabel = state.vientDeFinir ? 'Continue to my certificate →' : last ? 'Finish →' : 'Next module →';
       nextBg = sc.passed ? 'linear-gradient(135deg,#10b981,#0e9f6e)' : 'linear-gradient(135deg,#e23a3c,#a81a1c)';
     } else { nextLabel = 'Next →'; nextBg = 'linear-gradient(135deg,#e23a3c,#a81a1c)'; }
     var prevDis = state.idx <= 0;
@@ -560,9 +584,9 @@
       + '<div id="fg-timer" title="Time spent in the training" style="display:inline-flex;align-items:center;gap:6px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:.82rem;color:#8694ad;white-space:nowrap;font-variant-numeric:tabular-nums"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.7"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5V12l3 1.8"></path></svg><span data-timer>' + fmtClock(liveTotalMs()) + '</span></div>'
       + '<div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:.82rem;color:#8694ad;white-space:nowrap">' + counter + '</div></div></div>'
       + '<div style="height:4px;background:#0a0e17"><div style="height:100%;width:' + barPct + '%;background:linear-gradient(90deg,#e23a3c,#ef5a5c);transition:width .4s"></div></div></div>'
-      + '<main style="max-width:880px;margin:0 auto;padding:30px 28px 40px;min-height:50vh">'
+      + '<main style="max-width:880px;margin:0 auto;padding:30px clamp(16px,5vw,28px) 40px;min-height:50vh">'
       + '<div style="display:inline-flex;align-items:center;gap:9px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.84rem;color:#ef5a5c;margin-bottom:10px"><span style="width:7px;height:7px;border-radius:50%;background:#d22325;box-shadow:0 0 8px rgba(210,35,37,.9)"></span>' + kicker + '</div>'
-      + '<h1 style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;font-size:clamp(1.9rem,4vw,2.7rem);margin:0 0 22px;color:#fff">' + esc(title) + '</h1>'
+      + '<h1 id="fgTitre" tabindex="-1" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;font-size:clamp(1.9rem,4vw,2.7rem);margin:0 0 22px;color:#fff">' + esc(title) + '</h1>'
       + body
       + '<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:40px;padding-top:22px;border-top:1px solid #1e293b">'
       + '<button class="fg-nav" data-act="prev"' + (prevDis ? ' disabled' : '') + ' style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.9rem;color:' + (prevDis ? '#475569' : '#8694ad') + ';background:none;border:1px solid #1e293b;border-radius:999px;padding:11px 20px;cursor:' + (prevDis ? 'not-allowed' : 'pointer') + '">← Previous</button>'
@@ -570,9 +594,15 @@
   }
 
   function renderGeneric(n) {
-    // Claude Design mockup: generic topics show only the visual
-    // (Borg scale, infographics, images…), without intro text or point cards.
-    return renderExtra(n);
+    // Claude Design mock-up: generic topics show the visual only (Borg scale, infographics, pictures…).
+    // The pictures are in French, so here their message follows in English.
+    var picture = ['statique', 'disque', 'controle', 'gallery'].indexOf(n.extra) >= 0;
+    return renderExtra(n) + (picture ? pictureText(n) : '');
+  }
+
+  function pictureText(n) {
+    var lines = (n.points || n.cards || []).map(function (p) { return '<li><b style="color:#fff">' + esc(p.title) + ':</b> ' + esc(p.text) + '</li>'; }).join('');
+    return '<div class="fg-kb" style="margin-top:18px"><p class="lead">' + esc(n.intro) + '</p>' + (lines ? '<ul class="plainlist">' + lines + '</ul>' : '') + '</div>';
   }
 
   function imgBlock(src, alt) {
@@ -604,13 +634,13 @@
       var on = state.borgSel === l.num;
       return '<button class="fg-opt" data-borg="' + l.num + '" style="display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;background:' + (on ? 'rgba(255,255,255,.06)' : 'rgba(17,24,39,.5)') + ';border:1px solid ' + (on ? l.badge : '#1e293b') + ';border-radius:11px;padding:9px 14px;width:100%">'
         + '<span style="flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.35rem;color:#0a0e17;background:' + l.badge + '">' + l.num + '</span>'
-        + '<span style="flex:0 0 auto;min-width:128px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.98rem;color:#fff">' + esc(l.name) + '</span>'
-        + '<span style="color:#9aa7bd;font-size:.9rem">' + esc(l.desc) + '</span></button>';
+        + '<span style="flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px"><span style="flex:0 0 auto;min-width:128px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.98rem;color:#fff">' + esc(l.name) + '</span>'
+        + '<span style="flex:1 1 180px;min-width:0;color:#9aa7bd;font-size:.9rem">' + esc(l.desc) + '</span></span></button>';
     }).join('');
     return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;color:#ef5a5c;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px">Perceived exertion scale <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(Borg scale)</span></div>'
       + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Click a level: what it means at work and what to do appear just below.</p>'
-      + '<div style="display:flex;gap:14px;align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:78px"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Low<br>intensity</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">High<br>intensity</span></div>'
-      + '<div style="flex:1 1 auto;display:flex;flex-direction:column;gap:7px">' + rows + '</div></div>'
+      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(48px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Low<br>intensity</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">High<br>intensity</span></div>'
+      + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + '</div></div>'
       + '<div id="borgDetail" style="margin-top:16px">' + borgDetail() + '</div></div>';
   }
   function borgDetail() {
@@ -626,14 +656,14 @@
 
   function fatigueWidget() {
     var rows = FATIGUE.map(function (r) {
-      return '<div style="grid-column:1;display:flex;align-items:center;gap:14px;background:#0c111b;border:1px solid #1e293b;border-radius:12px;padding:14px 16px"><span style="flex:0 0 auto;width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:' + r.color + ';background:rgba(255,255,255,.04);border:1px solid #283449;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)">' + svg(r.icon, 2.1, 20) + '</span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.02rem;color:#fff;line-height:1.2">' + esc(r.cause) + '</span></div>'
-        + '<div style="grid-column:2;display:flex;align-items:center;justify-content:center;color:#ef5a5c">' + svg('<path d="M6 5l7 7-7 7"></path><path d="M13 5l7 7-7 7" opacity=".5"></path>', 2.6, 26) + '</div>'
-        + '<div style="grid-column:3;display:flex;align-items:center;background:#0c111b;border:1px solid #1e293b;border-radius:12px;padding:14px 16px"><span style="color:#cbd5e1;font-size:.94rem">' + esc(r.effect) + '</span></div>';
+      return '<div class="fg-fat-cause" style="grid-column:1;display:flex;align-items:center;gap:14px;background:#0c111b;border:1px solid #1e293b;border-radius:12px;padding:14px 16px"><span style="flex:0 0 auto;width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:' + r.color + ';background:rgba(255,255,255,.04);border:1px solid #283449;clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)">' + svg(r.icon, 2.1, 20) + '</span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.02rem;color:#fff;line-height:1.2">' + esc(r.cause) + '</span></div>'
+        + '<div class="fg-fat-fleche" style="grid-column:2;display:flex;align-items:center;justify-content:center;color:#ef5a5c">' + svg('<path d="M6 5l7 7-7 7"></path><path d="M13 5l7 7-7 7" opacity=".5"></path>', 2.6, 26) + '</div>'
+        + '<div class="fg-fat-effet" style="grid-column:3;display:flex;align-items:center;background:#0c111b;border:1px solid #1e293b;border-radius:12px;padding:14px 16px"><span style="color:#cbd5e1;font-size:.94rem">' + esc(r.effect) + '</span></div>';
     }).join('');
     return '<div style="margin-top:26px"><div style="display:flex;align-items:center;gap:14px;background:#0d1320;border:1px solid rgba(210,35,37,.4);border-radius:12px;padding:14px 18px;margin-bottom:20px"><span style="flex:0 0 auto;width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:#ef5a5c;background:rgba(210,35,37,.12);border:1px solid rgba(210,35,37,.4);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)">' + svg('<line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2.3, 18) + '</span><span style="color:#dbe3ee;font-size:.98rem">Muscle fatigue leads to an <strong style="color:#ef5a5c">increased risk of injury</strong>.</span></div>'
       + '<strong style="color:#fff;display:block;margin-bottom:12px">Three consequences follow one another:</strong>'
-      + '<div style="display:grid;grid-template-columns:1fr 44px 1fr;gap:14px 10px;align-items:stretch">'
-      + '<div style="grid-column:1;display:flex"><div style="flex:1;text-align:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.92rem;color:#fff;background:linear-gradient(135deg,#e23a3c,#a81a1c);padding:9px 0;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%)">Cause</div></div><div style="grid-column:2"></div><div style="grid-column:3;display:flex"><div style="flex:1;text-align:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.92rem;color:#fff;background:linear-gradient(135deg,#e23a3c,#a81a1c);padding:9px 0;clip-path:polygon(8% 0,100% 0,100% 100%,8% 100%,0 50%)">Effect</div></div>'
+      + '<div class="fg-fat" style="display:grid;grid-template-columns:1fr 44px 1fr;gap:14px 10px;align-items:stretch">'
+      + '<div class="fg-fat-tete" style="grid-column:1;display:flex"><div style="flex:1;text-align:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.92rem;color:#fff;background:linear-gradient(135deg,#e23a3c,#a81a1c);padding:9px 0;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%)">Cause</div></div><div class="fg-fat-tete" style="grid-column:2"></div><div class="fg-fat-tete" style="grid-column:3;display:flex"><div style="flex:1;text-align:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.92rem;color:#fff;background:linear-gradient(135deg,#e23a3c,#a81a1c);padding:9px 0;clip-path:polygon(8% 0,100% 0,100% 100%,8% 100%,0 50%)">Effect</div></div>'
       + rows + '</div>'
       + '<div style="display:flex;align-items:center;gap:14px;background:#0d1320;border:1px solid rgba(210,35,37,.4);border-radius:12px;padding:14px 18px;margin-top:20px"><span style="flex:0 0 auto;width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#e23a3c,#a81a1c);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)">' + svg('<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"></path>', 2.2, 18) + '</span><span style="color:#dbe3ee;font-size:.98rem"><strong style="color:#fff">Acting early</strong> lets you preserve your abilities, <strong style="color:#ef5a5c">reduce the risk of injury</strong> and protect your long-term health.</span></div></div>';
   }
@@ -694,6 +724,12 @@
 
   /* ---------- Module 1 : notions « base de connaissances » ---------- */
   function renderCustom(n) {
+    if (n.custom === 'cPousser') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>Push a heavy load, don\'t pull it.</strong> Your body weight does the work.</div></div><div class="grid g2" style="margin-top:18px">'
+      + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>When you push</h4><ul class="plainlist"><li>You use your body weight</li><li>Your back stays in a neutral position</li></ul></div>'
+      + '<div class="card" style="border-color:rgba(210,35,37,.4)"><h4>When you pull</h4><ul class="plainlist"><li>Your shoulders work harder</li><li>So does your lower back</li></ul></div>' + '</div></div>';
+    if (n.custom === 'cSignaler') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>A discomfort that keeps coming back isn\'t a weakness to hide.</strong> It\'s information to share fast.</div></div><div class="grid g2" style="margin-top:18px">'
+      + '<div class="card" style="border-color:rgba(210,35,37,.4)"><h4>Why report early</h4><ul class="plainlist"><li>An MSD caught early heals fast</li><li>The workstation or the task can be adjusted</li><li>It keeps it from becoming chronic</li><li>Your report protects your co-workers</li></ul></div>'
+      + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>Who to talk to</h4><ul class="plainlist"><li>Your immediate supervisor, first</li><li>The health and safety advisor or committee</li><li>The on-site first-aiders if needed</li><li>Don\'t wait for it to get worse</li></ul></div>' + '</div></div>';
     if (n.custom === 'cIntro') return '<div class="fg-kb"><p class="lead">A musculoskeletal disorder (MSD) is an injury to the <strong>muscles</strong>, <strong>tendons</strong>, <strong>nerves</strong>, <strong>ligaments</strong> or <strong>joints</strong>, caused or made worse by work. It is rarely the result of a single accident: it <strong style="color:var(--accent-l)">sets in gradually</strong>, when repeated movements, efforts and postures exceed the <strong>body\'s ability to recover</strong>. It starts with simple <strong style="color:var(--accent-l)">discomfort</strong> and can end in <strong style="color:var(--accent-l)">lasting injury</strong>.</p><div class="alert"><div class="i">' + svg('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2, 22) + '</div><div>An MSD has no single cause: effort, posture, repetition, fatigue and environment add up. Acting at the very first discomfort keeps the problem from setting in.</div></div></div>';
     if (n.custom === 'cTypes') return '<div class="fg-kb"><p class="lead">The most common forms of MSD in workers. <strong style="color:var(--accent-l)">The lower back is by far the most affected area.</strong></p><div class="icards tms-c">'
       + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="View details: Low-back pain" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Most common</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Low-back pain" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Low-back pain</h4><p>Pain in the lower back — <strong style="color:#e2e8f0">the most affected area</strong> in workers.</p></div></article>'
@@ -867,7 +903,7 @@
     var LAYER_LABELS = { Muscles: 'Muscles', Os: 'Bones', Articulations: 'Joints', Nerfs: 'Nerves' };
     var layers = ['Muscles', 'Os', 'Articulations', 'Nerfs'].map(function (mat) {
       var l = state.layers[mat];
-      return '<div class="cl-row ' + (l.on ? 'on' : '') + '" data-mat="' + mat + '"><button class="cl-tog" type="button" aria-pressed="' + (l.on ? 'true' : 'false') + '" data-layer-toggle="' + mat + '" aria-label="Show or hide"></button><span class="cl-name">' + LAYER_LABELS[mat] + '</span><input class="cl-op" type="range" min="0" max="100" value="' + l.op + '" data-layer-op="' + mat + '" aria-label="Opacity"></div>';
+      return '<div class="cl-row ' + (l.on ? 'on' : '') + '" data-mat="' + mat + '"><button class="cl-tog" type="button" aria-pressed="' + (l.on ? 'true' : 'false') + '" data-layer-toggle="' + mat + '" aria-label="Show or hide: ' + LAYER_LABELS[mat] + '"></button><span class="cl-name">' + LAYER_LABELS[mat] + '</span><input class="cl-op" type="range" min="0" max="100" value="' + l.op + '" data-layer-op="' + mat + '" aria-label="Opacity: ' + LAYER_LABELS[mat] + '"></div>';
     }).join('');
     var chips = ZONE_FICHES.map(function (z) {
       var vu = state.zonesVues.indexOf(z.z) >= 0;
@@ -912,11 +948,13 @@
     var barColor = sc.passed ? '#10b981' : '#d22325';
     var statText = sc.passed ? 'Passed · ' + sc.score + ' / ' + sc.total : sc.score + ' / ' + sc.total + ' correct';
     var statColor = sc.passed ? '#34d399' : '#8694ad';
+    var ordre = ordreDuQuiz(m);
     var qs = m.quiz.map(function (q, qi) {
       var a = cur[qi], isMulti = !!q.multi, answered = qAnswered(q, a), correct = qCorrect(q, a);
       var corrSet = isMulti ? (q.answers || []) : [q.answer];
       var selArr = isMulti ? ((a && a.sel) || []) : (typeof a === 'number' ? [a] : []);
-      var opts = q.options.map(function (label, oi) {
+      var opts = ordre[qi].map(function (oi) {
+        var label = q.options[oi];
         var selected = selArr.indexOf(oi) >= 0, isAns = corrSet.indexOf(oi) >= 0;
         var bg = '#111827', border = '#283449', color = '#cbd5e1', dot = '#8694ad', mark = '', cursor = 'pointer';
         if (answered) { cursor = 'default';
@@ -932,7 +970,7 @@
         var fbColor = correct ? '#34d399' : '#f87171';
         var fbBg = correct ? 'rgba(16,185,129,.08)' : 'rgba(239,68,68,.08)';
         var fbBorder = correct ? 'rgba(16,185,129,.35)' : 'rgba(239,68,68,.35)';
-        fb = '<div style="margin-top:12px;border-radius:10px;border:1px solid ' + fbBorder + ';background:' + fbBg + ';padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.84rem;color:' + fbColor + ';margin-bottom:5px">' + (correct ? '✓ Correct answer' : '✗ Not quite') + '</div><p style="color:#dbe3ee;font-size:.93rem;margin:0 0 7px">' + esc(q.explain) + '</p><div style="display:flex;align-items:center;gap:6px;font-size:.78rem;color:#8694ad">' + svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>', 2, 13) + '<span>Reference: ' + esc(q.ref || 'CNESST') + '</span></div></div>';
+        fb = '<div id="fgRetour' + qi + '" tabindex="-1" style="margin-top:12px;border-radius:10px;border:1px solid ' + fbBorder + ';background:' + fbBg + ';padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.84rem;color:' + fbColor + ';margin-bottom:5px">' + (correct ? '✓ Correct answer' : '✗ Not quite') + '</div><p style="color:#dbe3ee;font-size:.93rem;margin:0 0 7px">' + esc(q.explain) + '</p><div style="display:flex;align-items:center;gap:6px;font-size:.78rem;color:#8694ad">' + svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>', 2, 13) + '<span>Reference: ' + esc(q.ref || 'CNESST') + '</span></div></div>';
         fb += '<div class="qfb" data-qfb-key="fg:' + esc(m.id) + ':' + qi + '" data-qfb-ref="' + esc('M' + m.num + ' · Q' + (qi + 1)) + '" data-qfb-quiz="' + esc('Guided training · Module ' + m.num + ' · ' + m.title) + '" data-qfb-q="' + esc(q.q) + '"></div>';
       }
       var multiHint = isMulti ? '<div style="display:inline-flex;align-items:center;gap:6px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.74rem;color:#ef5a5c;background:rgba(210,35,37,.1);border:1px solid rgba(210,35,37,.3);border-radius:6px;padding:3px 9px;margin:-4px 0 12px 26px">☑ Multiple answers possible</div>' : '';
@@ -967,7 +1005,9 @@
     }, 1000);
   }
 
-  function render(keepScroll) {
+  /* cible : ce que la personne doit lire ensuite. Réécrire la page renverrait sinon le clavier et le
+     lecteur d'écran tout en haut, sans rien annoncer. Absente au premier affichage. */
+  function render(keepScroll, cible) {
     var prevY = keepScroll ? (window.pageYOffset || document.documentElement.scrollTop || 0) : 0;
     if (mvInterval) { clearInterval(mvInterval); mvInterval = null; }
     if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
@@ -983,6 +1023,8 @@
     if (state.view === 'sommaire' && state.certVisible) { initCert(); initSig(); }
     if (keepScroll) { try { window.scrollTo(0, prevY); } catch (e) {} }
     else { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } }
+    var vise = cible && document.querySelector(cible);
+    if (vise) { try { vise.focus({ preventScroll: true }); } catch (e) {} }
   }
 
   function go(view, idx) {
@@ -991,7 +1033,7 @@
       window.TMSRequireIdentity(function () { go._ok = true; go(view, idx); go._ok = false; });
       return;
     }
-    state.view = view; if (idx != null) state.idx = idx; state.certVisible = state.certVisible && view === 'sommaire'; render(); }
+    state.view = view; if (idx != null) state.idx = idx; state.certVisible = state.certVisible && view === 'sommaire'; state.vientDeFinir = false; render(false, '#fgTitre'); }
 
   function start() {
     go('viewer', resumeIndex());
@@ -1005,6 +1047,7 @@
     go('sommaire', 0);
   }
   function next() {
+    if (state.vientDeFinir) { finishToAttestation(); return; }
     var st = steps();
     if (state.idx >= st.length - 1) { go('sommaire'); return; }
     go('viewer', state.idx + 1);
@@ -1014,11 +1057,9 @@
   function allModulesDone() { return MODULES.every(function (m) { return passed(m.id); }); }
   /* All modules passed: take the worker straight to the attestation confirmation. */
   function finishToAttestation() {
-    setTimeout(function () {
-      state.finished = true; state.certVisible = true; state.view = 'sommaire';
-      render();
-      setTimeout(function () { var el = document.getElementById('attestation'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }, 90);
-    }, 1300);
+    state.vientDeFinir = false; state.finished = true; state.certVisible = true; state.view = 'sommaire';
+    render(true, '#attestation');
+    setTimeout(function () { var el = document.getElementById('attestation'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }, 90);
   }
   function pickSingle(qid, qi, oi) {
     var m = MODULES.find(function (x) { return x.id === qid; });
@@ -1026,8 +1067,9 @@
     var wasDone = allModulesDone();
     state.answers[qid] = state.answers[qid] || {};
     state.answers[qid][qi] = oi;
-    saveAns(); syncModulePass(m); render(true);
-    if (!wasDone && allModulesDone()) finishToAttestation();
+    saveAns(); syncModulePass(m);
+    state.vientDeFinir = state.vientDeFinir || (!wasDone && allModulesDone());
+    render(true, '#fgRetour' + qi);
   }
   function toggleMulti(qid, qi, oi) {
     var a = state.answers[qid] = state.answers[qid] || {};
@@ -1035,20 +1077,22 @@
     var sel = (cell && cell.sel) ? cell.sel.slice() : [];
     var k = sel.indexOf(oi); if (k >= 0) sel.splice(k, 1); else sel.push(oi);
     a[qi] = { sel: sel, done: false };
-    saveAns(); render(true);
+    saveAns(); render(true, '[data-q="' + qi + '"][data-opt="' + oi + '"]');
   }
   function retryQuiz(qid) {
     var m = MODULES.find(function (x) { return x.id === qid; }); if (!m) return;
     delete state.answers[qid];
-    saveAns(); syncModulePass(m); render(true);
+    delete ordres[qid];
+    saveAns(); syncModulePass(m); render(false, '#fgTitre');
   }
   function validateMulti(qid, qi) {
     var a = state.answers[qid] = state.answers[qid] || {};
     var cell = a[qi]; if (!cell || !cell.sel || !cell.sel.length) return;
     var wasDone = allModulesDone();
     cell.done = true;
-    saveAns(); syncModulePass(MODULES.find(function (x) { return x.id === qid; })); render(true);
-    if (!wasDone && allModulesDone()) finishToAttestation();
+    saveAns(); syncModulePass(MODULES.find(function (x) { return x.id === qid; }));
+    state.vientDeFinir = state.vientDeFinir || (!wasDone && allModulesDone());
+    render(true, '#fgRetour' + qi);
   }
   function pickBorg(n) {
     state.borgSel = state.borgSel === n ? null : n;

@@ -46,6 +46,12 @@
   .fg-page .fg-att-details{padding:0!important}
   .fg-page #certDoc{padding:22px 16px!important;max-width:100%;overflow-wrap:anywhere}
   .legacy-training-notice{padding:16px;margin:18px 12px}
+  /* « La fatigue musculaire » : cause, flèche, effet l'un sous l'autre. Côte à côte, l'effet sortait de l'écran. */
+  .fg-page .fg-fat{grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
+  .fg-page .fg-fat>*{grid-column:1!important}
+  .fg-page .fg-fat-tete{display:none!important}
+  .fg-page .fg-fat-fleche{transform:rotate(90deg)}
+  .fg-page .fg-fat-effet{margin-bottom:14px}
 }
 @media print{
   .fg-header,.legacy-training-notice{display:none!important}
