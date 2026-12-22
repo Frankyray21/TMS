@@ -1494,7 +1494,8 @@
     attCaptureCancel = function () { done = true; clean(); };
     // Hors ligne aussi : la copie en image partira avec la signature.
     if (navigator.onLine === false && !fileOk) { finish(''); return; }
-    timer = setTimeout(function () { finish(''); }, 4000);
+    // Sans réseau, rien ne presse : un vieux téléphone peut prendre plus de 4 s pour la copie.
+    timer = setTimeout(function () { finish(''); }, navigator.onLine === false ? 15000 : 4000);
     loadShot(function () {
       if (done || token !== attRevision) return;
       var ms = window.modernScreenshot;
