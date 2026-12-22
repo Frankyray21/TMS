@@ -253,3 +253,12 @@ test('la barre du module se colle sous l\'en-tête, jamais dessous à moitié', 
     assert.equal(src.split('class="fg-barre-fixe"').length, 2, nom); assert.doesNotMatch(src, /position:sticky;top:59px/, nom);
   }
 });
+
+/* Caché mais encore en place, le reste de la page donnait trois feuilles blanches avant l'attestation. */
+test('imprimer l\'attestation : le reste de la page sort de la feuille, FR et EN', () => {
+  for (const nom of ['formation-guidee.html', 'formation-guidee.en.html']) {
+    const css = /@media print \{([\s\S]*?)\n  \}/.exec(fs.readFileSync(path.join(__dirname, '..', nom), 'utf8'))[1];
+    assert.match(css, /body:has\(#certDoc\) \*:not\(:has\(#certDoc\)\):not\(#certDoc\):not\(#certDoc \*\) \{ display: none !important; \}/, nom);
+    assert.doesNotMatch(css, /visibility|position: absolute/, nom);
+  }
+});
