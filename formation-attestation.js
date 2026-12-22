@@ -1,7 +1,8 @@
 /* Transmission explicite des attestations. Aucun envoi au chargement, aucune
    signature conservée dans localStorage. Le reçu appartient à une identité.
-   Un échec réseau peut survenir après enregistrement côté serveur : sa reprise
-   reste volontaire, car l'API existante ne garantit pas l'idempotence. */
+   Un échec réseau peut survenir après enregistrement côté serveur : la reprise
+   reste volontaire (il faut la signature). Elle ne crée pas de doublon : le Worker
+   reconnaît le même nom, la même date et le même score, d'où la date figée. */
 (function (root) {
   'use strict';
   var RECEIPT = 'tms_fg_receipt', PENDING = 'tms_fg_pending', SENT = 'tms_fg_sent';
@@ -53,6 +54,11 @@
       if (!person.name || payload.score !== '5/5 modules' || !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(payload.signature || '')) return { ok: false, status: 'invalid' };
       var previous = status(person);
       if (['sent', 'incomplete', 'legacy'].indexOf(previous.status) !== -1) return { ok: previous.status !== 'incomplete', status: previous.status, receipt: previous };
+      // Reprise après une réponse perdue : garder la date du premier essai, même le
+      // lendemain, pour que le service retrouve la ligne au lieu d'en créer une autre.
+      if (previous.status === 'uncertain' && /^\d{4}-\d{2}-\d{2}$/.test(previous.date || '')) {
+        payload = Object.assign({}, payload, { date: previous.date });
+      }
       var pending = { version: 1, status: 'waiting', name: person.name, employeeId: person.employeeId,
         date: payload.date || localDate(), attemptedAt: new Date().toISOString() };
       memory = pending;

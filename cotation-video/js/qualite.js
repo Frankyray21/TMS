@@ -30,7 +30,7 @@ export function decrireQualite(image, { demo = false, seuil = 0.5 } = {}) {
     return {
       etat: "attente",
       titre: "En attente d'une analyse",
-      description: "Importez une photo ou une vidéo pour examiner les repères détectés.",
+      description: "Importe une photo ou une vidéo pour examiner les repères détectés.",
       cote: null,
       segments: SEGMENTS.map(s => ({ ...s, etat: "inconnu", detail: "Aucune observation" })),
       avertissements: []
@@ -71,15 +71,15 @@ export function decrireQualite(image, { demo = false, seuil = 0.5 } = {}) {
   });
 
   const avertissements = [];
-  if (segments[0].etat !== "visible") avertissements.push("Vérifiez le cadrage du tronc et des hanches.");
-  if (segments[1].etat !== "visible") avertissements.push("Vérifiez les repères du cou et de la tête.");
+  if (segments[0].etat !== "visible") avertissements.push("Vérifie le cadrage du tronc et des hanches.");
+  if (segments[1].etat !== "visible") avertissements.push("Vérifie les repères du cou et de la tête.");
   if (segments[2].etat !== "visible") {
     avertissements.push(cote
       ? `Le bras ${cote === "G" ? "gauche" : "droit"} retenu pour la cotation présente des repères à vérifier.`
       : "Le côté évalué n'est pas disponible.");
   }
   if (jambesDeclarees) avertissements.push("La cotation des jambes utilise la position déclarée dans les paramètres.");
-  else if (jambes.etat !== "visible") avertissements.push("Vérifiez le cadrage des jambes ou renseignez leur position.");
+  else if (jambes.etat !== "visible") avertissements.push("Vérifie le cadrage des jambes ou renseigne leur position.");
   avertissements.push("Le poignet reste à vérifier visuellement, même lorsque le bras est visible.");
 
   // Le poignet impose toujours une vérification, sans faire passer l'ensemble

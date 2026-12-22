@@ -48,9 +48,9 @@ export const DUREES = [
 ];
 
 export const PRISES = [
-  { cle: "bonne", libelle: "Bonne — poignée ou prise franche", index: 0 },
-  { cle: "correcte", libelle: "Correcte — prise acceptable", index: 1 },
-  { cle: "mauvaise", libelle: "Mauvaise — pas de prise adaptée", index: 2 }
+  { cle: "bonne", libelle: "Bonne : poignée ou prise franche", index: 0 },
+  { cle: "correcte", libelle: "Correcte : prise acceptable", index: 1 },
+  { cle: "mauvaise", libelle: "Mauvaise : pas de prise adaptée", index: 2 }
 ];
 
 /* ---------- Les six multiplicateurs ---------- */
@@ -135,14 +135,16 @@ export function niveauDeRisque(il) {
 
 /**
  * Poids limite recommandé en un point du levage.
- * @param {object} p — { H, V, D, A, frequence, duree, prise }
+ * @param {object} p — { H, V, D, A, frequence, duree, prise, Vorigine }
  */
 export function calculerPLR(p = {}) {
   const HM = multiplicateurH(p.H);
   const VM = multiplicateurV(p.V);
   const DM = multiplicateurD(p.D);
   const AM = multiplicateurA(p.A);
-  const FM = multiplicateurF(p.frequence, p.duree, p.V);
+  /* La cadence se lit avec la hauteur des mains à la SAISIE, même quand on évalue la dépose
+     (guide d'application du NIOSH, « Frequency Multiplier »). */
+  const FM = multiplicateurF(p.frequence, p.duree, p.Vorigine ?? p.V);
   const CM = multiplicateurC(p.prise, p.V);
 
   const multiplicateurs = { HM, VM, DM, AM, FM, CM };
@@ -160,6 +162,23 @@ export function calculerPLR(p = {}) {
 }
 
 /**
+ * Les mesures qu'il reste à relever avant de pouvoir calculer.
+ * Une case vide n'est pas un zéro : H = 0 donnerait le multiplicateur le plus favorable, et
+ * l'indice affiché serait rassurant à tort.
+ * @param {object} e : mêmes entrées que calculerNIOSH
+ * @returns {Array} { point: "origine" | "destination", cle: "H" | "V" | "A" }
+ */
+export function mesuresManquantes(e = {}) {
+  const besoins = [
+    ["origine", ["H", "V", "A"]],
+    /* Sans contrôle à la dépose, seule sa hauteur compte : elle donne le déplacement. */
+    ["destination", e.controleDestination ? ["H", "V", "A"] : ["V"]]
+  ];
+  return besoins.flatMap(([point, cles]) =>
+    cles.filter(cle => !Number.isFinite(e[point]?.[cle])).map(cle => ({ point, cle })));
+}
+
+/**
  * Calcul complet : la méthode s'applique à l'origine et, quand la pose demande
  * du contrôle, à la destination. L'indice retenu est le plus défavorable.
  *
@@ -171,13 +190,14 @@ export function calculerNIOSH(e = {}) {
   const d = e.destination || {};
   const commun = { frequence: e.frequence, duree: e.duree, prise: e.prise };
 
-  /* Le déplacement vertical est le même des deux côtés. */
-  const D = (Number.isFinite(o.V) && Number.isFinite(d.V)) ? Math.abs(d.V - o.V) : (e.D ?? 0);
+  /* Le déplacement vertical est le même des deux côtés. Inconnu, il reste inconnu : un zéro
+     donnerait le multiplicateur le plus favorable. */
+  const D = (Number.isFinite(o.V) && Number.isFinite(d.V)) ? Math.abs(d.V - o.V) : (e.D ?? NaN);
 
   const origine = calculerPLR({ H: o.H, V: o.V, A: o.A, D, ...commun });
   const utiliseDestination = e.controleDestination && Number.isFinite(d.H) && Number.isFinite(d.V);
   const destination = utiliseDestination
-    ? calculerPLR({ H: d.H, V: d.V, A: d.A ?? o.A, D, ...commun })
+    ? calculerPLR({ H: d.H, V: d.V, A: d.A ?? o.A, D, Vorigine: o.V, ...commun })
     : null;
 
   const poids = e.poids ?? 0;

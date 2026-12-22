@@ -5,19 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Local Draco decoder (vendor/draco/): model-viewer reads this global setting when the engine loads → the 3D body works offline / without Google's CDN (gstatic). -->
 <script>window.ModelViewerElement=window.ModelViewerElement||{};try{window.ModelViewerElement.dracoDecoderLocation=new URL("vendor/draco/",document.baseURI).href;}catch(e){window.ModelViewerElement.dracoDecoderLocation="vendor/draco/";}</script>
-<title>Guided training — MSD prevention | Machines Roger International</title>
+<title>Guided training · MSD prevention | Machines Roger International</title>
 <meta name="description" content="Guided training on preventing musculoskeletal disorders (MSDs): short topics, a quiz per module and a certificate.">
 <link rel="canonical" href="https://frankyray21.github.io/TMS/formation-guidee.en.html">
 <link rel="alternate" hreflang="fr" href="https://frankyray21.github.io/TMS/formation-guidee.html">
 <link rel="alternate" hreflang="en" href="https://frankyray21.github.io/TMS/formation-guidee.en.html">
 <link rel="alternate" hreflang="x-default" href="https://frankyray21.github.io/TMS/formation-guidee.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Guided training — MSD prevention">
+<meta property="og:title" content="Guided training · MSD prevention">
 <meta property="og:description" content="Short topics, a quiz per module and a certificate: guided training on MSD prevention in underground mining.">
 <meta property="og:url" content="https://frankyray21.github.io/TMS/formation-guidee.en.html">
 <meta property="og:image" content="https://frankyray21.github.io/TMS/images/og.jpg">
 <meta property="og:locale" content="en_CA">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0e17">
+<link rel="manifest" href="manifest.en.webmanifest">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="MSD Prevention">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
@@ -62,7 +69,7 @@
 <body class="fg-page">
 <a class="skip" href="#app">Skip to content</a>
 <header class="fg-header">
-  <a class="fg-brand" href="index.en.html" aria-label="MSD prevention — home">
+  <a class="fg-brand" href="index.en.html" aria-label="MSD prevention, home">
     <img src="images/logo_roger.png" alt="Machines Roger International">
     <span>MSD prevention</span>
   </a>
@@ -73,19 +80,20 @@
     </div>
     <div class="fg-header-languages" role="group" aria-label="Language / Langue">
       <a href="formation-guidee.html" lang="fr" hreflang="fr" aria-label="Passer en français">FR</a>
-      <span lang="en" aria-current="true" aria-label="English — current language">EN</span>
+      <span lang="en" aria-current="true" aria-label="English, current language">EN</span>
     </div>
   </nav>
 </header>
 
 <div id="app"></div>
 
-<span class="foot-ver" id="footVer" title="Site version" style="position:fixed;right:12px;bottom:10px;z-index:50;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.04em;font-size:.72rem;color:#8694ad;background:rgba(13,19,32,.72);border:1px solid #1e293b;border-radius:999px;padding:3px 9px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)">v2.84</span>
+<span class="foot-ver" id="footVer" title="Site version" style="display:block;width:max-content;margin:0 auto 22px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.04em;font-size:.72rem;color:#8694ad;background:rgba(13,19,32,.72);border:1px solid #1e293b;border-radius:999px;padding:3px 9px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)">v2.85</span>
 
 <script src="anatomy-hero-model.js" defer></script>
 <script src="formation-attestation.js" defer></script>
-<script src="formation-guidee.en.js" defer></script>
+<!-- session.js d'abord : la formation lit le travailleur identifié dès son premier affichage. -->
 <script src="session.js" defer></script>
+<script src="formation-guidee.en.js" defer></script>
 <script src="quiz-feedback.js" defer></script>
 </body>
 </html>

@@ -29,15 +29,19 @@
       ask: 'Cette question était-elle bonne ?',
       up: 'Bonne question', down: 'À revoir',
       comment_ph: 'Un commentaire ? (facultatif)',
-      thanks: 'Merci — ton retour aide à améliorer le quiz.',
-      saved: 'Retour enregistré ✓', pending: 'Retour enregistré (envoi en attente)'
+      thanks: 'Merci ! Ton retour aide à améliorer le quiz.',
+      saved: 'Retour enregistré ✓', pending: 'Retour enregistré (envoi en attente)',
+      volatile: 'Pas encore envoyé. Garde cette page ouverte : cet appareil ne peut pas garder ton retour.',
+      sans_pouce: 'Choisis aussi 👍 ou 👎 : ton commentaire partira avec.'
     },
     en: {
       ask: 'Was this question good?',
       up: 'Good question', down: 'Needs work',
       comment_ph: 'A comment? (optional)',
-      thanks: 'Thanks — your feedback helps improve the quiz.',
-      saved: 'Feedback saved ✓', pending: 'Feedback saved (queued)'
+      thanks: 'Thanks! Your feedback helps improve the quiz.',
+      saved: 'Feedback saved ✓', pending: 'Feedback saved (queued)',
+      volatile: 'Not sent yet. Keep this page open: this device cannot keep your feedback.',
+      sans_pouce: 'Also choose 👍 or 👎: your comment will be sent with it.'
     }
   };
   var T = STR[LANG];
@@ -46,10 +50,18 @@
   var THUMB_DOWN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>';
 
   /* ------------------------------------------------------------------ utils */
-  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  /* Mémoire pleine ou bloquée : le retour reste dans la page, le temps de l'envoyer. */
+  var memoire = {};
+  function lsGet(k) { if (memoire[k] !== undefined) return memoire[k]; try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); delete memoire[k]; } catch (e) { memoire[k] = v; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' })[c]; }); }
   function nowISO() { try { return new Date().toISOString(); } catch (e) { return ''; } }
+  /* Jour du travailleur (heure locale). En UTC, un retour du soir au Québec passait au lendemain. */
+  function jourLocal(iso) {
+    var d = iso ? new Date(iso) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
   function readStore() { var r = lsGet(K_FB); if (r) { try { var o = JSON.parse(r); if (o && typeof o === 'object') return o; } catch (e) {} } return {}; }
   function writeStore(o) { lsSet(K_FB, JSON.stringify(o)); }
   function identity() { var r = lsGet(K_SESSION); if (r) { try { var o = JSON.parse(r); if (o && o.name) return { name: o.name, empId: o.empId || '' }; } catch (e) {} } return { name: '', empId: '' }; }
@@ -68,7 +80,7 @@
     var payload = {
       kind: 'quiz-feedback', key: entry.key, ref: entry.ref || '', quiz: entry.quiz || '', question: entry.q || '',
       rating: entry.rating || '', comment: entry.comment || '', lang: entry.lang || LANG.toUpperCase(),
-      authorName: id.name, authorId: id.empId, date: (entry.ts || nowISO()).slice(0, 10), voteId: entry.vid || ''
+      authorName: id.name, authorId: id.empId, date: jourLocal(entry.ts), voteId: entry.vid || ''
     };
     var ctrl = null, to = null;
     try { ctrl = new AbortController(); to = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 6000); } catch (e) {}
@@ -95,6 +107,14 @@
     })(0);
   }
 
+  /* Ce que la note peut affirmer : à compléter, envoyé, gardé sur l'appareil, ou seulement dans la page. */
+  function etatNote(e) {
+    if (!e.rating) return e.comment ? T.sans_pouce : ''; /* sans pouce, rien n'est envoyé */
+    if (e.sent) return T.saved;
+    if (memoire[K_FB] !== undefined) return T.volatile;
+    return e.comment ? T.pending : T.thanks;
+  }
+
   /* --------------------------------------------------------------- rendu widget */
   function fill(node) {
     var key = node.getAttribute('data-qfb-key');
@@ -102,7 +122,6 @@
     node.setAttribute('data-qfb-ready', '1');
     node.setAttribute('data-qfb-quiz', node.getAttribute('data-qfb-quiz') || '');
     var store = readStore(), cur = isMine(store[key]) ? store[key] : {};
-    var rated = cur.rating === 'up' || cur.rating === 'down';
     node.innerHTML =
       '<div class="qfb-in">' +
       '<div class="qfb-ask">' +
@@ -112,8 +131,8 @@
       '</span>' +
       '<span class="qfb-q-label">' + esc(T.ask) + '</span></div>' +
       '<div class="qfb-more">' +
-      '<textarea class="qfb-comment" rows="2" placeholder="' + esc(T.comment_ph) + '">' + esc(cur.comment || '') + '</textarea>' +
-      '<div class="qfb-note" aria-live="polite">' + (rated ? esc(cur.sent ? T.saved : (cur.comment ? T.saved : T.thanks)) : '') + '</div>' +
+      '<textarea class="qfb-comment" rows="2" placeholder="' + esc(T.comment_ph) + '" aria-label="' + esc(T.comment_ph) + '">' + esc(cur.comment || '') + '</textarea>' +
+      '<div class="qfb-note" aria-live="polite">' + esc(etatNote(cur)) + '</div>' +
       '</div></div>';
   }
   function fillAll() {
@@ -167,21 +186,22 @@
     var key = node.getAttribute('data-qfb-key');
     var ta = node.querySelector('.qfb-comment'); if (!ta) return;
     if (cmtTimers[key]) { clearTimeout(cmtTimers[key]); cmtTimers[key] = null; }
-    saveEntry(node, { comment: ta.value.trim() });
-    setNote(node, T.pending); flush();
+    var e = saveEntry(node, { comment: ta.value.trim() });
+    if (e) setNote(node, etatNote(e));
+    flush();
   }
   function onRate(node, rating) {
     var store = readStore(), key = node.getAttribute('data-qfb-key');
     var cur = isMine(store[key]) ? store[key].rating : '';
     var next = (cur === rating) ? '' : rating; /* re-cliquer = annuler */
-    saveEntry(node, { rating: next });
+    var e = saveEntry(node, { rating: next });
     /* refléter l'état sans tout re-rendre (garde le commentaire en cours) */
     node.querySelectorAll('.qfb-thumb').forEach(function (b) {
       var on = b.getAttribute('data-qfb-rate') === next;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     });
-    if (next) { setNote(node, T.thanks); flush(); }
-    else setNote(node, '');
+    if (e) setNote(node, etatNote(e));
+    if (next) flush();
   }
 
   /* ----------------------------------------------------------------- délégation */

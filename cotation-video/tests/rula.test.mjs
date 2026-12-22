@@ -39,6 +39,7 @@ eq("cou 5°",                 coteCou({ flexion: 5 }).cote, 1);
 eq("cou 15°",                coteCou({ flexion: 15 }).cote, 2);
 eq("cou 30°",                coteCou({ flexion: 30 }).cote, 3);
 eq("cou en extension",       coteCou({ flexion: -5 }).cote, 4);
+eq("tête droite, lue à −2°", coteCou({ flexion: -2 }).cote, 1);
 eq("cou 30° + torsion + inclinaison", coteCou({ flexion: 30, torsion: true, inclinaison: true }).cote, 5);
 
 eq("tronc droit",            coteTronc({ flexion: 0 }).cote, 1);
@@ -60,7 +61,12 @@ eq("force < 2 kg ponctuel",  coteForce({ chargeKg: 1 }).cote, 0);
 eq("force < 2 kg soutenu",   coteForce({ chargeKg: 1, statique: true }).cote, 1);
 eq("force 5 kg ponctuel",    coteForce({ chargeKg: 5 }).cote, 1);
 eq("force 5 kg soutenu",     coteForce({ chargeKg: 5, repete: true }).cote, 2);
-eq("force > 10 kg",          coteForce({ chargeKg: 15 }).cote, 3);
+eq("aucune charge, posture tenue", coteForce({ chargeKg: 0, statique: true }).cote, 0);
+eq("aucune charge, geste répété",  coteForce({ chargeKg: 0, repete: true }).cote, 0);
+eq("force 10 kg ponctuel",   coteForce({ chargeKg: 10 }).cote, 2);
+eq("force 12 kg ponctuel",   coteForce({ chargeKg: 12 }).cote, 2);
+eq("force 12 kg répété",     coteForce({ chargeKg: 12, repete: true }).cote, 3);
+eq("force 15 kg tenu",       coteForce({ chargeKg: 15, statique: true }).cote, 3);
 eq("force brusque",          coteForce({ chargeKg: 0, effortBrusque: true }).cote, 3);
 
 console.log("Cas complets");
@@ -99,18 +105,18 @@ eq("contraignant → niveau", dur.risque.niveau, 4);
 
 /* Poste assis prolongé : rien d'extrême, mais tenu.
    bras 15° = 1 · coude 90° = 1 · poignet 5° = 2 · prono milieu = 1 → A[1][1][2][1] = 2
-   muscle (statique) +1, force (0 kg soutenu) +1 → C = 4
-   cou 15° = 2 · tronc assis soutenu = 1 · jambes = 1 → B[2][1][1] = 2 ; +1 +1 → D = 4
-   → table C[4][4] = 4 */
+   muscle (statique) +1, force (aucune charge) 0 → C = 3
+   cou 15° = 2 · tronc assis soutenu = 1 · jambes = 1 → B[2][1][1] = 2 ; +1 → D = 3
+   → table C[3][3] = 3 */
 const bureau = calculerRULA({
   bras: { flexion: 15 }, avantBras: { flexion: 90 }, poignet: { flexion: 5 },
   cou: { flexion: 15 }, tronc: { flexion: 10, assisSoutenu: true },
   activite: { statique: true }
 });
 eq("bureau → posture A", bureau.postureA, 2);
-eq("bureau → C", bureau.scoreC, 4);
+eq("bureau → C", bureau.scoreC, 3);
 eq("bureau → posture B", bureau.postureB, 2);
-eq("bureau → RULA", bureau.rula, 4);
+eq("bureau → RULA", bureau.rula, 3);
 eq("bureau → niveau", bureau.risque.libelle, "À investiguer");
 
 const pire = calculerRULA({

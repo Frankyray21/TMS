@@ -91,7 +91,38 @@ test('le même plan renvoyé met la ligne à jour : pas de doublon, statut du su
     assert.equal(ligne['Score de risque'], 30);
     assert.equal(ligne['Nombre de mesures'], 1);
     const patch = at.appels.find((a) => a.methode === 'PATCH');
-    assert.deepEqual(patch.corps.fields['Plan (PDF)'], []);   // ancien PDF retiré avant le nouveau
+    assert.equal('Plan (PDF)' in patch.corps.fields, false);   // l'ancien PDF reste tant que le nouveau n'est pas déposé
+  } finally { globalThis.fetch = avant; }
+});
+
+test('plan modifié : la ligne garde le dernier PDF, et ne reste jamais sans PDF si le dépôt échoue', async () => {
+  const at = fauxAirtable(); const avant = globalThis.fetch;
+  let depotOK = true, n = 0;
+  globalThis.fetch = async (url, opts = {}) => {
+    const u = new URL(url);
+    if (u.hostname === 'content.airtable.com') {
+      const [, , , id, fld] = u.pathname.split('/');
+      if (!depotOK) return new Response('indisponible', { status: 503 });
+      const ligne = at.lignes.get(id);
+      ligne['Plan (PDF)'] = [...(ligne['Plan (PDF)'] || []), { id: 'att' + (++n) }];
+      return new Response(JSON.stringify({ id, fields: { [fld]: ligne['Plan (PDF)'] } }), { status: 200 });
+    }
+    const r = await at.fetch(url, opts);
+    if ((opts.method || 'GET') !== 'PATCH') return r;
+    const id = u.pathname.split('/').pop();
+    return new Response(JSON.stringify({ id, fields: at.lignes.get(id) }), { status: 200 });   // Airtable rend la ligne entière
+  };
+  const envoyer = async () => (await worker.fetch(requete('/plan', PLAN), ENV)).json();
+  try {
+    const d1 = await envoyer(); assert.equal(d1.pdf, true);
+    const pdfs = () => at.lignes.get(d1.id)['Plan (PDF)'].map((p) => p.id);
+    assert.deepEqual(pdfs(), ['att1']);
+    assert.equal((await envoyer()).pdf, true); assert.deepEqual(pdfs(), ['att2'], 'seulement la dernière version');
+    depotOK = false;
+    assert.equal((await envoyer()).pdf, false); assert.deepEqual(pdfs(), ['att2'], 'dépôt raté : le PDF précédent reste');
+    depotOK = true;
+    assert.equal((await envoyer()).pdf, true); assert.deepEqual(pdfs(), ['att3']);
+    assert.equal(at.lignes.size, 1);
   } finally { globalThis.fetch = avant; }
 });
 

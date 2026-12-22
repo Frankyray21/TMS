@@ -18,9 +18,10 @@ Les deux sont calculées à chaque image : basculer de l'une à l'autre ne relan
 rien. RULA plafonne sa cote de force à 10 kg — un avis le signale quand la
 charge déclarée dépasse ce seuil.
 
-**Projet distinct du site de formation TMS.** Il vit dans ce dépôt pour ne pas
-être perdu, mais il est exclu du déploiement (voir `.github/workflows/deploy-pages.yml`)
-et n'est lié depuis aucune page du site.
+**Outil distinct du site de formation TMS.** Il est publié avec le site
+(`.github/workflows/deploy-pages.yml` ne l'exclut pas) et lié au bas
+de l'accueil, en français et en anglais, avec la mention « bêta ». Il n'entre pas
+dans le cache hors ligne du site : il demande du réseau.
 
 ---
 
@@ -217,10 +218,11 @@ inclinaison) sont réévalués ensuite.
 ## Les tests
 
 ```bash
-node tests/reba.test.mjs      # 69 vérifications
-node tests/rula.test.mjs      # 68 vérifications
-node tests/niosh.test.mjs     # 61 vérifications
+node tests/reba.test.mjs      # 110 vérifications
+node tests/rula.test.mjs      # 73 vérifications
+node tests/niosh.test.mjs     # 74 vérifications
 node tests/angles.test.mjs    # 39 vérifications
+node tests/analyse.test.mjs   # 12 vérifications
 ```
 
 `niosh.test.mjs` vérifie chaque multiplicateur **aux bornes de son domaine**, là
@@ -231,6 +233,9 @@ complets cotés à la main (pour RULA : un poste assis prolongé, un travail au-
 de la tête, une manutention), et la **monotonie de toutes les tables** — c'est ce
 dernier contrôle qui attrape une coquille de recopie qu'aucun cas isolé ne
 révélerait.
+
+`analyse.test.mjs` parcourt des vidéos simulées : une vidéo illisible, ou lue en
+partie, ne doit jamais passer pour une analyse complète.
 
 `angles.test.mjs` fabrique des squelettes dont les angles sont connus d'avance
 et vérifie que le calcul les retrouve, y compris que **tourner le sujet devant
@@ -311,6 +316,10 @@ C'est la variable qui pèse le plus sur la justesse, avant tout réglage :
 4. **Caméra fixe**, à hauteur de hanche, à 3–5 m.
 5. **Le cycle complet**, du départ au retour : c'est le pic qui compte, et il
    dure souvent moins d'une seconde.
+- **Le tronc et la tête « droits » ont une tolérance de 5°.** REBA et RULA donnent 1
+  au tronc droit sans chiffrer l'écart, et comptent le cou en extension dès qu'il part en arrière. Sur une image, l'angle ne tombe jamais à 0° pile.
+  Les deux méthodes appliquent donc la même limite ; c'est un choix de l'outil,
+  pas un seuil publié.
 - **L'épaule haussée et le bras soutenu** ne sont pas détectés : ce sont des
   majorations REBA laissées au jugement de l'opérateur.
 - Les images où les repères sont masqués sont **écartées et comptées**, jamais

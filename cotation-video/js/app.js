@@ -10,12 +10,13 @@ import { analyserVideo, analyserImage, coter, recoter } from "./analyse.js";
 import { sequenceDemo, PARAMS_DEMO } from "./demo.js";
 import { NIVEAUX as NIVEAUX_REBA, ETIQUETTES_SEVERITE, severite } from "./reba.js";
 import { NIVEAUX as NIVEAUX_RULA } from "./rula.js";
-import { calculerNIOSH, NIVEAUX as NIVEAUX_NIOSH, ETIQUETTES as ETIQ_MULT } from "./niosh.js";
+import { calculerNIOSH, mesuresManquantes, NIVEAUX as NIVEAUX_NIOSH, ETIQUETTES as ETIQ_MULT } from "./niosh.js";
 import { suggererLevage } from "./mesures.js";
 import { dessinerHauteurMains, osAuPoint } from "./rendu.js";
 import { dessinerSquelette, dessinerJauge, dessinerChronologie,
          imageALInstant, COULEURS, COULEURS_NIVEAU } from "./rendu.js";
 import { sourceActive, libererDetecteur } from "./pose.js";
+import { ErreurClaire } from "./config.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
 
@@ -90,6 +91,7 @@ const etat = {
   /* Les deux repères du levage, en secondes, avec les mesures relevées à ces
      instants. L'opérateur peut corriger chaque valeur à la main. */
   niosh: { origine: null, destination: null },
+  saisies: new Set(),      // les cases H, V, A corrigées à la main
   osSelectionne: null,
   focusDetail: null,
   mode: "vide",            // 'vide' | 'demo' | 'video' | 'image'
@@ -149,6 +151,7 @@ function majInterface() {
   $(".chrono-bloc").hidden = photo || !dispo;
   $("#notePhoto").hidden = !photo;
   $("#noteNioshPhoto").hidden = !(niosh && photo);
+  majManques();
   $("#panneauNiosh").hidden = !niosh || photo;
   $("#carteNiosh").hidden = !niosh || !resultatDisponible;
   $("#panneauPostural").hidden = niosh && !photo;
@@ -165,7 +168,7 @@ function majInterface() {
   $("#ouvrirContexte").textContent = etat.contexteVerifie ? "Contexte vérifié · consulter ou modifier →" : "Compléter la charge, la prise et l'activité →";
   $("#contexteVerifie").checked = etat.contexteVerifie;
   $("#exportNote").textContent = demo ? "Exemple simulé : les exports portent la mention Démonstration."
-    : etat.contexteVerifie ? "Contexte vérifié par l'observateur. Examinez aussi l'alignement du squelette."
+    : etat.contexteVerifie ? "Contexte vérifié par l'observateur. Examine aussi l'alignement du squelette."
     : "Contexte à vérifier : les valeurs affichées reposent sur les paramètres actuels.";
   const etape = !dispo ? "Import" : etat.contexteVerifie ? "Resultats" : "Verification";
   for (const cle of ["Import", "Verification", "Resultats"]) {
@@ -218,6 +221,8 @@ function initialiserParcours() {
   for (const nom of ["dragenter", "dragover"]) depot.addEventListener(nom, e => { e.preventDefault(); depot.classList.add("survol"); });
   for (const nom of ["dragleave", "drop"]) depot.addEventListener(nom, e => { e.preventDefault(); depot.classList.remove("survol"); });
   depot.addEventListener("drop", e => chargerFichier(e.dataTransfer.files[0]));
+  /* Déposé à côté de la zone, le fichier remplacerait la page : l'évaluation serait perdue. */
+  for (const nom of ["dragover", "drop"]) window.addEventListener(nom, e => e.preventDefault());
   $("#positionTemps").addEventListener("input", e => {
     etat.t = +e.target.value;
     if (etat.mode === "video") el.video.currentTime = etat.t;
@@ -227,7 +232,7 @@ function initialiserParcours() {
     const b = e.target.closest("[data-segment]");
     if (!b) return;
     const cle = b.dataset.segment;
-    etat.focusDetail = b;
+    etat.focusDetail = cle;
     const cote = imageALInstant(etat.analyse, etat.t)?.angles.cote || "D";
     const os = ["bras", "avantBras", "poignet"].includes(cle) ? cle + cote : cle;
     afficherDetail(os, 10, el.scene.clientHeight / 2);
@@ -261,11 +266,11 @@ const REGLES = {
   reba: {
     tronc: {
       repere: "Mesuré entre l'axe du tronc et la verticale. Positif = penché vers l'avant, négatif = cambré vers l'arrière.",
-      seuils: "Au-delà de 20° : score 3. Au-delà de 60° : score 4. Une torsion ou une inclinaison latérale ajoute 1."
+      seuils: "Droit, à moins de 5° : score 1. Penché ou cambré jusqu'à 20° : score 2. Au-delà de 20° : score 3. Penché au-delà de 60° : score 4. Une torsion ou une inclinaison latérale ajoute 1."
     },
     cou: {
-      repere: "Mesuré par rapport au tronc, pas à la verticale. Penché en avant, quelqu'un qui garde la tête droite est donc en extension du cou — c'est bien ce que subit la nuque.",
-      seuils: "Au-delà de 20° de flexion, ou dès l'extension : score 2 au lieu de 1. Une torsion ou une inclinaison ajoute 1."
+      repere: "Mesuré par rapport au tronc, pas à la verticale. Penché en avant, quelqu'un qui garde la tête droite est donc en extension du cou. C'est bien ce que subit la nuque.",
+      seuils: "Au-delà de 20° de flexion, ou dès 5° d'extension : score 2 au lieu de 1. Une torsion ou une inclinaison ajoute 1."
     },
     jambes: {
       repere: "Flexion du genou le plus fléchi. Le score de base vient de l'appui : 1 sur deux pieds, 2 sur un seul ou en équilibre instable.",
@@ -277,7 +282,7 @@ const REGLES = {
     },
     avantBras: {
       repere: "Angle du coude : 0° bras tendu, 90° angle droit.",
-      seuils: "Entre 60 et 100°, score 1. En dehors de cette plage, 2 — un coude trop ouvert coûte autant qu'un coude trop fermé."
+      seuils: "Entre 60 et 100°, score 1. En dehors de cette plage, 2 : un coude trop ouvert coûte autant qu'un coude trop fermé."
     },
     poignet: {
       repere: "Flexion de la main par rapport à l'avant-bras. Mesure la moins fiable de toutes : trois repères de main ne suffisent pas à la donner au degré près.",
@@ -287,14 +292,14 @@ const REGLES = {
   rula: {
     tronc: {
       repere: "Mesuré entre l'axe du tronc et la verticale. Assis avec appui et tronc droit, le score reste à 1.",
-      seuils: "Au-delà de 20° : score 3. Au-delà de 60° : 4. Torsion +1, inclinaison +1, cumulables."
+      seuils: "Droit, à moins de 5° : score 1. Jusqu'à 20° : 2. Au-delà de 20° : 3. Au-delà de 60° : 4. Torsion +1, inclinaison +1, cumulables."
     },
     cou: {
       repere: "Mesuré par rapport au tronc, pas à la verticale. Penché en avant, quelqu'un qui garde la tête droite est donc en extension du cou.",
-      seuils: "De 10 à 20° : score 2. Au-delà de 20° : 3. En extension : 4, le score le plus fort. Torsion +1, inclinaison +1."
+      seuils: "De 10 à 20° : score 2. Au-delà de 20° : 3. Dès 5° d'extension : 4, le score le plus fort. Torsion +1, inclinaison +1."
     },
     jambes: {
-      repere: "Jambes appuyées et équilibrées, ou non — RULA ne mesure pas l'angle du genou.",
+      repere: "Jambes appuyées et équilibrées, ou non. RULA ne mesure pas l'angle du genou.",
       seuils: "Appuyées et équilibrées : 1. Sinon : 2."
     },
     bras: {
@@ -310,7 +315,7 @@ const REGLES = {
       seuils: "Jusqu'à 15° : score 2. Au-delà : 3. Une déviation latérale ajoute 1."
     },
     pronosupination: {
-      repere: "Rotation de l'avant-bras, paume vers le haut ou vers le bas. Non observable sur l'image : c'est vous qui la déclarez.",
+      repere: "Rotation de l'avant-bras, paume vers le haut ou vers le bas. Non observable sur l'image : c'est toi qui la déclares.",
       seuils: "Milieu de course : 1. En fin de course : 2."
     }
   }
@@ -374,7 +379,7 @@ function afficherDetail(os, x, y) {
     ? `<div class="detail-titre">${NOMS_SEGMENT[cle]} ${coteOs === "G" ? "gauche" : "droit"}</div>
        <div class="detail-etat" style="color:var(--sourd)">Côté non évalué</div>
        <div class="detail-regle">${METHODES[methode].nom} s'applique à un côté à la fois. Le côté retenu est
-       le ${image.angles.cote === "G" ? "gauche" : "droit"} — modifiable dans « Côté évalué ».</div>`
+       le ${image.angles.cote === "G" ? "gauche" : "droit"}, modifiable dans « Côté évalué ».</div>`
     : `<div class="detail-titre">${NOMS_SEGMENT[cle]}${coteOs ? (coteOs === "G" ? " gauche" : " droit") : ""}</div>
        <div class="detail-etat" style="color:${COULEURS[sev]}">${ETIQUETTES_SEVERITE[sev]}</div>
        ${mes && Number.isFinite(mes.v)
@@ -390,8 +395,8 @@ function afficherDetail(os, x, y) {
        ${(() => {
          const r = REGLES[methode][cle];
          return r ? `<div class="detail-regle">
-             <p><b>${jambesDeclarees ? "Règle de la méthode" : "Comment c'est mesuré"}</b> — ${r.repere}</p>
-             <p><b>Ce qui fait monter le score</b> — ${r.seuils}</p>
+             <p><b>${jambesDeclarees ? "Règle de la méthode" : "Comment c'est mesuré"} :</b> ${r.repere}</p>
+             <p><b>Ce qui fait monter le score :</b> ${r.seuils}</p>
            </div>` : "";
        })()}`;
 
@@ -407,7 +412,9 @@ function afficherDetail(os, x, y) {
 function fermerDetail(rendreFocus = false) {
   $("#detailSegment").hidden = true;
   if (etat.osSelectionne) { etat.osSelectionne = null; redessinerSquelette(); }
-  if (rendreFocus && etat.focusDetail?.isConnected) etat.focusDetail.focus({ preventScroll: true });
+  if (rendreFocus && etat.focusDetail) {
+    el.corpsSegments.querySelector(`[data-segment="${etat.focusDetail}"]`)?.focus({ preventScroll: true });
+  }
   etat.focusDetail = null;
 }
 
@@ -616,16 +623,24 @@ function dessinerInstant(t) {
   majInterface();
 }
 
+/** Réécrit un bloc sans faire perdre sa place à une personne qui navigue au clavier : le bouton
+    qui avait le focus le reprend. Ces blocs changent à chaque image affichée. */
+function reecrire(bloc, donnee, html) {
+  const cle = bloc.contains(document.activeElement) ? document.activeElement.dataset[donnee] : null;
+  bloc.innerHTML = html;
+  if (cle) bloc.querySelector(`[data-${donnee}="${cle}"]`)?.focus({ preventScroll: true });
+}
+
 function majPanneau(image) {
   const r = image.resultat;
   const M = METHODES[etat.methode];
   dessinerJauge(el.jauge, r.score, r.risque, r.echelle);
-  el.niveauLibelle.textContent = `${r.risque.libelle} — niveau ${r.risque.niveau}`;
+  el.niveauLibelle.textContent = `${r.risque.libelle}, niveau ${r.risque.niveau}`;
   el.niveauLibelle.style.color = COULEURS_NIVEAU[r.risque.couleur];
   el.niveauAction.textContent = r.risque.action;
   $("#scoreAccessible").textContent = `Score ${M.nom} : ${r.score} sur ${r.echelle.max}.`;
 
-  el.corpsSegments.innerHTML = M.lignes.map(l => {
+  reecrire(el.corpsSegments, "segment", M.lignes.map(l => {
     const seg = r.segments[l.cle];
     const cote = seg.cote;
     const sev = severite(cote, seg.max);
@@ -636,13 +651,13 @@ function majPanneau(image) {
       <td class="cote">${cote}</td>
       <td><span class="etat"><i style="background:${COULEURS[sev]}"></i>${ETIQUETTES_SEVERITE[sev]}</span></td>
     </tr>`;
-  }).join("");
+  }).join(""));
 
   el.calcul.innerHTML = M.calcul(r)
     + (image.fiable ? "" : ` · <span style="color:${COULEURS[2]}">repères peu visibles</span>`);
 
   const jambesSupposees = image.avertissements?.includes("jambes");
-  $("#jambesEtat").textContent = jambesSupposees ? "— hors cadre, supposée" : "— mesurée";
+  $("#jambesEtat").textContent = jambesSupposees ? "(hors cadre, supposée)" : "(mesurée)";
   $("#jambesEtat").style.color = jambesSupposees ? COULEURS[1] : "";
   /* Quand les jambes sont dans le cadre, la mesure prime : le champ n'a plus
      d'effet, autant qu'il le montre au lieu de laisser croire à un réglage. */
@@ -669,9 +684,9 @@ function majSynthese() {
   const niveauMax = NIVEAUX.find(n => s.max >= n.min && s.max <= n.max);
   const niveauMed = NIVEAUX.find(n => s.median >= n.min && s.median <= n.max);
   el.stats.innerHTML = `
-    <div class="stat"><div class="v" style="color:${COULEURS_NIVEAU[niveauMed.couleur]}">${s.median}</div><div class="k">Score médian — la posture habituelle</div></div>
+    <div class="stat"><div class="v" style="color:${COULEURS_NIVEAU[niveauMed.couleur]}">${s.median}</div><div class="k">Score médian : la posture habituelle</div></div>
     <div class="stat"><div class="v" style="color:${COULEURS_NIVEAU[niveauMax.couleur]}">${s.max}</div><div class="k">Pire score, à ${s.pire.t.toFixed(1).replace(".", ",")} s</div></div>
-    <div class="stat"><div class="v">${s.p90}</div><div class="k">9<sup>e</sup> décile — le haut du cycle</div></div>
+    <div class="stat"><div class="v">${s.p90}</div><div class="k">9<sup>e</sup> décile : le haut du cycle</div></div>
     <div class="stat"><div class="v">${s.images}</div><div class="k">Images évaluées${s.ignorees ? ` · ${s.ignorees} écartées` : ""}</div></div>`;
 
   const visibles = s.parNiveau.filter(n => n.part > 0.001);
@@ -682,7 +697,7 @@ function majSynthese() {
   legende?.remove();
   el.barres.insertAdjacentHTML("afterend",
     `<div class="barres-legende">${visibles.map(n =>
-      `<span><i style="background:${COULEURS_NIVEAU[n.couleur]}"></i>${n.libelle} — ${Math.round(n.part * 100)} %</span>`).join("")}</div>`);
+      `<span><i style="background:${COULEURS_NIVEAU[n.couleur]}"></i>${n.libelle} : ${Math.round(n.part * 100)} %</span>`).join("")}</div>`);
 
   const NOMS = { tronc:"le tronc", cou:"le cou", jambes:"les jambes", bras:"le bras",
                  avantBras:"l'avant-bras", poignet:"le poignet" };
@@ -696,16 +711,25 @@ function majSynthese() {
   el.chronoLegende.innerHTML = NIVEAUX.map(n =>
     `<span style="color:${COULEURS_NIVEAU[n.couleur]}"><b>${n.min}${n.max !== n.min ? "–" + n.max : ""}</b> ${n.libelle.toLowerCase()}</span>`).join("");
   el.noteChrono.textContent = s.ignorees
-    ? `${s.ignorees} image${s.ignorees > 1 ? "s" : ""} écartée${s.ignorees > 1 ? "s" : ""} faute de repères visibles — marquée${s.ignorees > 1 ? "s" : ""} en bas de la courbe.`
-    : "Cliquez la courbe pour vous déplacer dans la séquence.";
+    ? `${s.ignorees} image${s.ignorees > 1 ? "s" : ""} écartée${s.ignorees > 1 ? "s" : ""} faute de repères visibles, marquée${s.ignorees > 1 ? "s" : ""} en bas de la courbe.`
+    : "Clique la courbe pour te déplacer dans la séquence.";
 }
 
 /* ---------- Chargement d'un fichier ---------- */
 
+/* Certains appareils ne donnent pas le type du fichier : on se fie alors à son extension. */
+const EXTENSIONS = {
+  image: /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i,
+  video: /\.(mp4|m4v|mov|webm|mkv|avi|3gp|ogv)$/i
+};
+const genreFichier = f => ["image", "video"].find(g => f.type.startsWith(g + "/"))
+  || ["image", "video"].find(g => EXTENSIONS[g].test(f.name)) || null;
+
 async function chargerFichier(f) {
   if (!f || etat.enCours) return;
-  if (!f.type.startsWith("image/") && !f.type.startsWith("video/")) {
-    messageSession("Ce fichier n'est pas reconnu comme une vidéo ou une photo. Essayez un fichier MP4, WebM, JPG ou PNG.");
+  const genre = genreFichier(f);
+  if (!genre) {
+    messageSession("Ce fichier n'est pas reconnu comme une vidéo ou une photo. Essaie un fichier MP4, WebM, JPG ou PNG.");
     return;
   }
   // Les paramètres de l'exemple ne deviennent jamais ceux d'un poste réel.
@@ -729,7 +753,7 @@ async function chargerFichier(f) {
   etat.abandon = controleur;
   etat.enCours = true;
   etat.contexteVerifie = false;
-  etat.mode = f.type.startsWith("image/") ? "image" : "video";
+  etat.mode = genre;
   $("#nomMedia").textContent = f.name;
   messageSession();
   el.etatVide.hidden = true;
@@ -744,6 +768,7 @@ async function chargerFichier(f) {
      qui ne suit personne, et qui donne l'air d'un calque mal aligné. */
   etat.analyse = null;
   etat.niosh = { origine: null, destination: null };
+  etat.saisies.clear();
   ecrireReperes();
   etat.t = 0;
   etat.lecture = false;
@@ -763,13 +788,13 @@ async function chargerFichier(f) {
   }]));
   try {
     let resultat;
-    if (f.type.startsWith("image/")) {
-      etat.mode = "image";
+    if (genre === "image") {
       el.video.hidden = true; el.photo.hidden = false; el.photo.src = url;
-      await el.photo.decode();
+      await el.photo.decode().catch(() => {
+        throw new ErreurClaire("Ce navigateur ne peut pas ouvrir cette photo. Essaie un fichier JPG ou PNG.");
+      });
       resultat = await analyserImage(el.photo, params, suiviActif);
     } else {
-      etat.mode = "video";
       // Un nouveau flux recommence à zéro et ne reprend pas le suivi du sujet précédent.
       libererDetecteur();
       el.photo.hidden = true; el.video.hidden = false; el.video.src = url;
@@ -787,7 +812,7 @@ async function chargerFichier(f) {
       etat.analyse = null;
       effacerCalque();
       viderPanneau();
-      messageSession("Aucune personne détectée. Essayez une vue plus dégagée, avec une personne entière et suffisamment grande dans le cadre.");
+      messageSession("Aucune personne détectée. Essaie une vue plus dégagée, avec une personne entière et suffisamment grande dans le cadre.");
       return;
     }
     el.progres.hidden = true;
@@ -797,7 +822,8 @@ async function chargerFichier(f) {
     majAvis();
     majSynthese();
     dessinerInstant(0);
-    if (!etat.analyse.synthese) messageSession("Les repères sont trop peu visibles pour produire une synthèse. Examinez le squelette et essayez une prise de vue plus dégagée.");
+    if (!etat.analyse.synthese) messageSession("Les repères sont trop peu visibles pour produire une synthèse. Examine le squelette et essaie une prise de vue plus dégagée.");
+    else if (etat.analyse.arret) messageSession(`${phraseArret(etat.analyse.arret)} Les scores ne portent que sur cette partie.`);
   } catch (e) {
     if (e.name !== "AbortError") console.error(e);
     /* On efface tout : laisser le squelette et la cote de la démonstration
@@ -806,8 +832,9 @@ async function chargerFichier(f) {
     etat.analyse = null;
     effacerCalque();
     viderPanneau();
-    messageSession(e.name === "AbortError" ? "Analyse arrêtée. Aucun résultat partiel n'est présenté. Vous pouvez importer un fichier à nouveau."
-      : `L'analyse n'a pas abouti : ${e.message}. Vous pouvez réessayer avec un autre fichier.`);
+    messageSession(e.name === "AbortError" ? "Analyse arrêtée. Aucun résultat partiel n'est présenté. Tu peux importer un fichier à nouveau."
+      : e instanceof ErreurClaire ? e.message
+      : `L'analyse n'a pas abouti. Réessaie, ou choisis un autre fichier. Détail : ${e.message}`);
   } finally {
     etat.enCours = false;
     el.progres.hidden = true;
@@ -815,6 +842,8 @@ async function chargerFichier(f) {
     majInterface();
   }
 }
+
+const phraseArret = a => `Analyse incomplète : la vidéo n'a pu être lue que jusqu'à ${secondes(a.t)} sur ${secondes(a.duree)}.`;
 
 /** Remet le panneau à zéro : aucune valeur affichée ne doit survivre à un échec. */
 function viderPanneau() {
@@ -905,48 +934,82 @@ function proposerLevage() {
   if (!sug) return;
   etat.niosh.origine = relever(sug.origine);
   etat.niosh.destination = relever(sug.destination);
+  etat.saisies.clear();
   ecrireReperes();
 }
 
 function ecrireReperes() {
   for (const [cle, prefixe] of [["origine", "o"], ["destination", "d"]]) {
     const r = etat.niosh[cle];
-    $("#" + prefixe + "H").value = r ? r.H : "";
-    $("#" + prefixe + "V").value = r ? r.V : "";
-    $("#" + prefixe + "A").value = r ? r.A : "";
+    /* Un angle non mesuré laisse la case vide : écrit quand même, il passerait pour une mesure.
+       Une valeur corrigée à la main reste celle de l'observateur. */
+    const releve = { H: r?.H, V: r?.V, A: r?.fiableA ? r.A : null };
+    for (const [m, valeur] of Object.entries(releve)) {
+      if (!etat.saisies.has(prefixe + m)) $("#" + prefixe + m).value = Number.isFinite(valeur) ? valeur : "";
+    }
     $("#" + prefixe + "T").textContent = r
-      ? `relevé à ${r.t.toFixed(1).replace(".", ",")} s${r.fiableA ? "" : " · pieds hors cadre, angle non mesuré"}`
+      ? `relevé à ${r.t.toFixed(1).replace(".", ",")} s${r.fiable ? ""
+          : r.fiableA ? " · mains peu visibles : vérifie H, V et A"
+          : " · pieds hors cadre : entre l'angle A, vérifie H et V"}`
       : "non défini";
   }
+}
+
+/** Une case vide, ou un nombre impossible, est une mesure absente : jamais un zéro. */
+function lireMesure(id) {
+  const texte = $("#" + id).value.trim();
+  return texte === "" || !(+texte >= 0) ? NaN : +texte;
 }
 
 function lireReperes() {
   const lire = p => ({
     t: etat.niosh[p === "o" ? "origine" : "destination"]?.t ?? null,
-    H: +$("#" + p + "H").value, V: +$("#" + p + "V").value, A: +$("#" + p + "A").value
+    H: lireMesure(p + "H"), V: lireMesure(p + "V"), A: lireMesure(p + "A")
   });
   return { origine: lire("o"), destination: lire("d") };
 }
 
-/** Le calcul NIOSH courant, ou null tant que le levage n'est pas repéré. */
-function resultatNiosh() {
-  if (!etat.analyse || etat.mode === "image" || !etat.niosh.origine) return null;
-  const r = lireReperes();
-  return calculerNIOSH({
-    origine: r.origine, destination: r.destination,
+function entreesNiosh() {
+  return {
+    ...lireReperes(),
     controleDestination: $("#controleDestination").checked,
     poids: +$("#poidsCharge").value,
     frequence: +$("#frequence").value,
     duree: $("#dureeTache").value,
     prise: $("#priseNiosh").value
-  });
+  };
+}
+
+/** Le calcul NIOSH courant, ou null tant qu'il manque une mesure du levage. */
+function resultatNiosh() {
+  if (!etat.analyse || etat.mode === "image") return null;
+  const e = entreesNiosh();
+  return mesuresManquantes(e).length ? null : calculerNIOSH(e);
+}
+
+/** Dit quelles cases remplir, là où l'on saisit et là où l'on attend le résultat. */
+function majManques() {
+  const manque = etat.analyse && etat.mode !== "image" ? mesuresManquantes(entreesNiosh()) : [];
+  const liste = [["origine", "à la saisie"], ["destination", "à la dépose"]].map(([point, lieu]) => {
+    const cles = manque.filter(m => m.point === point).map(m => m.cle);
+    return cles.length ? `${cles.join(", ")} ${lieu}` : "";
+  }).filter(Boolean).join(" ; ");
+  $("#manqueSaisie").textContent = liste ? `À compléter pour calculer l'indice : ${liste}.` : "";
+  $("#manqueResultat").textContent = liste
+    ? `Aucun indice de levage pour l'instant. À compléter dans « Contexte de la tâche » : ${liste}.` : "";
+  $("#manqueSaisie").hidden = $("#manqueResultat").hidden = !liste || etat.methode !== "niosh";
 }
 
 function majPanneauNiosh() {
   if (!etat.analyse) return;
   const r = lireReperes();
   const res = resultatNiosh();
-  if (!res) return;
+  dessinerHauteurMains(el.chrono, etat.analyse, {
+    curseur: etat.t, origine: r.origine.t, destination: r.destination.t
+  });
+  el.noteChrono.textContent = "Hauteur des mains au-dessus du sol. Place-toi sur une image, puis marque la saisie ou la dépose.";
+  el.chronoLegende.innerHTML = "";
+  if (!res) return;                 // majInterface() masque alors le résultat précédent
 
   const fini = Number.isFinite(res.il);
   const texte = fini ? res.il.toFixed(1).replace(".", ",") : "∞";
@@ -963,10 +1026,10 @@ function majPanneauNiosh() {
   const MESURE = {
     HM: () => `${Math.round(r[res.gouverne].H)} cm du corps`,
     VM: () => `mains à ${Math.round(r[res.gouverne].V)} cm`,
-    DM: () => `${Math.round(res.D)} cm de montée`,
+    DM: () => `${Math.round(res.D)} cm de déplacement`,
     AM: () => `${Math.round(r[res.gouverne].A)}° de torsion`,
     FM: () => `${$("#frequence").value}/min · ${$("#dureeTache").selectedOptions[0].text.toLowerCase()}`,
-    CM: () => $("#priseNiosh").selectedOptions[0].text.split(" — ")[0]
+    CM: () => $("#priseNiosh").selectedOptions[0].text.split(" : ")[0]
   };
   $("#corpsMult").innerHTML = Object.entries(res.multiplicateurs).map(([cle, m]) => {
     const pire = cle === res.pire.nom;
@@ -984,12 +1047,6 @@ function majPanneauNiosh() {
     `23 kg × ${Object.values(res.multiplicateurs).map(m => m.valeur.toFixed(2).replace(".", ",")).join(" × ")} `
     + `= <b>${res.plr.toFixed(1).replace(".", ",")} kg</b> · indice ${fini ? res.il.toFixed(2).replace(".", ",") : "∞"} `
     + `(point le plus défavorable : ${res.gouverne})` + horsDomaine;
-
-  dessinerHauteurMains(el.chrono, etat.analyse, {
-    curseur: etat.t, origine: r.origine.t, destination: r.destination.t
-  });
-  el.noteChrono.textContent = "Hauteur des mains au-dessus du sol. Placez-vous sur une image, puis marquez la saisie ou la dépose.";
-  el.chronoLegende.innerHTML = "";
 }
 
 /* Le poids de la charge est un fait physique unique : REBA et NIOSH le
@@ -1015,17 +1072,18 @@ function pertinence(cle, image, niosh) {
   if (cle === "reba") {
     if (assis) return "Conçue pour le corps entier debout ; RULA est plus fine sur un poste assis.";
     return charge > 0
-      ? "Adaptée — posture et charge, corps entier."
+      ? "Adaptée : posture et charge, corps entier."
       : "Adaptée à la posture. Sans charge déclarée, elle n'évalue que le geste.";
   }
   if (cle === "rula") {
     if (charge > 10) return "Hors de son domaine : son score de force plafonne à 10 kg, elle sature ici.";
-    if (assis) return "Adaptée — poste assis, membre supérieur.";
+    if (assis) return "Adaptée : poste assis, membre supérieur.";
     return "Adaptée au membre supérieur et aux gestes répétés.";
   }
-  if (!niosh) return "Levage non repéré. Ouvrez l'onglet NIOSH pour poser la saisie et la dépose.";
+  if (etat.mode === "image") return "Une photo ne montre pas un levage entier. Utilise une vidéo.";
+  if (!niosh) return "Levage à compléter. Choisis NIOSH, puis entre les mesures de la saisie et de la dépose.";
   if (niosh.horsDomaine.length) return "Hors domaine : " + niosh.horsDomaine[0].motif + ".";
-  return `Adaptée — levage. ${niosh.plr.toFixed(1).replace(".", ",")} kg admissibles.`;
+  return `Adaptée : levage. ${niosh.plr.toFixed(1).replace(".", ",")} kg admissibles.`;
 }
 
 function majSynoptique(image) {
@@ -1042,16 +1100,16 @@ function majSynoptique(image) {
       risque: niosh ? niosh.risque : null, dispo: !!niosh }
   ];
 
-  $("#synoptique").innerHTML = lignes.map(l => `
+  reecrire($("#synoptique"), "methode", lignes.map(l => `
     <button type="button" class="syn-ligne ${l.cle === etat.methode ? "actif" : ""} ${l.dispo ? "" : "syn-hs"}"
-            data-methode="${l.cle}">
+            data-methode="${l.cle}" aria-pressed="${l.cle === etat.methode}">
       <span class="syn-cote" style="${l.risque ? `color:${COULEURS_NIVEAU[l.risque.couleur]}` : ""}">${l.cote}${l.cle !== "niosh" ? `<small> / ${l.cle === "reba" ? "15" : "7"}</small>` : ""}</span>
       <span class="syn-corps">
         <span class="syn-nom"><b>${l.nom}</b> <span class="discret">· ${l.sous}</span>${
-          l.risque ? ` — <span style="color:${COULEURS_NIVEAU[l.risque.couleur]}">${l.risque.libelle.toLowerCase()}</span>` : ""}</span>
+          l.risque ? ` : <span style="color:${COULEURS_NIVEAU[l.risque.couleur]}">${l.risque.libelle.toLowerCase()}</span>` : ""}</span>
         <span class="syn-note">${pertinence(l.cle, image, niosh)}</span>
       </span>
-    </button>`).join("");
+    </button>`).join(""));
 
   $("#synoptique").querySelectorAll(".syn-ligne").forEach(b =>
     b.addEventListener("click", () => choisirMethode(b.dataset.methode)));
@@ -1228,6 +1286,7 @@ el.exportJson.addEventListener("click", () => {
     source: etat.mode === "demo" ? "séquence de démonstration (postures simulées)" : etat.mode,
     fichier: etat.mode === "demo" ? null : $("#nomMedia").textContent,
     contexte_verifie: etat.contexteVerifie,
+    analyse_incomplete: etat.analyse.arret || null,
     niosh: etat.methode === "niosh" ? { resultat: resultatNiosh(), reperes: lireReperes(),
       poids: +$("#poidsCharge").value, frequence: +$("#frequence").value, duree: $("#dureeTache").value,
       prise: $("#priseNiosh").value, controle_destination: $("#controleDestination").checked } : null,
@@ -1262,8 +1321,11 @@ el.exportJson.addEventListener("click", () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `evaluation-${etat.methode}-${dateDuJour()}.json`;
+  document.body.append(a);
   a.click();
-  URL.revokeObjectURL(a.href);
+  a.remove();
+  /* Libérée tout de suite, l'adresse peut disparaître avant le début de l'enregistrement. */
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 });
 
 /* Repères du levage : marquage depuis l'image courante, puis recalcul immédiat. */
@@ -1273,6 +1335,7 @@ for (const [bouton, cle] of [["#marquerOrigine", "origine"], ["#marquerDestinati
     const r = relever(etat.t);
     if (!r) return;
     etat.niosh[cle] = r;
+    for (const m of "HVA") etat.saisies.delete(cle[0] + m);
     ecrireReperes();
     majPanneauNiosh();
     majSynoptique(imageALInstant(etat.analyse, etat.t));
@@ -1283,6 +1346,7 @@ for (const [bouton, cle] of [["#marquerOrigine", "origine"], ["#marquerDestinati
 for (const id of ["oH", "oV", "oA", "dH", "dV", "dA", "poidsCharge", "frequence",
                   "dureeTache", "priseNiosh", "controleDestination"]) {
   $("#" + id).addEventListener("input", () => {
+    if (/^[od][HVA]$/.test(id)) etat.saisies.add(id);
     if (id === "poidsCharge") synchroniserPoids("niosh");
     majSorties();
     /* Le poids sert aux trois méthodes : on recote, pas seulement NIOSH. */
@@ -1356,12 +1420,13 @@ async function preparerRapport() {
   const photo = etat.mode === "image";
   const demo = etat.mode === "demo";
 
-  $("#rapTitre").textContent = demo ? "Démonstration — postures simulées" : "Évaluation ergonomique du poste";
+  $("#rapTitre").textContent = demo ? "Démonstration : postures simulées" : "Évaluation ergonomique du poste";
   $("#rapSousTitre").textContent =
     (photo ? "Analyse photo · une posture observée" : `${demo ? "Exemple simulé" : "Analyse vidéo"} · ${a.images.length} images évaluées`)
     + (s.ignorees ? ` · ${s.ignorees} écartées faute de repères visibles` : "")
     + (!photo && !demo ? ` · échantillonnage ${a.params.echantillonnage || 6}/s` : "")
-    + ` · ${M.nom} · contexte ${etat.contexteVerifie ? "vérifié par l'observateur" : "à vérifier"}`;
+    + ` · ${M.nom} · contexte ${etat.contexteVerifie ? "vérifié par l'observateur" : "à vérifier"}`
+    + (a.arret ? `. ${phraseArret(a.arret)}` : "");
 
   const id = [
     ["Poste", $("#idPoste").value], ["Travailleur", $("#idTravailleur").value],
@@ -1388,7 +1453,7 @@ async function preparerRapport() {
   $("#rapLectures").innerHTML = lignes.map(l =>
     `<div class="rap-lec" style="border-left-color:${COULEURS_NIVEAU[l.r.couleur]}">
        <b>${l.v}</b> <span style="display:inline;font-size:8.5pt">${l.e}</span>
-       <span><b style="font-size:9.5pt">${l.n}</b> · ${l.s} — ${l.r.libelle.toLowerCase()}</span>
+       <span><b style="font-size:9.5pt">${l.n}</b> · ${l.s} : ${l.r.libelle.toLowerCase()}</span>
        <span>${l.r.action}</span>
      </div>`).join("");
 
@@ -1396,7 +1461,7 @@ async function preparerRapport() {
   $("#rapSynthese").innerHTML = `
     <h2>Synthèse de la séquence · ${M.levage ? "REBA" : M.nom}</h2>
     <div class="rap-stats">
-      <div><b>${s.median}</b><span>Score médian — la posture habituelle</span></div>
+      <div><b>${s.median}</b><span>Score médian : la posture habituelle</span></div>
       <div><b>${s.max}</b><span>Pire score, à ${s.pire.t.toFixed(1).replace(".", ",")} s</span></div>
       <div><b>${s.p90}</b><span>9<sup>e</sup> décile</span></div>
       <div><b>${a.images.length}</b><span>Images évaluées</span></div>
@@ -1421,14 +1486,14 @@ async function preparerRapport() {
         <td>${seg.cote} / ${seg.max}</td>
         <td>${ETIQUETTES_SEVERITE[severite(seg.cote, seg.max)]}</td></tr>`;
     }).join("")}</tbody></table>
-    ${niosh ? `<h2>Levage — équation révisée du NIOSH</h2>
+    ${niosh ? `<h2>Levage : équation révisée du NIOSH</h2>
       <table><thead><tr><th>Multiplicateur</th><th>Mesure</th><th>Valeur</th></tr></thead><tbody>
       ${Object.entries(niosh.multiplicateurs).map(([k, m]) =>
         `<tr><td>${ETIQ_MULT[k]}</td><td>${k === "HM" ? Math.round(lireReperes()[niosh.gouverne].H) + " cm du corps"
           : k === "VM" ? "mains à " + Math.round(lireReperes()[niosh.gouverne].V) + " cm"
-          : k === "DM" ? Math.round(niosh.D) + " cm de montée"
+          : k === "DM" ? Math.round(niosh.D) + " cm de déplacement"
           : k === "AM" ? Math.round(lireReperes()[niosh.gouverne].A) + "° de torsion"
-          : k === "FM" ? $("#frequence").value + "/min" : $("#priseNiosh").selectedOptions[0].text.split(" — ")[0]}</td>
+          : k === "FM" ? $("#frequence").value + "/min" : $("#priseNiosh").selectedOptions[0].text.split(" : ")[0]}</td>
         <td>${m.valeur.toFixed(2).replace(".", ",")}</td></tr>`).join("")}
       </tbody></table>
       <p class="rap-legende">Poids limite recommandé ${niosh.plr.toFixed(1).replace(".", ",")} kg
@@ -1436,18 +1501,18 @@ async function preparerRapport() {
 
   const p = a.params;
   $("#rapPied").innerHTML = `
-    <b>Visibilité des repères</b> — ${texteHTML(decrireQualite(pire, { demo }).titre)}.
+    <b>Visibilité des repères :</b> ${texteHTML(decrireQualite(pire, { demo }).titre)}.
     ${texteHTML(decrireQualite(pire, { demo }).avertissements.join(" "))}<br>
-    <b>Paramètres déclarés</b> — charge ${p.chargeKg || 0} kg ·
+    <b>Paramètres déclarés :</b> charge ${p.chargeKg || 0} kg ·
     prise ${["bonne", "correcte", "mauvaise", "inacceptable"][p.prise || 0]} ·
     ${[p.statique && "posture tenue", p.repete && "geste répété", p.instable && "amplitude brusque"]
       .filter(Boolean).join(", ") || "activité non majorée"} ·
     côté ${p.cote === "auto" ? "automatique" : p.cote === "G" ? "gauche" : "droit"}.<br>
-    <b>Portée et limites</b> — Les angles sont mesurés sur une estimation de pose à partir d'une
+    <b>Portée et limites :</b> Les angles sont mesurés sur une estimation de pose à partir d'une
     seule caméra. La charge, la prise et la nature de l'activité sont déclarées par l'observateur, non
     mesurées. Le score du poignet est le moins fiable. Une évaluation reste un jugement professionnel :
     cet outil l'accélère et la rend reproductible, il ne la remplace pas.<br>
-    <b>Méthodes</b> — REBA : Hignett &amp; McAtamney, Applied Ergonomics 31 (2000).
+    <b>Méthodes :</b> REBA : Hignett &amp; McAtamney, Applied Ergonomics 31 (2000).
     RULA : McAtamney &amp; Corlett, Applied Ergonomics 24 (1993).
     NIOSH : Waters, Putz-Anderson, Garg &amp; Fine, Ergonomics 36 (1993).`;
   return true;

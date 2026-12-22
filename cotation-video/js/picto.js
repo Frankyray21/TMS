@@ -27,8 +27,8 @@ import { COULEURS } from "./rendu.js";
    les appliquent réellement. Ce sont des données : copiées telles quelles. */
 export const BANDES = {
   reba: {
-    tronc:     { min: -40, max: 90, b: [[-40,-20,3],[-20,20,2],[20,60,3],[60,90,4]] },
-    cou:       { min: -30, max: 60, b: [[-30,0,2],[0,20,1],[20,60,2]] },
+    tronc:     { min: -40, max: 90, b: [[-40,-20,3],[-20,-5,2],[-5,5,1],[5,20,2],[20,60,3],[60,90,4]] },
+    cou:       { min: -30, max: 60, b: [[-30,-5,2],[-5,20,1],[20,60,2]] },
     jambes:    { min: 0, max: 120, b: [[0,30,1],[30,60,2],[60,120,3]], majoration: true },
     bras:      { min: -45, max: 140, b: [[-45,-20,2],[-20,20,1],[20,45,2],[45,90,3],[90,140,4]] },
     avantBras: { min: 0, max: 160, b: [[0,60,2],[60,100,1],[100,160,2]] },
@@ -36,7 +36,7 @@ export const BANDES = {
   },
   rula: {
     tronc:     { min: -60, max: 90, b: [[-60,-20,3],[-20,-5,2],[-5,5,1],[5,20,2],[20,60,3],[60,90,4]] },
-    cou:       { min: -30, max: 60, b: [[-30,0,4],[0,10,1],[10,20,2],[20,60,3]] },
+    cou:       { min: -30, max: 60, b: [[-30,-5,4],[-5,10,1],[10,20,2],[20,60,3]] },
     bras:      { min: -45, max: 140, b: [[-45,-20,2],[-20,20,1],[20,45,2],[45,90,3],[90,140,4]] },
     avantBras: { min: 0, max: 160, b: [[0,60,2],[60,100,1],[100,160,2]] },
     poignet:   { min: -45, max: 45, b: [[-45,-15,3],[-15,-2,2],[-2,2,1],[2,15,2],[15,45,3]] }
@@ -757,8 +757,8 @@ export function pictogramme(cle, methode, valeur, maxCote, { base, cote } = {}) 
   if (d.majoration || !Number.isFinite(base)) iBande = parAngle();
   else {
     iBande = d.b.findIndex(([a, z, c]) => vb >= a && vb <= z && c === base);
-    /* Aucune bande ne porte cette base — le « tronc droit » de REBA vaut 1 en
-       un point que la feuille ne dessine pas : on n'en cercle aucune. */
+    /* Aucune bande ne porte cette base (RULA, assis avec appui : 1 jusqu'à
+       20°) : on n'en cercle aucune. */
   }
   const decal = d.majoration && Number.isFinite(base) ? base - 1 : 0;
   /* La figure prend la couleur du score entier de la fiche — majorations

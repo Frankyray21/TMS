@@ -60,3 +60,14 @@ test('page inconnue hors ligne : renvoi à l\'accueil à sa propre adresse', asy
   b.ctx.Response = { redirect: (u, s) => ({ redirige: u, status: s }) };
   assert.equal((await b.demander('evaluation/inconnu.html', 'navigate')).redirige, '/TMS/');
 });
+
+test('cotation vidéo sans réseau : un message clair en français et en anglais, et le retour au site', async () => {
+  const b = banc(panne);
+  const r = await b.demander('cotation-video/', 'navigate');
+  assert.ok(r, 'la page n\'est plus laissée à l\'erreur du navigateur');
+  const html = await r.text();
+  assert.match(html, /Cet outil a besoin d'Internet\./); assert.match(html, /This tool needs the Internet\./); assert.match(html, /href="\.\.\/"/);
+  assert.equal(await b.demander('cotation-video/js/app.js', 'no-cors'), undefined, 'ses fichiers restent au réseau');
+  const enLigne = banc(async () => new Response('outil'));
+  assert.equal(await (await enLigne.demander('cotation-video/', 'navigate')).text(), 'outil');
+});

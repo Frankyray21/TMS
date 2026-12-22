@@ -35,9 +35,11 @@ La reprise automatique a été supprimée : une signature reste uniquement dans
 l’onglet courant. Après fermeture, le travailleur signe à nouveau si un envoi
 reste nécessaire. Le reçu local contient des métadonnées, pas le tracé.
 
-L’API existante n’offre pas de clé d’idempotence. Une réponse perdue peut donc
-correspondre à un enregistrement effectué côté serveur : l’interface avertit
-et demande de vérifier auprès du responsable avant toute nouvelle tentative.
+Une réponse perdue peut correspondre à un enregistrement déjà fait. Le renvoi
+est sans danger : le Worker reconnaît le même nom, la même date, le même score
+et la même personne, et rend la ligne existante (`tests/worker-doublon.test.mjs`).
+Le navigateur garde donc la date du premier essai. Limite : si le premier envoi
+est encore en cours d’écriture au moment du renvoi, deux lignes restent possibles.
 Annuler un appel ne retire pas une attestation déjà reçue par le service.
 
 Les anciens parcours restent accessibles avec une notice ; leurs validations

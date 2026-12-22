@@ -20,22 +20,22 @@
     lbl: 'My progress', done: 'Training complete ✓', prev: 'Previous', next: 'Next', nextPart: 'Next part', finish: 'Finish ✓',
     attEy: 'Certificate', attH: 'Your training certificate',
     gateMsg: 'Complete the 5 parts to unlock your certificate.', gateFrac: 'parts done',
-    congrats: 'Congratulations — you completed the training!', nameLbl: 'Your full name', namePh: 'First and last name',
+    congrats: 'Congratulations, you completed the training!', nameLbl: 'Your full name', namePh: 'First and last name',
     gen: 'Generate / print (save as PDF)', certTitle: 'TRAINING CERTIFICATE', certSub: 'Prevention of musculoskeletal disorders (MSD)',
     certTo: 'Awarded to', certOn: 'On', certScore: 'Quiz score', certOrg: 'Machines Roger International',
-    empHint: 'Start typing your name, then pick it from the list', empLinked: 'Linked to your employee file ✓', empNone: 'No match — your name will be saved as typed',
+    empHint: 'Start typing your name, then pick it from the list', empLinked: 'Linked to your employee file ✓', empNone: 'No match: your name will be saved as typed',
     validatedH: 'Training validated ✓', validatedP: 'Recorded. Thanks for completing the training!',
-    sending: 'Sending your certificate…', notSent: 'Not sent: your certificate has not been recorded yet. Stay on this page, check the connection, then try again.', retry: 'Try again'
+    sending: 'Sending your certificate…', notSent: 'Sending not confirmed. Stay on this page, check the connection, then try again. Your certificate will not be counted twice.', retry: 'Try again'
   } : {
     lbl: 'Ma progression', done: 'Formation terminée ✓', prev: 'Précédent', next: 'Suivant', nextPart: 'Partie suivante', finish: 'Terminer ✓',
     attEy: 'Attestation', attH: 'Ton attestation de formation',
     gateMsg: 'Termine les 5 parties pour débloquer ton attestation.', gateFrac: 'parties faites',
-    congrats: 'Félicitations — tu as complété la formation !', nameLbl: 'Ton nom complet', namePh: 'Prénom et nom',
+    congrats: 'Félicitations, tu as complété la formation !', nameLbl: 'Ton nom complet', namePh: 'Prénom et nom',
     gen: 'Générer / imprimer (enregistrer en PDF)', certTitle: 'ATTESTATION DE FORMATION', certSub: 'Prévention des troubles musculosquelettiques (TMS)',
     certTo: 'Délivrée à', certOn: 'Le', certScore: 'Score au quiz', certOrg: 'Machines Roger International',
-    empHint: 'Commence à taper ton nom, puis choisis-le dans la liste', empLinked: 'Relié à ton dossier employé ✓', empNone: 'Aucune correspondance — ton nom sera enregistré tel quel',
+    empHint: 'Commence à taper ton nom, puis choisis-le dans la liste', empLinked: 'Relié à ton dossier employé ✓', empNone: 'Aucune correspondance : ton nom sera enregistré tel quel',
     validatedH: 'Formation validée ✓', validatedP: 'Enregistrée. Merci pour ta participation !',
-    sending: 'Envoi de ton attestation…', notSent: 'Pas envoyée : ton attestation n’est pas encore enregistrée. Reste sur cette page, vérifie la connexion, puis réessaie.', retry: 'Réessayer'
+    sending: 'Envoi de ton attestation…', notSent: 'Envoi non confirmé. Reste sur cette page, vérifie la connexion, puis réessaie. Ton attestation ne sera pas comptée deux fois.', retry: 'Réessayer'
   };
 
   /* Date du jour sur l'appareil. toISOString() donne la date UTC : au Québec, une formation
@@ -46,7 +46,9 @@
   }
 
   function getDone() { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter(function (n) { return n >= 1 && n <= TOTAL; }); } catch (e) { return []; } }
-  function saveDone(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  /* Mémoire pleine ou bloquée : session.js avertit le travailleur (les 5 parties sont 5 pages). */
+  function garder(k, v) { try { localStorage.setItem(k, v); } catch (e) { try { window.dispatchEvent(new Event('tms:stockage-refuse')); } catch (e2) {} } }
+  function saveDone(a) { garder(KEY, JSON.stringify(a)); }
   function markPartDone() { var d = getDone(); if (d.indexOf(PART) < 0) { d.push(PART); saveDone(d); } renderProg(); }
   function allDone() { return getDone().length >= TOTAL; }
   function getQuiz() { try { return JSON.parse(localStorage.getItem(QKEY) || 'null'); } catch (e) { return null; } }
@@ -80,7 +82,7 @@
       var m = (live.textContent || '').match(/\d+/);
       if (!m) return;
       var rec = { score: parseInt(m[0], 10), total: 10, date: dateLocale() };
-      try { localStorage.setItem(QKEY, JSON.stringify(rec)); } catch (e) {}
+      garder(QKEY, JSON.stringify(rec));
     }
     new MutationObserver(grab).observe(res, { attributes: true, attributeFilter: ['hidden'], childList: true });
     grab();
@@ -115,13 +117,18 @@
     var payload = { name: name, lang: EN ? 'EN' : 'FR', date: dateLocale(), score: q ? (q.score + '/' + q.total) : '', employeeId: employeeId || '', image: image || '' };
     /* Pas de keepalive : l'image peut dépasser la limite des requêtes keepalive
        (la page reste affichée, la requête a le temps de se terminer). */
+    /* Réseau qui ne répond plus : on arrête après 20 s et « Réessayer » apparaît,
+       au lieu d'un « Envoi… » sans fin. Le Worker reconnaît un renvoi. */
+    var ctrl = null, minuterie = null;
+    try { ctrl = new AbortController(); minuterie = setTimeout(function () { ctrl.abort(); }, 20000); } catch (e) {}
+    function fin(ok) { if (minuterie) clearTimeout(minuterie); fini(ok); }
     try {
-      fetch(ATTEST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      fetch(ATTEST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
         .then(function (r) {
-          if (r && r.ok) { try { localStorage.setItem(SKEY, sig); } catch (e) {} fini(true); }
-          else fini(false);
-        }, function () { fini(false); });
-    } catch (e) { fini(false); }
+          if (r && r.ok) { try { localStorage.setItem(SKEY, sig); } catch (e) {} fin(true); }
+          else fin(false);
+        }, function () { fin(false); });
+    } catch (e) { fin(false); }
   }
   function renderAttestGate() {
     var g = document.getElementById('attGate'); if (!g) return;
@@ -233,16 +240,18 @@
   }
 
   /* Génère le PNG du certificat (#certDoc) puis envoie l'attestation. Tolérant :
-     si la capture échoue, l'attestation part quand même (sans image). */
+     si la capture échoue ou dure plus de 4 s, l'attestation part sans image. */
   function captureCertThenSend(nm, q, empId, fini) {
-    var cert = document.getElementById('certDoc');
-    if (!cert || !ATTEST_ENDPOINT) { sendAttestation(nm, q, empId, '', fini); return; }
+    var cert = document.getElementById('certDoc'), parti = false;
+    function partir(image) { if (parti) return; parti = true; sendAttestation(nm, q, empId, image || '', fini); }
+    if (!cert || !ATTEST_ENDPOINT) { partir(''); return; }
+    setTimeout(function () { partir(''); }, 4000);
     loadScreenshotLib(function () {
       var ms = window.modernScreenshot;
-      if (!ms || !ms.domToPng) { sendAttestation(nm, q, empId, '', fini); return; }
-      ms.domToPng(cert, { scale: 2, backgroundColor: '#ffffff' })
-        .then(function (dataUrl) { sendAttestation(nm, q, empId, dataUrl || '', fini); })
-        .catch(function () { sendAttestation(nm, q, empId, '', fini); });
+      if (parti) return;
+      if (!ms || !ms.domToPng) { partir(''); return; }
+      try { ms.domToPng(cert, { scale: 2, backgroundColor: '#ffffff' }).then(partir, function () { partir(''); }); }
+      catch (e) { partir(''); }
     });
   }
   function loadScreenshotLib(cb) {
@@ -315,11 +324,22 @@
     bar.querySelector('.fn-prev').addEventListener('click', goPrev);
     bar.querySelector('.fn-next').addEventListener('click', goNext);
   }
+  /* Adresse vers une section précise (menu, « À revoir » du quiz) : l'étape qui la contient.
+     Les autres étapes sont masquées, le navigateur ne peut pas y défiler tout seul. */
+  function stepOfHash() {
+    if (location.hash === '#last') return steps.length - 1;
+    var el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    for (var i = 0; el && i < steps.length; i++) {
+      if (steps[i].sec === el || steps[i].block.some(function (n) { return n === el || n.contains(el); })) return i;
+    }
+    return el ? -1 : 0;
+  }
   function initSteps() {
     if (!buildSteps()) return;
     document.documentElement.classList.add('fmode');
     buildNav();
-    show(location.hash === '#last' ? steps.length - 1 : 0);
+    show(stepOfHash());
+    window.addEventListener('hashchange', function () { var i = stepOfHash(); if (location.hash && i >= 0) show(i); });
   }
 
   function init() { buildProg(); captureQuiz(); buildAttestation(); initSteps(); }

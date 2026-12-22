@@ -34,15 +34,18 @@
   /* Progression de la formation, effacée quand on passe la main à un autre travailleur. */
   var PROGRESS_KEYS = ['tms_form_progress', 'tms_form_answers', 'tms_form_name', 'tms_form_zones',
     'tms_form_times', 'tms_form_quiz', 'tms_form_done', 'tms_form_sent', 'tms_fg_sent', 'tms_fg_pending',
-    'tms_fg_apprec', 'tms_fg_resume', 'tms_fg_receipt'];
+    'tms_fg_apprec', 'tms_fg_resume', 'tms_fg_receipt',
+    /* Autoévaluation (evaluation/plan.js) : cases cochées, douleur, plan et nom sont des
+       renseignements de santé. La file « tms-plan-envois » reste : un plan enregistré part quand même. */
+    'tms-eval-coches', 'tms-eval-identite', 'tms-plan-fr', 'tms-plan-en', 'tms-plan-auto-fr', 'tms-plan-auto-en', 'tms-plan-ref'];
   var IDENTITY_KEYS = ['tms_form_sent', 'tms_fg_sent', 'tms_fg_pending', 'tms_fg_receipt'];
 
   /* ------------------------------------------------------------------ i18n */
   var STR = {
     fr: {
       chip_signin: 'S’identifier',
-      chip_aria_none: 'Aucune session active — s’identifier',
-      chip_aria_named: function (n) { return 'Session de ' + n + ' — ouvrir les options'; },
+      chip_aria_none: 'Aucune session active : s’identifier',
+      chip_aria_named: function (n) { return 'Session de ' + n + ' : ouvrir les options'; },
       panel_title: 'Ta session',
       panel_close: 'Fermer',
       who_none_title: 'Personne n’est identifié sur cet appareil',
@@ -68,18 +71,22 @@
       btn_continue_anon: 'Continuer sans m’identifier',
       btn_myformation: 'Voir ma formation guidée',
       btn_tour: 'Revoir la visite guidée',
-      shared_note: 'Cet appareil conserve une seule progression, pour la session affichée. Passer au prochain travailleur efface cette progression locale ; les attestations déjà transmises restent enregistrées.',
+      shared_note: 'Cet appareil conserve une seule progression, pour la session affichée. Passer au prochain travailleur efface cette progression et l’autoévaluation en cours ; les attestations déjà transmises restent enregistrées.',
       fix_title: 'Corriger le nom de cette session',
       fix_desc: 'Cette option garde ta progression : elle sert à corriger ton identité, pas à changer de travailleur. Tu devras signer de nouveau une attestation non transmise. Une correction ne modifie pas les attestations déjà transmises.',
       fix_cancel: 'Annuler la correction',
       fix_pending: 'Un envoi n’a pas encore été confirmé. Corriger le nom annulera cette tentative locale ; vérifie ensuite ton attestation et signe de nouveau.',
       switch_pending: 'Attention : un envoi d’attestation n’a pas encore été confirmé. Passer la main supprime cette tentative locale. Si tu veux la conserver, annule et retourne à ta formation.',
       switch_title: 'Passer au prochain travailleur ?',
-      switch_desc: 'La progression de la formation sur cet appareil sera effacée pour laisser la place au prochain travailleur. Les attestations déjà transmises à Machines Roger International, elles, restent enregistrées.',
+      switch_desc: 'La progression de la formation et l’autoévaluation en cours seront effacées de cet appareil pour laisser la place au prochain travailleur. Les attestations déjà transmises à Machines Roger International, elles, restent enregistrées.',
       switch_yes: 'Oui, passer la main',
       switch_cancel: 'Annuler',
       switch_failed: 'La session n’a pas pu être entièrement effacée sur cet appareil. Ne passe pas ce poste au prochain travailleur. Ferme les fenêtres de ce site, puis efface les données de ce site dans les paramètres du navigateur avant de le rouvrir. Cela ne supprime pas les attestations déjà transmises.',
       toast_reset: 'Session remise à zéro. À toi d’ouvrir la tienne.',
+      stock_msg: 'Cet appareil n’enregistre pas ta progression. Elle sera perdue si tu fermes cette page. Libère de l’espace ou quitte la navigation privée.',
+      stock_pages: 'Cet appareil n’enregistre pas ta progression. Elle sera perdue au prochain changement de page. Fais plutôt la formation guidée : elle tient sur une seule page.',
+      stock_guidee: 'Ouvrir la formation guidée',
+      stock_close: 'Fermer ce message',
       /* Visite guidée */
       tour_launch: 'Visite guidée',
       tour_prev: 'Précédent',
@@ -90,13 +97,13 @@
       tour_cta_formation: 'Commencer la formation guidée',
       tour_steps: {
         welcome_t: 'Bienvenue 👋',
-        welcome_b: 'Un tour de 30 secondes pour t’y retrouver. Ton corps, c’est ton premier outil de travail — voici comment ce site t’aide à le protéger.',
+        welcome_b: 'Un tour de 30 secondes pour t’y retrouver. Ton corps, c’est ton premier outil de travail. Voici comment ce site t’aide à le protéger.',
         session_t: 'À qui appartient cette session',
         session_b: 'Ton nom s’affiche ici. Sur un poste partagé, ouvre ce menu pour t’identifier ou passer la main au prochain travailleur.',
         formation_t: 'Commence par la formation guidée',
         formation_b: 'Un parcours pas à pas avec quiz, score et attestation. C’est le chemin recommandé pour les nouveaux.',
         search_t: 'Trouve un sujet en un clin d’œil',
-        search_b: 'Cherche une zone du corps, un geste ou un mot-clé — raccourci clavier « / ».',
+        search_b: 'Cherche une zone du corps, un geste ou un mot-clé. Raccourci clavier : « / ».',
         install_t: 'Emporte-le sous terre',
         install_b: 'Installe l’app pour consulter la prévention même hors ligne.',
         end_t: 'Prêt à commencer 💪',
@@ -105,8 +112,8 @@
     },
     en: {
       chip_signin: 'Sign in',
-      chip_aria_none: 'No active session — sign in',
-      chip_aria_named: function (n) { return 'Session for ' + n + ' — open options'; },
+      chip_aria_none: 'No active session: sign in',
+      chip_aria_named: function (n) { return 'Session for ' + n + ': open options'; },
       panel_title: 'Your session',
       panel_close: 'Close',
       who_none_title: 'No one is signed in on this device',
@@ -132,18 +139,22 @@
       btn_continue_anon: 'Continue without signing in',
       btn_myformation: 'Open my guided training',
       btn_tour: 'Replay the guided tour',
-      shared_note: 'This device keeps one training record for the session shown. Handing over to the next worker clears this local progress; certificates already sent stay on record.',
+      shared_note: 'This device keeps one training record for the session shown. Handing over to the next worker clears this progress and the current self-assessment; certificates already sent stay on record.',
       fix_title: 'Correct this session’s name',
       fix_desc: 'This keeps your progress: use it to correct your identity, not to change workers. You will need to sign an unsent certificate again. A correction does not change certificates already sent.',
       fix_cancel: 'Cancel the correction',
       fix_pending: 'A certificate delivery has not been confirmed. Correcting the name cancels this local attempt; check your certificate and sign again afterwards.',
       switch_pending: 'Warning: a certificate delivery has not been confirmed. Handing over removes this local attempt. To keep it, cancel and return to your training.',
       switch_title: 'Hand over to the next worker?',
-      switch_desc: 'Training progress on this device will be cleared for the next worker. Certificates already sent to Machines Roger International stay on record.',
+      switch_desc: 'Training progress and the current self-assessment on this device will be cleared for the next worker. Certificates already sent to Machines Roger International stay on record.',
       switch_yes: 'Yes, hand over',
       switch_cancel: 'Cancel',
       switch_failed: 'This device could not fully clear the session. Do not hand it over to the next worker. Close this site’s windows, then clear this site’s data in your browser settings before reopening it. This does not delete certificates already sent.',
       toast_reset: 'Session reset. Open yours to get started.',
+      stock_msg: 'This device is not saving your progress. It will be lost if you close this page. Free up space or leave private browsing.',
+      stock_pages: 'This device is not saving your progress. It will be lost when you change page. Take the guided training instead: it stays on one single page.',
+      stock_guidee: 'Open the guided training',
+      stock_close: 'Close this message',
       tour_launch: 'Guided tour',
       tour_prev: 'Back',
       tour_next: 'Next',
@@ -153,13 +164,13 @@
       tour_cta_formation: 'Start the guided training',
       tour_steps: {
         welcome_t: 'Welcome 👋',
-        welcome_b: 'A 30-second tour to find your way. Your body is your first tool — here’s how this site helps you protect it.',
+        welcome_b: 'A 30-second tour to find your way. Your body is your first tool. Here’s how this site helps you protect it.',
         session_t: 'Who this session belongs to',
         session_b: 'Your name shows here. On a shared computer, open this menu to sign in or hand over to the next worker.',
         formation_t: 'Start with the guided training',
         formation_b: 'A step-by-step path with quiz, score and certificate. It’s the recommended route for new workers.',
         search_t: 'Find a topic in a snap',
-        search_b: 'Search a body zone, a movement or a keyword — keyboard shortcut “/”.',
+        search_b: 'Search a body zone, a movement or a keyword. Keyboard shortcut: “/”.',
         install_t: 'Take it underground',
         install_b: 'Install the app to read the prevention content even offline.',
         end_t: 'Ready to go 💪',
@@ -170,9 +181,13 @@
   var T = STR[LANG];
 
   /* ------------------------------------------------------------------ utils */
-  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  /* Mémoire pleine ou bloquée : ce que le navigateur refuse reste dans cette page.
+     L'identité tient ainsi assez longtemps pour transmettre l'attestation. */
+  var memoire = {};
+  function lsGet(k) { if (memoire[k] !== undefined) return memoire[k]; try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); delete memoire[k]; } catch (e) { memoire[k] = String(v); alerteStockage(); } }
+  function lsDel(k) { delete memoire[k]; try { localStorage.removeItem(k); } catch (e) {} }
+  function stockageRefuse() { try { localStorage.setItem('tms_essai', '1'); localStorage.removeItem('tms_essai'); return false; } catch (e) { return true; } }
   function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
   function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function ssDel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
@@ -271,7 +286,11 @@
       setTimeout(function () { location.reload(); }, 0);
     }
     window.addEventListener('storage', function (e) {
-      if (!e || e.key === null || e.key === K_SESSION || e.key === K_EPOCH) syncExternal();
+      if (!e || e.key === null || e.key === K_SESSION || e.key === K_EPOCH) {
+        /* un autre onglet a parlé : sa version passe avant la copie gardée ici */
+        delete memoire[K_SESSION]; delete memoire[K_EPOCH];
+        syncExternal();
+      }
     });
     window.addEventListener('focus', syncExternal);
     function subscribe(fn) { if (typeof fn === 'function') subs.push(fn); }
@@ -577,6 +596,25 @@
     setTimeout(function () { t.classList.remove('in'); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 400); }, 3200);
   }
 
+  /* ------------------------------------------------- mémoire pleine ou bloquée */
+  /* Le travailleur doit le savoir avant de faire toute la formation pour rien.
+     Le message reste affiché jusqu'à ce qu'on le ferme, une seule fois par page. */
+  var alerteFaite = false;
+  function alerteStockage() {
+    if (alerteFaite || !document.body) return;
+    alerteFaite = true;
+    var pages = /^formation(-\d)?(\.en)?\.html?$/.test(location.pathname.split('/').pop() || '');
+    var a = document.createElement('div');
+    a.className = 'sess-alerte'; a.setAttribute('role', 'alert');
+    a.innerHTML = '<p><span aria-hidden="true">⚠ </span>' + esc(pages ? T.stock_pages : T.stock_msg) +
+      (pages ? ' <a href="' + formationHref() + '">' + esc(T.stock_guidee) + '</a>' : '') + '</p>' +
+      '<button type="button" class="sess-x" aria-label="' + esc(T.stock_close) + '">×</button>';
+    a.querySelector('button').addEventListener('click', function () { if (a.parentNode) a.parentNode.removeChild(a); });
+    document.body.appendChild(a);
+  }
+  /* Écriture refusée dans un autre script (formation guidée ou classique). */
+  window.addEventListener('tms:stockage-refuse', alerteStockage);
+
   /* ================================================================== TOUR */
   var Tour = (function () {
     var STEPS = [
@@ -738,7 +776,9 @@
     /* Visite guidée au 1er passage : page d'accueil uniquement, si rien n'est encore commencé. */
     var isHome = /(^|\/)(index(\.en)?\.html?)?$/.test(location.pathname) || document.querySelector('.hero-intro');
     var fresh = !lsGet(K_TOUR) && !TMSSession.get() && !lsGet('tms_form_progress');
-    if (isHome && fresh) {
+    if (/^formation/.test(location.pathname.split('/').pop() || '') && stockageRefuse()) alerteStockage();
+    /* sans mémoire, la visite reviendrait à chaque ouverture de l'accueil */
+    if (isHome && fresh && !stockageRefuse()) {
       setTimeout(function () { if (!ov || !ov.classList.contains('open')) Tour.start(); }, 900);
     }
   }

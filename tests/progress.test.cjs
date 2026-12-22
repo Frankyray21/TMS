@@ -45,7 +45,7 @@ for (const language of ['fr', 'en']) {
     assert.doesNotMatch(html, /data-act="reset"/);
     assert.doesNotMatch(html, language === 'fr' ? />En cours</ : />In progress</);
     assert.match(html, language === 'fr' ? /Commencer la formation/ : /Start the training/);
-    assert.match(html, /0 \/ 21/);
+    assert.match(html, /0 \/ 24/);
     assert.equal(api.resumeIndex(), 0);
   });
 
@@ -156,7 +156,7 @@ for (const language of ['fr', 'en']) {
     const { api } = course(language);
     api.steps().forEach(api.rememberStep);
     api.MODULES.forEach(api.syncModulePass);
-    assert.equal(api.resume().visited.length, 21);
+    assert.equal(api.resume().visited.length, 24);
     assert.equal(api.state.completed.length, 0);
     const module = api.MODULES[0];
     api.state.answers[module.id] = Object.fromEntries(module.quiz.map((question, i) => [i, i < 3 ? question.answer : (question.answer + 1) % question.options.length]));

@@ -17,7 +17,7 @@ import { extraireAngles } from "./angles.js";
 import { calculerREBA, synthetiser, NIVEAUX as NIVEAUX_REBA } from "./reba.js";
 import { calculerRULA, NIVEAUX as NIVEAUX_RULA } from "./rula.js";
 import { mesuresLevage } from "./mesures.js";
-import { DEFAUTS } from "./config.js";
+import { DEFAUTS, ErreurClaire } from "./config.js";
 
 /* Hypothèses de repli quand les jambes ne sont pas dans le cadre. */
 const POSTURES_JAMBES = {
@@ -52,9 +52,10 @@ const CANAUX = [
  * demandés, l'analyse avance en arrière-plan, et sa durée ne dépend que de la
  * vitesse d'inférence.
  *
- * @param {HTMLVideoElement} video
+ * @param {HTMLVideoElement} video, déjà prête (voir pret)
  * @param {object} o — { echantillonnage, signal, onProgres }
- * @returns {Promise<Array>} images relevées : { t, ecran, monde }
+ * @returns {Promise<Array>} images relevées : { t, ecran, monde }. Le tableau porte `arret`,
+ *   { t, duree }, quand la vidéo n'a pas pu être parcourue jusqu'au bout.
  */
 export async function parcourirVideo(video, o = {}) {
   const pas = 1 / (o.echantillonnage || DEFAUTS.echantillonnage);
@@ -64,17 +65,23 @@ export async function parcourirVideo(video, o = {}) {
 
   video.pause();
   video.muted = true;
-  await pret(video);
 
   const duree = Number.isFinite(video.duration) && video.duration > 0
     ? video.duration
     : (video.seekable.length ? video.seekable.end(0) : 0);
-  if (!duree) throw new Error("Durée de la vidéo indéterminée");
+  if (!duree) throw new ErreurClaire(VIDEO_ILLISIBLE);
 
   let dernierHorodatage = -1;
   for (let t = 0; t <= duree - 1e-3; t += pas) {
     if (o.signal?.aborted) break;
-    if (!(await allerA(video, t))) break;      // déplacement impossible : on s'arrête là
+    if (!(await allerA(video, t))) {
+      /* Déplacement impossible : on s'arrête là, et on le dit. Sans ça, les scores du début
+         passeraient pour ceux de la vidéo entière. */
+      if (o.signal?.aborted) break;
+      if (t === 0) throw new ErreurClaire(VIDEO_ILLISIBLE);
+      releves.arret = { t, duree };
+      break;
+    }
 
     /* MediaPipe exige des horodatages strictement croissants. */
     const tMs = Math.max(dernierHorodatage + 1, Math.round(t * 1000));
@@ -101,14 +108,26 @@ export async function parcourirVideo(video, o = {}) {
   return releves;
 }
 
-/** Attend que la vidéo ait assez de données pour être déplacée. */
-function pret(video) {
-  if (video.readyState >= 2) return Promise.resolve();
-  return new Promise(resolve => {
-    const fini = () => { video.removeEventListener("loadeddata", fini); resolve(); };
-    video.addEventListener("loadeddata", fini);
-    setTimeout(fini, 8000);
-  });
+const VIDEO_ILLISIBLE = "Ce navigateur ne peut pas lire cette vidéo. Essaie un fichier MP4 (H.264).";
+
+/**
+ * Attend que la vidéo ait assez de données pour être déplacée.
+ * Un fichier illisible échoue tout de suite, avec une raison. Une vidéo sans image (format
+ * d'image inconnu du navigateur, son seul) ne montrerait jamais personne : même refus.
+ */
+async function pret(video) {
+  if (!video.error && video.readyState < 2) {
+    await new Promise(resolve => {
+      const fini = () => {
+        clearTimeout(minuteur);
+        for (const nom of ["loadeddata", "error"]) video.removeEventListener(nom, fini);
+        resolve();
+      };
+      const minuteur = setTimeout(fini, 8000);
+      for (const nom of ["loadeddata", "error"]) video.addEventListener(nom, fini);
+    });
+  }
+  if (video.error || (video.readyState >= 1 && !video.videoWidth)) throw new ErreurClaire(VIDEO_ILLISIBLE);
 }
 
 /**
@@ -297,6 +316,8 @@ export function coter(releves, params = {}) {
 
 /** Chaîne complète, du fichier au résultat. */
 export async function analyserVideo(video, params = {}, o = {}) {
+  /* Avant le téléchargement du modèle : inutile d'attendre des mégaoctets pour un refus. */
+  await pret(video);
   await chargerDetecteur({ mode: "VIDEO", precision: params.precision, source: params.source, onEtape: o.onEtape });
   const releves = await parcourirVideo(video, {
     echantillonnage: params.echantillonnage,
@@ -304,7 +325,7 @@ export async function analyserVideo(video, params = {}, o = {}) {
     onProgres: o.onProgres
   });
   o.onEtape?.({ etape: "cotation", libelle: `Évaluation de ${releves.length} images`, part: null });
-  return coter(releves, params);
+  return { ...coter(releves, params), arret: releves.arret || null };
 }
 
 export async function analyserImage(element, params = {}, o = {}) {
@@ -319,5 +340,5 @@ export async function analyserImage(element, params = {}, o = {}) {
  */
 export function recoter(analyse, params) {
   const releves = analyse.images.map(i => ({ t: i.t, ecran: i.ecran, monde: i.monde }));
-  return coter(releves, { ...analyse.params, ...params });
+  return { ...coter(releves, { ...analyse.params, ...params }), arret: analyse.arret || null };
 }

@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'quiz-feedback.js'), 'utf8');
 
-function banc(data) {
+function banc(data, { refuse = false } = {}) {
   const ecoute = {}, envois = [];
   const note = { textContent: '' }, champ = { value: '', classList: { contains: c => c === 'qfb-comment' } };
   const attrs = { 'data-qfb-key': 'fg:m1:0', 'data-qfb-q': 'Question ?' };
@@ -19,7 +19,7 @@ function banc(data) {
   const window = { addEventListener() {} };
   const ctx = vm.createContext({
     window, console, AbortController, setTimeout: () => 0, clearTimeout() {},
-    localStorage: { getItem: k => data.has(k) ? data.get(k) : null, setItem: (k, v) => data.set(k, String(v)) },
+    localStorage: { getItem: k => data.has(k) ? data.get(k) : null, setItem: (k, v) => { if (refuse) throw new Error('mémoire pleine'); data.set(k, String(v)); } },
     MutationObserver: class { observe() {} },
     fetch: (url, o) => new Promise(ok => envois.push({ corps: JSON.parse(o.body), repondre: (x = true) => ok({ ok: x }) })),
     document: {
@@ -29,7 +29,7 @@ function banc(data) {
     }
   });
   vm.runInContext(source, ctx);
-  return { envois, noeud,
+  return { envois, noeud, note,
     voter: v => ecoute.click({ target: bouton(v), preventDefault() {} }),
     commenter: t => { champ.value = t; ecoute.blur({ target: champ }); } };
 }
@@ -66,4 +66,37 @@ test('hors ligne, un envoi raté ne repart pas en boucle', async () => {
   const b = banc(new Map());
   b.voter('up'); b.envois[0].repondre(false); await tours();
   assert.equal(b.envois.length, 1);
+});
+
+test('un retour donné le soir au Québec garde la date du jour, pas celle du lendemain', async () => {
+  const fuseau = process.env.TZ;
+  process.env.TZ = 'America/Toronto';
+  try {
+    /* 22 décembre à 02 h 30 UTC : il est encore 21 h 30, le 21, au Québec */
+    const b = banc(new Map([['tms_qfb', JSON.stringify({ q: { key: 'q', rating: 'up', ts: '2026-12-22T02:30:00.000Z', vid: 'v1' } })]]));
+    assert.equal(b.envois[0].corps.date, '2026-12-21');
+  } finally { if (fuseau === undefined) delete process.env.TZ; else process.env.TZ = fuseau; }
+});
+
+test('mémoire pleine : le retour part quand même, et la page ne dit pas « enregistré » avant', async () => {
+  const b = banc(new Map(), { refuse: true });
+  b.voter('down');
+  assert.equal(b.envois.length, 1, 'le retour est envoyé depuis la page');
+  assert.match(b.note.textContent, /Pas encore envoyé/);
+  b.commenter('Réponse ambiguë');
+  assert.match(b.note.textContent, /Pas encore envoyé/);
+  b.envois[0].repondre(); await tours();
+  assert.equal(b.envois[1].corps.comment, 'Réponse ambiguë', 'la version modifiée pendant l\'envoi part aussi');
+  assert.equal(b.envois[1].corps.voteId, b.envois[0].corps.voteId);
+  b.envois[1].repondre(); await tours();
+  assert.equal(b.envois.length, 2);
+});
+
+test('commentaire sans pouce : la page le dit au lieu d\'annoncer un envoi', async () => {
+  const b = banc(new Map());
+  b.commenter('Question mal écrite');
+  assert.equal(b.envois.length, 0);
+  assert.match(b.note.textContent, /Choisis aussi/);
+  b.voter('down');
+  assert.equal(b.envois[0].corps.comment, 'Question mal écrite');
 });

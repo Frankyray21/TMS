@@ -266,7 +266,7 @@ function bgInert(on){if(layer){if(on)layer.setAttribute('inert','');else layer.r
 
 // ===== modal (in-page detail) =====
 var MODAL_DATA={
-  lombalgie:{tag:'Type de TMS',title:'Lombalgie',img:'images/tms_lombalgie.jpeg',desc:"Atteinte du bas du dos touchant les vertèbres lombaires, les disques et les muscles. C'est le trouble musculosquelettique le plus répandu en milieu de travail.",risk:['Manutention de charges lourdes','Flexions et torsions répétées du tronc','Postures penchées ou assises prolongées','Vibrations transmises au corps entier'],prev:['Plier les genoux, garder le dos droit','Garder la charge près du corps','Ne pas tourner le tronc en soulevant',"Utiliser une aide mécanique ou demander de l'aide"]},
+  lombalgie:{tag:'Type de TMS',title:'Lombalgie',img:'images/tms_lombalgie.jpeg',desc:"Atteinte du bas du dos touchant les vertèbres lombaires, les disques et les muscles. C'est le trouble musculosquelettique le plus répandu en milieu de travail.",risk:['Manutention de charges lourdes','Flexions et torsions répétées du tronc','Postures penchées ou assises prolongées','Vibrations transmises au corps entier'],prev:['Plier les genoux, dos en position naturelle','Garder la charge près du corps','Ne pas tourner le tronc en soulevant',"Utiliser une aide mécanique ou demander de l'aide"]},
   tendinite:{tag:'Type de TMS',title:'Tendinite',img:'images/tms_tendinite.jpeg',desc:"Inflammation d'un tendon, le plus souvent à l'épaule, au coude ou au poignet. Apparaît quand le tendon est trop sollicité sans récupération suffisante.",risk:['Mouvements répétitifs','Efforts intenses ou prolongés','Prises et serrages fréquents','Vibrations des outils'],prev:['Alterner les tâches et les gestes','Prendre des micro-pauses',"S'échauffer avant l'effort","Adapter l'outil et la hauteur de travail"]},
   bursite:{tag:'Type de TMS',title:'Bursite',img:'images/tms_bursite.jpeg',desc:"Inflammation des bourses séreuses, ces petits coussinets qui amortissent les articulations. Fréquente aux genoux et aux épaules.",risk:['Position à genoux prolongée','Appuis et frottements répétés','Chocs ou pressions directes','Travail bras levés'],prev:['Porter des genouillères','Varier les postures régulièrement','Éviter les appuis prolongés','Aménager un support sous les genoux']},
   carpien:{tag:'Type de TMS',title:'Canal carpien',img:'images/tms_carpien.jpeg',desc:"Compression du nerf médian dans le poignet. Provoque engourdissements, fourmillements et perte de force dans la main.",risk:['Mouvements répétitifs du poignet','Force de préhension élevée','Poignet plié longtemps','Vibrations des outils'],prev:['Garder le poignet en position neutre','Utiliser des outils ergonomiques','Réduire la force de serrage','Faire des pauses et des étirements']},
@@ -338,7 +338,8 @@ document.querySelectorAll('.faccard').forEach(function(c){
   input.addEventListener('input',function(){render(input.value);});
   input.addEventListener('keydown',function(e){if(e.key==='Escape'){closeK();}else if(e.key==='ArrowDown'){e.preventDefault();active=Math.min(active+1,filtered.length-1);upd();}else if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(active-1,0);upd();}else if(e.key==='Enter'){pick(active);}});
   cmdk.addEventListener('click',function(e){if(e.target===cmdk)closeK();});
-  cmdk.addEventListener('keydown',function(e){trap(cmdk,e);});
+  /* Un seul champ dans cette fenêtre (les flèches parcourent la liste) : Tab y reste. */
+  cmdk.addEventListener('keydown',function(e){if(e.key==='Tab'){e.preventDefault();input.focus();}});
   document.addEventListener('keydown',function(e){
     var tg=e.target,typing=tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable);
     if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();openK();return;}
@@ -919,7 +920,7 @@ const ZONES = {
     description: "Ton cou porte le poids de ta tête toute la journée, et chaque fois que tu le penches vers l'avant, l'effort sur tes muscles cervicaux explose.",
     facteurs: ["posture-statique", "postures", "bras-leves", "espace-travail"],
     conseils: [
-      "Garde la tâche à hauteur des yeux pour éviter de pencher la tête.",
+      "Travaille entre la hauteur de tes hanches et celle de tes épaules : ton cou force moins.",
       "Relâche ta nuque par de courts mouvements réguliers.",
       "Garde la tête dans l'axe plutôt que tordue sur le côté."
     ]
@@ -992,7 +993,7 @@ const ZONES = {
     facteurs: ["travail-genoux", "compression", "sol-inegal", "posture-statique"],
     conseils: [
       "Porte des genouillères adaptées à ton métier.",
-      "Utilise un tapis, un banc bas ou un siège roulant d'atelier.",
+      "Utilise un tapis ou un banc bas.",
       "Relève-toi et déplie tes jambes souvent."
     ]
   },
@@ -1162,7 +1163,7 @@ function marquerVisite(cle) {
   if (n === 1) toast("Première fiche explorée ! Continuez : " + (ORDRE_PRINCIPAL.length - 1) + " restantes.", "🚀");
   else if (n === 7) toast("Plus de la moitié du schéma exploré !", "⭐");
   else if (n === ORDRE_PRINCIPAL.length) {
-    toast("Bravo ! Vous avez exploré tout le schéma. Prêt pour la formation guidée ?", "🏆");
+    toast("Bravo ! Tu as exploré tout le schéma. Prêt pour la formation guidée ?", "🏆");
     lancerConfettis();
   }
 }
@@ -1372,11 +1373,13 @@ document.addEventListener("click", e => {
   const cle = cible.dataset.cle;
   if (DETAILS[cle]) ouvrirDetails(cle, cible);
 });
-/* Clavier pour les cercles (div role="button") */
+/* Clavier pour le titre de chaque cercle (span role="button").
+   Un vrai <button> s'active tout seul : on ne prend jamais la touche à sa place,
+   sinon « Effort » ouvrirait la fiche de toute la famille. */
 document.addEventListener("keydown", e => {
   if (e.key !== "Enter" && e.key !== " ") return;
-  const cible = e.target.closest("[role='button'][data-cle]");
-  if (!cible) return;
+  const cible = e.target.closest("[data-cle]");
+  if (!cible || cible.getAttribute("role") !== "button") return;
   e.preventDefault();
   if (DETAILS[cible.dataset.cle]) ouvrirDetails(cible.dataset.cle, cible);
 });
@@ -1908,6 +1911,14 @@ calculerSim();
    ================================================================ */
 const lecteurVideo = $("#lecteur-video");
 if (lecteurVideo) {
+  /* Hors ligne, la vidéo (26 Mo) n'est pas sur l'appareil : le dire, au lieu d'un bouton Lecture qui ne fait rien. */
+  const manque = document.createElement("p");
+  manque.className = "video-manque"; manque.hidden = true; manque.setAttribute("role", "status");
+  lecteurVideo.before(manque);
+  lecteurVideo.addEventListener("error", () => {
+    manque.textContent = "Cette vidéo n'est pas encore sur ton appareil. Reviens avec du réseau pour la voir.";
+    manque.hidden = false; lecteurVideo.hidden = true;
+  }, true);
   lecteurVideo.addEventListener("ended", () => {
     toast("Vidéo terminée ! Prolonge avec les fiches Sommeil, Condition physique et Récupération juste en dessous.", "🎬");
   });
@@ -2241,9 +2252,26 @@ if (voileSim) {
      o:["L'ignorer, c'est normal","Le cacher pour ne pas paraître faible","Le signaler tôt à son superviseur ou au comité santé-sécurité","Attendre que ça devienne chronique"],
      a:2,f:"Un inconfort qui revient est une information à partager vite. Pris tôt, un TMS se soigne plus facilement, on peut ajuster le poste, et ton signalement protège aussi tes collègues."}
   ];
-  var idx=0,score=0,answered=false;
+  /* La section qui répond à chaque question : [partie, ancre, titre]. */
+  var SECTIONS=[[1,"comprendre","Comprendre les TMS"],[1,"evolution","L'évolution de la douleur"],[1,"evolution","L'évolution de la douleur"],[1,"facteurs","Les facteurs de risque"],[2,"assis","Le travail statique"],[2,"borg","L'échelle de l'effort"],[3,"sommeil","Le sommeil"],[3,"sommeil","Le sommeil"],[5,"postures","Les bonnes postures"],[5,"signaler","Signaler tôt"]];
+  /* Ce quiz vit sur deux parcours : la base de connaissances et l'ancienne formation. */
+  function adresse(s){
+    var ancien=/(^|\/)formation/.test(window.location.pathname);
+    return (s[0]===1?(ancien?"formation":"index"):(ancien?"formation-":"partie-")+s[0])+".html#"+s[1];
+  }
+  var idx=0,score=0,answered=false,rates=[];
   var stageEl=stage,progTxt=document.getElementById("qProgTxt"),progBar=document.getElementById("qProgBar"),
       scoreLive=document.getElementById("qScoreLive"),resultEl=document.getElementById("qResult");
+  /* Les choix changent de place à chaque passage : la bonne réponse ne se devine pas à sa position. */
+  function melanger(n){
+    var t=[],i,j,x;
+    for(i=0;i<n;i++)t.push(i);
+    for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=t[i];t[i]=t[j];t[j]=x;}
+    return t;
+  }
+  /* Clavier et lecteur d'écran : le bouton pressé disparaît ou se bloque, on amène donc
+     la personne au texte qui vient d'apparaître (question, correction ou résultat). */
+  function amener(el){if(el){el.tabIndex=-1;try{el.focus({preventScroll:true});}catch(e){el.focus();}}}
   function render(){
     answered=false;
     var Q=QUESTIONS[idx];
@@ -2251,8 +2279,8 @@ if (voileSim) {
     progBar.style.width=((idx+1)/QUESTIONS.length*100)+"%";
     scoreLive.textContent=score+(score>1?" bonnes réponses":" bonne réponse");
     var h="<div class='quiz-q'>"+Q.q+"</div><div class='quiz-opts'>";
-    Q.o.forEach(function(opt,i){
-      h+="<button type='button' class='quiz-opt' data-i='"+i+"'><span class='qo-mark'>"+String.fromCharCode(65+i)+"</span><span>"+opt+"</span></button>";
+    melanger(Q.o.length).forEach(function(i,place){
+      h+="<button type='button' class='quiz-opt' data-i='"+i+"'><span class='qo-mark'>"+String.fromCharCode(65+place)+"</span><span>"+Q.o[i]+"</span></button>";
     });
     h+="</div><div class='quiz-fb' id='qFb' hidden></div>";
     stageEl.innerHTML=h;
@@ -2263,11 +2291,12 @@ if (voileSim) {
   function choisir(i){
     if(answered)return;answered=true;
     var Q=QUESTIONS[idx],opts=stageEl.querySelectorAll(".quiz-opt");
-    var bon=i===Q.a;if(bon)score++;
+    var bon=i===Q.a;if(bon)score++;else rates.push(idx);
     opts.forEach(function(b){
       var bi=parseInt(b.dataset.i,10);b.disabled=true;
-      if(bi===Q.a)b.classList.add("ok");
-      else if(bi===i)b.classList.add("bad");
+      /* le signe s'ajoute à la couleur, pour qui distingue mal le vert du rouge */
+      if(bi===Q.a){b.classList.add("ok");b.querySelector(".qo-mark").textContent="✓";}
+      else if(bi===i){b.classList.add("bad");b.querySelector(".qo-mark").textContent="✕";}
     });
     scoreLive.textContent=score+(score>1?" bonnes réponses":" bonne réponse");
     var fb=document.getElementById("qFb");
@@ -2276,11 +2305,20 @@ if (voileSim) {
       "<div class=\"qfb\" data-qfb-key=\"kb:"+idx+"\" data-qfb-ref=\"Q"+(idx+1)+"\" data-qfb-quiz=\"Base de connaissances\" data-qfb-q=\""+qesc(Q.q)+"\"></div>"+
       "<div><button type='button' class='quiz-next' id='qNext'>"+(idx<QUESTIONS.length-1?"Question suivante &rarr;":"Voir mon résultat &rarr;")+"</button></div>";
     document.getElementById("qNext").addEventListener("click",suivant);
+    amener(fb);
     fb.scrollIntoView({behavior:"smooth",block:"nearest"});
   }
   function suivant(){
-    if(idx<QUESTIONS.length-1){idx++;render();stageEl.scrollIntoView({behavior:"smooth",block:"nearest"});}
+    if(idx<QUESTIONS.length-1){idx++;render();amener(stageEl.querySelector(".quiz-q"));stageEl.scrollIntoView({behavior:"smooth",block:"nearest"});}
     else fin();
+  }
+  /* Chaque question manquée mène à sa section, une seule fois par section. */
+  function aRevoir(){
+    var vues={},liens=rates.map(function(n){
+      var s=SECTIONS[n];if(vues[s[1]])return "";vues[s[1]]=true;
+      return "<li><a href='"+adresse(s)+"'>"+s[2]+"</a></li>";
+    }).join("");
+    return liens?"<div class='qr-revoir'><strong>À revoir</strong><ul class='plainlist'>"+liens+"</ul></div>":"";
   }
   function fin(){
     stageEl.hidden=true;
@@ -2295,14 +2333,15 @@ if (voileSim) {
     resultEl.hidden=false;
     resultEl.innerHTML="<div class='qr-score "+(win?"win":"")+"'>"+score+" / "+n+"</div>"+
       "<div class='qr-sub'>"+pct+" % de bonnes réponses</div>"+
-      "<p class='qr-msg'>"+msg+"</p>"+
+      "<p class='qr-msg'>"+msg+"</p>"+aRevoir()+
       "<div style='display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap'>"+
       "<button type='button' class='quiz-next' id='qRestart'>↺ Recommencer le quiz</button>"+
-      "<a class='btn ghost' href='#comprendre'>Revoir les notions &uarr;</a></div>";
+      "<a class='btn ghost' href='"+adresse(SECTIONS[0])+"'>Revoir les notions &rarr;</a></div>";
     document.getElementById("qRestart").addEventListener("click",function(){
-      idx=0;score=0;resultEl.hidden=true;stageEl.hidden=false;render();
+      idx=0;score=0;rates=[];resultEl.hidden=true;stageEl.hidden=false;render();amener(stageEl.querySelector(".quiz-q"));
       document.getElementById("quizBox").scrollIntoView({behavior:"smooth",block:"start"});
     });
+    amener(resultEl);
   }
   render();
 })();
@@ -2316,11 +2355,16 @@ if ("serviceWorker" in navigator) {
   });
   /* MAJ auto : si un nouveau service worker prend le contrôle (après un déploiement),
      on recharge une fois pour appliquer tout de suite la dernière version (PWA incluse).
-     Le garde sur .controller évite de recharger lors de la toute première installation. */
+     Le garde sur .controller évite de recharger lors de la toute première installation.
+     Dès que la personne a touché à la page, on ne recharge plus sous ses doigts : un nom
+     ou une signature en cours serait perdu. La nouvelle version arrive à la page suivante. */
   if (navigator.serviceWorker.controller) {
-    var _swReloading = false;
+    var _swReloading = false, _pageEntamee = false;
+    ["pointerdown", "touchstart", "keydown"].forEach(function (t) {
+      document.addEventListener(t, function () { _pageEntamee = true; }, { capture: true, once: true, passive: true });
+    });
     navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (_swReloading) return;
+      if (_swReloading || _pageEntamee) return;
       _swReloading = true;
       window.location.reload();
     });

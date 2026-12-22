@@ -180,6 +180,26 @@ test('HTTP, response-body and network failures remain uncertain, never falsely s
   }
 });
 
+test('après une réponse perdue, le renvoi garde la date du premier essai (même le lendemain)', async () => {
+  const storage = memory();
+  const premier = setup({ storage, fetch: async () => { throw new Error('connection lost'); } });
+  assert.equal((await premier.controller.send(payload({ date: '2026-12-21' }))).status, 'uncertain');
+  const lendemain = setup({ storage });
+  const result = await lendemain.controller.send(payload({ date: '2026-12-22' }));
+  assert.equal(result.status, 'sent');
+  assert.equal(JSON.parse(lendemain.calls[0][1].body).date, '2026-12-21', 'the server can only recognise the same date');
+  assert.equal(result.receipt.date, '2026-12-21');
+});
+
+test('hors ligne puis envoi le lendemain : rien n\'est parti, la date du jour reste la bonne', async () => {
+  const storage = memory();
+  const premier = setup({ storage, online: () => false });
+  await premier.controller.send(payload({ date: '2026-12-21' }));
+  const lendemain = setup({ storage });
+  await lendemain.controller.send(payload({ date: '2026-12-22' }));
+  assert.equal(JSON.parse(lendemain.calls[0][1].body).date, '2026-12-22');
+});
+
 test('a double click has one active POST and never overwrites pending identity', async () => {
   const pending = deferred();
   const env = setup({ fetch: () => pending.promise });

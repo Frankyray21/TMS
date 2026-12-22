@@ -13,7 +13,7 @@ function harness(seed = {}, shared, options = {}) {
   let reloads = 0;
   const localStorage = {
     getItem: key => data.has(key) ? data.get(key) : null,
-    setItem: (key, value) => { writes.push(['set', key]); data.set(key, String(value)); },
+    setItem: (key, value) => { if (options.failWrites) throw new Error('quota denied'); writes.push(['set', key]); data.set(key, String(value)); },
     removeItem: key => {
       writes.push(['remove', key]);
       if (options.failRemoval === key) throw new Error('removal denied');
@@ -108,6 +108,38 @@ test('initial identification supplies previous:null and then becomes stable', ()
   env.flush();
   assert.equal(env.events.length, 1);
   assert.equal(env.reloads, 0);
+});
+
+test('storage refused: the identity stays usable in this page, long enough to send a certificate', () => {
+  const env = harness({}, undefined, { failWrites: true });
+  assert.equal(env.api.set({ name: 'Test Initial', empId: 'test-id' }).name, 'Test Initial');
+  assert.equal(env.api.get().name, 'Test Initial');
+  env.event('focus');
+  env.flush();
+  assert.equal(env.reloads, 0, 'the in-memory copy is not mistaken for another tab');
+  assert.equal(env.api.get().empId, 'test-id');
+});
+
+test('storage refused here, then another worker signs in from another tab: their identity wins', () => {
+  const shared = new Map();
+  const stale = harness({}, shared, { failWrites: true });
+  stale.api.set({ name: 'Ancien Test', empId: 'old-id' });
+  shared.set('tms_session', JSON.stringify({ name: 'Suivant Test', empId: 'next-id', since: '2026-09-02T10:00:00.000Z' }));
+  stale.event('storage', { key: 'tms_session' });
+  stale.flush();
+  assert.equal(stale.api.get().name, 'Suivant Test');
+  assert.equal(stale.reloads, 1);
+});
+
+test('handover clears the self-assessment of the previous worker but keeps saved plans waiting to be sent', () => {
+  const evaluation = {
+    'tms-eval-coches': '["douleur"]', 'tms-eval-identite': '{"name":"Travailleur Test","empId":"test-only"}',
+    'tms-plan-fr': '{"douleur":[]}', 'tms-plan-en': '{}', 'tms-plan-auto-fr': '[]', 'tms-plan-auto-en': '[]', 'tms-plan-ref': '"pa-test"'
+  };
+  const env = harness({ ...signedSeed(), ...evaluation, 'tms-plan-envois': '{"pa-test":{"etat":"attente"}}' });
+  assert.equal(env.api.resetAll(), true);
+  for (const key of Object.keys(evaluation)) assert.equal(env.data.has(key), false, key + ' must be cleared');
+  assert.equal(env.data.get('tms-plan-envois'), '{"pa-test":{"etat":"attente"}}');
 });
 
 test('another tab cancels stale work and reloads once after handover without storage write loops', () => {

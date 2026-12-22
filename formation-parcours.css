@@ -21,7 +21,7 @@
 .fg-page #certName,.fg-page .fg-receipt{overflow-wrap:anywhere}
 .fg-page .fg-receipt{max-width:100%;padding:16px;border:1px solid #334155;border-radius:12px;background:#101a28;line-height:1.5}
 .fg-page .fg-receipt button,.fg-page .fg-att-summary button,.fg-page .fg-att-details button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
-.legacy-training-notice{position:relative;margin:90px auto 18px;max-width:900px;padding:18px 22px;border:1px solid #475569;border-left:4px solid #ef5a5c;border-radius:12px;background:#131d2c;color:#cbd5e1;line-height:1.5;overflow-wrap:anywhere}
+.legacy-training-notice{position:relative;margin:90px auto 18px;max-width:900px;padding:18px 22px;border:1px solid #475569;border-radius:12px;background:#131d2c;color:#cbd5e1;line-height:1.5;overflow-wrap:anywhere}
 .legacy-training-notice h2{margin:0 0 6px;font-size:1.05rem;color:#fff}
 .legacy-training-notice p{margin:0 0 10px;font-size:.9rem}
 .legacy-training-notice a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#b92326;color:#fff;font-weight:700;text-decoration:none}
@@ -46,7 +46,39 @@
   .fg-page .fg-att-details{padding:0!important}
   .fg-page #certDoc{padding:22px 16px!important;max-width:100%;overflow-wrap:anywhere}
   .legacy-training-notice{padding:16px;margin:18px 12px}
+  /* « La fatigue musculaire » : cause, flèche, effet l'un sous l'autre. Côte à côte, l'effet sortait de l'écran. */
+  .fg-page .fg-fat{grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
+  .fg-page .fg-fat>*{grid-column:1!important}
+  .fg-page .fg-fat-tete{display:none!important}
+  .fg-page .fg-fat-fleche{transform:rotate(90deg)}
+  .fg-page .fg-fat-effet{margin-bottom:14px}
 }
 @media print{
   .fg-header,.legacy-training-notice{display:none!important}
 }
+
+/* Diapos des leçons : touchées, elles s'ouvrent en grand et se déplacent au doigt. */
+.fg-diapo{display:block;width:100%;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1e293b;background:#000;color:#fff;font:inherit;cursor:zoom-in}
+.fg-diapo img{display:block;width:100%;height:auto}
+.fg-diapo-t{display:block;padding:.7rem 1rem;background:#0d1320;border-top:1px solid #1e293b;font-weight:700;font-size:1rem}
+.fg-diapo:focus-visible{outline:3px solid #ef5a5c;outline-offset:3px}
+.fg-zoom{position:fixed;inset:0;z-index:2200;overflow:auto;overscroll-behavior:contain;background:#000}
+.fg-zoom img{display:block;width:max(100%,1000px);height:auto}
+.fg-zoom-x{position:fixed;z-index:1;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-height:48px;padding:0 1.1rem;border-radius:999px;border:1px solid #64748b;background:#111c2e;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+
+/* Corps 3D : pastilles cachées et message tant que le modèle n'est pas affiché. */
+.corps-3d-etat{margin:0 0 .8rem;padding:.7rem 1rem;border:1px solid #334155;border-radius:10px;background:#0d1320;color:#e2e8f0;font-size:1rem;text-align:center}
+.fg-kb .corps-3d:not(.mv-ready) .hotspot3d{visibility:hidden;animation:none}
+
+/* Téléphone : le nom complet du module passe sur sa propre ligne, sous « Sommaire » et le temps. */
+@media (max-width:640px){
+  .fg-barre{flex-wrap:wrap;gap:6px 12px!important;padding:8px 16px!important}
+  .fg-barre-t{order:3;flex:1 1 100%!important}
+  .fg-barre-t>div{white-space:normal!important;font-size:.88rem!important}
+}
+
+/* Tablette debout : la carte de progression est centrée sous le texte. */
+@media (min-width:641px) and (max-width:980px){.fg-hero-visual{margin:0 auto}}
+
+/* Objectif du module, sur sa première leçon. */
+.fg-objectif{margin:0 0 1.2rem;padding:.8rem 1rem;border:1px solid #334155;border-radius:12px;background:#0d1320;color:#fff;font-size:1.05rem;font-weight:600}

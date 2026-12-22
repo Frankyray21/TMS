@@ -1,0 +1,201 @@
+/* Formation guidée : le quiz vérifie ce que la personne a compris, rien d'autre.
+   Le vrai code des deux langues est exécuté, sans navigateur. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+function formation(langue) {
+  const nom = langue === 'fr' ? 'formation-guidee.js' : 'formation-guidee.en.js';
+  const cible = { focus: 0, sel: '' };
+  let source = fs.readFileSync(path.join(__dirname, '..', nom), 'utf8');
+  source = source.replace(/  if \(document\.readyState !== 'loading'\) init\(\);/, `
+    app = globalThis.appEssai;
+    globalThis.f = { state, MODULES, steps, go, next, pickSingle, toggleMulti, validateMulti, retryQuiz, moduleScore, allModulesDone,
+      renderCustom, renderGeneric };
+  if (document.readyState !== 'loading') init();`);
+  const app = { innerHTML: '', querySelectorAll: () => [] };
+  const minuteries = [];
+  const ctx = vm.createContext({
+    appEssai: app, console,
+    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    document: {
+      readyState: 'loading', addEventListener() {}, getElementById: () => null, querySelectorAll: () => [],
+      querySelector: sel => { cible.sel = sel; return { focus() { cible.focus++; } }; }, documentElement: { scrollTop: 0 }
+    },
+    window: { confirm: () => true, scrollTo() {} },
+    setInterval: () => 1, clearInterval() {}, setTimeout: (f, ms) => { minuteries.push(ms); return 1; }, clearTimeout() {},
+    fetch: () => { throw new Error('aucun envoi pendant un essai'); }
+  });
+  vm.runInContext(source, ctx, { filename: nom });
+  return { f: ctx.f, app, cible, minuteries };
+}
+const quizDe = (f, i) => f.steps().findIndex(s => s.kind === 'quiz' && s.mi === i);
+/* L'ordre des choix tel que la personne le voit : { question: [index d'origine, …] } */
+function ordreAffiche(html) {
+  const ordre = {};
+  for (const [, q, o] of html.matchAll(/data-q="(\d+)" data-opt="(\d+)"/g)) (ordre[q] = ordre[q] || []).push(+o);
+  return ordre;
+}
+const texte = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+
+for (const langue of ['fr', 'en']) {
+  test(`${langue} : toujours cocher la même place ne réussit jamais un quiz`, () => {
+    for (let essai = 0; essai < 25; essai++) {
+      const { f, app } = formation(langue);
+      f.MODULES.forEach((m, mi) => {
+        f.go('viewer', quizDe(f, mi));
+        const ordre = ordreAffiche(app.innerHTML);
+        for (let place = 0; place < 5; place++) {
+          const bons = m.quiz.filter((q, qi) => !q.multi && ordre[qi][place] === q.answer).length;
+          assert.ok(bons < f.moduleScore(m).need, `module ${m.num}, place ${place + 1} : ${bons} bonnes réponses`);
+        }
+      });
+    }
+  });
+
+  test(`${langue} : tous les choix restent là, et l'ordre ne bouge pas pendant qu'on répond`, () => {
+    const { f, app } = formation(langue);
+    f.MODULES.forEach((m, mi) => {
+      f.go('viewer', quizDe(f, mi));
+      const avant = ordreAffiche(app.innerHTML);
+      m.quiz.forEach((q, qi) => assert.equal([...avant[qi]].sort((a, b) => a - b).join(), [...q.options.keys()].join()));
+      const simple = m.quiz.findIndex(q => !q.multi);
+      f.pickSingle(m.id, simple, m.quiz[simple].answer);
+      assert.deepEqual(ordreAffiche(app.innerHTML), avant);
+      assert.equal(f.moduleScore(m).score, 1, 'la réponse gardée est celle du choix lu');
+    });
+  });
+
+  test(`${langue} : reprendre un quiz mélange de nouveau les choix`, () => {
+    const { f, app } = formation(langue), m = f.MODULES[1];
+    f.go('viewer', quizDe(f, 1));
+    const vus = new Set();
+    for (let i = 0; i < 12; i++) { vus.add(JSON.stringify(ordreAffiche(app.innerHTML))); f.retryQuiz(m.id); }
+    assert.ok(vus.size > 6, `${vus.size} ordres différents sur 12`);
+  });
+
+  test(`${langue} : la dernière explication reste à l'écran jusqu'à ce que la personne continue`, () => {
+    const { f, app, minuteries } = formation(langue);
+    f.MODULES.forEach((m, mi) => {
+      f.go('viewer', quizDe(f, mi));
+      m.quiz.forEach((q, qi) => {
+        if (q.multi) { q.answers.forEach(oi => f.toggleMulti(m.id, qi, oi)); f.validateMulti(m.id, qi); }
+        else f.pickSingle(m.id, qi, q.answer);
+      });
+    });
+    assert.equal(f.allModulesDone(), true);
+    assert.deepEqual(minuteries, [], 'aucune minuterie ne change l\'écran');
+    assert.equal(f.state.view, 'viewer');
+    assert.ok(app.innerHTML.includes(langue === 'fr' ? 'Continuer vers mon attestation' : 'Continue to my certificate'));
+    f.next();
+    assert.equal(f.state.view, 'sommaire');
+    assert.equal(f.state.certVisible, true);
+  });
+
+  test(`${langue} : après chaque étape, le focus va à ce qu'il faut lire`, () => {
+    const { f, app, cible } = formation(langue), m = f.MODULES[0];
+    f.go('viewer', 0);
+    assert.equal(cible.sel, '#fgTitre'); assert.match(app.innerHTML, /<h1 id="fgTitre" tabindex="-1"/);
+    f.go('viewer', quizDe(f, 0));
+    f.pickSingle(m.id, 2, 0);
+    assert.equal(cible.sel, '#fgRetour2'); assert.match(app.innerHTML, /id="fgRetour2" tabindex="-1"/);
+    f.go('sommaire');
+    assert.equal(cible.sel, '#fgTitre'); assert.match(app.innerHTML, /id="fgTitre" tabindex="-1"/);
+  });
+
+  test(`${langue} : le signalement et le choix de pousser sont enseignés avant d'être demandés`, () => {
+    const { f, app } = formation(langue);
+    const lecons = f.steps().map((s, i) => {
+      if (s.kind !== 'notion' || s.module.id !== 'reflexes') return '';
+      f.go('viewer', i);
+      return texte(app.innerHTML);
+    }).join(' ');
+    for (const mot of langue === 'fr' ? [/superviseur immédiat/, /inconfort qui revient/, /poids de ton corps/]
+                                       : [/immediate supervisor/, /discomfort that keeps coming back/, /body weight/]) assert.match(lecons, mot);
+  });
+}
+
+test('en : aucune notion ne se réduit à une image en français', () => {
+  const { f } = formation('en');
+  for (const s of f.steps().filter(x => x.kind === 'notion' && x.notion.custom !== 'cZones')) {
+    const corps = texte(s.notion.custom ? f.renderCustom(s.notion) : f.renderGeneric(s.notion));
+    assert.ok(corps.length > 60, `${s.notion.id} : ${corps.length} caractères`);
+  }
+});
+
+/* Réduire l'effort vient avant les pauses et les gestes, avec un exemple de forage. */
+for (const [langue, mots, page] of [['fr', ['aide mécanique', 'tiges ou des boyaux'], 'evaluation/'], ['en', ['mechanical aid', 'rods or hoses'], 'evaluation/index.en.html']]) {
+  test(`${langue} : la formation apprend à réduire l'effort à la source, puis mène à l'autoévaluation du poste`, () => {
+    const { f } = formation(langue);
+    const notions = f.MODULES[1].notions.map(n => n.id);
+    assert.equal(notions.indexOf('source'), notions.indexOf('controle') - 1);
+    const lecon = texte(f.renderCustom(f.MODULES[1].notions.find(n => n.id === 'source')));
+    for (const m of mots) assert.ok(lecon.includes(m), m);
+    const source = fs.readFileSync(path.join(__dirname, '..', langue === 'fr' ? 'formation-guidee.js' : 'formation-guidee.en.js'), 'utf8');
+    assert.ok(source.includes(`<a href="${page}"`) && source.includes('recorded ? evalBlock()'));
+  });
+}
+
+/* Quiz terminé : chaque question manquée mène à la leçon qui y répond. */
+for (const langue of ['fr', 'en']) {
+  test(`${langue} : après un quiz manqué, « À revoir » ouvre les bonnes leçons`, () => {
+    const { f, app } = formation(langue);
+    const etapes = f.steps();
+    f.MODULES.forEach((m, mi) => {
+      f.go('viewer', quizDe(f, mi));
+      assert.doesNotMatch(app.innerHTML, /data-open="/, 'rien à revoir avant la fin');
+      f.state.answers[m.id] = m.quiz.map(q => q.multi ? { sel: [], done: true } : (q.answer + 1) % q.options.length);
+      f.go('viewer', quizDe(f, mi));
+      const cibles = [...app.innerHTML.matchAll(/data-open="(-?\d+)"/g)].map(x => +x[1]);
+      assert.ok(cibles.length >= 2, m.id + ' : ' + cibles.length);
+      assert.equal(new Set(cibles).size, cibles.length);
+      for (const c of cibles) assert.ok(etapes[c] && etapes[c].kind === 'notion' && etapes[c].mi === mi, m.id + ' étape ' + c);
+      f.state.answers[m.id] = m.quiz.map(q => q.multi ? { sel: q.answers.slice(), done: true } : q.answer);
+      f.go('viewer', quizDe(f, mi));
+      assert.doesNotMatch(app.innerHTML, /data-open="/, 'tout juste : rien à revoir');
+    });
+  });
+}
+
+/* Sur téléphone, une diapo mesure 300 px de large : chacune doit pouvoir s'ouvrir en grand. */
+for (const [langue, mot] of [['fr', 'Agrandir'], ['en', 'Enlarge']]) {
+  test(`${langue} : chaque diapo de leçon a un bouton pour l'agrandir`, () => {
+    const { f } = formation(langue);
+    let vues = 0;
+    f.MODULES.forEach(m => m.notions.filter(n => n.extra && !n.custom).forEach(n => {
+      const html = f.renderGeneric(n);
+      const boutons = [...html.matchAll(/<button type="button" class="fg-diapo" data-zoom><img src="([^"]+)" alt="([^"]+)"[^>]*><span class="fg-diapo-t">🔍 (\w+)<\/span><\/button>/g)];
+      for (const [, src, , texte] of boutons) { vues++; assert.equal(texte, mot); assert.ok(fs.existsSync(path.join(__dirname, '..', src)), src); }
+      assert.equal(boutons.length, (html.match(/fg-diapo"/g) || []).length);
+    }));
+    assert.ok(vues >= 9, 'diapos : ' + vues);
+  });
+}
+
+/* Corps 3D : un message pendant le chargement et en cas d'échec, jamais un cadre vide avec des pastilles empilées. */
+for (const [langue, attend, echec] of [['fr', 'Chargement du modèle 3D', 'ne s\'affiche pas'], ['en', 'Loading the 3D model', 'is not showing']]) {
+  test(`${langue} : le corps 3D dit s'il charge ou s'il ne s'affiche pas`, () => {
+    const { f } = formation(langue);
+    assert.match(f.renderCustom({ custom: 'cZones' }), new RegExp('id="corps3dEtat" role="status">' + attend));
+    const source = fs.readFileSync(path.join(__dirname, '..', langue === 'fr' ? 'formation-guidee.js' : 'formation-guidee.en.js'), 'utf8');
+    const code = /  function etatModele\(pret\) \{[\s\S]*?\n  \}/.exec(source)[0];
+    const msg = { hidden: false, textContent: attend }, classes = {};
+    const etat = new Function('document', code + '; return etatModele;')({
+      querySelector: () => ({ classList: { toggle: (c, oui) => { classes[c] = oui; } } }), getElementById: () => msg
+    });
+    etat(true); assert.deepEqual([classes['mv-ready'], msg.hidden], [true, true]);
+    etat(false); assert.deepEqual([classes['mv-ready'], msg.hidden], [false, false]); assert.ok(msg.textContent.includes(echec));
+  });
+}
+
+for (const [langue, debut] of [['fr', 'À la fin, tu sauras'], ['en', 'By the end, you will know']]) {
+  test(`${langue} : chaque module s'ouvre sur ce que la personne saura faire`, () => {
+    const { f, app } = formation(langue);
+    f.steps().forEach((s, i) => {
+      f.go('viewer', i);
+      assert.equal(texte(app.innerHTML).includes(debut), s.kind === 'notion' && s.ni === 0, 'étape ' + i);
+    });
+  });
+}
