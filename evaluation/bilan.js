@@ -151,7 +151,7 @@
     eq.appendChild(el("p", "dp-txt", C.t));
     C.l.forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0] + T.dp)); li.appendChild(document.createTextNode(x[1])); ul.appendChild(li); });
     eq.appendChild(ul); eq.appendChild(el("p", "bl-charge-n", C.n));
-    note.parentNode.insertBefore(eq, note);
+    (note ? note.parentNode : b).insertBefore(eq, note);
     return b;
   }
   function ouvrirSeul(det, cle) {

@@ -83,6 +83,7 @@ test('en : aucune page ni aucun script ne sert une image à mots français ; la 
 test('bilan de l\'app : la diapo des positions est en vrai texte, avec les équivalents de charge dans les deux langues', () => {
   const bilan = lire('evaluation/bilan.js');
   assert.ok(!bilan.includes('images/'), 'plus de diapo en image');
+  for (const l of ['fr', 'en']) assert.equal(D.html('contraignantes', l, 'h4').split('dp-note')[0].split('<h4').length, 2, 'la première note est celle de « Bras trop loin » : la charge se lit juste avant');
   assert.match(bilan, /TMSDiapos\.html\("contraignantes", EN \? "en" : "fr", "h4"\)/);
   const charges = [...bilan.matchAll(/charge: (\{.*\}),/g)].map(m => new Function('return ' + m[1])());
   assert.equal(charges.length, 2);
