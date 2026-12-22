@@ -3,11 +3,14 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { leviers, leviersLevage } from "../js/priorite.js";
+import { leviers, leviersLevage, raison } from "../js/priorite.js";
+import { coter } from "../js/analyse.js";
+import { sequenceDemo } from "../js/demo.js";
 import { calculerREBA } from "../js/reba.js";
 import { calculerRULA } from "../js/rula.js";
 import { calculerNIOSH } from "../js/niosh.js";
-import { t } from "../js/textes.js";
+import { t, choisirLangue } from "../js/textes.js";
+import { corps } from "./corps.mjs";
 
 const neutre = { tronc: { flexion: 0 }, cou: { flexion: 0 }, jambes: { appuiBilateral: true }, bras: { flexion: 0 },
                  avantBras: { flexion: 80 }, poignet: { flexion: 0 }, charge: {}, prise: {}, activite: {} };
@@ -69,4 +72,30 @@ test("chaque élément a son nom et son conseil", () => {
   for (const cle of ["tronc", "cou", "jambes", "bras", "avantBras", "poignet", "pronosupination", "charge", "prise", "activite",
                      "HM", "VM", "DM", "AM", "FM", "CM"])
     for (const partie of ["nom", "si"]) assert.notEqual(t(`prio.${partie}.${cle}`), `prio.${partie}.${cle}`);
+});
+
+test("chaque élément à corriger dit pourquoi, avec la valeur que la méthode a reçue", () => {
+  const cas = [corps({ tronc: 45, bras: 70 }), corps({ tibia: 25, cuisse: 90, tronc: 35, bras: 30 }), corps({ tronc: 70, bras: 95 }), corps({ tronc: -15 })]
+    .map((monde, t) => ({ t, monde, ecran: monde }));
+  const contextes = [{}, { chargeKg: 12, effortBrusque: true, prise: 2, repete: true, statique: true, epauleHaussee: true, pronosupination: true },
+                     { jambesManuel: "unilateral", cote: "G" }];
+  for (const l of ["fr", "en"]) {
+    choisirLangue(l);
+    for (const contexte of contextes) for (const methode of ["reba", "rula"]) {
+      const releves = [...sequenceDemo(), ...cas.map(c => ({ ...c, t: c.t + 100 }))];
+      for (const image of coter(releves, { ...contexte, methode, lissage: 0 }).images) {
+        for (const { cle } of leviers(methode, image.entrees[methode])) {
+          const phrase = raison(methode, cle, image);
+          assert.match(phrase, /^[A-ZÉÀ0-9].*\.$/, `${l}, ${methode}, ${cle} à ${image.t} s : « ${phrase} »`);
+          assert.doesNotMatch(phrase, /raison\.|undefined|NaN/, phrase);
+        }
+      }
+    }
+  }
+  choisirLangue("fr");
+  const [dos, accroupi] = coter(cas, { cote: "D", lissage: 0, chargeKg: 12 }).images;
+  assert.equal(raison("reba", "tronc", dos), "Penché de 45°.");
+  assert.equal(raison("reba", "bras", dos), "Levé à 70°.");
+  assert.equal(raison("reba", "charge", dos), "Elle pèse 12 kg.");
+  assert.equal(raison("rula", "jambes", accroupi), "Genoux pliés de 115°.");
 });

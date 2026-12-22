@@ -440,8 +440,9 @@ select{
   .rap-priorite{border:1.5pt solid #111;padding:.15rem .7rem .6rem;margin-bottom:.9rem;break-inside:avoid}
   .rap-priorite h2{margin-top:.45rem;border:0}
   .rap-priorite ol{margin:0;padding-left:1.3rem;font-size:10.5pt}
-  .rap-priorite li{color:#333;margin-bottom:.15rem}
-  .rap-priorite li b{color:#111}
+  /* Plus précis que la couleur de l'écran (.priorites li), pâle sur une feuille blanche. */
+  .rap-priorite .priorites li{color:#333;margin-bottom:.15rem}
+  .rap-priorite .priorites b{color:#111}
   .rap-priorite .discret{color:#555;font-size:8.5pt;margin-top:.3rem}
   .rap-corps{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;break-inside:avoid}
   .rap-figure{margin:0;flex:0 0 52%}
@@ -453,7 +454,7 @@ select{
   .rap-lec span{display:block;font-size:8.8pt;color:#555;margin-top:.1rem}
 
   .rapport h2{font-family:var(--disp);font-size:12pt;margin:1rem 0 .4rem;color:#111;
-              border-bottom:1px solid #ccc;padding-bottom:.15rem}
+              border-bottom:1px solid #ccc;padding-bottom:.15rem;break-after:avoid}
   .rapport table{width:100%;border-collapse:collapse;font-size:9.5pt;break-inside:avoid}
   .rapport th{text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:.08em;
               color:#666;border-bottom:1px solid #999;padding:.2rem .4rem .2rem 0}

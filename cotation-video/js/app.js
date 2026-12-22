@@ -19,7 +19,7 @@ import { sourceActive, libererDetecteur } from "./pose.js";
 import { DEFAUTS, ErreurClaire } from "./config.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
-import { leviers, leviersLevage } from "./priorite.js";
+import { leviers, leviersLevage, raison } from "./priorite.js";
 import { declarationsPosture, declarationsLevage, reglagesAnalyse } from "./declare.js";
 import { t as T, tn as TN, nombre, pourcent, secondes, dateLongue, ponctuation,
          langue, choisirLangue, ecrireTextes } from "./textes.js";
@@ -261,7 +261,9 @@ function changerLangue(l) {
 function initialiserParcours() {
   el.scene.before(el.etatVide);
   const resultats = $("#vueResultats"), contexte = $("#vueContexte");
-  for (const sel of [".jauge-bloc", "#cartePriorite", "#carteSiege", "#carteNiosh", "#carteSegments", "#carteSynoptique"]) resultats.append($(sel));
+  /* D'abord quoi corriger, puis le score, puis ce qui permet de le vérifier. */
+  resultats.prepend(...["#cartePriorite", ".jauge-bloc", "#carteSiege", "#carteNiosh"].map($));
+  resultats.append(...["#carteSegments", "#carteSynoptique"].map($));
   for (const sel of ["#panneauPostural", "#panneauNiosh", "#carteIdentification", "#reglagesAnalyse"]) contexte.append($(sel));
   contexte.insertAdjacentHTML("beforeend", `<div class="contexte-validation"><label class="case"><input type="checkbox" id="contexteVerifie"><span data-t="p.verifie">${T("p.verifie")}</span></label><button class="bouton principal" id="retourResultats" type="button" data-t="p.voirResultats">${T("p.voirResultats")}</button></div>`);
   for (const cle of ["Resultats", "Contexte"]) {
@@ -736,7 +738,7 @@ function conclusionDe(s, niveaux) {
 
 /* ---------- À corriger en premier ---------- */
 
-/** Au plus trois éléments, du plus utile au moins utile, avec l'effet de chacun sur le résultat.
+/** Au plus trois éléments, du plus utile au moins utile : quoi, pourquoi, et l'effet sur le résultat.
     Vide tant qu'il n'y a pas de résultat. Même contenu à l'écran et dans le rapport. */
 function prioriteHTML() {
   const a = etat.analyse, s = a?.synthese;
@@ -747,19 +749,23 @@ function prioriteHTML() {
     if (!r) return "";
     if (r.il <= 1) return note(T("prio.levageBon"));
     return liste(leviersLevage(r).slice(0, 3).map(l => [T("prio.nom." + l.cle),
-      T("prio.si." + l.cle) + (l.plr ? " " + T("prio.limite", { a: nombre(r.plr, 1), b: nombre(l.plr, 1) })
+      (l.motif ? "" : enPhrase(mesureDuMultiplicateur(l.cle, r)) + " ") + T("prio.si." + l.cle) + (l.plr ? " " + T("prio.limite", { a: nombre(r.plr, 1), b: nombre(l.plr, 1) })
                               : l.motif ? ` <i>(${l.motif})</i>` : "")])) + note(T("prio.expliqueLevage"));
   }
   if (!s) return "";
   const image = imageALInstant(a, s.pire.t), depart = image.resultat;
   const trouves = leviers(etat.methode, image.entrees[etat.methode]).slice(0, 3);
+  const pourquoi = cle => raison(etat.methode, cle, image);
   if (!trouves.length) {
-    return note(depart.dominant ? T("prio.ensemble", { seg: T("le." + depart.dominant.nom) }) : T("prio.rien"));
+    const premier = depart.dominant?.nom;
+    return premier ? liste([[T("prio.nom." + premier), pourquoi(premier)]]) + note(T("prio.ensemble")) : note(T("prio.rien"));
   }
   return liste(trouves.map(l => [T("prio.nom." + l.cle),
-    T("prio.effet", { si: T("prio.si." + l.cle), a: depart.score, b: l.score })]))
+    pourquoi(l.cle) + " " + T("prio.effet", { si: T("prio.si." + l.cle), a: depart.score, b: l.score })]))
     + note(etat.mode === "image" ? T("prio.expliquePhoto") : T("prio.explique", { t: nombre(s.pire.t, 1) }));
 }
+
+const enPhrase = texte => texte[0].toUpperCase() + texte.slice(1) + ".";
 
 function majPriorite() {
   const html = etat.enCours ? "" : prioriteHTML();

@@ -11,6 +11,7 @@
 
 import { calculerREBA } from "./reba.js";
 import { calculerRULA } from "./rula.js";
+import { t, nombre } from "./textes.js";
 
 const DROIT = { flexion: 0 };
 const COUDE = { flexion: 80 };        // la bande de 60 à 100° est la moins cotée des deux méthodes
@@ -41,6 +42,44 @@ export function leviers(methode, entrees) {
     .map(([cle, neutre]) => ({ cle, score: calculer({ ...entrees, [cle]: neutre }).score }))
     .filter(l => l.score < depart)
     .sort((a, b) => a.score - b.score);
+}
+
+/* Pourquoi cet élément compte : ce que la méthode a reçu, seulement ce qui dépasse sa bande la plus basse. */
+const RAISONS = {
+  tronc: e => [Math.abs(e.flexion) >= 5 && [e.flexion > 0 ? "tronc.avant" : "tronc.arriere", e.flexion],
+               e.torsion && ["torsion"], e.inclinaison && ["inclinaison"]],
+  cou: (e, rula) => [e.flexion > (rula ? 10 : 20) && ["cou.avant", e.flexion], e.flexion <= -5 && ["cou.arriere", e.flexion],
+                     e.torsion && ["cou.torsion"], e.inclinaison && ["cou.inclinaison"]],
+  bras: e => [Math.abs(e.flexion) > 20 && [e.flexion > 0 ? "bras.avant" : "bras.arriere", e.flexion],
+              e.abduction && ["bras.ecarte"], e.epauleHaussee && ["bras.epaule"]],
+  avantBras: e => [e.flexion < 60 && ["avantBras.tendu", e.flexion], e.flexion > 100 && ["avantBras.plie", e.flexion],
+                   e.horsAxe && ["avantBras.horsAxe"]],
+  poignet: (e, rula) => [Math.abs(e.flexion) > (rula ? 2 : 15) && ["poignet.plie", e.flexion], e.deviation && ["poignet.devie"]],
+  pronosupination: () => [["pronosupination"]],
+  charge: e => [e.chargeKg > 0 && ["charge.poids", e.chargeKg], e.effortBrusque && ["charge.brusque"]]
+};
+
+/**
+ * La raison en mots simples : « Penché de 45°, tordu. »
+ * @param {"reba"|"rula"} methode
+ * @param {object} image — une image cotée (entrees, jambes)
+ */
+export function raison(methode, cle, image) {
+  const e = image.entrees[methode][cle] || {};
+  let l;
+  if (cle === "prise") l = [t("prise." + e.prise).split(/ ?: /)[0]];
+  else if (cle === "activite") l = ["statique", "repete", "instable"].filter(c => e[c]).map(c => t("rap." + c));
+  /* RULA ne reçoit des jambes qu'un oui ou un non : le détail vient des entrées de REBA. */
+  else if (cle === "jambes") {
+    const j = image.entrees.reba.jambes;
+    l = image.jambes === "declarees" ? [t("raison.jambes.declarees")]
+      : [!j.appuiBilateral && t("raison.jambes.appui"), !j.assis && j.flexionGenou > 30 && t("raison.jambes.genoux", { v: Math.round(j.flexionGenou) })];
+  } else {
+    l = RAISONS[cle](e, methode === "rula").filter(Boolean)
+      .map(([texte, v]) => t("raison." + texte, { v: nombre(Math.round(Math.abs(v ?? 0))) }));
+  }
+  const phrase = l.filter(Boolean).join(", ");
+  return phrase && phrase[0].toUpperCase() + phrase.slice(1) + ".";
 }
 
 /**
