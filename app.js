@@ -1902,7 +1902,13 @@ function calculerSim() {
   };
   document.dispatchEvent(new CustomEvent("tms:evaluation", { detail: window.TMS_EVAL }));
 }
-formSim.addEventListener("change", calculerSim);
+/* Cocher fait grandir le résumé au-dessus des cases (258 px au téléphone à la première) :
+   la ligne touchée reste sous le doigt, et le toucher suivant tombe au bon endroit. */
+formSim.addEventListener("change", e => {
+  const ligne = e.target.closest(".case"), haut = ligne.getBoundingClientRect().top;
+  calculerSim();
+  window.scrollBy({ top: ligne.getBoundingClientRect().top - haut, behavior: "instant" });
+});
 $("#sim-raz").addEventListener("click", () => {
   formSim.querySelectorAll("input").forEach(i => { i.checked = false; });
   Object.keys(conseilsOuverts).forEach(k => { delete conseilsOuverts[k]; });

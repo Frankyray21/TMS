@@ -1902,7 +1902,13 @@ function calculerSim() {
   };
   document.dispatchEvent(new CustomEvent("tms:evaluation", { detail: window.TMS_EVAL }));
 }
-formSim.addEventListener("change", calculerSim);
+/* Checking a box makes the summary above grow (258 px on a phone the first time):
+   the row just touched stays under the finger, so the next touch lands where it should. */
+formSim.addEventListener("change", e => {
+  const ligne = e.target.closest(".case"), haut = ligne.getBoundingClientRect().top;
+  calculerSim();
+  window.scrollBy({ top: ligne.getBoundingClientRect().top - haut, behavior: "instant" });
+});
 $("#sim-raz").addEventListener("click", () => {
   formSim.querySelectorAll("input").forEach(i => { i.checked = false; });
   Object.keys(conseilsOuverts).forEach(k => { delete conseilsOuverts[k]; });
