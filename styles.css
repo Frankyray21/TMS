@@ -2777,7 +2777,9 @@ body.snap .foot{scroll-snap-align:end}
   /* La loupe descend sur la ligne du menu : en haut, la pastille du nom la recouvrait et
      toucher la loupe ouvrait la session. */
   .toc-brand{flex:1 0 100%}
-  .toc-nav{flex:1 1 0;min-width:0}
+  /* Elle suit les pastilles, au bout de la dernière ligne : aucune ligne de plus, le titre reste haut. */
+  .toc-nav{display:contents}
+  .toc-search{order:1}
   .sess-actions .sess-btn{flex:1 1 100%}
   .tour-pop{width:calc(100vw - 20px)}
 }
