@@ -486,6 +486,14 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){.ev-pas-b,.ev-suite-b,.bl-plus>summary::after{transition:none}}
 @media print{.ev-pas,.ev-suite{display:none!important}}
 .ev-suite[hidden]{display:none}
+/* aucune contrainte : le choix sous les cases, puis le bilan court */
+.ev-rien{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:1rem;padding:.6rem 1rem;border-radius:12px;border:2px solid #64748b;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.ev-rien:hover{border-color:var(--text)}
+.ev-rien:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ev-rien-c{margin-top:1.2rem;padding:1.1rem 1.2rem;border:1px solid rgba(52,211,153,.5);border-radius:14px;background:rgba(16,185,129,.08);scroll-margin-top:120px}
+.ev-rien-c h4{margin:0 0 .6rem;font-family:var(--font-display);font-weight:800;font-size:1.3rem;text-transform:uppercase;letter-spacing:.02em;color:#a7f3d0}
+.ev-rien-c ul{margin:0;padding-left:1.2rem;display:grid;gap:.5rem;line-height:1.45}
+.ev-rien[hidden],.ev-rien-c[hidden],.ev-plan[hidden]{display:none}
 @media (max-width:400px){.pl-cta{font-size:.95rem;letter-spacing:.03em;padding-left:.8rem;padding-right:.8rem}}
 .bl-section>.bl-panneau{padding:0 .7rem .8rem}
 .bl-section>summary{font-family:var(--font-display);font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase}

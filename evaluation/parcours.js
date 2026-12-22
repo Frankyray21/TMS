@@ -14,13 +14,23 @@
     debut: "Start my self-assessment ↓", coche: "Check what applies to your workstation",
     bilan: function () { return "See my self-assessment report ↓"; },
     plan: "See my control measures ↓", ajout: "+ 1 strain to address in your plan", mesure: "Choose at least one measure ↑",
-    signe: "Sign my plan ↓", enreg: "📄 View my plan (PDF)", fini: "✓ I'm done: clear the screen"
+    signe: "Sign my plan ↓", enreg: "📄 View my plan (PDF)", fini: "✓ I'm done: clear the screen",
+    rien: "Nothing applies to my workstation", rienFin: "✓ I'm done", rienT: "My report: nothing to flag",
+    rienL: ["No box checked: you have no plan to make.",
+      "Read the list one last time. One box is enough to get advice.",
+      "Your workstation, tool or task changes? Do the self-assessment again.",
+      "Discomfort or pain shows up? Tell your supervisor early."]
   } : {
     nav: "Étapes de l'autoévaluation", pas: ["Autoévaluation", "Mon bilan", "Mon plan"],
     debut: "Commencer mon autoévaluation ↓", coche: "Coche ce qui s'applique à ton poste",
     bilan: function () { return "Voir le bilan de mon autoévaluation ↓"; },
     plan: "Voir mes moyens de contrôle ↓", ajout: "+ 1 contrainte à traiter dans ton plan", mesure: "Choisis au moins une mesure ↑",
-    signe: "Signer mon plan ↓", enreg: "📄 Voir mon plan (PDF)", fini: "✓ J'ai fini : effacer l'écran"
+    signe: "Signer mon plan ↓", enreg: "📄 Voir mon plan (PDF)", fini: "✓ J'ai fini : effacer l'écran",
+    rien: "Rien ne s'applique à mon poste", rienFin: "✓ J'ai fini", rienT: "Mon bilan : rien à signaler",
+    rienL: ["Aucune case cochée : tu n'as pas de plan à faire.",
+      "Relis la liste une dernière fois. Une seule case suffit pour avoir des conseils.",
+      "Ton poste, ton outil ou ta tâche change ? Refais l'autoévaluation.",
+      "Une gêne ou une douleur apparaît ? Parles-en tôt à ton superviseur."]
   };
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function aller(cible, focus) {
@@ -39,7 +49,7 @@
     var li = el("li"), b = el("button", "ev-pas-b"); b.type = "button";
     b.appendChild(el("span", "ev-pas-n", String(i + 1)));
     b.appendChild(el("span", "ev-pas-t", nom));
-    b.addEventListener("click", function () { aller(i === 0 ? secEval : i === 1 ? bilan : secPlan); });
+    b.addEventListener("click", function () { aller(i === 0 ? secEval : i === 1 ? (rien ? rienC : bilan) : secPlan); });
     li.appendChild(b); ol.appendChild(li); pas.push(b);
   });
   nav.appendChild(ol); barre.appendChild(nav);
@@ -60,6 +70,16 @@
   });
   document.body.classList.add("a-suite");
   var action = null, sigVu = false;
+
+  /* ---- aucune contrainte : un choix sous les cases mène à un bilan court, sinon l'autoévaluation n'a pas de fin ---- */
+  var rien = false, rienB = el("button", "ev-rien", T.rien), rienC = el("div", "ev-rien-c"), rienT = el("h4", null, T.rienT), rienL = el("ul");
+  rienB.type = "button";
+  rienC.hidden = true; rienC.tabIndex = -1; rienC.setAttribute("role", "group"); rienC.setAttribute("aria-labelledby", rienT.id = "ev-rien-t");
+  T.rienL.forEach(function (t) { rienL.appendChild(el("li", null, t)); });
+  rienC.appendChild(rienT); rienC.appendChild(rienL);
+  if (form && bilan) { form.appendChild(rienB); bilan.parentNode.insertBefore(rienC, bilan); }
+  rienB.addEventListener("click", function () { rien = true; maj(); aller(rienC); });
+  function finRien() { rien = false; maj(); var acc = document.querySelector("[data-mode-aller='accueil']"); if (acc) acc.click(); }
   bouton.addEventListener("click", function () { if (action) action(); });
 
   /* étape à l'écran : -1 avant l'évaluation, 0 les cases, 1 le bilan, 2 le plan */
@@ -73,15 +93,18 @@
   function maj() {
     attente = false;
     var n = nbCoches(), e = etape(), p = etatPlan();
+    if (n) rien = false;
+    rienB.hidden = !!n || rien; rienC.hidden = !rien; secPlan.hidden = rien;
     pas.forEach(function (b, i) {
-      var actif = e >= 0 && i === (n ? e : 0) && (n || e === 0);
+      var actif = rien ? i === 1 : e >= 0 && i === (n ? e : 0) && (n || e === 0);
       b.classList.toggle("on", actif);
       if (actif) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
-      b.classList.toggle("fait", i === 0 ? n > 0 : i === 1 ? n > 0 && e >= 2 : !!p.enregistre);
-      b.disabled = i > 0 && !n;
+      b.classList.toggle("fait", i === 0 ? n > 0 || rien : i === 1 ? n > 0 && e >= 2 : !!p.enregistre);
+      b.disabled = i > 0 && !n && !(rien && i === 1);
     });
     var txt, inactif = false;
-    if (!n) {
+    if (rien) { txt = T.rienFin; action = finRien; }
+    else if (!n) {
       if (e !== 0) { txt = T.debut; action = function () { aller(secEval); }; }
       else { txt = T.coche; inactif = true; action = null; }
     } else if (e <= 0) { txt = T.bilan(n); action = function () { aller(bilan || secPlan); }; }
