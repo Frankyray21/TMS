@@ -226,7 +226,8 @@
 
   /* ---------------- ÉTAT ---------------- */
   var state = { view: 'sommaire', idx: 0, completed: [], answers: {}, certVisible: false, certName: '', appRating: 0, appComment: '', sigData: '', finished: false, borgSel: null, zonesVues: [], times: {},
-    layers: { Muscles: { on: true, op: 100 }, Os: { on: false, op: 0 }, Articulations: { on: false, op: 0 }, Nerfs: { on: false, op: 0 } } };
+    // Os sous les muscles : sans eux, la tête du modèle n'a pas de crâne.
+    layers: { Muscles: { on: true, op: 100 }, Os: { on: true, op: 100 }, Articulations: { on: false, op: 0 }, Nerfs: { on: false, op: 0 } } };
   var app, mvInterval = null, timerInterval = null;
   var resumeState = { version: 1, stepKey: null, visited: [] };
 
