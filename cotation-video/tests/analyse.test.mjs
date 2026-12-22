@@ -2,8 +2,9 @@
    Une vidéo illisible ou lue en partie ne doit jamais passer pour une analyse
    complète. La vidéo est simulée : seuls ses événements comptent ici. */
 
-import { analyserVideo, parcourirVideo, recoter } from "../js/analyse.js";
+import { analyserVideo, parcourirVideo, recoter, sautsDePersonne } from "../js/analyse.js";
 import { ErreurClaire } from "../js/config.js";
+import { sequenceDemo } from "../js/demo.js";
 
 let ok = 0, ko = 0;
 const eq = (nom, o, a) => o === a ? ok++ : (ko++, console.error(`  ÉCHEC  ${nom} : ${o} ≠ ${a}`));
@@ -58,6 +59,32 @@ eq("arrêt demandé par la personne : pas une panne",
    (await parcourirVideo(new FausseVideo({ bloqueeA: 0 }), { signal: arretee.signal })).arret, undefined);
 eq("la mention survit au changement d'un paramètre",
    recoter({ images: [], params: {}, arret: { t: 2, duree: 5 } }, { chargeKg: 5 }).arret.t, 2);
+
+console.log("Réglages changés après coup");
+{
+  const a = recoter({ images: [], params: { precision: "full", echantillonnage: 6, chargeKg: 0 } },
+                    { precision: "lite", echantillonnage: 15, chargeKg: 5 }).params;
+  eq("la charge se change sans refaire l'analyse", a.chargeKg, 5);
+  eq("la cadence reste celle de l'analyse", a.echantillonnage, 6);
+  eq("la précision aussi", a.precision, "full");
+}
+
+console.log("Deux personnes dans l'image");
+{
+  /* Un cycle de levage simulé, dans une image 16/9. `decale` déplace la personne vers la droite. */
+  const seul = sequenceDemo({ fps: 6 });
+  const decale = (r, dx) => ({ ...r, ecran: r.ecran.map(p => ({ ...p, x: p.x + dx })) });
+  const instants = l => sautsDePersonne(l, 16 / 9).join(" ");
+  eq("une personne qui se penche et se relève : rien à signaler", instants(seul), "");
+  eq("une personne qui marche à 1,5 m/s : rien à signaler",
+     instants(seul.map(r => decale(r, r.t * 1.5 / 1.75 * 0.68 * 9 / 16 - 0.5))), "");
+  const saut = seul.map((r, i) => i < 10 ? r : decale(r, 0.25));
+  eq("le squelette passe à une personne voisine : l'instant est donné", instants(saut), String(seul[10].t));
+  eq("un trou de 2 s dans la détection laisse le temps de se déplacer",
+     instants([seul[0], decale({ ...seul[12], t: 2 }, 0.25)]), "");
+  eq("les sauts survivent au changement d'un paramètre",
+     recoter({ images: [], params: {}, sauts: [1.5] }, { chargeKg: 5 }).sauts.join(), "1.5");
+}
 
 console.log(`\n${ok} réussis, ${ko} échoués`);
 process.exit(ko ? 1 : 0);

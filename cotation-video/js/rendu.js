@@ -9,6 +9,7 @@
 
 import { severite, ETIQUETTES_SEVERITE, NIVEAUX } from "./reba.js";
 import { P } from "./angles.js";
+import { t as T } from "./textes.js";
 
 /* Les quatre teintes de sévérité, et les cinq du niveau REBA. */
 export const COULEURS = ["#16a34a", "#eab308", "#f97316", "#dc2626"];
@@ -295,13 +296,13 @@ export function dessinerHauteurMains(canvas, analyse, { curseur = null, origine 
   ctx.setLineDash([]);
   ctx.fillStyle = "rgba(148,163,184,.9)";
   ctx.font = "11px Barlow, sans-serif";
-  ctx.fillText("75 cm · hauteur optimale", 6, y(75) - 5);
+  ctx.fillText(T("nio.optimale"), 6, y(75) - 5);
 
   ctx.beginPath();
   pts.forEach((i, k) => k ? ctx.lineTo(x(i.t), y(i.mesures.V)) : ctx.moveTo(x(i.t), y(i.mesures.V)));
   ctx.strokeStyle = "#94a2b8"; ctx.lineWidth = 2; ctx.stroke();
 
-  for (const [t, libelle, couleur] of [[origine, "origine", "#f97316"], [destination, "destination", "#22c55e"]]) {
+  for (const [t, libelle, couleur] of [[origine, T("point.origine"), "#f97316"], [destination, T("point.destination"), "#22c55e"]]) {
     if (t == null) continue;
     const proche = pts.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
     const px = x(t), py = y(proche.mesures.V);

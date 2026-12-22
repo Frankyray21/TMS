@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Les textes viennent de js/textes.js (attributs data-t et data-t-attr). Après un changement de texte
+     ou de structure ici : node outils/pages.mjs, qui remplit cette page et refait index.en.html. -->
+<script>/* langue mémorisée : bascule vers l'autre version de l'outil si le visiteur l'a déjà choisie */
+(function(){try{
+  var cur="en";
+  var pref=localStorage.getItem('tms_lang');
+  if(pref&&pref!==cur&&!sessionStorage.getItem('tms_lang_redir')){
+    sessionStorage.setItem('tms_lang_redir','1');
+    location.replace(location.pathname.replace(/[^\/]*$/,'')+(pref==='en'?'index.en.html':'')+location.hash);
+  }
+}catch(e){}})();</script>
+<title data-t="p.titre">MSDs: ergonomic analysis from video and photo</title>
+<meta name="description" content="Explore the postures of a job from a video or a photo with REBA, RULA and NIOSH. Everything is processed in your browser." data-t-attr="content:p.description">
+<link rel="alternate" hreflang="fr" href="https://frankyray21.github.io/TMS/cotation-video/">
+<link rel="alternate" hreflang="en" href="https://frankyray21.github.io/TMS/cotation-video/index.en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/parcours.css">
+</head>
+<body>
+
+<header class="tete">
+  <a class="retour-tms" href="../index.en.html" aria-label="Back to the MSD app" data-t="p.marque" data-t-attr="href:p.accueilLien;aria-label:p.retour">MSD<span>Prevention</span></a>
+  <div class="tete-titre">
+    <h1 data-t="p.h1">Ergonomic analysis</h1>
+    <p><span data-t="p.sousTitre">Video &amp; photo</span> <span class="version-beta" title="Site version" data-t-attr="title:p.version">v2.85 · <span data-t="p.beta">Beta</span></span></p>
+  </div>
+  <div class="methodes" role="radiogroup" aria-label="Assessment method" data-t-attr="aria-label:p.methodes">
+    <button type="button" class="methode actif" data-methode="reba" role="radio" aria-checked="true">
+      REBA <span data-t="m.reba.sous">entire body</span>
+    </button>
+    <button type="button" class="methode" data-methode="rula" role="radio" aria-checked="false">
+      RULA <span data-t="m.rula.sous">upper limb</span>
+    </button>
+    <button type="button" class="methode" data-methode="niosh" role="radio" aria-checked="false">
+      NIOSH <span data-t="m.niosh.sous">lifting</span>
+    </button>
+  </div>
+  <div class="tete-actions">
+    <span class="puce" id="badgeConfidentialite" title="No file is uploaded: everything is processed in this browser." data-t="p.local" data-t-attr="title:p.localTitre">Processed locally</span>
+    <button type="button" class="bouton" data-importer data-t="p.importer">Import a file</button>
+    <input type="file" id="fichier" accept="video/*,image/*" hidden>
+  </div>
+  <nav class="langues" aria-label="Langue / Language">
+    <a href="./" lang="fr" hreflang="fr">FR</a>
+    <a class="on" aria-current="true" href="index.en.html" lang="en" hreflang="en">EN</a>
+  </nav>
+</header>
+
+<main class="grille">
+  <nav class="parcours" aria-label="Assessment steps" data-t-attr="aria-label:p.etapes">
+    <ol>
+      <li id="etapeImport" aria-current="step"><span>01</span> <span data-t="p.etape1">Import</span></li>
+      <li id="etapeVerification"><span>02</span> <span data-t="p.etape2">Check the context</span></li>
+      <li id="etapeResultats"><span>03</span> <span data-t="p.etape3">Understand the results</span></li>
+    </ol>
+    <span id="statutSession" role="status" data-t="i.nouvelle">New assessment</span>
+  </nav>
+
+  <div class="message-session" id="blocMessage" hidden>
+    <p id="messageSession" role="status"></p>
+    <button type="button" class="bouton mince" id="relancer" data-relancer hidden data-t="bt.relancer">Run the analysis again</button>
+  </div>
+  <section class="accueil" id="accueil" aria-labelledby="titreAccueil">
+    <div class="accueil-intro">
+      <p class="surtitre" data-t="p.surtitre">OBSERVE · UNDERSTAND · PREVENT</p>
+      <h2 id="titreAccueil" data-t="p.accueil">A closer look<br>at working postures.</h2>
+      <p data-t="p.accueilTexte">Start from a video or a photo. Explore the body angles, fill in the task context and prepare your assessment.</p>
+    </div>
+    <div class="depart-grille">
+      <div class="depot" id="depot">
+        <svg class="icone-import" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+        <h3 data-t="p.depot">Your job, in pictures</h3>
+        <p data-t="p.glisse">Drop a video or a photo here</p>
+        <button type="button" class="bouton principal" data-importer data-t="p.choisir">Choose a video or a photo</button>
+        <span class="depot-formats" data-t="p.formats">MP4, WebM, MOV, JPG, PNG… depending on your browser</span>
+        <span class="depot-prive" data-t="p.prive">Your file stays on this device.</span>
+      </div>
+      <aside class="avant-import" aria-labelledby="titreCadrage">
+        <p class="surtitre" data-t="p.cadrageSur">A GOOD IMAGE, FIRST</p>
+        <h3 id="titreCadrage" data-t="p.cadrage">Prepare a useful shot</h3>
+        <ol class="conseils">
+          <li><b data-t="p.conseil1">Only one person</b><span data-t="p.conseil1t">Keep the whole body in the frame, feet and hands included. With two people in the picture, the tool follows only one, sometimes the wrong one.</span></li>
+          <li><b data-t="p.conseil2">A clear view</b><span data-t="p.conseil2t">Avoid limbs hidden by tools, loads or furniture.</span></li>
+          <li><b data-t="p.conseil3">A steady camera</b><span data-t="p.conseil3t">For a video, film one typical work cycle.</span></li>
+        </ol>
+        <div class="essai-demo"><span data-t="p.essai">Want to see what the results look like?</span><button type="button" id="voirDemo" class="bouton mince" data-t="p.essaiBouton">Explore a simulated example →</button></div>
+      </aside>
+    </div>
+    <p class="note-locale" data-t="p.note">The detection engine may be downloaded on first use. The images are analyzed in your browser.</p>
+  </section>
+
+  <!-- La visionneuse et le panneau forment un plateau à part : c'est lui qui
+       borne le collant du panneau. Sans ce bornage, le panneau descendrait
+       par-dessus la synthèse, qui occupe toute la largeur en dessous. -->
+  <div class="plateau" id="atelier" hidden>
+
+    <!-- ---------- Visionneuse ---------- -->
+    <section class="visionneuse">
+      <div class="media-tete"><div><span class="surtitre" id="typeMedia" data-t="p.media">MEDIA</span><h2 id="nomMedia" data-t="p.nomMedia">Your job</h2></div><span class="puce" id="badgeSource"></span></div>
+      <div class="scene" id="scene">
+        <video id="video" playsinline muted hidden></video>
+        <img id="photo" alt="" hidden>
+        <canvas id="calque" role="img" aria-label="Detected skeleton, coloured by score. The same values are in the “Understand each segment” table." data-t-attr="aria-label:p.calque"></canvas>
+        <div class="detail" id="detailSegment" hidden role="dialog" aria-label="Segment details" data-t-attr="aria-label:p.detail">
+          <button class="detail-x" id="detailFermer" aria-label="Close" data-t-attr="aria-label:p.fermer">&times;</button>
+          <div id="detailCorps"></div>
+        </div>
+        <p class="astuce" id="astuce" hidden data-t="p.astuce">Click a segment of the skeleton to see its score and the rule applied.</p>
+        <div class="vide" id="etatVide">
+          <strong data-t="p.demoTitre">Demo running</strong>
+          <span data-t="p.demoTexte">The postures below are <em>simulated</em>, not measured: a made-up lifting cycle that shows what the tool produces. Load a video to analyze a real job.</span>
+        </div>
+        <div class="progres" id="progres" hidden aria-label="Analysis progress" data-t-attr="aria-label:p.progression">
+          <ol class="etapes" id="etapes"></ol>
+          <div class="progres-barre"><i id="progresJauge"></i></div>
+          <div class="progres-pied">
+            <span id="progresTexte" role="status" data-t="p.analyse">Analyzing…</span>
+            <span class="progres-chiffres" id="progresChiffres"></span>
+            <button class="bouton mince" id="annuler" data-t="bt.arreter">Stop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport">
+        <button class="bouton mince" id="lecture" disabled data-t="bt.lecture">Play</button>
+        <button class="bouton mince" id="allerPire" data-t="p.pire">Most demanding moment</button>
+        <button class="bouton mince" id="pleinEcran" hidden data-t="bt.pleinEcran">Full screen</button>
+        <span class="temps"><span id="tCourant">0</span> s</span>
+      </div>
+      <label class="navigation-temps" id="navigationTemps"><span class="sr-only" data-t="p.position">Position in the sequence, in seconds</span><input id="positionTemps" type="range" min="0" max="1" step="0.1" value="0"><span id="dureeMedia">0 s</span></label>
+      <p class="note-photo" id="notePhoto" hidden data-t="p.notePhoto">A photo describes a posture at one moment. Fill in the duration and the repetition of the movement in the context.</p>
+
+      <div class="chrono-bloc">
+        <div class="chrono-tete">
+          <span class="etiquette" id="chronoTitre"></span>
+          <span class="chrono-legende" id="chronoLegende"></span>
+        </div>
+        <canvas id="chrono" class="chrono" role="img" aria-labelledby="chronoTitre" aria-describedby="noteChrono"></canvas>
+        <p class="note-chrono" id="noteChrono"></p>
+      </div>
+    </section>
+
+    <!-- ---------- Panneau ---------- -->
+    <aside class="panneau">
+      <div class="onglets-panneau" role="tablist" aria-label="Assessment panel" data-t-attr="aria-label:p.panneau">
+        <button type="button" id="ongletResultats" role="tab" aria-selected="true" aria-controls="vueResultats" data-t="p.resultats">Results</button>
+        <button type="button" id="ongletContexte" role="tab" aria-selected="false" aria-controls="vueContexte" tabindex="-1"><span data-t="p.contexte">Task context</span> <span id="pastilleContexte" data-t="i.aVerifier">To check</span></button>
+      </div>
+      <div id="vueResultats" class="vue-panneau" role="tabpanel" aria-labelledby="ongletResultats">
+        <section class="carte qualite" id="carteQualite" aria-labelledby="titreQualite">
+          <div class="qualite-tete"><h2 id="titreQualite" data-t="p.qualite">Landmark visibility</h2><span id="qualiteEtat" data-t="q.attente">Waiting for an analysis</span></div>
+          <p id="qualiteDescription" data-t="q.attenteTexte">Import a photo or a video to look at the landmarks detected.</p>
+          <ul id="qualiteSegments"></ul>
+          <p class="qualite-note" id="qualiteAvertissements"></p>
+        </section>
+        <button type="button" class="rappel-contexte" id="ouvrirContexte" data-t="i.lienACompleter">Fill in the load, the grip and the activity →</button>
+        <p class="note-photo" id="noteNioshPhoto" hidden data-t="p.nioshPhoto">NIOSH needs a pick-up and a set-down. One photo cannot show the whole lift. Use a video for this method.</p>
+        <p class="note-photo" id="manqueResultat" role="status" hidden></p>
+      </div>
+      <div id="vueContexte" class="vue-panneau" role="tabpanel" aria-labelledby="ongletContexte" hidden>
+        <div class="contexte-intro"><h2 data-t="p.contexteTitre">What the image cannot tell</h2><p data-t="p.contexteTexte">This information changes the scores. Check it for the task observed.</p></div>
+      </div>
+
+      <details class="carte" id="carteIdentification">
+        <summary><h2 data-t="p.ident">Job identification</h2></summary>
+        <p class="intro" data-t="p.identTexte">Shown at the top of the report. Optional for the analysis.</p>
+        <label class="champ"><span data-t="p.idPoste">Job or task</span>
+          <input type="text" id="idPoste" placeholder="E.g. unloading pallets, dock 2" data-t-attr="placeholder:p.idPosteEx"></label>
+        <label class="champ"><span data-t="p.idTravailleur">Worker observed</span>
+          <input type="text" id="idTravailleur" placeholder="Initials or employee number" data-t-attr="placeholder:p.idTravailleurEx"></label>
+        <label class="champ"><span data-t="p.idObservateur">Observer</span>
+          <input type="text" id="idObservateur" placeholder="Your name" data-t-attr="placeholder:p.idObservateurEx"></label>
+        <label class="champ"><span data-t="p.idDate">Observation date</span>
+          <input type="date" id="idDate"></label>
+      </details>
+
+      <details class="carte" id="carteSynoptique">
+        <summary><h2 data-t="p.comparer">Compare the methods</h2></summary>
+        <p class="intro" data-t="p.comparerTexte">Each method has its own scale and its own scope. The scores do not add up.</p>
+        <div class="synoptique" id="synoptique"></div>
+      </details>
+
+      <div class="jauge-bloc">
+        <svg class="jauge" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="42" class="jauge-fond"></circle>
+          <circle cx="50" cy="50" r="42" class="jauge-arc"></circle>
+          <text x="50" y="50" class="jauge-valeur" text-anchor="middle" dominant-baseline="central"></text>
+        </svg>
+        <div class="jauge-texte">
+          <span class="etiquette" id="libelleScore" data-t="p.scoreInstant">Score at the moment shown</span>
+          <span id="scoreAccessible" class="sr-only"></span>
+          <strong id="niveauLibelle"></strong>
+          <span id="niveauAction" class="discret"></span>
+        </div>
+      </div>
+
+      <section class="carte" id="cartePriorite" aria-labelledby="titrePriorite" hidden>
+        <h2 id="titrePriorite" data-t="prio.titre">Fix this first</h2>
+        <div id="corpsPriorite"></div>
+      </section>
+
+      <!-- NIOSH : résultat du levage, pas un score par image -->
+      <div class="carte" id="carteNiosh" hidden>
+        <h2 data-t="p.plr">Recommended weight limit</h2>
+        <div class="plr">
+          <div><span class="plr-v" id="plrValeur"></span><span class="plr-u" data-t="p.plrAdmis">kg allowable</span></div>
+          <div class="plr-sep"></div>
+          <div><span class="plr-v" id="poidsReel"></span><span class="plr-u" data-t="p.plrReel">kg handled</span></div>
+        </div>
+        <table class="segments">
+          <thead><tr><th data-t="p.multiplicateur">Multiplier</th><th data-t="p.mesure">Measurement</th><th data-t="p.valeur">Value</th></tr></thead>
+          <tbody id="corpsMult"></tbody>
+        </table>
+        <p class="calcul" id="calculNiosh"></p>
+      </div>
+
+      <div class="carte accent" id="panneauNiosh" hidden>
+        <h2 data-t="p.levage">The lift to assess</h2>
+        <p class="intro" data-t="p.levageTexte">NIOSH does not assess one image but a whole lift, from a pick-up to a set-down. The distances are measured on the skeleton: check them, they are only estimates.</p>
+        <p class="intro" data-t="p.levageHVA"><b>H</b>: distance from the hands to the midpoint between the ankles. <b>V</b>: height of the hands above the floor. <b>A</b>: twisting angle.</p>
+
+        <div class="reperes">
+          <div>
+            <div class="lab" data-t="p.origine">Origin: the pick-up</div>
+            <button class="bouton mince plein" id="marquerOrigine" aria-label="Mark here the pick-up" title="Read the distances on the image shown" data-t="p.marquer" data-t-attr="aria-label:p.marquerO;title:p.marquerTitre">Mark here</button>
+            <div class="mesures-champs">
+              <label>H <input type="number" id="oH" min="0" max="120" step="1" inputmode="numeric" aria-label="H at the pick-up, horizontal distance in centimetres" data-t-attr="aria-label:p.oH"> cm</label>
+              <label>V <input type="number" id="oV" min="0" max="200" step="1" inputmode="numeric" aria-label="V at the pick-up, hand height in centimetres" data-t-attr="aria-label:p.oV"> cm</label>
+              <label>A <input type="number" id="oA" min="0" max="180" step="1" inputmode="numeric" aria-label="A at the pick-up, twisting angle in degrees" data-t-attr="aria-label:p.oA"> °</label>
+            </div>
+            <span class="repere-t" id="oT"></span>
+          </div>
+          <div>
+            <div class="lab" data-t="p.destination">Destination: the set-down</div>
+            <button class="bouton mince plein" id="marquerDestination" aria-label="Mark here the set-down" title="Read the distances on the image shown" data-t="p.marquer" data-t-attr="aria-label:p.marquerD;title:p.marquerTitre">Mark here</button>
+            <div class="mesures-champs">
+              <label>H <input type="number" id="dH" min="0" max="120" step="1" inputmode="numeric" aria-label="H at the set-down, horizontal distance in centimetres" data-t-attr="aria-label:p.dH"> cm</label>
+              <label>V <input type="number" id="dV" min="0" max="200" step="1" inputmode="numeric" aria-label="V at the set-down, hand height in centimetres" data-t-attr="aria-label:p.dV"> cm</label>
+              <label>A <input type="number" id="dA" min="0" max="180" step="1" inputmode="numeric" aria-label="A at the set-down, twisting angle in degrees" data-t-attr="aria-label:p.dA"> °</label>
+            </div>
+            <span class="repere-t" id="dT"></span>
+          </div>
+        </div>
+        <p class="avis" id="manqueSaisie" role="status" hidden></p>
+
+        <label class="case"><input type="checkbox" id="controleDestination"><span data-t="p.controle">The set-down needs control (load placed with precision)</span></label>
+
+        <label class="champ">
+          <span data-t="p.poids">Actual weight of the load</span>
+          <span class="ligne"><input type="range" id="poidsCharge" min="0" max="40" step="0.5" value="12"><output id="poidsChargeVal">12 kg</output></span>
+        </label>
+        <label class="champ">
+          <span data-t="p.frequence">Lifting frequency</span>
+          <span class="ligne"><input type="range" id="frequence" min="0" max="15" step="0.5" value="3"><output id="frequenceVal">3 /min</output></span>
+        </label>
+        <label class="champ">
+          <span data-t="p.duree">Task duration</span>
+          <select id="dureeTache" aria-describedby="dureeAide">
+            <option value="courte" data-t="duree.courte">1 h or less</option>
+            <option value="moyenne" data-t="duree.moyenne">More than 1 h, up to 2 h</option>
+            <option value="longue" selected data-t="duree.longue">More than 2 h, up to 8 h</option>
+          </select>
+          <span class="discret" id="dureeAide" data-t="p.dureeAide">“1 h or less” holds if light work follows, for at least 1.2 times as long. “Up to 2 h”: at least 0.3 times as long. If not, add the lifting periods together. Source: NIOSH guide, 94-110.</span>
+        </label>
+        <label class="champ">
+          <span data-t="p.prise">Grip quality (coupling)</span>
+          <select id="priseNiosh">
+            <option value="bonne" data-t="prise.bonne">Good: handle or solid grip</option>
+            <option value="correcte" selected data-t="prise.correcte">Fair: acceptable grip</option>
+            <option value="mauvaise" data-t="prise.mauvaise">Poor: no suitable grip</option>
+          </select>
+        </label>
+        <label class="champ">
+          <span><span data-t="p.taille">Worker's height</span> <span class="discret" data-t="p.tailleNote">(sets the scale of the distances)</span></span>
+          <span class="ligne"><input type="range" id="taille" min="140" max="205" step="1" value="175"><output id="tailleVal">175 cm</output></span>
+        </label>
+      </div>
+
+      <div class="carte" id="carteSegments">
+        <h2 data-t="p.segments">Understand each segment</h2>
+        <p class="intro" data-t="p.segmentsTexte">Select a segment to see the pictogram and the rule applied.</p>
+        <table class="segments">
+          <thead><tr><th data-t="p.segment">Segment</th><th data-t="p.angle">Angle</th><th data-t="p.score">Score</th><th data-t="p.etat">Status</th></tr></thead>
+          <tbody id="corpsSegments"></tbody>
+        </table>
+        <p class="calcul" id="calcul"></p>
+      </div>
+
+      <div class="carte accent" id="panneauPostural">
+        <h2 data-t="p.postural">What the video does not show</h2>
+        <p class="intro" id="introParams" data-t="p.posturalTexte">The method needs this information and no image contains it. It is up to you, and it weighs a lot: on its own, it can take the score from low to very high.</p>
+
+        <label class="champ">
+          <span data-t="p.charge">Load handled</span>
+          <span class="ligne">
+            <input type="range" id="charge" min="0" max="30" step="1" value="0">
+            <output id="chargeVal">0 kg</output>
+          </span>
+        </label>
+
+        <label class="champ">
+          <span data-t="p.prise">Grip quality (coupling)</span>
+          <select id="prise">
+            <option value="0" data-t="prise.0">Good: well-fitting handle</option>
+            <option value="1" data-t="prise.1">Fair: acceptable grip</option>
+            <option value="2" data-t="prise.2">Poor: possible but not suitable</option>
+            <option value="3" data-t="prise.3">Unacceptable: no safe grip</option>
+          </select>
+        </label>
+
+        <fieldset class="champ">
+          <legend data-t="p.activite">Type of activity</legend>
+          <label class="case"><input type="checkbox" id="statique"><span data-t="p.statique">Posture held longer than one minute</span></label>
+          <label class="case"><input type="checkbox" id="repete"><span data-t="p.repete">Movement repeated more than 4 times a minute</span></label>
+          <label class="case"><input type="checkbox" id="instable"><span data-t="p.instable">Rapid large changes in posture or unstable base</span></label>
+          <label class="case"><input type="checkbox" id="brusque"><span data-t="p.brusque">Shock or rapid build-up of force</span></label>
+          <label class="case" id="casePronosupination" hidden><input type="checkbox" id="pronosupination"><span data-t="p.prono">Lower arm twisted to the end of its range</span></label>
+        </fieldset>
+
+        <label class="champ">
+          <span><span data-t="p.jambes">Leg position</span> <span id="jambesEtat" class="discret"></span></span>
+          <select id="jambesManuel">
+            <option value="debout" data-t="jambes.debout">Standing, weight on both feet</option>
+            <option value="unilateral" data-t="jambes.unilateral">Weight on one foot, or unstable</option>
+            <option value="flechi" data-t="jambes.flechi">Knees bent (30 to 60°)</option>
+            <option value="accroupi" data-t="jambes.accroupi">Squatting or kneeling</option>
+            <option value="assis" data-t="jambes.assis">Seated</option>
+            <option value="mesure" data-t="jambes.mesure">Measure from the image anyway</option>
+          </select>
+        </label>
+
+        <label class="champ">
+          <span data-t="p.cote">Side assessed</span>
+          <select id="cote">
+            <option value="auto" data-t="cote.auto">Automatic: the arm working the hardest</option>
+            <option value="D" data-t="cote.D">Right</option>
+            <option value="G" data-t="cote.G">Left</option>
+          </select>
+        </label>
+      </div>
+
+      <details class="carte" id="reglagesAnalyse">
+        <summary><h2 data-t="p.reglages">Analysis settings</h2></summary>
+        <div class="message-session" id="reglageAttente" hidden>
+          <p role="status" data-t="msg.reglage">This setting will be used in the next analysis. The results shown do not change.</p>
+          <button type="button" class="bouton mince" data-relancer data-t="bt.relancer">Run the analysis again</button>
+        </div>
+        <label class="champ">
+          <span data-t="p.precision">Model precision</span>
+          <select id="precision">
+            <option value="full" data-t="precision.full">Standard: more accurate</option>
+            <option value="lite" data-t="precision.lite">Fast: less accurate</option>
+          </select>
+        </label>
+        <label class="champ">
+          <span data-t="p.fps">Images analyzed per second</span>
+          <span class="ligne">
+            <input type="range" id="fps" min="2" max="15" step="1" value="6">
+            <output id="fpsVal">6</output>
+          </span>
+        </label>
+        <label class="champ">
+          <span data-t="p.lissage">Smoothing (moving median)</span>
+          <span class="ligne">
+            <input type="range" id="lissage" min="0" max="9" step="1" value="3">
+            <output id="lissageVal">3</output>
+          </span>
+        </label>
+      </details>
+    </aside>
+  </div>
+
+  <!-- ---------- Synthèse ---------- -->
+  <section class="synthese" id="synthese" hidden>
+    <h2 data-t="p.synthese">Sequence summary</h2>
+    <div class="stats" id="stats"></div>
+    <div class="repartition">
+      <span class="etiquette" data-t="p.repartition">Time spent at each risk level</span>
+      <div class="barres" id="barres"></div>
+    </div>
+    <div class="synthese-pied">
+      <p id="conclusion" class="conclusion"></p>
+    </div>
+  </section>
+
+  <section class="export-barre" id="exportBarre" hidden>
+    <div><h2 data-t="p.conserver">Keep your assessment</h2><p id="exportNote" data-t="p.exportNote">Check the context and the landmarks before you share the report.</p></div>
+    <div class="exports"><button class="bouton mince" id="exportJson" disabled data-t="p.json">Export the data (JSON)</button><button class="bouton principal" id="imprimer" disabled data-t="bt.rapport">PDF report</button></div>
+  </section>
+
+  <details class="limites">
+    <summary><h2 data-t="p.portee">Understand what the results cover</h2></summary>
+    <div class="limites-grille">
+      <div>
+        <h3 data-t="p.mesureTitre">Measured from the image</h3>
+        <ul>
+          <li data-t="p.mesure1">Angles of the trunk, the neck and the knees</li>
+          <li data-t="p.mesure2">Upper arm elevation and abduction, elbow flexion</li>
+          <li data-t="p.mesure3">Twisting from 20°, side bending from 12°, arm out from 45°, wrist deviation from 15°. These thresholds are the tool's own: the methods give none.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-t="p.saisiTitre">Entered by the operator</h3>
+        <ul>
+          <li data-t="p.saisi1">Load, and shock when it is taken</li>
+          <li data-t="p.saisi2">Grip quality</li>
+          <li data-t="p.saisi3">Static, repeated or unstable activity</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-t="p.horsTitre">Outside the scope of the method</h3>
+        <ul>
+          <li data-t="p.hors1">Vibration, cold, floor condition</li>
+          <li data-t="p.hors2">Fatigue, sleep, pain already present</li>
+          <li data-t="p.hors3">Experience on the job, work organization</li>
+        </ul>
+      </div>
+    </div>
+    <p class="avertissement" data-t="p.avertissement">The wrist score is the least reliable of all: three hand landmarks are not enough to measure a flexion to the degree. Treat it as a hint, and correct it by eye when it matters. A REBA assessment is still a professional judgment: this tool makes it faster and repeatable, it does not replace it.</p>
+  </details>
+  <footer class="atelier-pied"><span id="methodeRef" data-t="m.reba.ref">REBA · Hignett &amp; McAtamney (2000)</span><span class="discret" id="badgeMoteur" data-t="p.moteur">Detection loaded on import</span></footer>
+</main>
+
+<!-- Rapport : invisible à l'écran, c'est lui qui s'imprime. -->
+<section class="rapport" id="rapport" aria-hidden="true">
+  <header class="rap-tete">
+    <div>
+      <h1 id="rapTitre"></h1>
+      <p id="rapSousTitre"></p>
+    </div>
+    <dl class="rap-id" id="rapId"></dl>
+  </header>
+  <div class="rap-priorite" id="rapPriorite"></div>
+  <div class="rap-corps">
+    <figure class="rap-figure"><img id="rapImage" alt=""><figcaption id="rapLegende"></figcaption></figure>
+    <div class="rap-lectures" id="rapLectures"></div>
+  </div>
+  <div id="rapSynthese"></div>
+  <div id="rapDetail"></div>
+  <footer class="rap-pied" id="rapPied"></footer>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
