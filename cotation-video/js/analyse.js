@@ -108,7 +108,7 @@ export async function parcourirVideo(video, o = {}) {
   return releves;
 }
 
-const VIDEO_ILLISIBLE = "Ce navigateur ne peut pas lire cette vidéo. Essayez un fichier MP4 (H.264).";
+const VIDEO_ILLISIBLE = "Ce navigateur ne peut pas lire cette vidéo. Essaie un fichier MP4 (H.264).";
 
 /**
  * Attend que la vidéo ait assez de données pour être déplacée.

@@ -1163,7 +1163,7 @@ function marquerVisite(cle) {
   if (n === 1) toast("Première fiche explorée ! Continuez : " + (ORDRE_PRINCIPAL.length - 1) + " restantes.", "🚀");
   else if (n === 7) toast("Plus de la moitié du schéma exploré !", "⭐");
   else if (n === ORDRE_PRINCIPAL.length) {
-    toast("Bravo ! Vous avez exploré tout le schéma. Prêt pour la formation guidée ?", "🏆");
+    toast("Bravo ! Tu as exploré tout le schéma. Prêt pour la formation guidée ?", "🏆");
     lancerConfettis();
   }
 }

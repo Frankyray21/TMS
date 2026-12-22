@@ -168,7 +168,7 @@ function majInterface() {
   $("#ouvrirContexte").textContent = etat.contexteVerifie ? "Contexte vérifié · consulter ou modifier →" : "Compléter la charge, la prise et l'activité →";
   $("#contexteVerifie").checked = etat.contexteVerifie;
   $("#exportNote").textContent = demo ? "Exemple simulé : les exports portent la mention Démonstration."
-    : etat.contexteVerifie ? "Contexte vérifié par l'observateur. Examinez aussi l'alignement du squelette."
+    : etat.contexteVerifie ? "Contexte vérifié par l'observateur. Examine aussi l'alignement du squelette."
     : "Contexte à vérifier : les valeurs affichées reposent sur les paramètres actuels.";
   const etape = !dispo ? "Import" : etat.contexteVerifie ? "Resultats" : "Verification";
   for (const cle of ["Import", "Verification", "Resultats"]) {
@@ -315,7 +315,7 @@ const REGLES = {
       seuils: "Jusqu'à 15° : score 2. Au-delà : 3. Une déviation latérale ajoute 1."
     },
     pronosupination: {
-      repere: "Rotation de l'avant-bras, paume vers le haut ou vers le bas. Non observable sur l'image : c'est vous qui la déclarez.",
+      repere: "Rotation de l'avant-bras, paume vers le haut ou vers le bas. Non observable sur l'image : c'est toi qui la déclares.",
       seuils: "Milieu de course : 1. En fin de course : 2."
     }
   }
@@ -712,7 +712,7 @@ function majSynthese() {
     `<span style="color:${COULEURS_NIVEAU[n.couleur]}"><b>${n.min}${n.max !== n.min ? "–" + n.max : ""}</b> ${n.libelle.toLowerCase()}</span>`).join("");
   el.noteChrono.textContent = s.ignorees
     ? `${s.ignorees} image${s.ignorees > 1 ? "s" : ""} écartée${s.ignorees > 1 ? "s" : ""} faute de repères visibles, marquée${s.ignorees > 1 ? "s" : ""} en bas de la courbe.`
-    : "Cliquez la courbe pour vous déplacer dans la séquence.";
+    : "Clique la courbe pour te déplacer dans la séquence.";
 }
 
 /* ---------- Chargement d'un fichier ---------- */
@@ -729,7 +729,7 @@ async function chargerFichier(f) {
   if (!f || etat.enCours) return;
   const genre = genreFichier(f);
   if (!genre) {
-    messageSession("Ce fichier n'est pas reconnu comme une vidéo ou une photo. Essayez un fichier MP4, WebM, JPG ou PNG.");
+    messageSession("Ce fichier n'est pas reconnu comme une vidéo ou une photo. Essaie un fichier MP4, WebM, JPG ou PNG.");
     return;
   }
   // Les paramètres de l'exemple ne deviennent jamais ceux d'un poste réel.
@@ -791,7 +791,7 @@ async function chargerFichier(f) {
     if (genre === "image") {
       el.video.hidden = true; el.photo.hidden = false; el.photo.src = url;
       await el.photo.decode().catch(() => {
-        throw new ErreurClaire("Ce navigateur ne peut pas ouvrir cette photo. Essayez un fichier JPG ou PNG.");
+        throw new ErreurClaire("Ce navigateur ne peut pas ouvrir cette photo. Essaie un fichier JPG ou PNG.");
       });
       resultat = await analyserImage(el.photo, params, suiviActif);
     } else {
@@ -812,7 +812,7 @@ async function chargerFichier(f) {
       etat.analyse = null;
       effacerCalque();
       viderPanneau();
-      messageSession("Aucune personne détectée. Essayez une vue plus dégagée, avec une personne entière et suffisamment grande dans le cadre.");
+      messageSession("Aucune personne détectée. Essaie une vue plus dégagée, avec une personne entière et suffisamment grande dans le cadre.");
       return;
     }
     el.progres.hidden = true;
@@ -822,7 +822,7 @@ async function chargerFichier(f) {
     majAvis();
     majSynthese();
     dessinerInstant(0);
-    if (!etat.analyse.synthese) messageSession("Les repères sont trop peu visibles pour produire une synthèse. Examinez le squelette et essayez une prise de vue plus dégagée.");
+    if (!etat.analyse.synthese) messageSession("Les repères sont trop peu visibles pour produire une synthèse. Examine le squelette et essaie une prise de vue plus dégagée.");
     else if (etat.analyse.arret) messageSession(`${phraseArret(etat.analyse.arret)} Les scores ne portent que sur cette partie.`);
   } catch (e) {
     if (e.name !== "AbortError") console.error(e);
@@ -832,9 +832,9 @@ async function chargerFichier(f) {
     etat.analyse = null;
     effacerCalque();
     viderPanneau();
-    messageSession(e.name === "AbortError" ? "Analyse arrêtée. Aucun résultat partiel n'est présenté. Vous pouvez importer un fichier à nouveau."
+    messageSession(e.name === "AbortError" ? "Analyse arrêtée. Aucun résultat partiel n'est présenté. Tu peux importer un fichier à nouveau."
       : e instanceof ErreurClaire ? e.message
-      : `L'analyse n'a pas abouti. Réessayez, ou choisissez un autre fichier. Détail : ${e.message}`);
+      : `L'analyse n'a pas abouti. Réessaie, ou choisis un autre fichier. Détail : ${e.message}`);
   } finally {
     etat.enCours = false;
     el.progres.hidden = true;
@@ -949,8 +949,8 @@ function ecrireReperes() {
     }
     $("#" + prefixe + "T").textContent = r
       ? `relevé à ${r.t.toFixed(1).replace(".", ",")} s${r.fiable ? ""
-          : r.fiableA ? " · mains peu visibles : vérifiez H, V et A"
-          : " · pieds hors cadre : entrez l'angle A, vérifiez H et V"}`
+          : r.fiableA ? " · mains peu visibles : vérifie H, V et A"
+          : " · pieds hors cadre : entre l'angle A, vérifie H et V"}`
       : "non défini";
   }
 }
@@ -1007,7 +1007,7 @@ function majPanneauNiosh() {
   dessinerHauteurMains(el.chrono, etat.analyse, {
     curseur: etat.t, origine: r.origine.t, destination: r.destination.t
   });
-  el.noteChrono.textContent = "Hauteur des mains au-dessus du sol. Placez-vous sur une image, puis marquez la saisie ou la dépose.";
+  el.noteChrono.textContent = "Hauteur des mains au-dessus du sol. Place-toi sur une image, puis marque la saisie ou la dépose.";
   el.chronoLegende.innerHTML = "";
   if (!res) return;                 // majInterface() masque alors le résultat précédent
 
@@ -1080,8 +1080,8 @@ function pertinence(cle, image, niosh) {
     if (assis) return "Adaptée : poste assis, membre supérieur.";
     return "Adaptée au membre supérieur et aux gestes répétés.";
   }
-  if (etat.mode === "image") return "Une photo ne montre pas un levage entier. Utilisez une vidéo.";
-  if (!niosh) return "Levage à compléter. Choisissez NIOSH, puis entrez les mesures de la saisie et de la dépose.";
+  if (etat.mode === "image") return "Une photo ne montre pas un levage entier. Utilise une vidéo.";
+  if (!niosh) return "Levage à compléter. Choisis NIOSH, puis entre les mesures de la saisie et de la dépose.";
   if (niosh.horsDomaine.length) return "Hors domaine : " + niosh.horsDomaine[0].motif + ".";
   return `Adaptée : levage. ${niosh.plr.toFixed(1).replace(".", ",")} kg admissibles.`;
 }

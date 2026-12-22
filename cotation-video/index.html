@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TMS : analyse ergonomique vidéo et photo</title>
-<meta name="description" content="Explorez les postures d'un poste de travail en vidéo ou en photo avec REBA, RULA et NIOSH. Traitement local dans votre navigateur.">
+<meta name="description" content="Explore les postures d'un poste de travail en vidéo ou en photo avec REBA, RULA et NIOSH. Traitement local dans ton navigateur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
@@ -53,29 +53,29 @@
     <div class="accueil-intro">
       <p class="surtitre">OBSERVER · COMPRENDRE · PRÉVENIR</p>
       <h2 id="titreAccueil">Un regard plus précis<br>sur les postures de travail.</h2>
-      <p>Partez d'une vidéo ou d'une photo. Explorez les angles corporels, complétez le contexte de la tâche et préparez votre évaluation.</p>
+      <p>Pars d'une vidéo ou d'une photo. Explore les angles corporels, complète le contexte de la tâche et prépare ton évaluation.</p>
     </div>
     <div class="depart-grille">
       <div class="depot" id="depot">
         <svg class="icone-import" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
-        <h3>Votre poste de travail, en image</h3>
-        <p>Glissez une vidéo ou une photo ici</p>
+        <h3>Ton poste de travail, en image</h3>
+        <p>Glisse une vidéo ou une photo ici</p>
         <button type="button" class="bouton principal" data-importer>Choisir une vidéo ou une photo</button>
-        <span class="depot-formats">MP4, WebM, MOV, JPG, PNG… selon votre navigateur</span>
-        <span class="depot-prive">Votre fichier reste sur cet appareil.</span>
+        <span class="depot-formats">MP4, WebM, MOV, JPG, PNG… selon ton navigateur</span>
+        <span class="depot-prive">Ton fichier reste sur cet appareil.</span>
       </div>
       <aside class="avant-import" aria-labelledby="titreCadrage">
         <p class="surtitre">UNE BONNE IMAGE, D'ABORD</p>
         <h3 id="titreCadrage">Préparer une prise de vue utile</h3>
         <ol class="conseils">
-          <li><b>Une seule personne</b><span>Gardez le corps entier dans le cadre, pieds et mains compris.</span></li>
-          <li><b>Une vue dégagée</b><span>Évitez les membres cachés par les outils, les charges ou le mobilier.</span></li>
-          <li><b>Une caméra stable</b><span>Pour une vidéo, filmez un cycle de travail représentatif.</span></li>
+          <li><b>Une seule personne</b><span>Garde le corps entier dans le cadre, pieds et mains compris.</span></li>
+          <li><b>Une vue dégagée</b><span>Évite les membres cachés par les outils, les charges ou le mobilier.</span></li>
+          <li><b>Une caméra stable</b><span>Pour une vidéo, filme un cycle de travail représentatif.</span></li>
         </ol>
         <div class="essai-demo"><span>Envie de découvrir les résultats ?</span><button type="button" id="voirDemo" class="bouton mince">Explorer un exemple simulé →</button></div>
       </aside>
     </div>
-    <p class="note-locale">Le moteur de détection peut être téléchargé au premier usage. Les images sont analysées dans votre navigateur.</p>
+    <p class="note-locale">Le moteur de détection peut être téléchargé au premier usage. Les images sont analysées dans ton navigateur.</p>
   </section>
   <p class="message-session" id="messageSession" role="status" hidden></p>
 
@@ -86,7 +86,7 @@
 
     <!-- ---------- Visionneuse ---------- -->
     <section class="visionneuse">
-      <div class="media-tete"><div><span class="surtitre" id="typeMedia">MÉDIA</span><h2 id="nomMedia">Votre poste de travail</h2></div><span class="puce" id="badgeSource"></span></div>
+      <div class="media-tete"><div><span class="surtitre" id="typeMedia">MÉDIA</span><h2 id="nomMedia">Ton poste de travail</h2></div><span class="puce" id="badgeSource"></span></div>
       <div class="scene" id="scene">
         <video id="video" playsinline muted hidden></video>
         <img id="photo" alt="" hidden>
@@ -95,11 +95,11 @@
           <button class="detail-x" id="detailFermer" aria-label="Fermer">&times;</button>
           <div id="detailCorps"></div>
         </div>
-        <p class="astuce" id="astuce" hidden>Cliquez un segment du squelette pour voir son score et la règle appliquée.</p>
+        <p class="astuce" id="astuce" hidden>Clique un segment du squelette pour voir son score et la règle appliquée.</p>
         <div class="vide" id="etatVide">
           <strong>Démonstration en cours</strong>
           <span>Les postures ci-dessous sont <em>simulées</em>, pas mesurées : un cycle de
-          levage fabriqué pour montrer ce que produit l'outil. Chargez une vidéo pour
+          levage fabriqué pour montrer ce que produit l'outil. Charge une vidéo pour
           analyser un vrai poste.</span>
         </div>
         <div class="progres" id="progres" hidden aria-label="Progression de l'analyse">
@@ -141,16 +141,16 @@
       <div id="vueResultats" class="vue-panneau" role="tabpanel" aria-labelledby="ongletResultats">
         <section class="carte qualite" id="carteQualite" aria-labelledby="titreQualite">
           <div class="qualite-tete"><h2 id="titreQualite">Visibilité des repères</h2><span id="qualiteEtat">En attente</span></div>
-          <p id="qualiteDescription">Importez un média pour examiner la détection.</p>
+          <p id="qualiteDescription">Importe un média pour examiner la détection.</p>
           <ul id="qualiteSegments"></ul>
           <p class="qualite-note" id="qualiteAvertissements"></p>
         </section>
         <button type="button" class="rappel-contexte" id="ouvrirContexte">Compléter la charge, la prise et l'activité →</button>
-        <p class="note-photo" id="noteNioshPhoto" hidden>NIOSH nécessite une saisie et une dépose. Une seule photo ne permet pas de repérer le levage entier. Utilisez une vidéo pour cette méthode.</p>
+        <p class="note-photo" id="noteNioshPhoto" hidden>NIOSH nécessite une saisie et une dépose. Une seule photo ne permet pas de repérer le levage entier. Utilise une vidéo pour cette méthode.</p>
         <p class="note-photo" id="manqueResultat" role="status" hidden></p>
       </div>
       <div id="vueContexte" class="vue-panneau" role="tabpanel" aria-labelledby="ongletContexte" hidden>
-        <div class="contexte-intro"><h2>Ce que l'image ne peut pas dire</h2><p>Ces renseignements modifient les scores. Vérifiez-les pour la tâche observée.</p></div>
+        <div class="contexte-intro"><h2>Ce que l'image ne peut pas dire</h2><p>Ces renseignements modifient les scores. Vérifie-les pour la tâche observée.</p></div>
       </div>
 
       <details class="carte" id="carteIdentification">
@@ -161,7 +161,7 @@
         <label class="champ"><span>Travailleur observé</span>
           <input type="text" id="idTravailleur" placeholder="Initiales ou matricule"></label>
         <label class="champ"><span>Observateur</span>
-          <input type="text" id="idObservateur" placeholder="Votre nom"></label>
+          <input type="text" id="idObservateur" placeholder="Ton nom"></label>
         <label class="champ"><span>Date d'observation</span>
           <input type="date" id="idDate"></label>
       </details>
@@ -204,7 +204,7 @@
       <div class="carte accent" id="panneauNiosh" hidden>
         <h2>Le levage à évaluer</h2>
         <p class="intro">NIOSH n'évalue pas une image mais un levage entier, entre une
-        saisie et une dépose. Les distances sont mesurées sur le squelette&nbsp;: vérifiez-les,
+        saisie et une dépose. Les distances sont mesurées sur le squelette&nbsp;: vérifie-les,
         elles restent des estimations.</p>
         <p class="intro"><b>H</b>&nbsp;: distance entre les mains et le milieu des chevilles.
         <b>V</b>&nbsp;: hauteur des mains au-dessus du sol. <b>A</b>&nbsp;: angle de torsion.</p>
@@ -267,7 +267,7 @@
 
       <div class="carte" id="carteSegments">
         <h2>Comprendre chaque segment</h2>
-        <p class="intro">Sélectionnez un segment pour voir le pictogramme et la règle appliquée.</p>
+        <p class="intro">Sélectionne un segment pour voir le pictogramme et la règle appliquée.</p>
         <table class="segments">
           <thead><tr><th>Segment</th><th>Angle</th><th>Score</th><th>État</th></tr></thead>
           <tbody id="corpsSegments"></tbody>
@@ -278,7 +278,7 @@
       <div class="carte accent" id="panneauPostural">
         <h2>Ce que la vidéo ne montre pas</h2>
         <p class="intro" id="introParams">Ces informations, la méthode les exige et aucune
-        image ne les contient. Elles sont à vous, et elles pèsent lourd : elles peuvent à
+        image ne les contient. Elles sont à toi, et elles pèsent lourd : elles peuvent à
         elles seules faire passer le score de faible à très élevé.</p>
 
         <label class="champ">
@@ -373,7 +373,7 @@
   </section>
 
   <section class="export-barre" id="exportBarre" hidden>
-    <div><h2>Conserver votre évaluation</h2><p id="exportNote">Vérifiez le contexte et les repères avant de partager le rapport.</p></div>
+    <div><h2>Conserver ton évaluation</h2><p id="exportNote">Vérifie le contexte et les repères avant de partager le rapport.</p></div>
     <div class="exports"><button class="bouton mince" id="exportJson" disabled>Exporter les données (JSON)</button><button class="bouton principal" id="imprimer" disabled>Rapport PDF</button></div>
   </section>
 
@@ -407,8 +407,8 @@
     </div>
     <p class="avertissement">
       Le score du poignet est le moins fiable de tous : trois repères de main ne
-      suffisent pas à mesurer une flexion au degré près. Traitez-le comme une
-      indication, et corrigez-le à l'œil quand il compte.
+      suffisent pas à mesurer une flexion au degré près. Traite-le comme une
+      indication, et corrige-le à l'œil quand il compte.
       Une évaluation REBA reste un jugement professionnel : cet outil l'accélère et
       la rend reproductible, il ne la remplace pas.
     </p>

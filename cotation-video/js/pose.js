@@ -75,7 +75,7 @@ async function chargerModele(url, onProgres) {
 
 const telecharger = promesse => promesse.catch(e => {
   console.error(e);
-  throw new ErreurClaire("Le moteur de détection n'a pas pu être téléchargé. Vérifiez la connexion Internet, puis réessayez.");
+  throw new ErreurClaire("Le moteur de détection n'a pas pu être téléchargé. Vérifie la connexion Internet, puis réessaie.");
 });
 
 /**
