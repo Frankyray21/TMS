@@ -2243,7 +2243,14 @@ if (voileSim) {
      o:["Ignore it, it's normal","Hide it so you don't look weak","Report it early to your supervisor or the health and safety committee","Wait until it becomes chronic"],
      a:2,f:"Discomfort that keeps coming back is information to share quickly. Caught early, an MSD is easier to treat, the workstation can be adjusted, and your report also protects your coworkers."}
   ];
-  var idx=0,score=0,answered=false;
+  /* La section qui répond à chaque question : [partie, ancre, titre]. */
+  var SECTIONS=[[1,"comprendre","Understanding MSDs"],[1,"evolution","How pain progresses"],[1,"evolution","How pain progresses"],[1,"facteurs","Risk factors"],[2,"assis","Static work"],[2,"borg","The effort scale"],[3,"sommeil","Sleep"],[3,"sommeil","Sleep"],[5,"postures","Good posture"],[5,"signaler","Reporting early"]];
+  /* Ce quiz vit sur deux parcours : la base de connaissances et l'ancienne formation. */
+  function adresse(s){
+    var ancien=/(^|\/)formation/.test(window.location.pathname);
+    return (s[0]===1?(ancien?"formation":"index"):(ancien?"formation-":"partie-")+s[0])+".en.html#"+s[1];
+  }
+  var idx=0,score=0,answered=false,rates=[];
   var stageEl=stage,progTxt=document.getElementById("qProgTxt"),progBar=document.getElementById("qProgBar"),
       scoreLive=document.getElementById("qScoreLive"),resultEl=document.getElementById("qResult");
   /* Les choix changent de place à chaque passage : la bonne réponse ne se devine pas à sa position. */
@@ -2275,7 +2282,7 @@ if (voileSim) {
   function choisir(i){
     if(answered)return;answered=true;
     var Q=QUESTIONS[idx],opts=stageEl.querySelectorAll(".quiz-opt");
-    var bon=i===Q.a;if(bon)score++;
+    var bon=i===Q.a;if(bon)score++;else rates.push(idx);
     opts.forEach(function(b){
       var bi=parseInt(b.dataset.i,10);b.disabled=true;
       /* le signe s'ajoute à la couleur, pour qui distingue mal le vert du rouge */
@@ -2296,6 +2303,14 @@ if (voileSim) {
     if(idx<QUESTIONS.length-1){idx++;render();amener(stageEl.querySelector(".quiz-q"));stageEl.scrollIntoView({behavior:"smooth",block:"nearest"});}
     else fin();
   }
+  /* Chaque question manquée mène à sa section, une seule fois par section. */
+  function aRevoir(){
+    var vues={},liens=rates.map(function(n){
+      var s=SECTIONS[n];if(vues[s[1]])return "";vues[s[1]]=true;
+      return "<li><a href='"+adresse(s)+"'>"+s[2]+"</a></li>";
+    }).join("");
+    return liens?"<div class='qr-revoir'><strong>To review</strong><ul class='plainlist'>"+liens+"</ul></div>":"";
+  }
   function fin(){
     stageEl.hidden=true;
     var n=QUESTIONS.length,pct=Math.round(score/n*100),win=score>=8;
@@ -2309,12 +2324,12 @@ if (voileSim) {
     resultEl.hidden=false;
     resultEl.innerHTML="<div class='qr-score "+(win?"win":"")+"'>"+score+" / "+n+"</div>"+
       "<div class='qr-sub'>"+pct+" % correct answers</div>"+
-      "<p class='qr-msg'>"+msg+"</p>"+
+      "<p class='qr-msg'>"+msg+"</p>"+aRevoir()+
       "<div style='display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap'>"+
       "<button type='button' class='quiz-next' id='qRestart'>↺ Restart the quiz</button>"+
-      "<a class='btn ghost' href='#comprendre'>Review the concepts &uarr;</a></div>";
+      "<a class='btn ghost' href='"+adresse(SECTIONS[0])+"'>Review the concepts &rarr;</a></div>";
     document.getElementById("qRestart").addEventListener("click",function(){
-      idx=0;score=0;resultEl.hidden=true;stageEl.hidden=false;render();amener(stageEl.querySelector(".quiz-q"));
+      idx=0;score=0;rates=[];resultEl.hidden=true;stageEl.hidden=false;render();amener(stageEl.querySelector(".quiz-q"));
       document.getElementById("quizBox").scrollIntoView({behavior:"smooth",block:"start"});
     });
     amener(resultEl);

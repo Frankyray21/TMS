@@ -324,11 +324,22 @@
     bar.querySelector('.fn-prev').addEventListener('click', goPrev);
     bar.querySelector('.fn-next').addEventListener('click', goNext);
   }
+  /* Adresse vers une section précise (menu, « À revoir » du quiz) : l'étape qui la contient.
+     Les autres étapes sont masquées, le navigateur ne peut pas y défiler tout seul. */
+  function stepOfHash() {
+    if (location.hash === '#last') return steps.length - 1;
+    var el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    for (var i = 0; el && i < steps.length; i++) {
+      if (steps[i].sec === el || steps[i].block.some(function (n) { return n === el || n.contains(el); })) return i;
+    }
+    return el ? -1 : 0;
+  }
   function initSteps() {
     if (!buildSteps()) return;
     document.documentElement.classList.add('fmode');
     buildNav();
-    show(location.hash === '#last' ? steps.length - 1 : 0);
+    show(stepOfHash());
+    window.addEventListener('hashchange', function () { var i = stepOfHash(); if (location.hash && i >= 0) show(i); });
   }
 
   function init() { buildProg(); captureQuiz(); buildAttestation(); initSteps(); }

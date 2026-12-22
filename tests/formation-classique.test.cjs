@@ -55,3 +55,14 @@ test('mémoire refusée : la partie finie n\'est pas perdue en silence, l\'avert
   normal.api.saveDone([1, 2]);
   assert.equal(normal.evenements.length, 0); assert.equal(normal.data.get('tms_form_done'), '[1,2]');
 });
+
+// Un lien vers une section (menu, « À revoir » du quiz) ouvre l'étape qui la contient.
+test('adresse avec section : la bonne étape s\'ouvre au lieu de la première', () => {
+  const code = /  function stepOfHash\(\) \{[\s\S]*?\n  \}\n/.exec(fs.readFileSync(path.join(__dirname, '..', 'formation.js'), 'utf8'))[0];
+  const noeud = (id, enfants = []) => ({ id, contains: n => enfants.includes(n) });
+  const borg = noeud('borg'), assis = noeud('assis'), image = noeud('image'), charge = noeud('charge'), hors = noeud('menu');
+  const steps = [{ sec: charge, block: [borg] }, { sec: charge, block: [noeud('bloc', [assis])] }, { sec: noeud('fin'), block: [image] }];
+  const tous = { borg, assis, image, charge, menu: hors };
+  const etape = hash => new Function('steps', 'location', 'document', code + 'return stepOfHash();')(steps, { hash }, { getElementById: id => tous[id] || null });
+  assert.deepEqual(['', '#charge', '#borg', '#assis', '#image', '#last', '#inconnu', '#menu'].map(etape), [0, 0, 0, 1, 2, 2, 0, -1]);
+});

@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-function ouvrirQuiz(fichier) {
+function ouvrirQuiz(fichier, page5 = 'partie-5.html') {
   const source = fs.readFileSync(path.join(__dirname, "..", fichier), "utf8");
   const debut = source.indexOf("(function(){\n  var stage=document.getElementById(\"qStage\")");
   const bloc = source.slice(debut, source.indexOf("\n})();", debut) + 6);
@@ -41,7 +41,7 @@ function ouvrirQuiz(fichier) {
     };
     return z;
   }
-  vm.runInNewContext(bloc, { document: { getElementById: id => (zones[id] = zones[id] || zone(id)) } });
+  vm.runInNewContext(bloc, { window: { location: { pathname: '/TMS/' + page5 } }, document: { getElementById: id => (zones[id] = zones[id] || zone(id)) } });
   return { page, zones, boutons: () => zones.qStage.querySelectorAll() };
 }
 
@@ -80,5 +80,32 @@ for (const fichier of ["app.js", "app.en.js"]) {
     assert.match(q.zones.qResult.innerHTML, /10 \/ 10/);
     q.zones.qRestart.clic();
     assert.equal(q.page.focus, "question");
+  });
+}
+
+/* À la fin, chaque question manquée mène à la section qui y répond. */
+for (const [fichier, x] of [["app.js", ""], ["app.en.js", ".en"]]) {
+  for (const parcours of ["partie", "formation"]) {
+    test(fichier + " : « À revoir » mène à de vraies sections (" + parcours + ")", () => {
+      const q = ouvrirQuiz(fichier, parcours + "-5" + x + ".html");
+      const bonnes = [1, 2, 0, 1, 1, 1, 2, 1, 1, 2];
+      bonnes.forEach(bonne => {
+        q.boutons().find(b => b.dataset.i !== String(bonne)).clic();
+        q.zones.qNext.clic();
+      });
+      const html = q.zones.qResult.innerHTML;
+      const revoir = html.slice(html.indexOf("qr-revoir"), html.indexOf("qRestart"));
+      const liens = [...revoir.matchAll(/href='([^'#]+)#([^']+)'/g)].map(m => [m[1], m[2]]);
+      assert.equal(liens.length, 8, "une seule fois par section");
+      for (const [page, ancre] of [...liens, [...html.matchAll(/class='btn ghost' href='([^'#]+)#([^']+)'/g)][0].slice(1)]) {
+        assert.match(page, new RegExp("^(" + (parcours === "partie" ? "index|partie-\\d" : "formation(-\\d)?") + ")" + x.replace(".", "\\.") + "\\.html$"));
+        assert.ok(fs.readFileSync(path.join(__dirname, "..", page), "utf8").includes('id="' + ancre + '"'), page + "#" + ancre);
+      }
+    });
+  }
+  test(fichier + " : tout juste, rien à revoir", () => {
+    const q = ouvrirQuiz(fichier);
+    [1, 2, 0, 1, 1, 1, 2, 1, 1, 2].forEach(bonne => { q.boutons().find(b => b.dataset.i === String(bonne)).clic(); q.zones.qNext.clic(); });
+    assert.doesNotMatch(q.zones.qResult.innerHTML, /qr-revoir/);
   });
 }

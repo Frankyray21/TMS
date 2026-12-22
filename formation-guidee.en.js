@@ -953,6 +953,27 @@
   }
 
   /* ---------- QUIZ ---------- */
+  /* La leçon qui répond à chaque question, dans l'ordre du quiz (même ordre en FR et en EN). */
+  var LECON_DU_QUIZ = {
+    comprendre: ['intro', 'zones', 'types', 'types', 'evolution'],
+    charge: ['borg', 'borg', 'fatigue', 'controle', 'controle', 'assis', 'disque'],
+    sommeil: ['recuperation', 'recuperation', 'recuperation', 'quart', 'quart', 'quart'],
+    hygiene: ['hydratation', 'hydratation', 'habitudes', 'habitudes', 'habitudes'],
+    reflexes: ['principe1', 'signaler', 'pousser', 'principe4', 'signaler']
+  };
+  /* Quiz terminé : chaque question manquée mène à sa leçon. */
+  function aRevoir(m) {
+    var cur = state.answers[m.id] || {}, st = steps(), vues = {};
+    var liens = m.quiz.map(function (q, qi) {
+      if (qCorrect(q, cur[qi])) return '';
+      var id = (LECON_DU_QUIZ[m.id] || [])[qi], n = m.notions.filter(function (x) { return x.id === id; })[0];
+      if (!n || vues[id]) return '';
+      vues[id] = true;
+      var gi = st.findIndex(function (s) { return s.kind === 'notion' && s.module === m && s.notion === n; });
+      return '<li style="margin-top:8px"><button type="button" class="fg-nav" data-open="' + gi + '" style="font:inherit;font-weight:700;text-align:left;min-height:44px;color:#fff;background:#111c2e;border:1px solid #64748b;border-radius:10px;padding:10px 14px;cursor:pointer">' + esc(n.title) + ' →</button></li>';
+    }).join('');
+    return liens ? '<div style="margin-top:18px;border:1px solid #334155;border-radius:12px;padding:14px 16px"><strong style="color:#fff">To review</strong><ul style="list-style:none;margin:0;padding:0">' + liens + '</ul></div>' : '';
+  }
   function renderQuiz(m) {
     var cur = state.answers[m.id] || {};
     var sc = moduleScore(m);
@@ -1002,7 +1023,8 @@
     return '<p class="lead">Answer the ' + sc.total + ' questions in the <b style="color:#fff">' + esc(m.title) + '</b> module. <span style="color:#9aa7bd">The correction and explanation appear as soon as you choose an answer</span>; score at least 80 % correct to unlock the next module.</p>'
       + '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px"><div style="flex:1 1 200px;max-width:340px;height:9px;border-radius:999px;background:#1a2332;overflow:hidden"><div style="height:100%;width:' + barPct + '%;border-radius:999px;background:' + barColor + ';transition:width .4s"></div></div><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:.92rem;color:' + statColor + '">' + statText + '</span></div>'
       + '<div style="display:flex;flex-direction:column;gap:22px">' + qs + '</div>'
-      + '<div style="margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-weight:700;font-size:1rem;color:' + resultColor + '">' + resultText + '</span>' + retryBtn + '</div>';
+      + '<div style="margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-weight:700;font-size:1rem;color:' + resultColor + '">' + resultText + '</span>' + retryBtn + '</div>'
+      + (sc.answered === sc.total ? aRevoir(m) : '');
   }
 
   /* ---------------- ACTIONS ---------------- */

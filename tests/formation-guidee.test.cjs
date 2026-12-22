@@ -137,3 +137,24 @@ for (const [langue, mots, page] of [['fr', ['aide mécanique', 'tiges ou des boy
     assert.ok(source.includes(`<a href="${page}"`) && source.includes('recorded ? evalBlock()'));
   });
 }
+
+/* Quiz terminé : chaque question manquée mène à la leçon qui y répond. */
+for (const langue of ['fr', 'en']) {
+  test(`${langue} : après un quiz manqué, « À revoir » ouvre les bonnes leçons`, () => {
+    const { f, app } = formation(langue);
+    const etapes = f.steps();
+    f.MODULES.forEach((m, mi) => {
+      f.go('viewer', quizDe(f, mi));
+      assert.doesNotMatch(app.innerHTML, /data-open="/, 'rien à revoir avant la fin');
+      f.state.answers[m.id] = m.quiz.map(q => q.multi ? { sel: [], done: true } : (q.answer + 1) % q.options.length);
+      f.go('viewer', quizDe(f, mi));
+      const cibles = [...app.innerHTML.matchAll(/data-open="(-?\d+)"/g)].map(x => +x[1]);
+      assert.ok(cibles.length >= 2, m.id + ' : ' + cibles.length);
+      assert.equal(new Set(cibles).size, cibles.length);
+      for (const c of cibles) assert.ok(etapes[c] && etapes[c].kind === 'notion' && etapes[c].mi === mi, m.id + ' étape ' + c);
+      f.state.answers[m.id] = m.quiz.map(q => q.multi ? { sel: q.answers.slice(), done: true } : q.answer);
+      f.go('viewer', quizDe(f, mi));
+      assert.doesNotMatch(app.innerHTML, /data-open="/, 'tout juste : rien à revoir');
+    });
+  });
+}
