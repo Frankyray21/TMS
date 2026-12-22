@@ -957,8 +957,8 @@
   function renderEvolution() {
     return '<div class="fg-kb"><p class="lead">Un TMS s\'installe par étapes. La même atteinte passe d\'un simple <strong style="color:var(--accent-l)">inconfort</strong> à une <strong style="color:var(--accent-l)">douleur</strong> tenace, puis à une <strong style="color:var(--accent-l)">lésion</strong> durable. Plus la douleur dure, plus la récupération est longue. D\'où l\'importance d\'agir tôt.</p>'
       + '<div class="evo3"><div class="evo-banner">'
-      + '<div class="eb-stage eb1"><span class="eb-num" aria-hidden="true">1</span><div><span class="eb-name">Inconfort</span><span class="eb-phase">Phase aiguë · 0 à 6 semaines</span></div></div>' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24)
-      + '<div class="eb-stage eb2"><span class="eb-num" aria-hidden="true">2</span><div><span class="eb-name">Douleur</span><span class="eb-phase">Phase subaiguë · 6 à 12 semaines</span></div></div>' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24)
+      + '<div class="eb-stage eb1"><span class="eb-num" aria-hidden="true">1</span><div><span class="eb-name">Inconfort</span><span class="eb-phase">Phase aiguë · 0 à 6 semaines</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
+      + '<div class="eb-stage eb2"><span class="eb-num" aria-hidden="true">2</span><div><span class="eb-name">Douleur</span><span class="eb-phase">Phase subaiguë · 6 à 12 semaines</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
       + '<div class="eb-stage eb3"><span class="eb-num" aria-hidden="true">3</span><div><span class="eb-name">Lésion</span><span class="eb-phase">Phase chronique · 12+ semaines</span></div></div></div>'
       + '<div class="evo-cols"><div class="evo-col ev1"><h4>Le bon moment pour agir</h4><p>Ça tire ou ça brûle <b>à l\'effort</b>, puis ça passe au repos. <span class="ec-act">C\'est ici qu\'il faut agir.</span></p></div>'
       + '<div class="evo-col ev2"><h4>La douleur s\'installe</h4><p>Elle revient plus vite et persiste <b>même hors effort</b>. Le sommeil en souffre.</p></div>'
@@ -1025,7 +1025,7 @@
     }).join('');
 
     var resultText, resultColor, retryBtn = '';
-    if (sc.passed) { resultText = '✓ Module réussi (' + sc.score + ' / ' + sc.total + '). Tu peux débloquer la suite.'; resultColor = '#34d399'; }
+    if (sc.passed) { resultText = '✓ Module réussi (' + sc.score + ' / ' + sc.total + '). Continue.'; resultColor = '#34d399'; }
     else if (sc.answered === sc.total) {
       resultText = sc.score + ' / ' + sc.total + ' : il faut au moins ' + sc.need + ' bonnes réponses (80 %).'; resultColor = '#f87171';
       // sans ce bouton, toutes les options restent désactivées après un échec : le module serait bloqué à jamais
@@ -1033,7 +1033,7 @@
     }
     else { resultText = 'Réponds à toutes les questions (' + sc.answered + ' / ' + sc.total + ').'; resultColor = '#8694ad'; }
 
-    return '<p class="lead">Réponds aux ' + sc.total + ' questions du module <b style="color:#fff">' + esc(m.title) + '</b>. <span style="color:#9aa7bd">La correction et l\'explication s\'affichent dès que tu choisis une réponse</span> ; obtiens au moins 80 % de bonnes réponses pour débloquer la suite.</p>'
+    return '<p class="lead">Réponds aux ' + sc.total + ' questions du module <b style="color:#fff">' + esc(m.title) + '</b>. <span style="color:#9aa7bd">La correction et l\'explication s\'affichent dès que tu choisis une réponse</span> ; obtiens au moins 80 % de bonnes réponses dans chaque module pour débloquer ton attestation.</p>'
       + '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px"><div style="flex:1 1 200px;max-width:340px;height:9px;border-radius:999px;background:#1a2332;overflow:hidden"><div style="height:100%;width:' + barPct + '%;border-radius:999px;background:' + barColor + ';transition:width .4s"></div></div><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:.92rem;color:' + statColor + '">' + statText + '</span></div>'
       + '<div style="display:flex;flex-direction:column;gap:22px">' + qs + '</div>'
       + '<div style="margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-weight:700;font-size:1rem;color:' + resultColor + '">' + resultText + '</span>' + retryBtn + '</div>'

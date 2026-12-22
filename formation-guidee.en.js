@@ -964,8 +964,8 @@
   function renderEvolution() {
     return '<div class="fg-kb"><p class="lead">An MSD sets in by stages. The same injury goes from simple <strong style="color:var(--accent-l)">discomfort</strong> to nagging <strong style="color:var(--accent-l)">pain</strong>, then to lasting <strong style="color:var(--accent-l)">injury</strong>. The longer the pain lasts, the longer the recovery. That is why acting early matters.</p>'
       + '<div class="evo3"><div class="evo-banner">'
-      + '<div class="eb-stage eb1"><span class="eb-num" aria-hidden="true">1</span><div><span class="eb-name">Discomfort</span><span class="eb-phase">Acute phase · 0 to 6 weeks</span></div></div>' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24)
-      + '<div class="eb-stage eb2"><span class="eb-num" aria-hidden="true">2</span><div><span class="eb-name">Pain</span><span class="eb-phase">Subacute phase · 6 to 12 weeks</span></div></div>' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24)
+      + '<div class="eb-stage eb1"><span class="eb-num" aria-hidden="true">1</span><div><span class="eb-name">Discomfort</span><span class="eb-phase">Acute phase · 0 to 6 weeks</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
+      + '<div class="eb-stage eb2"><span class="eb-num" aria-hidden="true">2</span><div><span class="eb-name">Pain</span><span class="eb-phase">Subacute phase · 6 to 12 weeks</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
       + '<div class="eb-stage eb3"><span class="eb-num" aria-hidden="true">3</span><div><span class="eb-name">Injury</span><span class="eb-phase">Chronic phase · 12+ weeks</span></div></div></div>'
       + '<div class="evo-cols"><div class="evo-col ev1"><h4>The right time to act</h4><p>It pulls or burns <b>under effort</b>, then eases off at rest. <span class="ec-act">This is when to act.</span></p></div>'
       + '<div class="evo-col ev2"><h4>The pain sets in</h4><p>It comes back faster and persists <b>even when you\'re not working</b>. Sleep suffers.</p></div>'
@@ -1032,7 +1032,7 @@
     }).join('');
 
     var resultText, resultColor, retryBtn = '';
-    if (sc.passed) { resultText = '✓ Module passed (' + sc.score + ' / ' + sc.total + '). You can unlock the next module.'; resultColor = '#34d399'; }
+    if (sc.passed) { resultText = '✓ Module passed (' + sc.score + ' / ' + sc.total + '). Keep going.'; resultColor = '#34d399'; }
     else if (sc.answered === sc.total) {
       resultText = sc.score + ' / ' + sc.total + ': you need at least ' + sc.need + ' correct answers (80 %).'; resultColor = '#f87171';
       // sans ce bouton, toutes les options restent désactivées après un échec : le module serait bloqué à jamais
@@ -1040,7 +1040,7 @@
     }
     else { resultText = 'Answer all the questions (' + sc.answered + ' / ' + sc.total + ').'; resultColor = '#8694ad'; }
 
-    return '<p class="lead">Answer the ' + sc.total + ' questions in the <b style="color:#fff">' + esc(m.title) + '</b> module. <span style="color:#9aa7bd">The correction and explanation appear as soon as you choose an answer</span>; score at least 80 % correct to unlock the next module.</p>'
+    return '<p class="lead">Answer the ' + sc.total + ' questions in the <b style="color:#fff">' + esc(m.title) + '</b> module. <span style="color:#9aa7bd">The correction and explanation appear as soon as you choose an answer</span>; score at least 80 % correct in each module to unlock your certificate.</p>'
       + '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px"><div style="flex:1 1 200px;max-width:340px;height:9px;border-radius:999px;background:#1a2332;overflow:hidden"><div style="height:100%;width:' + barPct + '%;border-radius:999px;background:' + barColor + ';transition:width .4s"></div></div><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:.92rem;color:' + statColor + '">' + statText + '</span></div>'
       + '<div style="display:flex;flex-direction:column;gap:22px">' + qs + '</div>'
       + '<div style="margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-weight:700;font-size:1rem;color:' + resultColor + '">' + resultText + '</span>' + retryBtn + '</div>'
