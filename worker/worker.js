@@ -26,6 +26,9 @@
          "appRating":4, "appComment":"(sondage d'appréciation de l'app, facultatif)",
          "manualName":true (opt : nom absent de la liste, entré à la main → case « Nom saisi manuellement »),
          "signature":"data:image/png;base64,… (signature tracée, obligatoire côté site)" }
+       Même nom, même date et même score → la ligne existante est RETROUVÉE (pas de
+       doublon) : { ok:true, id, duplicate:true, … }. Le travailleur peut réessayer
+       sans risque quand la réponse s'est perdue en route.
    • GET  /plan        → { ok:true, plans:true } : l'app vérifie que ce Worker sait
                          recevoir les plans avant d'en envoyer un.
    • POST /plan        → plan d'action de l'app « Autoévaluation TMS »,
@@ -172,6 +175,22 @@ export default {
     // Nom entré à la main et non relié à un employé → case « Nom saisi manuellement ».
     if (manualName && !empId) timeFields["Nom saisi manuellement"] = true;
 
+    // Réponse perdue après l'écriture : le travailleur renvoie la même attestation.
+    // On rend la ligne déjà créée, complétée de ce qui lui manque.
+    const deja = await findAttestation({ name, date, score, empId, timeTotal }, env);
+    if (deja) {
+      const f = deja.fields || {};
+      let lie = ((f["Employé"] || [])[0]) || "";
+      if (!lie && empId) {
+        const maj = await patchRecord(deja.id, { "Employé": [empId], "Statut": "Reçu" }, env);
+        if (maj && maj.ok) lie = empId;
+      }
+      let image = (f["Attestation"] || []).length > 0, signature = (f["Signature"] || []).length > 0;
+      if (!image && body.image) image = await uploadAttestationImage(deja.id, body.image, name, env);
+      if (!signature && body.signature) signature = await uploadAttestationImage(deja.id, body.signature, name + " - signature", env, SIGN_FIELD);
+      return json({ ok: true, id: deja.id, duplicate: true, linked: !!lie, image, signature }, 200, cors);
+    }
+
     let at = await postRecord({ ...fields, ...timeFields }, env);
     if (at && !at.ok && Object.keys(timeFields).length) {
       at = await postRecord(fields, env);   // repli sans les colonnes de temps
@@ -230,6 +249,44 @@ async function postRecord(fields, env) {
         body: JSON.stringify({ fields, typecast: true }),
       }
     );
+  } catch (e) {
+    return null;
+  }
+}
+
+/* Mise à jour d'une ligne existante de la même table (ou null en panne réseau). */
+async function patchRecord(id, fields, env) {
+  try {
+    return await fetch(`https://api.airtable.com/v0/${AIRTABLE_BASE}/${AIRTABLE_TABLE}/${id}`, {
+      method: "PATCH",
+      headers: { "Authorization": `Bearer ${env.AIRTABLE_TOKEN}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ fields, typecast: true }),
+    });
+  } catch (e) {
+    return null;
+  }
+}
+
+/* Attestation déjà reçue : même nom, même jour, même score, depuis le site.
+   Deux homonymes ne sont jamais confondus : le dossier employé doit être le même
+   ou, si l'un des deux n'est pas relié, le temps de formation doit être identique.
+   Renvoie null si rien n'est trouvé OU si la recherche échoue : mieux vaut un
+   doublon qu'une attestation perdue. */
+async function findAttestation({ name, date, score, empId, timeTotal }, env) {
+  const texte = (v) => '"' + String(v).replace(/[\\"]/g, "\\$&") + '"';
+  const formule = `AND({Nom}=${texte(name)},{Score quiz}=${texte(score)},{Source}="site web formation")`;
+  const url = `https://api.airtable.com/v0/${AIRTABLE_BASE}/${AIRTABLE_TABLE}`
+            + `?filterByFormula=${encodeURIComponent(formule)}`
+            + `&maxRecords=20&sort%5B0%5D%5Bfield%5D=Date&sort%5B0%5D%5Bdirection%5D=desc`;
+  try {
+    const at = await fetch(url, { headers: { "Authorization": `Bearer ${env.AIRTABLE_TOKEN}` } });
+    if (!at.ok) return null;
+    const data = await at.json();
+    return (data.records || []).find((r) => {
+      const f = r.fields || {}, lie = (f["Employé"] || [])[0];
+      const memePersonne = empId && lie ? lie === empId : String(f["Temps total"] || "") === timeTotal;
+      return String(f["Date"] || "").slice(0, 10) === date && memePersonne;
+    }) || null;
   } catch (e) {
     return null;
   }
@@ -569,9 +626,11 @@ function clean(v, max) {
 }
 
 function isoDate(v) {
-  const d = v ? new Date(v) : new Date();
-  if (isNaN(d.getTime())) return new Date().toISOString().slice(0, 10);
-  return d.toISOString().slice(0, 10);
+  const d = v ? new Date(v) : null;
+  if (d && !isNaN(d.getTime())) return d.toISOString().slice(0, 10);
+  // Sans date lisible : le jour au Québec (« sv-SE » écrit AAAA-MM-JJ), pas celui
+  // du temps universel, qui change de jour dès 19 h ou 20 h.
+  return new Date().toLocaleDateString("sv-SE", { timeZone: "America/Toronto" });
 }
 
 function validRecId(v) {

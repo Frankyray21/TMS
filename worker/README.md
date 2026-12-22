@@ -96,6 +96,19 @@ La formation guidée produit **deux versions** :
 > l'attestation est quand même enregistrée (l'image détaillée contient de toute
 > façon le suivi du temps).
 
+### Réponse perdue : pas de doublon
+
+Le réseau peut couper **après** l'écriture dans Airtable, mais **avant** la
+réponse. Le travailleur renvoie alors la même attestation. Avant de créer une
+ligne, le Worker cherche donc le même **nom**, la même **date**, le même
+**score** et la même **source** :
+
+- ligne trouvée → rien n'est créé. L'image, la signature ou le lien vers
+  l'employé sont ajoutés s'ils manquent. Réponse : `"duplicate": true` ;
+- deux homonymes → deux lignes. Le Worker compare le dossier employé ou, si l'un
+  des deux n'est pas relié, le temps total de formation ;
+- recherche impossible → la ligne est créée quand même. Rien ne se perd.
+
 ---
 
 ## Plans d'action de l'app « Autoévaluation TMS » (`/plan`)
