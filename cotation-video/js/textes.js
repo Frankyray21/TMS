@@ -438,7 +438,7 @@ export const TEXTES = {
   "i.typeDemo": ["EXEMPLE DE LEVAGE", "LIFTING EXAMPLE"], "i.typePhoto": ["POSTURE OBSERVÉE", "OBSERVED POSTURE"], "i.typeVideo": ["SÉQUENCE OBSERVÉE", "OBSERVED SEQUENCE"],
   "i.nomDemo": ["Cycle de levage · exemple simulé", "Lifting cycle · simulated example"],
   "i.scoreNiosh": ["Indice de levage NIOSH", "NIOSH lifting index"], "i.scorePhoto": ["{m} · posture analysée", "{m} · posture analyzed"],
-  "i.scoreInstant": ["{m} · instant affiché", "{m} · moment shown"],
+  "i.scoreInstant": ["{m} · instant affiché", "{m} · moment shown"], "i.scorePire": ["{m} · instant le plus dur", "{m} · hardest moment"],
   "i.verifie": ["Vérifié", "Checked"], "i.aVerifier": ["À vérifier", "To check"],
   "i.lienVerifie": ["Contexte vérifié · consulter ou modifier →", "Context checked · view or change →"],
   "i.lienACompleter": ["Compléter la charge, la prise et l'activité →", "Fill in the load, the grip and the activity →"],

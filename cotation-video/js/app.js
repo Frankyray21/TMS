@@ -159,7 +159,8 @@ function majInterface() {
   el.exportJson.disabled = !resultatDisponible || etat.rapportEnCours;
   el.imprimer.disabled = !resultatDisponible || etat.rapportEnCours;
   el.allerPire.disabled = !a?.synthese || niosh;
-  $("#libelleScore").textContent = niosh ? T("i.scoreNiosh") : T(photo ? "i.scorePhoto" : "i.scoreInstant", { m: etat.methode.toUpperCase() });
+  $("#libelleScore").textContent = niosh ? T("i.scoreNiosh") : T(photo ? "i.scorePhoto"
+    : a?.synthese && imageALInstant(a, etat.t)?.t === a.synthese.pire.t ? "i.scorePire" : "i.scoreInstant", { m: etat.methode.toUpperCase() });
   $("#pastilleContexte").textContent = T(etat.contexteVerifie ? "i.verifie" : "i.aVerifier");
   $("#ouvrirContexte").textContent = T(etat.contexteVerifie ? "i.lienVerifie" : "i.lienACompleter");
   $("#contexteVerifie").checked = etat.contexteVerifie;
@@ -875,7 +876,6 @@ async function chargerFichier(f) {
       libererDetecteur();
       el.photo.hidden = true; el.video.hidden = false; el.video.src = url;
       resultat = await analyserVideo(el.video, params, { signal: controleur.signal, ...suiviActif });
-      el.video.currentTime = 0;
       el.lecture.disabled = false;
     }
     if (controleur.signal.aborted) throw new DOMException("Analyse interrompue", "AbortError");
@@ -891,12 +891,15 @@ async function chargerFichier(f) {
       return;
     }
     el.progres.hidden = true;
-    etat.t = 0;
+    /* On ouvre sur l'instant le plus dur, comme l'exemple. Ouverte à son début, une vidéo affichait
+       « Négligeable » en grand alors que le geste à corriger venait plus loin. */
+    etat.t = etat.analyse.synthese?.pire.t ?? 0;
+    if (genre === "video") el.video.currentTime = etat.t;
     etat.niosh = { origine: null, destination: null };
     proposerLevage();
     majAvis();
     majSynthese();
-    dessinerInstant(0);
+    dessinerInstant(etat.t);
     direResultat();
   } catch (e) {
     if (e.name !== "AbortError") console.error(e);
