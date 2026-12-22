@@ -1860,7 +1860,7 @@ function calculerSim() {
 
   const combo = $("#sim-combo");
   if (cats.size >= 2 && coches.length) {
-    combo.textContent = "⚠️ Facteurs présents dans " + cats.size + " familles : la combinaison multiplie le risque (score majoré de " + Math.round((mult - 1) * 100) + " %).";
+    combo.textContent = "⚠️ Cases cochées dans " + cats.size + " familles : ensemble, elles augmentent le risque (score plus haut de " + Math.round((mult - 1) * 100) + " %).";
   } else if (coches.length) {
     combo.textContent = "Facteurs d'une seule famille : le risque grimpe dès que plusieurs familles se combinent.";
   } else {

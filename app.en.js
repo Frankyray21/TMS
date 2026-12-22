@@ -1860,9 +1860,9 @@ function calculerSim() {
 
   const combo = $("#sim-combo");
   if (cats.size >= 2 && coches.length) {
-    combo.textContent = "⚠️ Factors present in " + cats.size + " families: the combination multiplies the risk (score increased by " + Math.round((mult - 1) * 100) + " %).";
+    combo.textContent = "⚠️ Boxes checked in " + cats.size + " groups: together, they raise the risk (score higher by " + Math.round((mult - 1) * 100) + " %).";
   } else if (coches.length) {
-    combo.textContent = "Factors from a single family: the risk climbs as soon as several families combine.";
+    combo.textContent = "Factors from a single group: the risk climbs as soon as several groups combine.";
   } else {
     combo.textContent = "";
   }
