@@ -120,8 +120,8 @@
         { id: 'signaler', title: 'Report early: who to tell, and how', custom: 'cSignaler' }
       ],
       quiz: [
-        { q: "To lift a load off the ground, you should…", options: ["Bend your back, legs straight", "Bend your knees and keep your back straight", "Twist your trunk as you lift"], answer: 1,
-          explain: "You bend your knees, keep your back straight and the load close to the body: it's the legs, which are stronger, that do the work, not the lower back.", ref: "CNESST – Safe material handling" },
+        { q: "To lift a load off the ground, you should…", options: ["Bend your back, legs straight", "Bend your knees, back in its natural position", "Twist your trunk as you lift"], answer: 1,
+          explain: "You bend your knees, keep your back in its natural position and the load close to the body: it's the legs, which are stronger, that do the work, not the lower back.", ref: "CNESST – Safe material handling" },
         { q: "When discomfort persists, the right thing to do is to…", options: ["Report it early", "Wait for it to get worse", "Say nothing"], answer: 0,
           explain: "Reporting early lets you adjust the workstation and act before injury; it also protects co-workers exposed to the same risk.", ref: "CNESST – Reporting and prevention" },
         { q: "Between pushing and pulling a heavy load, it's better to…", options: ["Pull, it's always safer", "Push using your body weight", "It doesn't matter, it's the same"], answer: 1,
@@ -538,7 +538,7 @@
       + '<div style="font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:#888">Awarded to</div>'
       + '<div id="certName" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.6rem;color:#111;border-bottom:2px solid #d22325;display:inline-block;margin:8px auto 12px;padding:2px 18px 4px">' + (esc(state.certName) || '—') + '</div>'
       + '<div id="certSigBox" style="' + (state.sigData ? '' : 'display:none;') + 'margin:0 auto 14px"><img id="certSig" src="' + (state.sigData || '') + '" alt="Signature" style="height:52px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:#999;margin-top:2px">Signature</div></div>'
-      + '<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:#333;font-size:.9rem;margin-bottom:14px"><span>5 modules passed · <b>100&nbsp;%</b></span><span>' + d + '</span></div>'
+      + '<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:#333;font-size:.9rem;margin-bottom:14px"><span>5 modules passed</span><span>' + d + '</span></div>'
       + (receipt.signatureConfirmed ? '<p style="font-size:.75rem;color:#555">' + attText('Signature transmise au service de formation.', 'Signature received by the training service.') + '</p>' : '')
       + '<div style="font-weight:700;color:#111;font-size:.86rem">Machines Roger International</div></div>'
       + (recorded ? evalBlock() : '<div class="att-save" style="margin-top:22px;background:#0d1320;border:1px solid #1e293b;border-radius:14px;padding:20px 22px">'
@@ -782,11 +782,11 @@
     { z: 'genoux', nom: 'Knees', icone: '🦵', img: 'images/zone_genoux.jpeg',
       tms: ['Knee bursitis', 'Meniscus injury', 'Patellofemoral syndrome'],
       desc: "Your knees aren't made to be used as a support, and repeated kneeling or squatting wears down their structures.",
-      conseils: ["Wear knee pads suited to your job.", "Use a mat, a low bench or a workshop roller seat.", "Stand up and stretch your legs often."] },
+      conseils: ["Wear knee pads suited to your job.", "Use a mat or a low bench.", "Stand up and stretch your legs often."] },
     { z: 'chevilles-pieds', nom: 'Ankles / feet', icone: '🦶', img: '',
       tms: ['Achilles tendinitis', 'Plantar fasciitis', 'Recurring sprains'],
       desc: "Your feet and Achilles tendon tire from standing on hard floors, and an uneven or slippery floor adds missteps.",
-      conseils: ["Wear cushioned work shoes suited to the job.", "Use an anti-fatigue mat at fixed standing stations.", "Keep walkways flat and clear."] }
+      conseils: ["Wear cushioned work shoes suited to the job.", "Keep walkways flat and clear."] }
   ];
   function zoneByKey(k) { for (var i = 0; i < ZONE_FICHES.length; i++) { if (ZONE_FICHES[i].z === k) return ZONE_FICHES[i]; } return null; }
   function clearZoneActive() { app.querySelectorAll('.fg-zone-chip.active, .hotspot3d.h3-open').forEach(function (o) { o.classList.remove('active'); o.classList.remove('h3-open'); }); }
@@ -848,7 +848,7 @@
 
   /* MSD TYPE cards — same details as the knowledge base, reuse the zone modal (#zoneFiche) so they are clickable here too. */
   var TYPE_FICHES = {
-    lombalgie: { title: 'Low-back pain', img: 'images/tms_lombalgie.jpeg', desc: "A lower-back problem affecting the lumbar vertebrae, the discs and the muscles. It's the most common musculoskeletal disorder in the workplace.", risk: ['Handling heavy loads', 'Repeated bending and twisting of the trunk', 'Prolonged leaning or sitting postures', 'Whole-body vibration'], prev: ['Bend your knees, keep your back straight', 'Keep the load close to your body', "Don't twist your trunk while lifting", 'Use a mechanical aid or ask for help'] },
+    lombalgie: { title: 'Low-back pain', img: 'images/tms_lombalgie.jpeg', desc: "A lower-back problem affecting the lumbar vertebrae, the discs and the muscles. It's the most common musculoskeletal disorder in the workplace.", risk: ['Handling heavy loads', 'Repeated bending and twisting of the trunk', 'Prolonged leaning or sitting postures', 'Whole-body vibration'], prev: ['Bend your knees, back in its natural position', 'Keep the load close to your body', "Don't twist your trunk while lifting", 'Use a mechanical aid or ask for help'] },
     tendinite: { title: 'Tendinitis', img: 'images/tms_tendinite.jpeg', desc: "Inflammation of a tendon, most often in the shoulder, elbow or wrist. It shows up when the tendon is overworked without enough recovery.", risk: ['Repetitive movements', 'Intense or prolonged effort', 'Frequent gripping and clamping', 'Tool vibration'], prev: ['Alternate your tasks and movements', 'Take micro-breaks', 'Warm up before effort', 'Adjust the tool and the working height'] },
     bursite: { title: 'Bursitis', img: 'images/tms_bursite.jpeg', desc: "Inflammation of the bursae, the small cushions that absorb shock in the joints. Common in the knees and shoulders.", risk: ['Prolonged kneeling', 'Repeated pressure and rubbing', 'Direct impacts or pressure', 'Working with arms raised'], prev: ['Wear knee pads', 'Vary your postures regularly', 'Avoid prolonged pressure', 'Set up a support under your knees'] },
     carpien: { title: 'Carpal tunnel', img: 'images/tms_carpien.jpeg', desc: "Compression of the median nerve in the wrist. Causes numbness, tingling and loss of strength in the hand.", risk: ['Repetitive wrist movements', 'High gripping force', 'Wrist bent for a long time', 'Tool vibration'], prev: ['Keep your wrist in a neutral position', 'Use ergonomic tools', 'Reduce your gripping force', 'Take breaks and stretches'] }

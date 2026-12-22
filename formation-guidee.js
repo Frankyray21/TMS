@@ -119,8 +119,8 @@
         { id: 'signaler', title: 'Signaler tôt : à qui, comment', custom: 'cSignaler' }
       ],
       quiz: [
-        { q: "Pour soulever une charge au sol, il faut…", options: ["Plier le dos, jambes tendues", "Plier les genoux et garder le dos droit", "Tourner le tronc en soulevant"], answer: 1,
-          explain: "On plie les genoux, on garde le dos droit et la charge près du corps : ce sont les jambes, plus fortes, qui font l'effort, pas le bas du dos.", ref: "CNESST – Manutention sécuritaire" },
+        { q: "Pour soulever une charge au sol, il faut…", options: ["Plier le dos, jambes tendues", "Plier les genoux, dos en position naturelle", "Tourner le tronc en soulevant"], answer: 1,
+          explain: "On plie les genoux, on garde le dos en position naturelle et la charge près du corps : ce sont les jambes, plus fortes, qui font l'effort, pas le bas du dos.", ref: "CNESST – Manutention sécuritaire" },
         { q: "Face à un inconfort qui persiste, le bon réflexe est de…", options: ["Le signaler tôt", "Attendre que ça empire", "Ne rien dire"], answer: 0,
           explain: "Signaler tôt permet d'ajuster le poste et d'intervenir avant la lésion ; cela protège aussi les collègues exposés au même risque.", ref: "CNESST – Déclaration et prévention" },
         { q: "Entre pousser et tirer une charge lourde, mieux vaut…", options: ["Tirer, c'est toujours plus sûr", "Pousser en utilisant le poids du corps", "Peu importe, c'est pareil"], answer: 1,
@@ -537,7 +537,7 @@
       + '<div style="font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:#888">Décerné à</div>'
       + '<div id="certName" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.6rem;color:#111;border-bottom:2px solid #d22325;display:inline-block;margin:8px auto 12px;padding:2px 18px 4px">' + (esc(state.certName) || '—') + '</div>'
       + '<div id="certSigBox" style="' + (state.sigData ? '' : 'display:none;') + 'margin:0 auto 14px"><img id="certSig" src="' + (state.sigData || '') + '" alt="Signature" style="height:52px;object-fit:contain;display:block;margin:0 auto"><div style="font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:#999;margin-top:2px">Signature</div></div>'
-      + '<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:#333;font-size:.9rem;margin-bottom:14px"><span>5 modules validés · <b>100&nbsp;%</b></span><span>' + d + '</span></div>'
+      + '<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:#333;font-size:.9rem;margin-bottom:14px"><span>5 modules validés</span><span>' + d + '</span></div>'
       + (receipt.signatureConfirmed ? '<p style="font-size:.75rem;color:#555">' + attText('Signature transmise au service de formation.', 'Signature received by the training service.') + '</p>' : '')
       + '<div style="font-weight:700;color:#111;font-size:.86rem">Machines Roger International</div></div>'
       + (recorded ? evalBlock() : '<div class="att-save" style="margin-top:22px;background:#0d1320;border:1px solid #1e293b;border-radius:14px;padding:20px 22px">'
@@ -775,11 +775,11 @@
     { z: 'genoux', nom: 'Genoux', icone: '🦵', img: 'images/zone_genoux.jpeg',
       tms: ['Bursite du genou', 'Lésion du ménisque', 'Syndrome fémoro-patellaire'],
       desc: "Tes genoux ne sont pas faits pour servir d'appui, et le travail agenouillé ou accroupi répété use leurs structures.",
-      conseils: ["Porte des genouillères adaptées à ton métier.", "Utilise un tapis, un banc bas ou un siège roulant d'atelier.", "Relève-toi et déplie tes jambes souvent."] },
+      conseils: ["Porte des genouillères adaptées à ton métier.", "Utilise un tapis ou un banc bas.", "Relève-toi et déplie tes jambes souvent."] },
     { z: 'chevilles-pieds', nom: 'Chevilles / pieds', icone: '🦶', img: '',
       tms: ["Tendinite d'Achille", 'Fasciite plantaire', 'Entorses à répétition'],
       desc: "Tes pieds et ton tendon d'Achille fatiguent debout sur sol dur, et un sol inégal ou glissant ajoute les faux mouvements.",
-      conseils: ["Porte des chaussures de travail amortissantes et adaptées.", "Utilise un tapis antifatigue aux postes debout fixes.", "Garde les zones de circulation planes et dégagées."] }
+      conseils: ["Porte des chaussures de travail amortissantes et adaptées.", "Garde les zones de circulation planes et dégagées."] }
   ];
   function zoneByKey(k) { for (var i = 0; i < ZONE_FICHES.length; i++) { if (ZONE_FICHES[i].z === k) return ZONE_FICHES[i]; } return null; }
   function clearZoneActive() { app.querySelectorAll('.fg-zone-chip.active, .hotspot3d.h3-open').forEach(function (o) { o.classList.remove('active'); o.classList.remove('h3-open'); }); }
@@ -842,7 +842,7 @@
   /* Fiches des TYPES de TMS — mêmes détails que la base de connaissances,
      réutilisent la modale des zones (#zoneFiche) pour être cliquables ici aussi. */
   var TYPE_FICHES = {
-    lombalgie: { title: 'Lombalgie', img: 'images/tms_lombalgie.jpeg', desc: "Atteinte du bas du dos touchant les vertèbres lombaires, les disques et les muscles. C'est le trouble musculosquelettique le plus répandu en milieu de travail.", risk: ['Manutention de charges lourdes', 'Flexions et torsions répétées du tronc', 'Postures penchées ou assises prolongées', 'Vibrations transmises au corps entier'], prev: ['Plier les genoux, garder le dos droit', 'Garder la charge près du corps', 'Ne pas tourner le tronc en soulevant', "Utiliser une aide mécanique ou demander de l'aide"] },
+    lombalgie: { title: 'Lombalgie', img: 'images/tms_lombalgie.jpeg', desc: "Atteinte du bas du dos touchant les vertèbres lombaires, les disques et les muscles. C'est le trouble musculosquelettique le plus répandu en milieu de travail.", risk: ['Manutention de charges lourdes', 'Flexions et torsions répétées du tronc', 'Postures penchées ou assises prolongées', 'Vibrations transmises au corps entier'], prev: ['Plier les genoux, dos en position naturelle', 'Garder la charge près du corps', 'Ne pas tourner le tronc en soulevant', "Utiliser une aide mécanique ou demander de l'aide"] },
     tendinite: { title: 'Tendinite', img: 'images/tms_tendinite.jpeg', desc: "Inflammation d'un tendon, le plus souvent à l'épaule, au coude ou au poignet. Apparaît quand le tendon est trop sollicité sans récupération suffisante.", risk: ['Mouvements répétitifs', 'Efforts intenses ou prolongés', 'Prises et serrages fréquents', 'Vibrations des outils'], prev: ['Alterner les tâches et les gestes', 'Prendre des micro-pauses', "S'échauffer avant l'effort", "Adapter l'outil et la hauteur de travail"] },
     bursite: { title: 'Bursite', img: 'images/tms_bursite.jpeg', desc: "Inflammation des bourses séreuses, ces petits coussinets qui amortissent les articulations. Fréquente aux genoux et aux épaules.", risk: ['Position à genoux prolongée', 'Appuis et frottements répétés', 'Chocs ou pressions directes', 'Travail bras levés'], prev: ['Porter des genouillères', 'Varier les postures régulièrement', 'Éviter les appuis prolongés', 'Aménager un support sous les genoux'] },
     carpien: { title: 'Canal carpien', img: 'images/tms_carpien.jpeg', desc: "Compression du nerf médian dans le poignet. Provoque engourdissements, fourmillements et perte de force dans la main.", risk: ['Mouvements répétitifs du poignet', 'Force de préhension élevée', 'Poignet plié longtemps', 'Vibrations des outils'], prev: ['Garder le poignet en position neutre', 'Utiliser des outils ergonomiques', 'Réduire la force de serrage', 'Faire des pauses et des étirements'] }

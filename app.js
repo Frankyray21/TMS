@@ -266,7 +266,7 @@ function bgInert(on){if(layer){if(on)layer.setAttribute('inert','');else layer.r
 
 // ===== modal (in-page detail) =====
 var MODAL_DATA={
-  lombalgie:{tag:'Type de TMS',title:'Lombalgie',img:'images/tms_lombalgie.jpeg',desc:"Atteinte du bas du dos touchant les vertèbres lombaires, les disques et les muscles. C'est le trouble musculosquelettique le plus répandu en milieu de travail.",risk:['Manutention de charges lourdes','Flexions et torsions répétées du tronc','Postures penchées ou assises prolongées','Vibrations transmises au corps entier'],prev:['Plier les genoux, garder le dos droit','Garder la charge près du corps','Ne pas tourner le tronc en soulevant',"Utiliser une aide mécanique ou demander de l'aide"]},
+  lombalgie:{tag:'Type de TMS',title:'Lombalgie',img:'images/tms_lombalgie.jpeg',desc:"Atteinte du bas du dos touchant les vertèbres lombaires, les disques et les muscles. C'est le trouble musculosquelettique le plus répandu en milieu de travail.",risk:['Manutention de charges lourdes','Flexions et torsions répétées du tronc','Postures penchées ou assises prolongées','Vibrations transmises au corps entier'],prev:['Plier les genoux, dos en position naturelle','Garder la charge près du corps','Ne pas tourner le tronc en soulevant',"Utiliser une aide mécanique ou demander de l'aide"]},
   tendinite:{tag:'Type de TMS',title:'Tendinite',img:'images/tms_tendinite.jpeg',desc:"Inflammation d'un tendon, le plus souvent à l'épaule, au coude ou au poignet. Apparaît quand le tendon est trop sollicité sans récupération suffisante.",risk:['Mouvements répétitifs','Efforts intenses ou prolongés','Prises et serrages fréquents','Vibrations des outils'],prev:['Alterner les tâches et les gestes','Prendre des micro-pauses',"S'échauffer avant l'effort","Adapter l'outil et la hauteur de travail"]},
   bursite:{tag:'Type de TMS',title:'Bursite',img:'images/tms_bursite.jpeg',desc:"Inflammation des bourses séreuses, ces petits coussinets qui amortissent les articulations. Fréquente aux genoux et aux épaules.",risk:['Position à genoux prolongée','Appuis et frottements répétés','Chocs ou pressions directes','Travail bras levés'],prev:['Porter des genouillères','Varier les postures régulièrement','Éviter les appuis prolongés','Aménager un support sous les genoux']},
   carpien:{tag:'Type de TMS',title:'Canal carpien',img:'images/tms_carpien.jpeg',desc:"Compression du nerf médian dans le poignet. Provoque engourdissements, fourmillements et perte de force dans la main.",risk:['Mouvements répétitifs du poignet','Force de préhension élevée','Poignet plié longtemps','Vibrations des outils'],prev:['Garder le poignet en position neutre','Utiliser des outils ergonomiques','Réduire la force de serrage','Faire des pauses et des étirements']},
@@ -992,7 +992,7 @@ const ZONES = {
     facteurs: ["travail-genoux", "compression", "sol-inegal", "posture-statique"],
     conseils: [
       "Porte des genouillères adaptées à ton métier.",
-      "Utilise un tapis, un banc bas ou un siège roulant d'atelier.",
+      "Utilise un tapis ou un banc bas.",
       "Relève-toi et déplie tes jambes souvent."
     ]
   },
