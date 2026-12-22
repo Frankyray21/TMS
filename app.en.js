@@ -434,7 +434,7 @@ const DETAILS = {
 
   /* ----- Situations à risque : famille biomécanique ----- */
   "manutention": {
-    image: { src: "images/posture_p2.webp", alt: "2. Back in a natural position: keeping the back aligned reduces pressure on the discs and ligaments" },
+    image: { src: "images/posture-2-oui.webp", alt: "Squatting with bent knees, a person lifts a box. Their back is not rounded." },
     categorie: "Biomechanical sub-factor", titre: "Material handling", icone: "📦", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Lifting, carrying, pushing or pulling loads puts a heavy strain on your back, your shoulders and your arms.",
     exemples: [
@@ -451,7 +451,7 @@ const DETAILS = {
     voirAussi: ["charges", "efforts", "torsion"]
   },
   "bras-leves": {
-    image: { src: "images/positions-contraignantes-angles.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
+    image: { src: "images/position-bras-leve.webp", alt: "Arm raised higher than the shoulder. 0 to 20°: green zone. 20 to 45°: yellow zone. Beyond that: red zone. This arm is far into the red." },
     categorie: "Risk situation · biomechanical family", titre: "Working with arms raised", icone: "🙆", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Working with your hands above your shoulders keeps your shoulder tendons under tension and starves them of blood.",
     exemples: [
@@ -468,7 +468,7 @@ const DETAILS = {
     voirAussi: ["hauteur-travail", "postures"]
   },
   "mouvements-repetes": {
-    image: { src: "images/moyens_controle.webp", alt: "Control measures: micro-breaks, task rotation, stretching, switching postures" },
+    image: { src: "images/moyens-controle.svg", alt: "Four control measures: micro-breaks, task rotation, stretching, alternating postures." },
     categorie: "Risk situation · biomechanical family", titre: "Fast non-stop movements", icone: "⏱️", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Repeating the same movement with no break stops your tissues from recovering, and it's the build-up that injures you.",
     exemples: [
@@ -485,7 +485,7 @@ const DETAILS = {
     voirAussi: ["recuperation", "prise-serree"]
   },
   "posture-statique": {
-    image: { src: "images/travail_statique.jpg", alt: "Prolonged static work: what happens in the muscle and its effects" },
+    image: { src: "images/statique-muscle.webp", alt: "A blood vessel squeezed by a tense muscle: little blood gets through." },
     categorie: "Risk situation · biomechanical family", titre: "Static posture", icone: "🪑", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Staying in the same position for a long time, sitting or standing, keeps your muscles tensed up and slows your circulation.",
     exemples: [
@@ -502,7 +502,7 @@ const DETAILS = {
     voirAussi: ["postures", "espace-travail"]
   },
   "prise-serree": {
-    image: { src: "images/positions-contraignantes-angles.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
+    image: { src: "images/position-doigts.webp", alt: "Hand resting on the edge of a board, fingers wide apart." },
     categorie: "Risk situation · biomechanical family", titre: "Tight grip", icone: "✊", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Gripping a tool hard, especially with your fingertips, puts a heavy strain on the tendons in your hand and forearm.",
     exemples: [
@@ -566,7 +566,7 @@ const DETAILS = {
     voirAussi: ["outils", "froid", "prise-serree"]
   },
   "hauteur-travail": {
-    image: { src: "images/posture_p4.webp", alt: "4. Work height adjusted: keep the load between hip and shoulder height" },
+    image: { src: "images/posture-4-oui.webp", alt: "A person works standing up. The box is on a table, between their hips and shoulders, right next to them." },
     categorie: "Risk situation · environmental family", titre: "Work level", icone: "↕️", couleur: "#74b62e", famille: "environnement",
     description: "Too low and your back bends, too high and your shoulders ride up, and either way your body strains for nothing.",
     exemples: [
@@ -617,7 +617,7 @@ const DETAILS = {
     voirAussi: ["manutention", "charges", "prise-serree"]
   },
   "postures": {
-    image: { src: "images/positions-contraignantes-angles.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
+    image: { src: "images/position-tronc.webp", alt: "Person leaning forward. From 0 to 20°: green zone. From 20 to 45°: yellow zone. From 45 to 90°: red zone." },
     categorie: "Biomechanical sub-factor", titre: "Posture", icone: "🧘", couleur: "#2e8fc0", famille: "biomecanique",
     description: "A joint that moves away from its neutral position, like a rounded back or a bent neck, gets overloaded fast.",
     exemples: [
@@ -634,7 +634,7 @@ const DETAILS = {
     voirAussi: ["posture-statique", "hauteur-travail"]
   },
   "charges": {
-    image: { src: "images/posture_p1.webp", alt: "1. Load close to the body: the closer the load, the less the back works" },
+    image: { src: "images/posture-1-oui.webp", alt: "A person stands holding a box tight against their belly." },
     categorie: "Risk situation · biomechanical family", titre: "Box away from the body", icone: "📦", couleur: "#2e8fc0", famille: "biomecanique",
     description: "The farther a load is carried from your trunk, the more the real strain on your back blows up, well beyond its actual weight.",
     exemples: [
@@ -650,7 +650,7 @@ const DETAILS = {
     voirAussi: ["manutention", "efforts", "torsion"]
   },
   "torsion": {
-    image: { src: "images/posture_p3.webp", alt: "3. Pivot with your feet: turn with your feet, not your trunk" },
+    image: { src: "images/posture-3-oui.webp", alt: "A person carrying a box turns their whole body. Their feet follow and their back stays straight." },
     categorie: "Biomechanical sub-factor", titre: "Twisting", icone: "🌀", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Turning your trunk or your wrists during an effort crushes and shears your discs and tendons, especially with a load in your hands.",
     exemples: [

@@ -57,15 +57,6 @@
   .fg-header,.legacy-training-notice{display:none!important}
 }
 
-/* Diapos des leçons : touchées, elles s'ouvrent en grand et se déplacent au doigt. */
-.fg-diapo{display:block;width:100%;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1e293b;background:#000;color:#fff;font:inherit;cursor:zoom-in}
-.fg-diapo img{display:block;width:100%;height:auto}
-.fg-diapo-t{display:block;padding:.7rem 1rem;background:#0d1320;border-top:1px solid #1e293b;font-weight:700;font-size:1rem}
-.fg-diapo:focus-visible{outline:3px solid #ef5a5c;outline-offset:3px}
-.fg-zoom{position:fixed;inset:0;z-index:2200;overflow:auto;overscroll-behavior:contain;background:#000}
-.fg-zoom img{display:block;width:max(100%,1000px);height:auto}
-.fg-zoom-x{position:fixed;z-index:1;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-height:48px;padding:0 1.1rem;border-radius:999px;border:1px solid #64748b;background:#111c2e;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-
 /* Corps 3D : pastilles cachées et message tant que le modèle n'est pas affiché. */
 .corps-3d-etat{margin:0 0 .8rem;padding:.7rem 1rem;border:1px solid #334155;border-radius:10px;background:#0d1320;color:#e2e8f0;font-size:1rem;text-align:center}
 .fg-kb .corps-3d:not(.mv-ready) .hotspot3d{visibility:hidden;animation:none}
@@ -73,8 +64,6 @@
 .fg-kb .fg-zone-chip{min-height:44px}
 #borgDetail{scroll-margin:9.5rem 0 1rem}
 #borgDetail:empty{display:none}
-/* Écrit pour le lecteur d'écran seulement. */
-.fg-lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Barre du module : collée sous l'en-tête, à sa hauteur réelle. Sur un téléphone l'en-tête prend déjà
    deux lignes : la barre défile avec la page, au lieu de dépasser à moitié dessous. */

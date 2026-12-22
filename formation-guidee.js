@@ -43,11 +43,11 @@
           points: [ { title: 'Repère ta zone', text: "Entre « facile » et « un peu dur », tu tiens la durée. Au-delà de « dur », le risque grimpe vite." } ] },
         { id: 'fatigue', title: 'La fatigue musculaire', extra: 'fatigue', intro: "Un muscle fatigué protège moins l'articulation et se blesse plus facilement.",
           points: [ { title: "Ça s'accumule", text: "La fatigue monte sur le quart et sur la semaine si la récupération manque." }, { title: 'Écoute les signaux', text: "Souffle court, muscles qui brûlent, gestes moins précis : ce sont des alertes." }, { title: 'Varie les efforts', text: "Changer de tâche ou de prise répartit la charge sur le corps." }, { title: 'Alterne', text: "Des micro-pauses régulières valent mieux qu'un long effort sans relâche." }, { title: 'Récupère vraiment', text: "Pauses, eau et sommeil font partie du travail de prévention." } ] },
-        { id: 'assis', title: 'Le travail statique', extra: 'statique', intro: "Rester figé, assis ou debout, fatigue aussi : le sang circule moins et les muscles posturaux se crispent en continu.",
+        { id: 'assis', title: 'Le travail statique', extra: 'diapo', intro: "Rester figé, assis ou debout, fatigue aussi : le sang circule moins et les muscles posturaux se crispent en continu.",
           points: [ { title: 'Pourquoi ça fatigue', text: "Sans mouvement, les mêmes muscles restent contractés et mal irrigués : la tension s'accumule." }, { title: 'Bouge', text: "Lève-toi ou change de position toutes les 20 à 30 minutes." }, { title: 'Varie les appuis', text: "Alterne assis/debout et change de point d'appui pour répartir la charge." } ] },
-        { id: 'disque', title: 'Bouger nourrit tes disques', extra: 'disque', intro: "Les disques de la colonne se nourrissent par le mouvement : varier la pression y fait entrer l'eau, les nutriments et l'oxygène, alors qu'une pression statique prolongée les prive et les fragilise." },
+        { id: 'disque', title: 'Bouger nourrit tes disques', extra: 'diapo', intro: "Les disques de la colonne se nourrissent par le mouvement : varier la pression y fait entrer l'eau, les nutriments et l'oxygène, alors qu'une pression statique prolongée les prive et les fragilise." },
         { id: 'source', title: 'D\'abord, réduire l\'effort', custom: 'cSource' },
-        { id: 'controle', title: 'Moyens de contrôle', extra: 'controle', intro: "Des gestes simples pour limiter la fatigue musculaire et récupérer au fil de la journée.",
+        { id: 'controle', title: 'Moyens de contrôle', extra: 'diapo', intro: "Des gestes simples pour limiter la fatigue musculaire et récupérer au fil de la journée.",
           cards: [ { num: 1, title: 'Micro-pauses', text: "15 à 30 secondes, 3 à 4 fois par heure, pour relâcher les muscles." }, { num: 2, title: 'Rotation des tâches', text: "Alterner les tâches pour varier les muscles sollicités." }, { num: 3, title: 'Étirements', text: "S'échauffer et s'étirer avant et pendant le travail." }, { num: 4, title: 'Alterner les postures', text: "Éviter de rester trop longtemps dans la même position." } ] }
       ],
       quiz: [
@@ -109,12 +109,12 @@
       ] },
     { id: 'reflexes', num: '05', title: 'Bons réflexes au poste',
       notions: [
-        { id: 'contraignantes', title: 'Positions contraignantes', extra: 'gallery', images: [ { src: 'images/posture_positions-angles.jpg', alt: 'Positions contraignantes des épaules, poignets et mains : zones de confort (0-20°), à surveiller (20-45°) et contraignante (au-delà de 45°)' } ], intro: "Plus une position s'éloigne du neutre, plus la contrainte sur l'épaule, le poignet et la main augmente. Repère les angles à surveiller." },
-        { id: 'principes', title: "Les 4 principes d'une bonne posture", extra: 'gallery', images: [ { src: 'images/posture_intro.jpg', alt: "Les 4 principes d'une bonne posture : réduire les contraintes sur le dos et prévenir les TMS" } ], intro: "Quatre gestes simples à adopter pour soulever et travailler en protégeant ton dos. On les voit un par un." },
-        { id: 'principe1', title: '1. Charge près du corps', extra: 'gallery', images: [ { src: 'images/posture_p1.webp', alt: '1. Charge près du corps : plus la charge est près du corps, moins le dos force' } ], intro: "Garder la charge près du corps réduit la tension sur le bas du dos." },
-        { id: 'principe2', title: '2. Dos en position naturelle', extra: 'gallery', images: [ { src: 'images/posture_p2.webp', alt: "2. Dos en position naturelle : garder les courbures naturelles du dos pendant l'effort ; un dos arrondi augmente la pression sur les disques et les ligaments" } ], intro: "Garder le dos dans sa position naturelle pendant l'effort aide à mieux répartir la pression sur les disques et les ligaments." },
-        { id: 'principe3', title: '3. Pivoter avec les pieds', extra: 'gallery', images: [ { src: 'images/posture_p3.webp', alt: '3. Pivoter avec les pieds : tourner avec les pieds, pas avec le tronc' } ], intro: "Quand tu changes de direction, tourne avec les pieds, pas avec le tronc." },
-        { id: 'principe4', title: '4. Hauteur de travail adaptée', extra: 'gallery', images: [ { src: 'images/posture_p4.webp', alt: '4. Hauteur de travail adaptée : garder la charge entre la hauteur des hanches et des épaules' } ], intro: "Travailler entre la hauteur des hanches et des épaules limite les contraintes sur le dos, le cou et les épaules." },
+        { id: 'contraignantes', title: 'Positions contraignantes', extra: 'diapo', intro: "Plus une position s'éloigne du neutre, plus la contrainte sur l'épaule, le poignet et la main augmente. Repère les angles à surveiller." },
+        { id: 'principes', title: "Les 4 principes d'une bonne posture", extra: 'diapo', intro: "Quatre gestes simples à adopter pour soulever et travailler en protégeant ton dos. On les voit un par un." },
+        { id: 'principe1', title: '1. Charge près du corps', extra: 'diapo', intro: "Garder la charge près du corps réduit la tension sur le bas du dos." },
+        { id: 'principe2', title: '2. Dos en position naturelle', extra: 'diapo', intro: "Garder le dos dans sa position naturelle pendant l'effort aide à mieux répartir la pression sur les disques et les ligaments." },
+        { id: 'principe3', title: '3. Pivoter avec les pieds', extra: 'diapo', intro: "Quand tu changes de direction, tourne avec les pieds, pas avec le tronc." },
+        { id: 'principe4', title: '4. Hauteur de travail adaptée', extra: 'diapo', intro: "Travailler entre la hauteur des hanches et des épaules limite les contraintes sur le dos, le cou et les épaules." },
         { id: 'pousser', title: 'Pousser plutôt que tirer', custom: 'cPousser' },
         { id: 'signaler', title: 'Signaler tôt : à qui, comment', custom: 'cSignaler' }
       ],
@@ -609,59 +609,25 @@
       + '<button class="fg-cta" data-act="next" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.95rem;color:#fff;background:' + nextBg + ';border:none;border-radius:999px;padding:12px 24px;cursor:pointer">' + nextLabel + '</button></div></main></div>';
   }
 
-  function renderGeneric(n) {
-    // Maquette Claude Design : les notions génériques n'affichent que le visuel
-    // (échelle de Borg, infographies, images…), sans intro ni cartes de points.
-    // Le message d'une diapo reste écrit pour le lecteur d'écran, qui ne lit pas l'image.
-    var diapos = ['statique', 'disque', 'controle', 'gallery'].indexOf(n.extra) >= 0;
-    return renderExtra(n) + (diapos ? '<div class="fg-lu">' + texteDiapo(n) + '</div>' : '');
-  }
-  function texteDiapo(n) {
-    return '<p>' + esc(n.intro) + '</p><ul>' + (n.points || n.cards || []).map(function (p) { return '<li>' + esc(p.title) + ' : ' + esc(p.text) + '</li>'; }).join('') + '</ul>';
-  }
+  function renderGeneric(n) { return renderExtra(n); }
 
-  function imgBlock(src, alt) { return '<div style="margin-top:24px">' + diapo(src, alt) + '</div>'; }
-  /* Sur un téléphone, le texte d'une diapo est trop petit : la toucher l'ouvre en grand. */
-  function diapo(src, alt) {
-    return '<button type="button" class="fg-diapo" data-zoom><img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"><span class="fg-diapo-t">🔍 Agrandir</span></button>';
-  }
-  function ouvrirDiapo(el) {
-    var img = el.querySelector('img'), ov = document.createElement('div'), defile = document.body.style.overflow;
-    ov.className = 'fg-zoom'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Image agrandie');
-    ov.innerHTML = '<button type="button" class="fg-zoom-x">Fermer ✕</button><img src="' + esc(img.getAttribute('src')) + '" alt="' + esc(img.getAttribute('alt') || '') + '">';
-    var x = ov.querySelector('.fg-zoom-x');
-    function fermer() {
-      document.removeEventListener('keydown', touche, true); ov.remove(); document.body.style.overflow = defile;
-      try { el.focus({ preventScroll: true }); } catch (e) {}
-    }
-    function touche(e) {
-      if (e.key === 'Escape') { e.preventDefault(); fermer(); }
-      else if (e.key === 'Tab') { e.preventDefault(); x.focus(); }
-    }
-    x.addEventListener('click', fermer);
-    document.addEventListener('keydown', touche, true);
-    document.body.appendChild(ov); document.body.style.overflow = 'hidden';
-    x.focus();
+  /* Diapo écrite dans la page (diapos.js) : un dessin sans mots et du vrai texte, lisible au téléphone et par le lecteur d'écran.
+     Si diapos.js manque (page gardée d'une ancienne version), le message de la leçon s'affiche quand même. */
+  function diapo(n) {
+    return (window.TMSDiapos && window.TMSDiapos.html(n.id, 'fr')) || '<div class="fg-kb"><p class="lead">' + esc(n.intro) + '</p><ul class="plainlist">'
+      + (n.points || n.cards || []).map(function (p) { return '<li>' + esc(p.title) + ' : ' + esc(p.text) + '</li>'; }).join('') + '</ul></div>';
   }
 
   function renderExtra(n) {
     var x = n.extra;
     if (x === 'borg') return borgWidget();
     if (x === 'fatigue') return fatigueWidget();
-    if (x === 'statique') return imgBlock('images/travail_statique.jpg', 'Le travail statique prolongé : ce qui se passe dans le muscle et les effets');
-    if (x === 'disque') return imgBlock('images/pression_disque.jpg', 'Variations de pression vs pression statique : effet sur la nutrition du disque intervertébral');
-    if (x === 'controle') return controleWidget(n);
+    if (x === 'diapo') return diapo(n);
     if (x === 'balance') return balanceWidget();
     if (x === 'sommeil') return sommeilWidget();
     if (x === 'nuit') return nuitWidget();
     if (x === 'leviers12' || x === 'leviers34') return leviersWidget(x);
-    if (x === 'gallery') return galleryWidget(n);
     return '';
-  }
-
-  function controleWidget(n) {
-    // Maquette Claude Design : « moyens de contrôle » = image seule (pas de cartes).
-    return imgBlock('images/moyens_controle.webp', 'Moyens de contrôle : micro-pauses, rotation des tâches, étirements, alterner les postures');
   }
 
   /* Le détail s'ouvre juste sous le niveau touché : au bas de la liste, il était hors de l'écran d'un téléphone. */
@@ -750,17 +716,6 @@
       return '<div style="border:1px solid rgba(210,35,37,.4);border-radius:16px;overflow:hidden;background:rgba(13,19,32,.5)"><div style="display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#d22325,#a81a1c);padding:14px 18px"><span style="flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#0a0e17;display:flex;align-items:center;justify-content:center;color:#fff">' + svg(card.icon, 2, 22) + '</span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.4rem;color:#fff;line-height:1">' + esc(card.title) + '</span></div><div style="padding:8px 18px 14px">' + rows + '</div></div>';
     }).join('');
     return '<div style="margin-top:24px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.86rem;color:#ef5a5c;margin-bottom:4px">' + esc(g.kicker) + '</div><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;font-size:clamp(1.6rem,3.2vw,2.2rem);color:#fff;line-height:1.02;margin-bottom:20px">' + esc(g.title) + '</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px">' + cards + '</div></div>';
-  }
-
-  function galleryWidget(n) {
-    return '<div style="margin-top:24px;display:flex;flex-direction:column;gap:18px">' + (n.images || []).map(function (g) {
-      return diapo(g.src, g.alt);
-    }).join('') + '</div>' + (n.id === 'principes' ? listePrincipes() : '');
-  }
-  /* La diapo d'ouverture ne montre qu'un titre : les 4 règles qui suivent sont nommées dessous. */
-  function listePrincipes() {
-    var regles = [].concat.apply([], MODULES.map(function (m) { return m.notions; })).filter(function (n) { return /^principe\d$/.test(n.id); });
-    return '<div class="fg-kb" style="margin-top:18px"><div class="card green" style="border-color:rgba(16,185,129,.4)"><ul class="plainlist">' + regles.map(function (n) { return '<li>' + esc(n.title) + '</li>'; }).join('') + '</ul></div></div>';
   }
 
   /* ---------- Module 1 : notions « base de connaissances » ---------- */
@@ -1649,9 +1604,6 @@
         else if (a === 'printCert' && allModulesDone() && attRecorded()) window.print();
         else if (a === 'renvoyer') renvoyer();
       });
-    });
-    app.querySelectorAll('[data-zoom]').forEach(function (el) {
-      el.addEventListener('click', function () { ouvrirDiapo(el); });
     });
     app.querySelectorAll('[data-open]').forEach(function (el) {
       el.addEventListener('click', function () { var i = +el.getAttribute('data-open'); if (i >= 0) go('viewer', i); });

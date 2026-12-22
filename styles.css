@@ -544,9 +544,95 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 .disc-duel{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.2rem;box-shadow:var(--shadow-card)}
 /* comparaison déplacée dans la fiche « bas du dos » : un peu d'air dans la modale */
 #voile-assis .disc-duel{margin:.4rem 0 1.4rem}
-/* Moyens de contrôle : l'infographie suffit sur ordinateur ; les 4 cartes ne s'affichent que sur mobile */
-@media (min-width:761px){.info[data-img="images/moyens_controle.jpg"] + .grid{display:none}}
-@media (max-width:760px){.info[data-img="images/moyens_controle.jpg"]{display:none}}
+/* Diapos écrites dans la page (diapos.js) : un dessin sans aucun mot, et du vrai texte dans les deux langues */
+.dp{margin-top:1.2rem;color:var(--text)}
+.dp-dit{margin-bottom:1.1rem;font-size:1.06rem;line-height:1.5}
+.dp-cartes{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.dp-carte{display:flex;flex-direction:column;gap:.7rem;min-width:0;padding:1rem;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+.dp-carte.dp-oui{border-color:rgba(16,185,129,.45)}
+.dp-carte.dp-non{border-color:rgba(210,35,37,.55)}
+.dp-tete{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-weight:800;font-size:1.25rem;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.dp-oui>.dp-tete{color:#34d399}
+.dp-non>.dp-tete{color:#ff8587}
+.dp-ico{flex:0 0 auto;width:1.35em;height:1.35em}
+.dp-num{flex:0 0 auto;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--brand);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.05rem;line-height:1}
+.dp-photo{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;mix-blend-mode:screen}
+.dp-txt{font-size:1rem;line-height:1.5;color:#b6c1d3}
+.dp-txt b{color:#fff}
+.dp-liste{display:grid;gap:.6rem;list-style:none;font-size:1rem;line-height:1.5;color:#b6c1d3}
+.dp-liste li{position:relative;padding-left:1.15rem}
+.dp-liste li::before{content:'';position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent-l)}
+.dp-oui .dp-liste li::before{background:#34d399}
+.dp-cle{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .8rem;margin-top:1rem;padding:.9rem 1.1rem;border:1px solid rgba(210,35,37,.5);border-radius:14px;background:rgba(210,35,37,.13);font-size:1.06rem;font-weight:600;line-height:1.45;color:#fff}
+.dp-cle b{font-family:var(--font-display);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#ff8587}
+.dp-cle span{flex:1 1 16rem}
+.dp-cle small{display:block;margin-top:.2rem;font-size:.96rem;font-weight:400;color:#cbd5e1}
+/* courbures du dos : les mots en face des trois traits du dessin */
+.dp-courbes>div{display:flex;justify-content:center;height:230px}
+.dp-courbes .dp-photo{flex:0 0 auto;width:auto;height:100%;max-height:none}
+.dp-courbes ul{position:relative;flex:0 1 13rem;list-style:none;font-size:.95rem;line-height:1.25;color:#dbe3ee}
+.dp-courbes li{position:absolute;left:.45rem;right:0;top:13.8%;transform:translateY(-50%)}
+.dp-courbes li:nth-child(2){top:38.4%}
+.dp-courbes li:nth-child(3){top:67%}
+/* les 4 principes */
+.dp-quatre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;list-style:none}
+.dp-quatre li{display:flex;flex-direction:column;justify-content:space-between;gap:.6rem;padding:.8rem;border:1px solid rgba(16,185,129,.4);border-radius:14px;background:var(--card);font-weight:700;line-height:1.3;text-align:center}
+.dp-quatre .dp-photo{height:120px}
+/* travail statique */
+.dp-large{grid-column:1/-1}
+.dp-muscle{position:relative;width:100%;max-width:560px;margin:0 auto}
+.dp-muscle .dp-photo{max-height:none}
+.dp-traits{position:absolute;inset:0;width:100%;height:100%}
+.dp-muscle span{position:absolute;max-width:9rem;font-weight:700;font-size:.92rem;line-height:1.2;color:#fff}
+.dp-e1{left:2%;bottom:51%}
+.dp-e2{right:3%;top:65%;text-align:right}
+/* disque : les six mots en face des traits du dessin */
+.dp-schema{display:flex;justify-content:flex-end;position:relative;width:100%;max-width:440px;margin:.3rem auto .7rem;padding-left:7.3rem}
+.dp-schema .dp-photo{max-height:none}
+.dp-schema ul{position:absolute;inset:0 auto 0 0;width:7rem;list-style:none;font-family:var(--font-display);font-weight:600;font-size:.96rem;line-height:1;text-align:right;white-space:nowrap;color:#dbe3ee}
+.dp-schema li{position:absolute;right:0;top:11%;transform:translateY(-50%)}
+.dp-schema li:nth-child(2){top:26.5%}
+.dp-schema li:nth-child(3){top:43%}
+.dp-schema li:nth-child(4){top:58.5%}
+.dp-schema li:nth-child(5){top:79%}
+.dp-schema li:nth-child(6){top:98%}
+.dp-non .dp-schema{padding:0 3.65rem}
+.dp-bande{padding:.55rem .8rem;border:1px solid rgba(16,185,129,.45);border-radius:10px;background:rgba(16,185,129,.12);font-weight:700;line-height:1.35;text-align:center;color:#fff}
+.dp-non .dp-bande{border-color:rgba(210,35,37,.55);background:rgba(210,35,37,.14)}
+.dp-fin{display:flex;align-items:flex-start;gap:.6rem;margin-top:auto}
+.dp-oui .dp-fin .dp-ico{color:#34d399}
+.dp-legende{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-bottom:1rem;list-style:none;font-size:1rem;line-height:1.35;color:#dbe3ee}
+.dp-legende li{display:flex;align-items:center;gap:.5rem}
+.dp-legende li::before{content:'';flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:#3b8ff0}
+.dp-points li:nth-child(2)::before{background:#2fae60}
+.dp-points li:nth-child(3)::before{background:#8fd0fb}
+.dp-zones li::before{width:22px;height:22px;border-radius:6px;background:#4caf50}
+.dp-zones li:nth-child(2)::before{background:#ffc629}
+.dp-zones li:nth-child(3)::before{background:#ff3b3b}
+/* positions contraignantes : dessins au trait, sur fond blanc */
+.dp-dessin{padding:.6rem;border-radius:12px;background:#fff}
+.dp-trait{display:block;width:100%;height:auto;max-height:230px;object-fit:contain}
+.dp-dessin p{margin-top:.2rem;font-size:.92rem;font-weight:600;line-height:1.3;text-align:center;color:#1f2937}
+.dp-source{margin-top:.9rem;font-size:.88rem;color:var(--dim)}
+/* moyens de contrôle */
+.dp-gestes{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.dp-gestes .dp-carte{flex-direction:row;align-items:center;gap:.9rem}
+.dp-gestes .dp-carte>div{min-width:0}
+.dp-gestes .dp-txt{margin-top:.3rem}
+.dp-geste{flex:0 0 auto;width:3.4rem;height:3.4rem}
+/* téléphone debout : le geste à gauche, le texte à droite. Les deux gestes se comparent sans défiler */
+@media(max-width:640px){
+  [class*="dp-principe"] :is(.dp-oui,.dp-non){display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);align-items:center}
+  [class*="dp-principe"] .dp-tete{grid-column:1/-1}
+  .dp-gestes .dp-num{align-self:flex-start}
+}
+@media print{
+  .dp,.dp-dit,.dp-txt,.dp-liste,.dp-cle,.dp-cle small,.dp-legende,.dp-quatre,.dp-bande,.dp-courbes ul{color:#222}
+  .dp-carte,.dp-quatre li,.dp-cle,.dp-bande{background:#fff;border-color:#bbb;break-inside:avoid}
+  .dp-tete,.dp-txt b{color:#111}
+  .dp-photo{mix-blend-mode:normal}
+  .dp-schema ul{color:#222}
+}
 .disc-legend{grid-column:1/-1;display:flex;justify-content:center;flex-wrap:wrap;gap:1.4rem;font-size:.82rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .dl-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.4rem;vertical-align:middle}
 .dl-eau{background:#4aa3e8}.dl-nut{background:#35c06b}
@@ -2402,7 +2488,9 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
 .corps-insitu .corps-svg-bloc { flex: 0 0 232px; background: rgba(17,24,39,.66); border: 1px solid var(--border, #233047); display: flex; align-items: center; justify-content: center; }
 .corps-insitu #corps-svg { max-height: 600px; }
 .modale-corps .fiche-diapo { margin: 4px 0 18px; border-radius: 10px; overflow: hidden; border: 1px solid #333; background: #000; }
-.modale-corps .fiche-diapo img { display: block; width: 100%; height: auto; }
+.modale-corps .fiche-diapo img { display: block; max-width: 100%; height: auto; max-height: 280px; margin: 0 auto; }
+.modale-corps .fiche-diapo img[src*="/position-"], .modale-corps .fiche-diapo img[src$=".svg"] { width: 100%; object-fit: contain; }
+.modale-corps .fiche-diapo img[src*="/position-"] { background: #fff; }
 @media print { .modale-corps .fiche-diapo { break-inside: avoid; border-color: #ccc; } }
 .modale-corps .zone-photo { margin: 0 0 16px; border-radius: 12px; overflow: hidden; border: 1px solid #333; max-width: 300px; }
 .modale-corps .zone-photo img { display: block; width: 100%; height: 170px; object-fit: cover; }
