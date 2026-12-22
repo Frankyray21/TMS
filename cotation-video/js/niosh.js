@@ -2,7 +2,8 @@
    niosh.js — Équation révisée du NIOSH pour le levage
    Waters, Putz-Anderson, Garg & Fine (1993, 1994)
 
-   Même contrat que reba.js et rula.js : module pur, sans DOM ni dépendance.
+   Même contrat que reba.js et rula.js : module pur, sans DOM, libellés dans
+   textes.js.
 
    Ce n'est pas une cotation posturale : c'est un calcul de charge admissible.
        PLR = 23 × HM × VM × DM × AM × FM × CM
@@ -14,6 +15,8 @@
    Le squelette 3D les donne. Restent le poids, la fréquence, la durée et la
    prise, qui viennent de l'opérateur.
    ============================================================================ */
+
+import { avecTextes, t } from "./textes.js";
 
 export const CONSTANTE_CHARGE = 23;   // kg, la charge de référence de la méthode
 
@@ -41,48 +44,42 @@ const TABLE_FM = {
   15:  [[0.00, 0.28], [0.00, 0.00], [0.00, 0.00]]
 };
 
-export const DUREES = [
-  { cle: "courte", libelle: "1 h ou moins", index: 0 },
-  { cle: "moyenne", libelle: "Plus de 1 h, jusqu'à 2 h", index: 1 },
-  { cle: "longue", libelle: "Plus de 2 h, jusqu'à 8 h", index: 2 }
-];
+export const DUREES = ["courte", "moyenne", "longue"]
+  .map((cle, index) => avecTextes({ cle, index }, { libelle: `duree.${cle}` }));
 
-export const PRISES = [
-  { cle: "bonne", libelle: "Bonne : poignée ou prise franche", index: 0 },
-  { cle: "correcte", libelle: "Correcte : prise acceptable", index: 1 },
-  { cle: "mauvaise", libelle: "Mauvaise : pas de prise adaptée", index: 2 }
-];
+export const PRISES = ["bonne", "correcte", "mauvaise"]
+  .map((cle, index) => avecTextes({ cle, index }, { libelle: `prise.${cle}` }));
 
 /* ---------- Les six multiplicateurs ---------- */
 
 /** Horizontal : distance des mains à la mi-distance des chevilles, en cm. */
 export function multiplicateurH(H) {
-  if (!Number.isFinite(H)) return { valeur: 0, motif: "distance horizontale inconnue" };
-  if (H > 63) return { valeur: 0, motif: "charge à plus de 63 cm du corps : hors domaine de la méthode" };
+  if (!Number.isFinite(H)) return { valeur: 0, motif: t("motif.H") };
+  if (H > 63) return { valeur: 0, motif: t("motif.H63") };
   if (H <= 25) return { valeur: 1, motif: null };
   return { valeur: 25 / H, motif: null };
 }
 
 /** Vertical : hauteur des mains au-dessus du sol, en cm. Optimum à 75 cm. */
 export function multiplicateurV(V) {
-  if (!Number.isFinite(V)) return { valeur: 0, motif: "hauteur des mains inconnue" };
-  if (V > 175) return { valeur: 0, motif: "mains à plus de 175 cm : hors domaine" };
-  if (V < 0) return { valeur: 0, motif: "hauteur négative" };
+  if (!Number.isFinite(V)) return { valeur: 0, motif: t("motif.V") };
+  if (V > 175) return { valeur: 0, motif: t("motif.V175") };
+  if (V < 0) return { valeur: 0, motif: t("motif.V0") };
   return { valeur: 1 - 0.003 * Math.abs(V - 75), motif: null };
 }
 
 /** Déplacement vertical entre l'origine et la destination, en cm. */
 export function multiplicateurD(D) {
-  if (!Number.isFinite(D)) return { valeur: 0, motif: "déplacement inconnu" };
-  if (D > 175) return { valeur: 0, motif: "déplacement de plus de 175 cm : hors domaine" };
+  if (!Number.isFinite(D)) return { valeur: 0, motif: t("motif.D") };
+  if (D > 175) return { valeur: 0, motif: t("motif.D175") };
   if (D < 25) return { valeur: 1, motif: null };
   return { valeur: 0.82 + 4.5 / D, motif: null };
 }
 
 /** Asymétrie : angle de torsion du levage, en degrés. */
 export function multiplicateurA(A) {
-  if (!Number.isFinite(A)) return { valeur: 0, motif: "angle d'asymétrie inconnu" };
-  if (A > 135) return { valeur: 0, motif: "torsion de plus de 135° : hors domaine" };
+  if (!Number.isFinite(A)) return { valeur: 0, motif: t("motif.A") };
+  if (A > 135) return { valeur: 0, motif: t("motif.A135") };
   return { valeur: 1 - 0.0032 * Math.max(0, A), motif: null };
 }
 
@@ -91,14 +88,14 @@ export function multiplicateurF(levagesParMinute, duree = "courte", V = 75) {
   const d = DUREES.find(x => x.cle === duree) || DUREES[0];
   const colonne = V >= 75 ? 1 : 0;
   if (!Number.isFinite(levagesParMinute) || levagesParMinute <= 0) return { valeur: 1, motif: null };
-  if (levagesParMinute > 15) return { valeur: 0, motif: "plus de 15 levages/min : hors domaine" };
+  if (levagesParMinute > 15) return { valeur: 0, motif: t("motif.F15") };
   /* La table est à paliers : on retient le premier palier au moins égal à la
      fréquence observée, jamais une interpolation — la méthode ne le permet pas. */
   const palier = FREQUENCES.find(f => levagesParMinute <= f) ?? 15;
   const valeur = TABLE_FM[palier][d.index][colonne];
   return {
     valeur, palier,
-    motif: valeur === 0 ? `${palier} levages/min sur ${d.libelle.toLowerCase()} : hors domaine` : null
+    motif: valeur === 0 ? t("motif.F", { n: palier, duree: d.libelle.toLowerCase() }) : null
   };
 }
 
@@ -115,15 +112,11 @@ export function multiplicateurC(prise = "bonne", V = 75) {
 /* ---------- Niveaux de risque de l'indice de levage ---------- */
 
 export const NIVEAUX = [
-  { min: 0,    max: 1,        niveau: 1, libelle: "Acceptable",
-    action: "Charge tolérable pour la grande majorité des travailleurs.", couleur: "vert" },
-  { min: 1.001, max: 2,       niveau: 2, libelle: "Risque accru",
-    action: "Une partie des travailleurs est exposée. Réduire la charge ou revoir le poste.", couleur: "jaune" },
-  { min: 2.001, max: 3,       niveau: 3, libelle: "Risque élevé",
-    action: "Exposition importante. Correction requise.", couleur: "orange" },
-  { min: 3.001, max: Infinity, niveau: 4, libelle: "Risque très élevé",
-    action: "Charge inacceptable en l'état. Correction immédiate.", couleur: "rouge" }
-];
+  { min: 0,     max: 1,        niveau: 1, couleur: "vert" },     // acceptable
+  { min: 1.001, max: 2,        niveau: 2, couleur: "jaune" },    // risque accru
+  { min: 2.001, max: 3,        niveau: 3, couleur: "orange" },   // risque élevé
+  { min: 3.001, max: Infinity, niveau: 4, couleur: "rouge" }     // risque très élevé
+].map(n => avecTextes(n, { libelle: `niosh.n${n.niveau}`, action: `niosh.a${n.niveau}` }));
 
 export function niveauDeRisque(il) {
   /* L'indice est continu : on ne compare qu'à la borne haute. Avec les deux bornes, un indice
@@ -226,7 +219,6 @@ export function calculerNIOSH(e = {}) {
   };
 }
 
-export const ETIQUETTES = {
-  HM: "Distance horizontale", VM: "Hauteur des mains", DM: "Déplacement vertical",
-  AM: "Asymétrie", FM: "Fréquence", CM: "Prise"
-};
+export const ETIQUETTES = avecTextes({}, {
+  HM: "mult.HM", VM: "mult.VM", DM: "mult.DM", AM: "mult.AM", FM: "mult.FM", CM: "mult.CM"
+});

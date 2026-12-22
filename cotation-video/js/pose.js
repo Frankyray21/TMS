@@ -7,6 +7,7 @@
    ============================================================================ */
 
 import { SOURCES, DEFAUTS, ErreurClaire, sourceDisponible } from "./config.js";
+import { t } from "./textes.js";
 
 let detecteur = null;
 let modeCourant = null;      // 'IMAGE' | 'VIDEO'
@@ -42,7 +43,7 @@ async function chargerModele(url, onProgres) {
   }
 
   const rep = await fetch(url);
-  if (!rep.ok) throw new Error(`Modèle inaccessible (${rep.status})`);
+  if (!rep.ok) throw new Error(`HTTP ${rep.status}`);
 
   const total = Number(rep.headers.get("content-length")) || 0;
   /* Sans corps lisible en flux (vieux navigateur, réponse opaque), on retombe
@@ -75,7 +76,7 @@ async function chargerModele(url, onProgres) {
 
 const telecharger = promesse => promesse.catch(e => {
   console.error(e);
-  throw new ErreurClaire("Le moteur de détection n'a pas pu être téléchargé. Vérifie la connexion Internet, puis réessaie.");
+  throw new ErreurClaire("msg.telechargement");
 });
 
 /**
@@ -91,20 +92,20 @@ export async function chargerDetecteur(o = {}) {
   if (detecteur && modeCourant === mode && sourceUtilisee === `${source}:${precision}`) {
     return detecteur;
   }
-  o.onEtape?.({ etape: "moteur", libelle: `Moteur de pose (${S.nom})`, part: null });
+  o.onEtape?.({ etape: "moteur", libelle: t("suivi.moteur", { s: S.nom }), part: null });
   const { FilesetResolver, PoseLandmarker } = await telecharger(import(/* @vite-ignore */ S.bundle));
   const fileset = await telecharger(FilesetResolver.forVisionTasks(S.wasm));
 
   const octets = await telecharger(chargerModele(S.modele[precision], info => {
     o.onEtape?.({
       etape: "modele",
-      libelle: info.cache ? "Modèle déjà en cache" : `Modèle ${precision}`,
+      libelle: t(info.cache ? "suivi.modeleCache" : "suivi.modele"),
       part: info.total ? info.recu / info.total : null,
       recu: info.recu, total: info.total, cache: info.cache
     });
   }));
 
-  o.onEtape?.({ etape: "modele", libelle: "Préparation du détecteur", part: 1 });
+  o.onEtape?.({ etape: "modele", libelle: t("suivi.preparation"), part: 1 });
   detecteur?.close?.();
   detecteur = await PoseLandmarker.createFromOptions(fileset, {
     baseOptions: { modelAssetBuffer: octets, delegate: "GPU" },
@@ -126,13 +127,13 @@ export function sourceActive() {
 
 /** Une image fixe (HTMLImageElement, canvas, ImageBitmap). */
 export function detecterImage(image) {
-  if (!detecteur) throw new Error("Détecteur non chargé");
+  if (!detecteur) throw new Error("detector not loaded");
   return normaliser(detecteur.detect(image));
 }
 
 /** Une image de vidéo, horodatée en millisecondes (strictement croissantes). */
 export function detecterVideo(video, tMs) {
-  if (!detecteur) throw new Error("Détecteur non chargé");
+  if (!detecteur) throw new Error("detector not loaded");
   return normaliser(detecteur.detectForVideo(video, tMs));
 }
 

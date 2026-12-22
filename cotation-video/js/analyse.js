@@ -18,6 +18,7 @@ import { calculerREBA, synthetiser, NIVEAUX as NIVEAUX_REBA } from "./reba.js";
 import { calculerRULA, NIVEAUX as NIVEAUX_RULA } from "./rula.js";
 import { mesuresLevage } from "./mesures.js";
 import { DEFAUTS, ErreurClaire } from "./config.js";
+import { t as T } from "./textes.js";
 
 /* Hypothèses de repli quand les jambes ne sont pas dans le cadre. */
 const POSTURES_JAMBES = {
@@ -108,7 +109,7 @@ export async function parcourirVideo(video, o = {}) {
   return releves;
 }
 
-const VIDEO_ILLISIBLE = "Ce navigateur ne peut pas lire cette vidéo. Essaie un fichier MP4 (H.264).";
+const VIDEO_ILLISIBLE = "msg.videoIllisible";
 
 /**
  * Attend que la vidéo ait assez de données pour être déplacée.
@@ -324,7 +325,7 @@ export async function analyserVideo(video, params = {}, o = {}) {
     signal: o.signal,
     onProgres: o.onProgres
   });
-  o.onEtape?.({ etape: "cotation", libelle: `Évaluation de ${releves.length} images`, part: null });
+  o.onEtape?.({ etape: "cotation", libelle: T("suivi.cotation", { n: releves.length }), part: null });
   return { ...coter(releves, params), arret: releves.arret || null };
 }
 

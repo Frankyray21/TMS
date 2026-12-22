@@ -23,6 +23,20 @@ charge déclarée dépasse ce seuil.
 de l'accueil, en français et en anglais, avec la mention « bêta ». Il n'entre pas
 dans le cache hors ligne du site : il demande du réseau.
 
+### En français et en anglais
+
+`index.html` et `index.en.html` sont jumelles. Tous les textes sont dans
+`js/textes.js`, une ligne par texte avec ses deux langues ; le calcul, lui,
+n'existe qu'une fois. Changer de langue (FR / EN en haut) réécrit les mots sur
+place : la vidéo, l'analyse et le contexte saisi restent.
+
+Pour changer un texte ou la page : modifier `js/textes.js` ou `index.html`, puis
+
+```bash
+node outils/pages.mjs             # remplit index.html et refait index.en.html
+node --test tests/textes.test.mjs # mêmes clés, mêmes pages, rien d'oublié
+```
+
 ---
 
 ## Faire tourner
@@ -150,6 +164,8 @@ vidéo → estimation de pose ┤   (angles.js)          (reba, rula)
 | `js/rendu.js` | Squelette coloré, jauge, chronologie. |
 | `js/demo.js` | Le cycle de levage simulé de l'écran d'accueil. |
 | `js/app.js` | Interface. Ne contient aucune règle de cotation. |
+| `js/textes.js` | Tous les textes, en français et en anglais, et l'écriture des nombres. |
+| `outils/pages.mjs` | Remplit `index.html` et refait `index.en.html`. |
 
 ### Les trois lectures ensemble — mais pas de score composite
 

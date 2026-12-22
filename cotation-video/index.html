@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TMS : analyse ergonomique vidéo et photo</title>
-<meta name="description" content="Explore les postures d'un poste de travail en vidéo ou en photo avec REBA, RULA et NIOSH. Traitement local dans ton navigateur.">
+<!-- Les textes viennent de js/textes.js (attributs data-t et data-t-attr). Après un changement de texte
+     ou de structure ici : node outils/pages.mjs, qui remplit cette page et refait index.en.html. -->
+<script>/* langue mémorisée : bascule vers l'autre version de l'outil si le visiteur l'a déjà choisie */
+(function(){try{
+  var cur="fr";
+  var pref=localStorage.getItem('tms_lang');
+  if(pref&&pref!==cur&&!sessionStorage.getItem('tms_lang_redir')){
+    sessionStorage.setItem('tms_lang_redir','1');
+    location.replace(location.pathname.replace(/[^\/]*$/,'')+(pref==='en'?'index.en.html':'')+location.hash);
+  }
+}catch(e){}})();</script>
+<title data-t="p.titre">TMS : analyse ergonomique vidéo et photo</title>
+<meta name="description" content="Explore les postures d'un poste de travail en vidéo ou en photo avec REBA, RULA et NIOSH. Traitement local dans ton navigateur." data-t-attr="content:p.description">
+<link rel="alternate" hreflang="fr" href="https://frankyray21.github.io/TMS/cotation-video/">
+<link rel="alternate" hreflang="en" href="https://frankyray21.github.io/TMS/cotation-video/index.en.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
@@ -14,68 +27,70 @@
 <body>
 
 <header class="tete">
-  <a class="retour-tms" href="../" aria-label="Retour à l'application TMS">TMS<span>Prévention</span></a>
+  <a class="retour-tms" href="../" aria-label="Retour à l'application TMS" data-t="p.marque" data-t-attr="href:p.accueilLien;aria-label:p.retour">TMS<span>Prévention</span></a>
   <div class="tete-titre">
-    <h1>Analyse ergonomique</h1>
-    <p>Vidéo &amp; photo <span class="version-beta" title="Version du site">v2.85 · Bêta</span></p>
+    <h1 data-t="p.h1">Analyse ergonomique</h1>
+    <p><span data-t="p.sousTitre">Vidéo &amp; photo</span> <span class="version-beta" title="Version du site" data-t-attr="title:p.version">v2.85 · <span data-t="p.beta">Bêta</span></span></p>
   </div>
-  <div class="methodes" role="radiogroup" aria-label="Méthode d'évaluation">
+  <div class="methodes" role="radiogroup" aria-label="Méthode d'évaluation" data-t-attr="aria-label:p.methodes">
     <button type="button" class="methode actif" data-methode="reba" role="radio" aria-checked="true">
-      REBA <span>corps entier</span>
+      REBA <span data-t="m.reba.sous">corps entier</span>
     </button>
     <button type="button" class="methode" data-methode="rula" role="radio" aria-checked="false">
-      RULA <span>membre supérieur</span>
+      RULA <span data-t="m.rula.sous">membre supérieur</span>
     </button>
     <button type="button" class="methode" data-methode="niosh" role="radio" aria-checked="false">
-      NIOSH <span>levage</span>
+      NIOSH <span data-t="m.niosh.sous">levage</span>
     </button>
   </div>
   <div class="tete-actions">
-    <span class="puce" id="badgeConfidentialite" title="Aucun fichier n'est téléversé : tout le traitement se fait dans ce navigateur.">
-      Traitement local
-    </span>
-    <button type="button" class="bouton" data-importer>Importer un fichier</button>
+    <span class="puce" id="badgeConfidentialite" title="Aucun fichier n'est téléversé : tout le traitement se fait dans ce navigateur." data-t="p.local" data-t-attr="title:p.localTitre">Traitement local</span>
+    <button type="button" class="bouton" data-importer data-t="p.importer">Importer un fichier</button>
     <input type="file" id="fichier" accept="video/*,image/*" hidden>
   </div>
+  <nav class="langues" aria-label="Langue / Language">
+    <a class="on" aria-current="true" href="./" lang="fr" hreflang="fr">FR</a>
+    <a href="index.en.html" lang="en" hreflang="en">EN</a>
+  </nav>
 </header>
 
 <main class="grille">
-  <nav class="parcours" aria-label="Étapes de l'évaluation">
+  <nav class="parcours" aria-label="Étapes de l'évaluation" data-t-attr="aria-label:p.etapes">
     <ol>
-      <li id="etapeImport" aria-current="step"><span>01</span> Importer</li>
-      <li id="etapeVerification"><span>02</span> Vérifier le contexte</li>
-      <li id="etapeResultats"><span>03</span> Comprendre les résultats</li>
+      <li id="etapeImport" aria-current="step"><span>01</span> <span data-t="p.etape1">Importer</span></li>
+      <li id="etapeVerification"><span>02</span> <span data-t="p.etape2">Vérifier le contexte</span></li>
+      <li id="etapeResultats"><span>03</span> <span data-t="p.etape3">Comprendre les résultats</span></li>
     </ol>
-    <span id="statutSession" role="status">Nouvelle évaluation</span>
+    <span id="statutSession" role="status" data-t="i.nouvelle">Nouvelle évaluation</span>
   </nav>
 
   <section class="accueil" id="accueil" aria-labelledby="titreAccueil">
     <div class="accueil-intro">
-      <p class="surtitre">OBSERVER · COMPRENDRE · PRÉVENIR</p>
-      <h2 id="titreAccueil">Un regard plus précis<br>sur les postures de travail.</h2>
-      <p>Pars d'une vidéo ou d'une photo. Explore les angles corporels, complète le contexte de la tâche et prépare ton évaluation.</p>
+      <p class="surtitre" data-t="p.surtitre">OBSERVER · COMPRENDRE · PRÉVENIR</p>
+      <h2 id="titreAccueil" data-t="p.accueil">Un regard plus précis<br>sur les postures de travail.</h2>
+      <p data-t="p.accueilTexte">Pars d'une vidéo ou d'une photo. Explore les angles corporels, complète le contexte de la tâche et prépare ton évaluation.</p>
     </div>
     <div class="depart-grille">
       <div class="depot" id="depot">
         <svg class="icone-import" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
-        <h3>Ton poste de travail, en image</h3>
-        <p>Glisse une vidéo ou une photo ici</p>
-        <button type="button" class="bouton principal" data-importer>Choisir une vidéo ou une photo</button>
-        <span class="depot-formats">MP4, WebM, MOV, JPG, PNG… selon ton navigateur</span>
-        <span class="depot-prive">Ton fichier reste sur cet appareil.</span>
+        <h3 data-t="p.depot">Ton poste de travail, en image</h3>
+        <p data-t="p.glisse">Glisse une vidéo ou une photo ici</p>
+        <button type="button" class="bouton principal" data-importer data-t="p.choisir">Choisir une vidéo ou une photo</button>
+        <span class="depot-formats" data-t="p.formats">MP4, WebM, MOV, JPG, PNG… selon ton navigateur</span>
+        <span class="depot-prive" data-t="p.prive">Ton fichier reste sur cet appareil.</span>
       </div>
       <aside class="avant-import" aria-labelledby="titreCadrage">
-        <p class="surtitre">UNE BONNE IMAGE, D'ABORD</p>
-        <h3 id="titreCadrage">Préparer une prise de vue utile</h3>
+        <p class="surtitre" data-t="p.cadrageSur">UNE BONNE IMAGE, D'ABORD</p>
+        <h3 id="titreCadrage" data-t="p.cadrage">Préparer une prise de vue utile</h3>
         <ol class="conseils">
-          <li><b>Une seule personne</b><span>Garde le corps entier dans le cadre, pieds et mains compris.</span></li>
-          <li><b>Une vue dégagée</b><span>Évite les membres cachés par les outils, les charges ou le mobilier.</span></li>
-          <li><b>Une caméra stable</b><span>Pour une vidéo, filme un cycle de travail représentatif.</span></li>
+          <li><b data-t="p.conseil1">Une seule personne</b><span data-t="p.conseil1t">Garde le corps entier dans le cadre, pieds et mains compris.</span></li>
+          <li><b data-t="p.conseil2">Une vue dégagée</b><span data-t="p.conseil2t">Évite les membres cachés par les outils, les charges ou le mobilier.</span></li>
+          <li><b data-t="p.conseil3">Une caméra stable</b><span data-t="p.conseil3t">Pour une vidéo, filme un cycle de travail représentatif.</span></li>
         </ol>
-        <div class="essai-demo"><span>Envie de découvrir les résultats ?</span><button type="button" id="voirDemo" class="bouton mince">Explorer un exemple simulé →</button></div>
+        <div class="essai-demo"><span data-t="p.essai">Envie de découvrir les résultats ?</span><button type="button" id="voirDemo" class="bouton mince" data-t="p.essaiBouton">Explorer un exemple simulé →</button></div>
       </aside>
     </div>
-    <p class="note-locale">Le moteur de détection peut être téléchargé au premier usage. Les images sont analysées dans ton navigateur.</p>
+    <p class="note-locale" data-t="p.note">Le moteur de détection peut être téléchargé au premier usage. Les images sont analysées dans ton navigateur.</p>
   </section>
   <p class="message-session" id="messageSession" role="status" hidden></p>
 
@@ -86,45 +101,43 @@
 
     <!-- ---------- Visionneuse ---------- -->
     <section class="visionneuse">
-      <div class="media-tete"><div><span class="surtitre" id="typeMedia">MÉDIA</span><h2 id="nomMedia">Ton poste de travail</h2></div><span class="puce" id="badgeSource"></span></div>
+      <div class="media-tete"><div><span class="surtitre" id="typeMedia" data-t="p.media">MÉDIA</span><h2 id="nomMedia" data-t="p.nomMedia">Ton poste de travail</h2></div><span class="puce" id="badgeSource"></span></div>
       <div class="scene" id="scene">
         <video id="video" playsinline muted hidden></video>
         <img id="photo" alt="" hidden>
-        <canvas id="calque" role="img" aria-label="Squelette détecté, coloré selon le score. Les mêmes valeurs sont dans le tableau « Comprendre chaque segment »."></canvas>
-        <div class="detail" id="detailSegment" hidden role="dialog" aria-label="Détail du segment">
-          <button class="detail-x" id="detailFermer" aria-label="Fermer">&times;</button>
+        <canvas id="calque" role="img" aria-label="Squelette détecté, coloré selon le score. Les mêmes valeurs sont dans le tableau « Comprendre chaque segment »." data-t-attr="aria-label:p.calque"></canvas>
+        <div class="detail" id="detailSegment" hidden role="dialog" aria-label="Détail du segment" data-t-attr="aria-label:p.detail">
+          <button class="detail-x" id="detailFermer" aria-label="Fermer" data-t-attr="aria-label:p.fermer">&times;</button>
           <div id="detailCorps"></div>
         </div>
-        <p class="astuce" id="astuce" hidden>Clique un segment du squelette pour voir son score et la règle appliquée.</p>
+        <p class="astuce" id="astuce" hidden data-t="p.astuce">Clique un segment du squelette pour voir son score et la règle appliquée.</p>
         <div class="vide" id="etatVide">
-          <strong>Démonstration en cours</strong>
-          <span>Les postures ci-dessous sont <em>simulées</em>, pas mesurées : un cycle de
-          levage fabriqué pour montrer ce que produit l'outil. Charge une vidéo pour
-          analyser un vrai poste.</span>
+          <strong data-t="p.demoTitre">Démonstration en cours</strong>
+          <span data-t="p.demoTexte">Les postures ci-dessous sont <em>simulées</em>, pas mesurées : un cycle de levage fabriqué pour montrer ce que produit l'outil. Charge une vidéo pour analyser un vrai poste.</span>
         </div>
-        <div class="progres" id="progres" hidden aria-label="Progression de l'analyse">
+        <div class="progres" id="progres" hidden aria-label="Progression de l'analyse" data-t-attr="aria-label:p.progression">
           <ol class="etapes" id="etapes"></ol>
           <div class="progres-barre"><i id="progresJauge"></i></div>
           <div class="progres-pied">
-            <span id="progresTexte" role="status">Analyse…</span>
+            <span id="progresTexte" role="status" data-t="p.analyse">Analyse…</span>
             <span class="progres-chiffres" id="progresChiffres"></span>
-            <button class="bouton mince" id="annuler">Arrêter</button>
+            <button class="bouton mince" id="annuler" data-t="bt.arreter">Arrêter</button>
           </div>
         </div>
       </div>
 
       <div class="transport">
-        <button class="bouton mince" id="lecture" disabled>Lecture</button>
-        <button class="bouton mince" id="allerPire">Instant le plus contraignant</button>
-        <button class="bouton mince" id="pleinEcran" hidden>Plein écran</button>
-        <span class="temps"><span id="tCourant">0,0</span> s</span>
+        <button class="bouton mince" id="lecture" disabled data-t="bt.lecture">Lecture</button>
+        <button class="bouton mince" id="allerPire" data-t="p.pire">Instant le plus contraignant</button>
+        <button class="bouton mince" id="pleinEcran" hidden data-t="bt.pleinEcran">Plein écran</button>
+        <span class="temps"><span id="tCourant">0</span> s</span>
       </div>
-      <label class="navigation-temps" id="navigationTemps"><span class="sr-only">Position dans la séquence, en secondes</span><input id="positionTemps" type="range" min="0" max="1" step="0.1" value="0"><span id="dureeMedia">0 s</span></label>
-      <p class="note-photo" id="notePhoto" hidden>Une photo décrit une posture à un instant donné. La durée et la répétition du geste sont à renseigner dans le contexte.</p>
+      <label class="navigation-temps" id="navigationTemps"><span class="sr-only" data-t="p.position">Position dans la séquence, en secondes</span><input id="positionTemps" type="range" min="0" max="1" step="0.1" value="0"><span id="dureeMedia">0 s</span></label>
+      <p class="note-photo" id="notePhoto" hidden data-t="p.notePhoto">Une photo décrit une posture à un instant donné. La durée et la répétition du geste sont à renseigner dans le contexte.</p>
 
       <div class="chrono-bloc">
         <div class="chrono-tete">
-          <span class="etiquette" id="chronoTitre">Score REBA dans le temps</span>
+          <span class="etiquette" id="chronoTitre"></span>
           <span class="chrono-legende" id="chronoLegende"></span>
         </div>
         <canvas id="chrono" class="chrono" role="img" aria-labelledby="chronoTitre" aria-describedby="noteChrono"></canvas>
@@ -134,41 +147,41 @@
 
     <!-- ---------- Panneau ---------- -->
     <aside class="panneau">
-      <div class="onglets-panneau" role="tablist" aria-label="Panneau d'évaluation">
-        <button type="button" id="ongletResultats" role="tab" aria-selected="true" aria-controls="vueResultats">Résultats</button>
-        <button type="button" id="ongletContexte" role="tab" aria-selected="false" aria-controls="vueContexte" tabindex="-1">Contexte de la tâche <span id="pastilleContexte">À vérifier</span></button>
+      <div class="onglets-panneau" role="tablist" aria-label="Panneau d'évaluation" data-t-attr="aria-label:p.panneau">
+        <button type="button" id="ongletResultats" role="tab" aria-selected="true" aria-controls="vueResultats" data-t="p.resultats">Résultats</button>
+        <button type="button" id="ongletContexte" role="tab" aria-selected="false" aria-controls="vueContexte" tabindex="-1"><span data-t="p.contexte">Contexte de la tâche</span> <span id="pastilleContexte" data-t="i.aVerifier">À vérifier</span></button>
       </div>
       <div id="vueResultats" class="vue-panneau" role="tabpanel" aria-labelledby="ongletResultats">
         <section class="carte qualite" id="carteQualite" aria-labelledby="titreQualite">
-          <div class="qualite-tete"><h2 id="titreQualite">Visibilité des repères</h2><span id="qualiteEtat">En attente</span></div>
-          <p id="qualiteDescription">Importe un média pour examiner la détection.</p>
+          <div class="qualite-tete"><h2 id="titreQualite" data-t="p.qualite">Visibilité des repères</h2><span id="qualiteEtat" data-t="q.attente">En attente d'une analyse</span></div>
+          <p id="qualiteDescription" data-t="q.attenteTexte">Importe une photo ou une vidéo pour examiner les repères détectés.</p>
           <ul id="qualiteSegments"></ul>
           <p class="qualite-note" id="qualiteAvertissements"></p>
         </section>
-        <button type="button" class="rappel-contexte" id="ouvrirContexte">Compléter la charge, la prise et l'activité →</button>
-        <p class="note-photo" id="noteNioshPhoto" hidden>NIOSH nécessite une saisie et une dépose. Une seule photo ne permet pas de repérer le levage entier. Utilise une vidéo pour cette méthode.</p>
+        <button type="button" class="rappel-contexte" id="ouvrirContexte" data-t="i.lienACompleter">Compléter la charge, la prise et l'activité →</button>
+        <p class="note-photo" id="noteNioshPhoto" hidden data-t="p.nioshPhoto">NIOSH nécessite une saisie et une dépose. Une seule photo ne permet pas de repérer le levage entier. Utilise une vidéo pour cette méthode.</p>
         <p class="note-photo" id="manqueResultat" role="status" hidden></p>
       </div>
       <div id="vueContexte" class="vue-panneau" role="tabpanel" aria-labelledby="ongletContexte" hidden>
-        <div class="contexte-intro"><h2>Ce que l'image ne peut pas dire</h2><p>Ces renseignements modifient les scores. Vérifie-les pour la tâche observée.</p></div>
+        <div class="contexte-intro"><h2 data-t="p.contexteTitre">Ce que l'image ne peut pas dire</h2><p data-t="p.contexteTexte">Ces renseignements modifient les scores. Vérifie-les pour la tâche observée.</p></div>
       </div>
 
       <details class="carte" id="carteIdentification">
-        <summary><h2>Identification du poste</h2></summary>
-        <p class="intro">Reprise en tête du rapport. Facultatif pour l'analyse.</p>
-        <label class="champ"><span>Poste ou tâche</span>
-          <input type="text" id="idPoste" placeholder="Ex. : déchargement de palettes, quai 2"></label>
-        <label class="champ"><span>Travailleur observé</span>
-          <input type="text" id="idTravailleur" placeholder="Initiales ou matricule"></label>
-        <label class="champ"><span>Observateur</span>
-          <input type="text" id="idObservateur" placeholder="Ton nom"></label>
-        <label class="champ"><span>Date d'observation</span>
+        <summary><h2 data-t="p.ident">Identification du poste</h2></summary>
+        <p class="intro" data-t="p.identTexte">Reprise en tête du rapport. Facultatif pour l'analyse.</p>
+        <label class="champ"><span data-t="p.idPoste">Poste ou tâche</span>
+          <input type="text" id="idPoste" placeholder="Ex. : déchargement de palettes, quai 2" data-t-attr="placeholder:p.idPosteEx"></label>
+        <label class="champ"><span data-t="p.idTravailleur">Travailleur observé</span>
+          <input type="text" id="idTravailleur" placeholder="Initiales ou matricule" data-t-attr="placeholder:p.idTravailleurEx"></label>
+        <label class="champ"><span data-t="p.idObservateur">Observateur</span>
+          <input type="text" id="idObservateur" placeholder="Ton nom" data-t-attr="placeholder:p.idObservateurEx"></label>
+        <label class="champ"><span data-t="p.idDate">Date d'observation</span>
           <input type="date" id="idDate"></label>
       </details>
 
       <details class="carte" id="carteSynoptique">
-        <summary><h2>Comparer les méthodes</h2></summary>
-        <p class="intro">Chaque méthode a sa propre échelle et son domaine d'application. Les scores ne s'additionnent pas.</p>
+        <summary><h2 data-t="p.comparer">Comparer les méthodes</h2></summary>
+        <p class="intro" data-t="p.comparerTexte">Chaque méthode a sa propre échelle et son domaine d'application. Les scores ne s'additionnent pas.</p>
         <div class="synoptique" id="synoptique"></div>
       </details>
 
@@ -176,113 +189,108 @@
         <svg class="jauge" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="42" class="jauge-fond"></circle>
           <circle cx="50" cy="50" r="42" class="jauge-arc"></circle>
-          <text x="50" y="50" class="jauge-valeur" text-anchor="middle" dominant-baseline="central">—</text>
+          <text x="50" y="50" class="jauge-valeur" text-anchor="middle" dominant-baseline="central"></text>
         </svg>
         <div class="jauge-texte">
-          <span class="etiquette" id="libelleScore">Score à l'instant affiché</span>
+          <span class="etiquette" id="libelleScore" data-t="p.scoreInstant">Score à l'instant affiché</span>
           <span id="scoreAccessible" class="sr-only"></span>
-          <strong id="niveauLibelle">—</strong>
+          <strong id="niveauLibelle"></strong>
           <span id="niveauAction" class="discret"></span>
         </div>
       </div>
 
       <!-- NIOSH : résultat du levage, pas un score par image -->
       <div class="carte" id="carteNiosh" hidden>
-        <h2>Poids limite recommandé</h2>
+        <h2 data-t="p.plr">Poids limite recommandé</h2>
         <div class="plr">
-          <div><span class="plr-v" id="plrValeur">—</span><span class="plr-u">kg admissibles</span></div>
+          <div><span class="plr-v" id="plrValeur"></span><span class="plr-u" data-t="p.plrAdmis">kg admissibles</span></div>
           <div class="plr-sep"></div>
-          <div><span class="plr-v" id="poidsReel">—</span><span class="plr-u">kg manipulés</span></div>
+          <div><span class="plr-v" id="poidsReel"></span><span class="plr-u" data-t="p.plrReel">kg manipulés</span></div>
         </div>
         <table class="segments">
-          <thead><tr><th>Multiplicateur</th><th>Mesure</th><th>Valeur</th></tr></thead>
+          <thead><tr><th data-t="p.multiplicateur">Multiplicateur</th><th data-t="p.mesure">Mesure</th><th data-t="p.valeur">Valeur</th></tr></thead>
           <tbody id="corpsMult"></tbody>
         </table>
         <p class="calcul" id="calculNiosh"></p>
       </div>
 
       <div class="carte accent" id="panneauNiosh" hidden>
-        <h2>Le levage à évaluer</h2>
-        <p class="intro">NIOSH n'évalue pas une image mais un levage entier, entre une
-        saisie et une dépose. Les distances sont mesurées sur le squelette&nbsp;: vérifie-les,
-        elles restent des estimations.</p>
-        <p class="intro"><b>H</b>&nbsp;: distance entre les mains et le milieu des chevilles.
-        <b>V</b>&nbsp;: hauteur des mains au-dessus du sol. <b>A</b>&nbsp;: angle de torsion.</p>
+        <h2 data-t="p.levage">Le levage à évaluer</h2>
+        <p class="intro" data-t="p.levageTexte">NIOSH n'évalue pas une image mais un levage entier, entre une saisie et une dépose. Les distances sont mesurées sur le squelette&nbsp;: vérifie-les, elles restent des estimations.</p>
+        <p class="intro" data-t="p.levageHVA"><b>H</b>&nbsp;: distance entre les mains et le milieu des chevilles. <b>V</b>&nbsp;: hauteur des mains au-dessus du sol. <b>A</b>&nbsp;: angle de torsion.</p>
 
         <div class="reperes">
           <div>
-            <div class="lab">Origine : la saisie</div>
-            <button class="bouton mince plein" id="marquerOrigine" aria-label="Marquer ici la saisie" title="Relever les distances sur l'image affichée">Marquer ici</button>
+            <div class="lab" data-t="p.origine">Origine : la saisie</div>
+            <button class="bouton mince plein" id="marquerOrigine" aria-label="Marquer ici la saisie" title="Relever les distances sur l'image affichée" data-t="p.marquer" data-t-attr="aria-label:p.marquerO;title:p.marquerTitre">Marquer ici</button>
             <div class="mesures-champs">
-              <label>H <input type="number" id="oH" min="0" max="120" step="1" inputmode="numeric" aria-label="H à la saisie, distance horizontale en centimètres"> cm</label>
-              <label>V <input type="number" id="oV" min="0" max="200" step="1" inputmode="numeric" aria-label="V à la saisie, hauteur des mains en centimètres"> cm</label>
-              <label>A <input type="number" id="oA" min="0" max="180" step="1" inputmode="numeric" aria-label="A à la saisie, angle de torsion en degrés"> °</label>
+              <label>H <input type="number" id="oH" min="0" max="120" step="1" inputmode="numeric" aria-label="H à la saisie, distance horizontale en centimètres" data-t-attr="aria-label:p.oH"> cm</label>
+              <label>V <input type="number" id="oV" min="0" max="200" step="1" inputmode="numeric" aria-label="V à la saisie, hauteur des mains en centimètres" data-t-attr="aria-label:p.oV"> cm</label>
+              <label>A <input type="number" id="oA" min="0" max="180" step="1" inputmode="numeric" aria-label="A à la saisie, angle de torsion en degrés" data-t-attr="aria-label:p.oA"> °</label>
             </div>
             <span class="repere-t" id="oT"></span>
           </div>
           <div>
-            <div class="lab">Destination : la dépose</div>
-            <button class="bouton mince plein" id="marquerDestination" aria-label="Marquer ici la dépose" title="Relever les distances sur l'image affichée">Marquer ici</button>
+            <div class="lab" data-t="p.destination">Destination : la dépose</div>
+            <button class="bouton mince plein" id="marquerDestination" aria-label="Marquer ici la dépose" title="Relever les distances sur l'image affichée" data-t="p.marquer" data-t-attr="aria-label:p.marquerD;title:p.marquerTitre">Marquer ici</button>
             <div class="mesures-champs">
-              <label>H <input type="number" id="dH" min="0" max="120" step="1" inputmode="numeric" aria-label="H à la dépose, distance horizontale en centimètres"> cm</label>
-              <label>V <input type="number" id="dV" min="0" max="200" step="1" inputmode="numeric" aria-label="V à la dépose, hauteur des mains en centimètres"> cm</label>
-              <label>A <input type="number" id="dA" min="0" max="180" step="1" inputmode="numeric" aria-label="A à la dépose, angle de torsion en degrés"> °</label>
+              <label>H <input type="number" id="dH" min="0" max="120" step="1" inputmode="numeric" aria-label="H à la dépose, distance horizontale en centimètres" data-t-attr="aria-label:p.dH"> cm</label>
+              <label>V <input type="number" id="dV" min="0" max="200" step="1" inputmode="numeric" aria-label="V à la dépose, hauteur des mains en centimètres" data-t-attr="aria-label:p.dV"> cm</label>
+              <label>A <input type="number" id="dA" min="0" max="180" step="1" inputmode="numeric" aria-label="A à la dépose, angle de torsion en degrés" data-t-attr="aria-label:p.dA"> °</label>
             </div>
             <span class="repere-t" id="dT"></span>
           </div>
         </div>
         <p class="avis" id="manqueSaisie" role="status" hidden></p>
 
-        <label class="case"><input type="checkbox" id="controleDestination"> La dépose demande du contrôle (charge posée avec précision)</label>
+        <label class="case"><input type="checkbox" id="controleDestination"><span data-t="p.controle">La dépose demande du contrôle (charge posée avec précision)</span></label>
 
         <label class="champ">
-          <span>Poids réel de la charge</span>
+          <span data-t="p.poids">Poids réel de la charge</span>
           <span class="ligne"><input type="range" id="poidsCharge" min="0" max="40" step="0.5" value="12"><output id="poidsChargeVal">12 kg</output></span>
         </label>
         <label class="champ">
-          <span>Fréquence des levages</span>
+          <span data-t="p.frequence">Fréquence des levages</span>
           <span class="ligne"><input type="range" id="frequence" min="0" max="15" step="0.5" value="3"><output id="frequenceVal">3 /min</output></span>
         </label>
         <label class="champ">
-          <span>Durée de la tâche</span>
+          <span data-t="p.duree">Durée de la tâche</span>
           <select id="dureeTache">
-            <option value="courte">1 h ou moins</option>
-            <option value="moyenne">Plus de 1 h, jusqu'à 2 h</option>
-            <option value="longue" selected>Plus de 2 h, jusqu'à 8 h</option>
+            <option value="courte" data-t="duree.courte">1 h ou moins</option>
+            <option value="moyenne" data-t="duree.moyenne">Plus de 1 h, jusqu'à 2 h</option>
+            <option value="longue" selected data-t="duree.longue">Plus de 2 h, jusqu'à 8 h</option>
           </select>
         </label>
         <label class="champ">
-          <span>Qualité de la prise</span>
+          <span data-t="p.prise">Qualité de la prise</span>
           <select id="priseNiosh">
-            <option value="bonne">Bonne : poignée ou prise franche</option>
-            <option value="correcte" selected>Correcte : prise acceptable</option>
-            <option value="mauvaise">Mauvaise : pas de prise adaptée</option>
+            <option value="bonne" data-t="prise.bonne">Bonne : poignée ou prise franche</option>
+            <option value="correcte" selected data-t="prise.correcte">Correcte : prise acceptable</option>
+            <option value="mauvaise" data-t="prise.mauvaise">Mauvaise : pas de prise adaptée</option>
           </select>
         </label>
         <label class="champ">
-          <span>Taille du travailleur <span class="discret">(étalonne les distances)</span></span>
+          <span><span data-t="p.taille">Taille du travailleur</span> <span class="discret" data-t="p.tailleNote">(étalonne les distances)</span></span>
           <span class="ligne"><input type="range" id="taille" min="140" max="205" step="1" value="175"><output id="tailleVal">175 cm</output></span>
         </label>
       </div>
 
       <div class="carte" id="carteSegments">
-        <h2>Comprendre chaque segment</h2>
-        <p class="intro">Sélectionne un segment pour voir le pictogramme et la règle appliquée.</p>
+        <h2 data-t="p.segments">Comprendre chaque segment</h2>
+        <p class="intro" data-t="p.segmentsTexte">Sélectionne un segment pour voir le pictogramme et la règle appliquée.</p>
         <table class="segments">
-          <thead><tr><th>Segment</th><th>Angle</th><th>Score</th><th>État</th></tr></thead>
+          <thead><tr><th data-t="p.segment">Segment</th><th data-t="p.angle">Angle</th><th data-t="p.score">Score</th><th data-t="p.etat">État</th></tr></thead>
           <tbody id="corpsSegments"></tbody>
         </table>
         <p class="calcul" id="calcul"></p>
       </div>
 
       <div class="carte accent" id="panneauPostural">
-        <h2>Ce que la vidéo ne montre pas</h2>
-        <p class="intro" id="introParams">Ces informations, la méthode les exige et aucune
-        image ne les contient. Elles sont à toi, et elles pèsent lourd : elles peuvent à
-        elles seules faire passer le score de faible à très élevé.</p>
+        <h2 data-t="p.postural">Ce que la vidéo ne montre pas</h2>
+        <p class="intro" id="introParams" data-t="p.posturalTexte">Ces informations, la méthode les exige et aucune image ne les contient. Elles sont à toi, et elles pèsent lourd : elles peuvent à elles seules faire passer le score de faible à très élevé.</p>
 
         <label class="champ">
-          <span>Charge manipulée</span>
+          <span data-t="p.charge">Charge manipulée</span>
           <span class="ligne">
             <input type="range" id="charge" min="0" max="30" step="1" value="0">
             <output id="chargeVal">0 kg</output>
@@ -290,66 +298,64 @@
         </label>
 
         <label class="champ">
-          <span>Qualité de la prise</span>
+          <span data-t="p.prise">Qualité de la prise</span>
           <select id="prise">
-            <option value="0">Bonne : poignée adaptée</option>
-            <option value="1">Correcte : prise acceptable</option>
-            <option value="2">Mauvaise : possible mais non adaptée</option>
-            <option value="3">Inacceptable : pas de prise sûre</option>
+            <option value="0" data-t="prise.0">Bonne : poignée adaptée</option>
+            <option value="1" data-t="prise.1">Correcte : prise acceptable</option>
+            <option value="2" data-t="prise.2">Mauvaise : possible mais non adaptée</option>
+            <option value="3" data-t="prise.3">Inacceptable : pas de prise sûre</option>
           </select>
         </label>
 
         <fieldset class="champ">
-          <legend>Nature de l'activité</legend>
-          <label class="case"><input type="checkbox" id="statique"> Posture tenue plus d'une minute</label>
-          <label class="case"><input type="checkbox" id="repete"> Geste répété plus de 4 fois par minute</label>
-          <label class="case"><input type="checkbox" id="instable"> Amplitude brusque ou appui instable</label>
-          <label class="case"><input type="checkbox" id="brusque"> Mise en charge brutale</label>
-          <label class="case" id="casePronosupination" hidden>
-            <input type="checkbox" id="pronosupination"> Avant-bras en fin de course de pronosupination
-          </label>
+          <legend data-t="p.activite">Nature de l'activité</legend>
+          <label class="case"><input type="checkbox" id="statique"><span data-t="p.statique">Posture tenue plus d'une minute</span></label>
+          <label class="case"><input type="checkbox" id="repete"><span data-t="p.repete">Geste répété plus de 4 fois par minute</span></label>
+          <label class="case"><input type="checkbox" id="instable"><span data-t="p.instable">Amplitude brusque ou appui instable</span></label>
+          <label class="case"><input type="checkbox" id="brusque"><span data-t="p.brusque">Mise en charge brutale</span></label>
+          <label class="case" id="casePronosupination" hidden><input type="checkbox" id="pronosupination"><span data-t="p.prono">Avant-bras en fin de course de pronosupination</span></label>
         </fieldset>
 
         <label class="champ">
-          <span>Position des jambes <span id="jambesEtat" class="discret"></span></span>
+          <span><span data-t="p.jambes">Position des jambes</span> <span id="jambesEtat" class="discret"></span></span>
           <select id="jambesManuel">
-            <option value="debout">Debout, appui sur les deux pieds</option>
-            <option value="unilateral">Appui sur un pied, ou instable</option>
-            <option value="flechi">Genoux fléchis (30–60°)</option>
-            <option value="accroupi">Accroupi ou à genoux</option>
-            <option value="assis">Assis</option>
-            <option value="mesure">Mesurer depuis l'image malgré tout</option>
+            <option value="debout" data-t="jambes.debout">Debout, appui sur les deux pieds</option>
+            <option value="unilateral" data-t="jambes.unilateral">Appui sur un pied, ou instable</option>
+            <option value="flechi" data-t="jambes.flechi">Genoux fléchis (30 à 60°)</option>
+            <option value="accroupi" data-t="jambes.accroupi">Accroupi ou à genoux</option>
+            <option value="assis" data-t="jambes.assis">Assis</option>
+            <option value="mesure" data-t="jambes.mesure">Mesurer depuis l'image malgré tout</option>
           </select>
         </label>
 
         <label class="champ">
-          <span>Côté évalué</span>
+          <span data-t="p.cote">Côté évalué</span>
           <select id="cote">
-            <option value="auto">Automatique : le bras le plus sollicité</option>
-            <option value="D">Droit</option>
-            <option value="G">Gauche</option>
+            <option value="auto" data-t="cote.auto">Automatique : le bras le plus sollicité</option>
+            <option value="D" data-t="cote.D">Droit</option>
+            <option value="G" data-t="cote.G">Gauche</option>
           </select>
         </label>
       </div>
 
       <details class="carte" id="reglagesAnalyse">
-        <summary><h2>Réglages d'analyse</h2></summary>
+        <summary><h2 data-t="p.reglages">Réglages d'analyse</h2></summary>
         <label class="champ">
-          <span>Précision du modèle</span>
+          <span data-t="p.precision">Précision du modèle</span>
           <select id="precision">
-            <option value="full">Standard : plus juste</option>
-            <option value="lite">Rapide : moins juste</option>
+            <option value="full" data-t="precision.full">Standard : plus juste</option>
+            <option value="lite" data-t="precision.lite">Rapide : moins juste</option>
           </select>
         </label>
         <label class="champ">
-          <span>Images analysées par seconde</span>
+          <span data-t="p.fps">Images analysées par seconde</span>
           <span class="ligne">
             <input type="range" id="fps" min="2" max="15" step="1" value="6">
             <output id="fpsVal">6</output>
           </span>
         </label>
         <label class="champ">
-          <span>Lissage (médiane glissante)</span>
+          <span data-t="p.lissage">Lissage (médiane glissante)</span>
           <span class="ligne">
             <input type="range" id="lissage" min="0" max="9" step="1" value="3">
             <output id="lissageVal">3</output>
@@ -361,10 +367,10 @@
 
   <!-- ---------- Synthèse ---------- -->
   <section class="synthese" id="synthese" hidden>
-    <h2>Synthèse de la séquence</h2>
+    <h2 data-t="p.synthese">Synthèse de la séquence</h2>
     <div class="stats" id="stats"></div>
     <div class="repartition">
-      <span class="etiquette">Temps passé par niveau de risque</span>
+      <span class="etiquette" data-t="p.repartition">Temps passé par niveau de risque</span>
       <div class="barres" id="barres"></div>
     </div>
     <div class="synthese-pied">
@@ -373,54 +379,48 @@
   </section>
 
   <section class="export-barre" id="exportBarre" hidden>
-    <div><h2>Conserver ton évaluation</h2><p id="exportNote">Vérifie le contexte et les repères avant de partager le rapport.</p></div>
-    <div class="exports"><button class="bouton mince" id="exportJson" disabled>Exporter les données (JSON)</button><button class="bouton principal" id="imprimer" disabled>Rapport PDF</button></div>
+    <div><h2 data-t="p.conserver">Conserver ton évaluation</h2><p id="exportNote" data-t="p.exportNote">Vérifie le contexte et les repères avant de partager le rapport.</p></div>
+    <div class="exports"><button class="bouton mince" id="exportJson" disabled data-t="p.json">Exporter les données (JSON)</button><button class="bouton principal" id="imprimer" disabled data-t="bt.rapport">Rapport PDF</button></div>
   </section>
 
   <details class="limites">
-    <summary><h2>Comprendre la portée des résultats</h2></summary>
+    <summary><h2 data-t="p.portee">Comprendre la portée des résultats</h2></summary>
     <div class="limites-grille">
       <div>
-        <h3>Mesuré depuis l'image</h3>
+        <h3 data-t="p.mesureTitre">Mesuré depuis l'image</h3>
         <ul>
-          <li>Angles du tronc, du cou, des genoux</li>
-          <li>Élévation et abduction du bras, flexion du coude</li>
-          <li>Torsion et inclinaison, par seuil</li>
+          <li data-t="p.mesure1">Angles du tronc, du cou, des genoux</li>
+          <li data-t="p.mesure2">Élévation et abduction du bras, flexion du coude</li>
+          <li data-t="p.mesure3">Torsion et inclinaison, par seuil</li>
         </ul>
       </div>
       <div>
-        <h3>Saisi par l'opérateur</h3>
+        <h3 data-t="p.saisiTitre">Saisi par l'opérateur</h3>
         <ul>
-          <li>Charge et brutalité de la mise en charge</li>
-          <li>Qualité de la prise</li>
-          <li>Caractère statique, répété ou instable</li>
+          <li data-t="p.saisi1">Charge et brutalité de la mise en charge</li>
+          <li data-t="p.saisi2">Qualité de la prise</li>
+          <li data-t="p.saisi3">Caractère statique, répété ou instable</li>
         </ul>
       </div>
       <div>
-        <h3>Hors de portée de la méthode</h3>
+        <h3 data-t="p.horsTitre">Hors de portée de la méthode</h3>
         <ul>
-          <li>Vibrations, froid, état du sol</li>
-          <li>Fatigue, sommeil, douleur déjà présente</li>
-          <li>Expérience au poste, organisation du travail</li>
+          <li data-t="p.hors1">Vibrations, froid, état du sol</li>
+          <li data-t="p.hors2">Fatigue, sommeil, douleur déjà présente</li>
+          <li data-t="p.hors3">Expérience au poste, organisation du travail</li>
         </ul>
       </div>
     </div>
-    <p class="avertissement">
-      Le score du poignet est le moins fiable de tous : trois repères de main ne
-      suffisent pas à mesurer une flexion au degré près. Traite-le comme une
-      indication, et corrige-le à l'œil quand il compte.
-      Une évaluation REBA reste un jugement professionnel : cet outil l'accélère et
-      la rend reproductible, il ne la remplace pas.
-    </p>
+    <p class="avertissement" data-t="p.avertissement">Le score du poignet est le moins fiable de tous : trois repères de main ne suffisent pas à mesurer une flexion au degré près. Traite-le comme une indication, et corrige-le à l'œil quand il compte. Une évaluation REBA reste un jugement professionnel : cet outil l'accélère et la rend reproductible, il ne la remplace pas.</p>
   </details>
-  <footer class="atelier-pied"><span id="methodeRef">REBA · Hignett &amp; McAtamney (2000)</span><span class="discret" id="badgeMoteur">Détection chargée à l'importation</span></footer>
+  <footer class="atelier-pied"><span id="methodeRef" data-t="m.reba.ref">REBA · Hignett &amp; McAtamney (2000)</span><span class="discret" id="badgeMoteur" data-t="p.moteur">Détection chargée à l'importation</span></footer>
 </main>
 
 <!-- Rapport : invisible à l'écran, c'est lui qui s'imprime. -->
 <section class="rapport" id="rapport" aria-hidden="true">
   <header class="rap-tete">
     <div>
-      <h1 id="rapTitre">Évaluation ergonomique</h1>
+      <h1 id="rapTitre"></h1>
       <p id="rapSousTitre"></p>
     </div>
     <dl class="rap-id" id="rapId"></dl>

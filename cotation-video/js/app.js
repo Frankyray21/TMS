@@ -19,6 +19,8 @@ import { sourceActive, libererDetecteur } from "./pose.js";
 import { ErreurClaire } from "./config.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
+import { t as T, tn as TN, nombre, pourcent, secondes, dateLongue, ponctuation,
+         langue, choisirLangue, ecrireTextes } from "./textes.js";
 
 const $ = s => document.querySelector(s);
 const dateDuJour = () => {
@@ -40,48 +42,35 @@ const el = {
   pleinEcran: $("#pleinEcran")
 };
 
-/* Les deux méthodes, et ce qui change de l'une à l'autre. */
+/* Les trois méthodes, et ce qui change de l'une à l'autre. Les mots sont dans textes.js. */
 const METHODES = {
   reba: {
     nom: "REBA", niveaux: NIVEAUX_REBA,
-    ref: "REBA · Hignett &amp; McAtamney (2000)",
     lignes: [
-      { cle: "tronc",     nom: "Tronc",       angle: a => a.tronc.flexion,       unite: "° flexion" },
-      { cle: "cou",       nom: "Cou",         angle: a => a.cou.flexion,         unite: "° flexion" },
-      { cle: "jambes",    nom: "Jambes",      angle: a => a.jambes.flexionGenou, unite: "° genou" },
-      { cle: "bras",      nom: "Bras",        angle: a => a.bras.flexionBras,    unite: "° élévation" },
-      { cle: "avantBras", nom: "Avant-bras",  angle: a => a.bras.flexionCoude,   unite: "° coude" },
-      { cle: "poignet",   nom: "Poignet",     angle: a => a.bras.flexionPoignet, unite: "° flexion" }
+      { cle: "tronc",     angle: a => a.tronc.flexion,       unite: "flexion" },
+      { cle: "cou",       angle: a => a.cou.flexion,         unite: "flexion" },
+      { cle: "jambes",    angle: a => a.jambes.flexionGenou, unite: "genou" },
+      { cle: "bras",      angle: a => a.bras.flexionBras,    unite: "elevation" },
+      { cle: "avantBras", angle: a => a.bras.flexionCoude,   unite: "coude" },
+      { cle: "poignet",   angle: a => a.bras.flexionPoignet, unite: "flexion" }
     ],
-    intro: "REBA croise la posture avec la charge, la qualité de la prise et la nature "
-         + "de l'activité. Aucune image ne contient ces trois-là.",
-    calcul: r => `Table A ${r.tableA} + charge ${r.segments.charge.cote} = <b>A ${r.scoreA}</b> · `
-               + `Table B ${r.tableB} + prise ${r.segments.prise.cote} = <b>B ${r.scoreB}</b> · `
-               + `Table C <b>${r.scoreC}</b> + activité ${r.activite.cote} = <b>REBA ${r.reba}</b>`
+    calcul: r => T("m.reba.calcul", { ta: r.tableA, ch: r.segments.charge.cote, a: r.scoreA,
+      tb: r.tableB, pr: r.segments.prise.cote, b: r.scoreB, tc: r.scoreC, ac: r.activite.cote, r: r.reba })
   },
-  niosh: {
-    nom: "NIOSH", niveaux: NIVEAUX_NIOSH, levage: true,
-    ref: "NIOSH r&eacute;vis&eacute;e · Waters et coll. (1993)",
-    titreChrono: "Hauteur des mains dans le temps"
-  },
+  niosh: { nom: "NIOSH", niveaux: NIVEAUX_NIOSH, levage: true },
   rula: {
     nom: "RULA", niveaux: NIVEAUX_RULA,
-    ref: "RULA · McAtamney &amp; Corlett (1993)",
     lignes: [
-      { cle: "bras",            nom: "Bras",        angle: a => a.bras.flexionBras,    unite: "° élévation" },
-      { cle: "avantBras",       nom: "Avant-bras",  angle: a => a.bras.flexionCoude,   unite: "° coude" },
-      { cle: "poignet",         nom: "Poignet",     angle: a => a.bras.flexionPoignet, unite: "° flexion" },
-      { cle: "pronosupination", nom: "Pronosupination", angle: () => null, unite: "" },
-      { cle: "cou",             nom: "Cou",         angle: a => a.cou.flexion,         unite: "° flexion" },
-      { cle: "tronc",           nom: "Tronc",       angle: a => a.tronc.flexion,       unite: "° flexion" },
-      { cle: "jambes",          nom: "Jambes",      angle: a => a.jambes.flexionGenou, unite: "° genou" }
+      { cle: "bras",            angle: a => a.bras.flexionBras,    unite: "elevation" },
+      { cle: "avantBras",       angle: a => a.bras.flexionCoude,   unite: "coude" },
+      { cle: "poignet",         angle: a => a.bras.flexionPoignet, unite: "flexion" },
+      { cle: "pronosupination", angle: () => null },
+      { cle: "cou",             angle: a => a.cou.flexion,         unite: "flexion" },
+      { cle: "tronc",           angle: a => a.tronc.flexion,       unite: "flexion" },
+      { cle: "jambes",          angle: a => a.jambes.flexionGenou, unite: "genou" }
     ],
-    intro: "RULA croise la posture avec la force et le caractère statique ou répété "
-         + "du geste. Son score de force plafonne à 10 kg : c'est une méthode de poste, "
-         + "pas de manutention.",
-    calcul: r => `Posture A ${r.postureA} + muscle ${r.muscle.cote} + force ${r.force.cote} = <b>C ${r.scoreC}</b> · `
-               + `Posture B ${r.postureB} + muscle ${r.muscle.cote} + force ${r.force.cote} = <b>D ${r.scoreD}</b> · `
-               + `Table C = <b>RULA ${r.rula}</b>`
+    calcul: r => T("m.rula.calcul", { pa: r.postureA, mu: r.muscle.cote, fo: r.force.cote, c: r.scoreC,
+      pb: r.postureB, d: r.scoreD, r: r.rula })
   }
 };
 
@@ -102,6 +91,8 @@ const etat = {
   enCours: false,
   rapportEnCours: false,
   urlMedia: null,
+  nomFichier: null,        // null pour l'exemple simulé
+  message: null,           // { cle, valeurs } : relu si la langue change
   contexteVerifie: false
 };
 
@@ -125,8 +116,7 @@ function majQualite(image = null) {
   $("#qualiteSegments").replaceChildren(...q.segments.map(s => {
     const li = document.createElement("li");
     li.dataset.etat = s.etat;
-    const labels = { visible: "visible", declare: "déclarées", a_verifier: "à vérifier", simule: "simulé", inconnu: "non évalué" };
-    li.textContent = `${s.libelle} · ${labels[s.etat] || s.etat}`;
+    li.textContent = `${s.libelle} · ${T("q.etat." + s.etat)}`;
     li.title = s.detail;
     return li;
   }));
@@ -142,9 +132,10 @@ function majInterface() {
   const resultatDisponible = dispo && (niosh ? !!resultatNiosh() : !!a.synthese);
   $("#accueil").hidden = etat.mode !== "vide";
   $("#atelier").hidden = etat.mode === "vide";
-  $("#badgeSource").textContent = demo ? "Démonstration · simulée" : photo ? "Photo · locale" : "Vidéo · locale";
+  $("#badgeSource").textContent = T(demo ? "i.demo" : photo ? "i.photo" : "i.video");
   $("#badgeSource").classList.toggle("demo", demo);
-  $("#typeMedia").textContent = demo ? "EXEMPLE DE LEVAGE" : photo ? "POSTURE OBSERVÉE" : "SÉQUENCE OBSERVÉE";
+  $("#typeMedia").textContent = T(demo ? "i.typeDemo" : photo ? "i.typePhoto" : "i.typeVideo");
+  $("#nomMedia").textContent = etat.nomFichier ?? T(demo ? "i.nomDemo" : "p.nomMedia");
   el.etatVide.hidden = !demo;
   $(".transport").hidden = photo || !dispo;
   $("#navigationTemps").hidden = photo || !dispo;
@@ -163,19 +154,22 @@ function majInterface() {
   el.exportJson.disabled = !resultatDisponible || etat.rapportEnCours;
   el.imprimer.disabled = !resultatDisponible || etat.rapportEnCours;
   el.allerPire.disabled = !a?.synthese || niosh;
-  $("#libelleScore").textContent = niosh ? "Indice de levage NIOSH" : `${etat.methode.toUpperCase()} · ${photo ? "posture analysée" : "instant affiché"}`;
-  $("#pastilleContexte").textContent = etat.contexteVerifie ? "Vérifié" : "À vérifier";
-  $("#ouvrirContexte").textContent = etat.contexteVerifie ? "Contexte vérifié · consulter ou modifier →" : "Compléter la charge, la prise et l'activité →";
+  $("#libelleScore").textContent = niosh ? T("i.scoreNiosh") : T(photo ? "i.scorePhoto" : "i.scoreInstant", { m: etat.methode.toUpperCase() });
+  $("#pastilleContexte").textContent = T(etat.contexteVerifie ? "i.verifie" : "i.aVerifier");
+  $("#ouvrirContexte").textContent = T(etat.contexteVerifie ? "i.lienVerifie" : "i.lienACompleter");
   $("#contexteVerifie").checked = etat.contexteVerifie;
-  $("#exportNote").textContent = demo ? "Exemple simulé : les exports portent la mention Démonstration."
-    : etat.contexteVerifie ? "Contexte vérifié par l'observateur. Examine aussi l'alignement du squelette."
-    : "Contexte à vérifier : les valeurs affichées reposent sur les paramètres actuels.";
+  $("#exportNote").textContent = T(demo ? "i.exportDemo" : etat.contexteVerifie ? "i.exportVerifie" : "i.exportAVerifier");
+  el.lecture.textContent = T(etat.lecture ? "bt.pause" : "bt.lecture");
+  el.imprimer.textContent = T(etat.rapportEnCours ? "bt.preparation" : "bt.rapport");
+  const source = sourceActive()?.split(":")[0];
+  el.badgeMoteur.textContent = source ? T("i.moteur", { s: T("source." + source) }) : T("p.moteur");
   const etape = !dispo ? "Import" : etat.contexteVerifie ? "Resultats" : "Verification";
   for (const cle of ["Import", "Verification", "Resultats"]) {
     const li = $("#etape" + cle);
     if (cle === etape) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
   }
-  $("#statutSession").textContent = etat.enCours ? "Analyse en cours…" : demo ? "Exemple simulé" : dispo ? (etat.contexteVerifie ? "Contexte vérifié" : "Contexte à compléter") : "Nouvelle évaluation";
+  $("#statutSession").textContent = T(etat.enCours ? "i.enCours" : demo ? "i.exemple"
+    : !dispo ? "i.nouvelle" : etat.contexteVerifie ? "i.contexteVerifie" : "i.contexteACompleter");
   document.querySelectorAll("[data-importer], #voirDemo, .methode").forEach(b => { b.disabled = etat.enCours || etat.rapportEnCours; });
   $("#vueContexte").inert = etat.enCours || etat.rapportEnCours;
   $("#atelier").inert = etat.rapportEnCours;
@@ -187,9 +181,34 @@ function majInterface() {
   }
 }
 
-function messageSession(texte = "") {
-  $("#messageSession").textContent = texte;
-  $("#messageSession").hidden = !texte;
+/** Le message garde sa clé : si la langue change, il se relit. `valeurs` peut être une fonction. */
+function messageSession(cle = "", valeurs = {}) {
+  etat.message = cle ? { cle, valeurs } : null;
+  ecrireMessage();
+}
+function ecrireMessage() {
+  const m = etat.message;
+  $("#messageSession").textContent = m ? T(m.cle, typeof m.valeurs === "function" ? m.valeurs() : m.valeurs) : "";
+  $("#messageSession").hidden = !m;
+}
+
+/* ---------- Langue ----------
+   Les deux pages sont jumelles. Passer de l'une à l'autre réécrit les mots sur place : la vidéo,
+   l'analyse, le contexte et les mesures restent, et l'adresse devient celle de l'autre page. */
+function changerLangue(l) {
+  if (l === langue()) return;
+  document.documentElement.lang = choisirLangue(l);
+  ecrireTextes();
+  document.querySelectorAll(".langues a").forEach(a => {
+    a.classList.toggle("on", a.lang === l);
+    if (a.lang === l) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  majSorties();
+  majPleinEcran();
+  ecrireReperes();
+  ecrireMessage();
+  majQualite();
+  choisirMethode(etat.methode);          // recote : les libellés suivent la langue
 }
 
 function initialiserParcours() {
@@ -197,7 +216,7 @@ function initialiserParcours() {
   const resultats = $("#vueResultats"), contexte = $("#vueContexte");
   for (const sel of [".jauge-bloc", "#carteNiosh", "#carteSegments", "#carteSynoptique"]) resultats.append($(sel));
   for (const sel of ["#panneauPostural", "#panneauNiosh", "#carteIdentification", "#reglagesAnalyse"]) contexte.append($(sel));
-  contexte.insertAdjacentHTML("beforeend", `<div class="contexte-validation"><label class="case"><input type="checkbox" id="contexteVerifie">J'ai vérifié les renseignements pour cette tâche.</label><button class="bouton principal" id="retourResultats" type="button">Voir les résultats →</button></div>`);
+  contexte.insertAdjacentHTML("beforeend", `<div class="contexte-validation"><label class="case"><input type="checkbox" id="contexteVerifie"><span data-t="p.verifie">${T("p.verifie")}</span></label><button class="bouton principal" id="retourResultats" type="button" data-t="p.voirResultats">${T("p.voirResultats")}</button></div>`);
   for (const cle of ["Resultats", "Contexte"]) {
     $("#onglet" + cle).addEventListener("click", () => ouvrirPanneau(cle.toLowerCase()));
     $("#onglet" + cle).addEventListener("keydown", e => {
@@ -262,98 +281,37 @@ const COTE_DE_L_OS = { brasG: "G", brasD: "D", avantBrasG: "G", avantBrasD: "D",
    qui le fait monter. Le cou en donne l'exemple type — mesuré par rapport au
    tronc, il passe en « extension » chez quelqu'un qui a pourtant la tête
    baissée, simplement parce que son tronc est plus penché que sa tête. */
-const REGLES = {
-  reba: {
-    tronc: {
-      repere: "Mesuré entre l'axe du tronc et la verticale. Positif = penché vers l'avant, négatif = cambré vers l'arrière.",
-      seuils: "Droit, à moins de 5° : score 1. Penché ou cambré jusqu'à 20° : score 2. Au-delà de 20° : score 3. Penché au-delà de 60° : score 4. Une torsion ou une inclinaison latérale ajoute 1."
-    },
-    cou: {
-      repere: "Mesuré par rapport au tronc, pas à la verticale. Penché en avant, quelqu'un qui garde la tête droite est donc en extension du cou. C'est bien ce que subit la nuque.",
-      seuils: "Au-delà de 20° de flexion, ou dès 5° d'extension : score 2 au lieu de 1. Une torsion ou une inclinaison ajoute 1."
-    },
-    jambes: {
-      repere: "Flexion du genou le plus fléchi. Le score de base vient de l'appui : 1 sur deux pieds, 2 sur un seul ou en équilibre instable.",
-      seuils: "Le genou ajoute par-dessus : 1 entre 30 et 60°, 2 au-delà. Sans effet en position assise."
-    },
-    bras: {
-      repere: "Élévation mesurée par rapport au tronc, bras au repos = 0°. Positif = vers l'avant, négatif = vers l'arrière.",
-      seuils: "Au-delà de 20° : score 2. De 45 à 90° : 3. Au-delà de 90° : 4. Épaule haussée +1, abduction +1, bras soutenu −1."
-    },
-    avantBras: {
-      repere: "Angle du coude : 0° bras tendu, 90° angle droit.",
-      seuils: "Entre 60 et 100°, score 1. En dehors de cette plage, 2 : un coude trop ouvert coûte autant qu'un coude trop fermé."
-    },
-    poignet: {
-      repere: "Flexion de la main par rapport à l'avant-bras. Mesure la moins fiable de toutes : trois repères de main ne suffisent pas à la donner au degré près.",
-      seuils: "Au-delà de 15° dans un sens ou dans l'autre : score 2. Une déviation latérale ajoute 1."
-    }
-  },
-  rula: {
-    tronc: {
-      repere: "Mesuré entre l'axe du tronc et la verticale. Assis avec appui et tronc droit, le score reste à 1.",
-      seuils: "Droit, à moins de 5° : score 1. Jusqu'à 20° : 2. Au-delà de 20° : 3. Au-delà de 60° : 4. Torsion +1, inclinaison +1, cumulables."
-    },
-    cou: {
-      repere: "Mesuré par rapport au tronc, pas à la verticale. Penché en avant, quelqu'un qui garde la tête droite est donc en extension du cou.",
-      seuils: "De 10 à 20° : score 2. Au-delà de 20° : 3. Dès 5° d'extension : 4, le score le plus fort. Torsion +1, inclinaison +1."
-    },
-    jambes: {
-      repere: "Jambes appuyées et équilibrées, ou non. RULA ne mesure pas l'angle du genou.",
-      seuils: "Appuyées et équilibrées : 1. Sinon : 2."
-    },
-    bras: {
-      repere: "Élévation mesurée par rapport au tronc, bras au repos = 0°. Positif = vers l'avant.",
-      seuils: "Au-delà de 20° : score 2. De 45 à 90° : 3. Au-delà de 90° : 4. Épaule haussée +1, abduction +1, bras soutenu −1."
-    },
-    avantBras: {
-      repere: "Angle du coude : 0° bras tendu, 90° angle droit.",
-      seuils: "Entre 60 et 100°, score 1. En dehors, 2. Travailler en travers du corps ou nettement à l'écart ajoute 1."
-    },
-    poignet: {
-      repere: "Flexion de la main par rapport à l'avant-bras. RULA la découpe plus finement que REBA. Mesure la moins fiable de toutes.",
-      seuils: "Jusqu'à 15° : score 2. Au-delà : 3. Une déviation latérale ajoute 1."
-    },
-    pronosupination: {
-      repere: "Rotation de l'avant-bras, paume vers le haut ou vers le bas. Non observable sur l'image : c'est toi qui la déclares.",
-      seuils: "Milieu de course : 1. En fin de course : 2."
-    }
-  }
-};
-
-const NOMS_SEGMENT = {
-  tronc: "Tronc", cou: "Cou", jambes: "Jambes", bras: "Bras",
-  avantBras: "Avant-bras", poignet: "Poignet", pronosupination: "Pronosupination"
-};
+const REGLE = (methode, cle, partie) => T(`regle.${methode}.${cle}.${partie}`);
 
 /** Les majorations qui se sont appliquées, avec leur cause. */
 function majorations(cle, entrees, angles) {
   const e = entrees[cle] || {};
   const l = [];
   const deg = v => Number.isFinite(v) ? `${Math.round(v)}°` : "";
-  if (e.torsion)       l.push({ t: `torsion ${deg(angles[cle]?.torsionDeg)}`, n: 1 });
-  if (e.inclinaison)   l.push({ t: `inclinaison latérale ${deg(angles[cle]?.inclinaisonDeg)}`, n: 1 });
-  if (e.abduction)     l.push({ t: `abduction ${deg(angles.bras?.abductionDeg)}`, n: 1 });
-  if (e.epauleHaussee) l.push({ t: "épaule haussée (déclarée)", n: 1 });
-  if (e.brasSoutenu)   l.push({ t: "bras soutenu (déclaré)", n: -1 });
-  if (e.deviation)     l.push({ t: `déviation ${deg(angles.bras?.deviationDeg)}`, n: 1 });
-  if (e.horsAxe)       l.push({ t: "avant-bras hors de l'axe du corps", n: 1 });
+  const ajouter = (nom, n, angle) => l.push({ t: T("maj." + nom, { deg: deg(angle) }), n });
+  if (e.torsion)       ajouter("torsion", 1, angles[cle]?.torsionDeg);
+  if (e.inclinaison)   ajouter("inclinaison", 1, angles[cle]?.inclinaisonDeg);
+  if (e.abduction)     ajouter("abduction", 1, angles.bras?.abductionDeg);
+  if (e.epauleHaussee) ajouter("epaule", 1);
+  if (e.brasSoutenu)   ajouter("soutenu", -1);
+  if (e.deviation)     ajouter("deviation", 1, angles.bras?.deviationDeg);
+  if (e.horsAxe)       ajouter("horsAxe", 1);
   if (cle === "jambes") {
-    if (!e.appuiBilateral) l.push({ t: "appui unilatéral ou instable", n: 0 });
+    if (!e.appuiBilateral) ajouter("appui", 0);
     const g = e.flexionGenou;
-    if (!e.assis && g > 60) l.push({ t: `genou fléchi ${deg(g)}`, n: 2 });
-    else if (!e.assis && g > 30) l.push({ t: `genou fléchi ${deg(g)}`, n: 1 });
+    if (!e.assis && g > 60) ajouter("genou", 2, g);
+    else if (!e.assis && g > 30) ajouter("genou", 1, g);
   }
   return l;
 }
 
 const ANGLE_SEGMENT = {
-  tronc:     a => ({ v: a.tronc.flexion,       u: "de flexion du tronc" }),
-  cou:       a => ({ v: a.cou.flexion,         u: "de flexion du cou" }),
-  jambes:    a => ({ v: a.jambes.flexionGenou, u: "de flexion du genou" }),
-  bras:      a => ({ v: a.bras.flexionBras,    u: "d'élévation du bras" }),
-  avantBras: a => ({ v: a.bras.flexionCoude,   u: "de flexion du coude" }),
-  poignet:   a => ({ v: a.bras.flexionPoignet, u: "de flexion du poignet" })
+  tronc:     a => a.tronc.flexion,
+  cou:       a => a.cou.flexion,
+  jambes:    a => a.jambes.flexionGenou,
+  bras:      a => a.bras.flexionBras,
+  avantBras: a => a.bras.flexionCoude,
+  poignet:   a => a.bras.flexionPoignet
 };
 
 function afficherDetail(os, x, y) {
@@ -375,30 +333,27 @@ function afficherDetail(os, x, y) {
   const mes = jambesDeclarees ? null : ANGLE_SEGMENT[cle]?.(image.angles);
   const maj = majorations(cle, image.entrees[methode], image.angles);
 
+  const nom = T(`seg.${cle}${coteOs ? "." + coteOs : ""}`);
   $("#detailCorps").innerHTML = autreCote
-    ? `<div class="detail-titre">${NOMS_SEGMENT[cle]} ${coteOs === "G" ? "gauche" : "droit"}</div>
-       <div class="detail-etat" style="color:var(--sourd)">Côté non évalué</div>
-       <div class="detail-regle">${METHODES[methode].nom} s'applique à un côté à la fois. Le côté retenu est
-       le ${image.angles.cote === "G" ? "gauche" : "droit"}, modifiable dans « Côté évalué ».</div>`
-    : `<div class="detail-titre">${NOMS_SEGMENT[cle]}${coteOs ? (coteOs === "G" ? " gauche" : " droit") : ""}</div>
+    ? `<div class="detail-titre">${nom}</div>
+       <div class="detail-etat" style="color:var(--sourd)">${T("fiche.nonEvalue")}</div>
+       <div class="detail-regle">${T("fiche.unCote." + image.angles.cote, { m: METHODES[methode].nom })}</div>`
+    : `<div class="detail-titre">${nom}</div>
        <div class="detail-etat" style="color:${COULEURS[sev]}">${ETIQUETTES_SEVERITE[sev]}</div>
-       ${mes && Number.isFinite(mes.v)
-          ? `<div class="detail-mesure">${Math.round(mes.v)}° <small>${mes.u}</small></div>` : ""}
-       ${mes ? pictogramme(cle, methode, mes.v, seg.max, { base: seg.base, cote: seg.cote }) : ""}
+       ${Number.isFinite(mes)
+          ? `<div class="detail-mesure">${Math.round(mes)}° <small>${T("de." + cle)}</small></div>` : ""}
+       ${Number.isFinite(mes) ? pictogramme(cle, methode, mes, seg.max, { base: seg.base, cote: seg.cote }) : ""}
        <div class="detail-calc">
-         Score <b>${seg.cote}</b> sur ${seg.max}
-         ${jambesDeclarees ? "<p>Position déclarée dans le contexte : aucun angle du genou n'est mesuré.</p>" : ""}
-         ${seg.base != null ? `<br>base ${seg.base}` : ""}
+         ${T("fiche.score", { c: seg.cote, max: seg.max })}
+         ${jambesDeclarees ? `<p>${T("fiche.declaree")}</p>` : ""}
+         ${seg.base != null ? `<br>${T("fiche.base", { n: seg.base })}` : ""}
          ${maj.length ? `<ul>${maj.map(m =>
             `<li class="${m.n < 0 ? "moins" : ""}">${m.t}${m.n ? ` (${m.n > 0 ? "+" : "−"}${Math.abs(m.n)})` : ""}</li>`).join("")}</ul>` : ""}
        </div>
-       ${(() => {
-         const r = REGLES[methode][cle];
-         return r ? `<div class="detail-regle">
-             <p><b>${jambesDeclarees ? "Règle de la méthode" : "Comment c'est mesuré"} :</b> ${r.repere}</p>
-             <p><b>Ce qui fait monter le score :</b> ${r.seuils}</p>
-           </div>` : "";
-       })()}`;
+       <div class="detail-regle">
+         <p><b>${T(jambesDeclarees ? "fiche.regle" : "fiche.comment")}</b> ${REGLE(methode, cle, "repere")}</p>
+         <p><b>${T("fiche.monter")}</b> ${REGLE(methode, cle, "seuils")}</p>
+       </div>`;
 
   const boite = el.scene.getBoundingClientRect();
   const d = $("#detailSegment");
@@ -432,20 +387,12 @@ function redessinerSquelette() {
    Quatre étapes, affichées en permanence : l'attente a une carte, pas seulement
    une durée. Le téléchargement du modèle est le plus long à la première
    utilisation — c'est là qu'il faut des octets, pas un message figé. */
-const ETAPES = [
-  { cle: "moteur",   nom: "Moteur" },
-  { cle: "modele",   nom: "Modèle" },
-  { cle: "analyse",  nom: "Analyse" },
-  { cle: "cotation", nom: "Scores" }
-];
+const ETAPES = ["moteur", "modele", "analyse", "cotation"];
 
-const mo = o => (o / 1048576).toFixed(1).replace(".", ",");
-const secondes = s => s >= 60
-  ? `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")} s`
-  : `${s.toFixed(s < 10 ? 1 : 0).replace(".", ",")} s`;
+const mo = o => nombre(o / 1048576, 1);
 
 function reinitialiserEtapes() {
-  el.etapes.innerHTML = ETAPES.map(e => `<li data-etape="${e.cle}">${e.nom}</li>`).join("");
+  el.etapes.innerHTML = ETAPES.map(e => `<li data-etape="${e}">${T("etape." + e)}</li>`).join("");
   el.progresJauge.style.width = "0%";
   el.progresChiffres.textContent = "";
   el.progres.classList.remove("indetermine");
@@ -457,12 +404,11 @@ function reinitialiserEtapes() {
  * @param {object} o — { libelle, part (0–1 ou null), detail }
  */
 function majEtat(cle, o = {}) {
-  const rang = ETAPES.findIndex(e => e.cle === cle);
+  const rang = ETAPES.indexOf(cle);
   el.etapes.querySelectorAll("li").forEach((li, i) => {
     li.classList.toggle("faite", i < rang);
     li.classList.toggle("encours", i === rang);
-    const e = ETAPES[i];
-    li.innerHTML = e.nom + (i === rang && o.suffixe ? ` <small>${o.suffixe}</small>` : "");
+    li.innerHTML = T("etape." + ETAPES[i]) + (i === rang && o.suffixe ? ` <small>${o.suffixe}</small>` : "");
   });
   if (o.libelle) el.progresTexte.textContent = o.libelle;
   el.progresChiffres.textContent = o.detail || "";
@@ -484,10 +430,10 @@ function suivi() {
     onEtape: info => {
       if (info.etape === "modele" && info.total) {
         majEtat("modele", {
-          libelle: info.cache ? "Modèle chargé depuis le cache" : "Téléchargement du modèle de pose",
+          libelle: info.libelle,
           part: info.part,
-          suffixe: info.cache ? "en cache" : `${mo(info.recu)} / ${mo(info.total)} Mo`,
-          detail: info.cache ? "" : "première utilisation seulement"
+          suffixe: info.cache ? T("suivi.enCache") : T("suivi.octets", { recu: mo(info.recu), total: mo(info.total) }),
+          detail: info.cache ? "" : T("suivi.premiere")
         });
       } else {
         majEtat(info.etape, { libelle: info.libelle, part: info.part ?? null });
@@ -496,12 +442,12 @@ function suivi() {
     onProgres: p => {
       const reste = p.part > 0.02 ? p.ecoule / p.part - p.ecoule : null;
       majEtat("analyse", {
-        libelle: "Analyse des images",
+        libelle: T("suivi.images"),
         part: p.part,
         suffixe: p.duree ? `${secondes(p.t)} / ${secondes(p.duree)}` : "",
-        detail: `${p.retenues} image${p.retenues > 1 ? "s" : ""} évaluée${p.retenues > 1 ? "s" : ""}`
-          + (p.sansDetection ? ` · ${p.sansDetection} sans détection` : "")
-          + (reste ? ` · reste ~${secondes(reste)}` : "")
+        detail: TN("suivi.evaluees", p.retenues)
+          + (p.sansDetection ? " · " + T("suivi.sans", { n: p.sansDetection }) : "")
+          + (reste ? " · " + T("suivi.reste", { t: secondes(reste) }) : "")
       });
     }
   };
@@ -537,12 +483,12 @@ function appliquerParamsAuFormulaire(p) {
 
 function majSorties() {
   $("#chargeVal").textContent = `${$("#charge").value} kg`;
-  $("#poidsChargeVal").textContent = `${$("#poidsCharge").value} kg`;
-  $("#frequenceVal").textContent = `${$("#frequence").value} /min`;
+  $("#poidsChargeVal").textContent = `${nombre($("#poidsCharge").value)} kg`;
+  $("#frequenceVal").textContent = `${nombre($("#frequence").value)} /min`;
   $("#tailleVal").textContent = `${$("#taille").value} cm`;
   if (!$("#idDate").value) $("#idDate").value = dateDuJour();
   $("#fpsVal").textContent = $("#fps").value;
-  $("#lissageVal").textContent = $("#lissage").value === "0" ? "aucun" : $("#lissage").value;
+  $("#lissageVal").textContent = $("#lissage").value === "0" ? T("r.aucun") : $("#lissage").value;
 }
 
 /* ---------- Rendu ---------- */
@@ -597,7 +543,7 @@ function effacerCalque() {
   c.clearRect(0, 0, el.chrono.width, el.chrono.height);
   el.chronoLegende.innerHTML = "";
   el.noteChrono.textContent = "";
-  el.tCourant.textContent = "0,0";
+  el.tCourant.textContent = nombre(0, 1);
 }
 
 function dessinerInstant(t) {
@@ -607,7 +553,7 @@ function dessinerInstant(t) {
   const { ctx, largeur, hauteur } = dimensionnerCalque();
   ctx.clearRect(0, 0, largeur, hauteur);
   dessinerSquelette(ctx, image, { largeur, hauteur, selection: etat.osSelectionne });
-  el.tCourant.textContent = t.toFixed(1).replace(".", ",");
+  el.tCourant.textContent = nombre(t, 1);
   /* Changer d'image invalide la sélection : la fiche décrirait une autre pose. */
   $("#detailSegment").hidden = true;
   etat.osSelectionne = null;
@@ -635,36 +581,36 @@ function majPanneau(image) {
   const r = image.resultat;
   const M = METHODES[etat.methode];
   dessinerJauge(el.jauge, r.score, r.risque, r.echelle);
-  el.niveauLibelle.textContent = `${r.risque.libelle}, niveau ${r.risque.niveau}`;
+  el.niveauLibelle.textContent = T("r.niveau", { libelle: r.risque.libelle, n: r.risque.niveau });
   el.niveauLibelle.style.color = COULEURS_NIVEAU[r.risque.couleur];
   el.niveauAction.textContent = r.risque.action;
-  $("#scoreAccessible").textContent = `Score ${M.nom} : ${r.score} sur ${r.echelle.max}.`;
+  $("#scoreAccessible").textContent = T("r.scoreLu", { m: M.nom, s: r.score, max: r.echelle.max });
 
   reecrire(el.corpsSegments, "segment", M.lignes.map(l => {
     const seg = r.segments[l.cle];
     const cote = seg.cote;
     const sev = severite(cote, seg.max);
     const val = l.cle === "jambes" && image.avertissements?.includes("jambes") ? null : l.angle(image.angles);
+    const nom = T("seg." + l.cle);
     return `<tr>
-      <td>${l.cle === "pronosupination" ? l.nom : `<button type="button" class="segment-bouton" data-segment="${l.cle}" aria-label="Détail du segment : ${l.nom}">${l.nom}</button>`}</td>
-      <td class="num">${Number.isFinite(val) ? Math.round(val) : "<span class='discret'>déclaré</span>"}${Number.isFinite(val) && l.unite ? `<span class="discret"> ${l.unite}</span>` : ""}</td>
+      <td>${l.cle === "pronosupination" ? nom : `<button type="button" class="segment-bouton" data-segment="${l.cle}" aria-label="${T("r.detail", { nom })}">${nom}</button>`}</td>
+      <td class="num">${Number.isFinite(val) ? `${Math.round(val)}<span class="discret"> ° ${T("u." + l.unite)}</span>` : `<span class="discret">${T("r.declare")}</span>`}</td>
       <td class="cote">${cote}</td>
       <td><span class="etat"><i style="background:${COULEURS[sev]}"></i>${ETIQUETTES_SEVERITE[sev]}</span></td>
     </tr>`;
   }).join(""));
 
   el.calcul.innerHTML = M.calcul(r)
-    + (image.fiable ? "" : ` · <span style="color:${COULEURS[2]}">repères peu visibles</span>`);
+    + (image.fiable ? "" : ` · <span style="color:${COULEURS[2]}">${T("r.peuVisibles")}</span>`);
 
   const jambesSupposees = image.avertissements?.includes("jambes");
-  $("#jambesEtat").textContent = jambesSupposees ? "(hors cadre, supposée)" : "(mesurée)";
+  $("#jambesEtat").textContent = T(jambesSupposees ? "r.jambesSupposees" : "r.jambesMesurees");
   $("#jambesEtat").style.color = jambesSupposees ? COULEURS[1] : "";
   /* Quand les jambes sont dans le cadre, la mesure prime : le champ n'a plus
      d'effet, autant qu'il le montre au lieu de laisser croire à un réglage. */
   $("#jambesManuel").disabled = !jambesSupposees;
   if (jambesSupposees) {
-    el.calcul.innerHTML += `<br><span style="color:${COULEURS[1]}">Jambes hors du cadre :`
-      + ` évaluées d'après la position choisie, pas mesurées.</span>`;
+    el.calcul.innerHTML += `<br><span style="color:${COULEURS[1]}">${T("r.jambesHors")}</span>`;
   }
 }
 
@@ -677,42 +623,36 @@ function majSynthese() {
   if (etat.mode === "image") {
     el.stats.innerHTML = "";
     el.barres.innerHTML = "";
-    el.conclusion.textContent = "Une photo décrit une posture, sans mesure de durée ni de répétition.";
+    el.conclusion.textContent = T("r.photo");
     return;
   }
 
   const niveauMax = NIVEAUX.find(n => s.max >= n.min && s.max <= n.max);
   const niveauMed = NIVEAUX.find(n => s.median >= n.min && s.median <= n.max);
+  const pireA = nombre(s.pire.t, 1);
   el.stats.innerHTML = `
-    <div class="stat"><div class="v" style="color:${COULEURS_NIVEAU[niveauMed.couleur]}">${s.median}</div><div class="k">Score médian : la posture habituelle</div></div>
-    <div class="stat"><div class="v" style="color:${COULEURS_NIVEAU[niveauMax.couleur]}">${s.max}</div><div class="k">Pire score, à ${s.pire.t.toFixed(1).replace(".", ",")} s</div></div>
-    <div class="stat"><div class="v">${s.p90}</div><div class="k">9<sup>e</sup> décile : le haut du cycle</div></div>
-    <div class="stat"><div class="v">${s.images}</div><div class="k">Images évaluées${s.ignorees ? ` · ${s.ignorees} écartées` : ""}</div></div>`;
+    <div class="stat"><div class="v" style="color:${COULEURS_NIVEAU[niveauMed.couleur]}">${s.median}</div><div class="k">${T("r.median")}</div></div>
+    <div class="stat"><div class="v" style="color:${COULEURS_NIVEAU[niveauMax.couleur]}">${s.max}</div><div class="k">${T("r.pire", { t: pireA })}</div></div>
+    <div class="stat"><div class="v">${s.p90}</div><div class="k">${T("r.decile")}</div></div>
+    <div class="stat"><div class="v">${s.images}</div><div class="k">${T("r.images")}${s.ignorees ? " · " + T("r.ecartees", { n: s.ignorees }) : ""}</div></div>`;
 
   const visibles = s.parNiveau.filter(n => n.part > 0.001);
   el.barres.innerHTML = visibles.map(n =>
-    `<div style="width:${(n.part * 100).toFixed(2)}%;background:${COULEURS_NIVEAU[n.couleur]}" title="${n.libelle} : ${Math.round(n.part * 100)} %">${n.part > 0.09 ? Math.round(n.part * 100) + " %" : ""}</div>`).join("");
-  el.barres.insertAdjacentHTML("afterend", "");
-  const legende = el.barres.parentElement.querySelector(".barres-legende");
-  legende?.remove();
+    `<div style="width:${(n.part * 100).toFixed(2)}%;background:${COULEURS_NIVEAU[n.couleur]}" title="${n.libelle}${ponctuation(":")}${pourcent(n.part)}">${n.part > 0.09 ? pourcent(n.part) : ""}</div>`).join("");
+  el.barres.parentElement.querySelector(".barres-legende")?.remove();
   el.barres.insertAdjacentHTML("afterend",
     `<div class="barres-legende">${visibles.map(n =>
-      `<span><i style="background:${COULEURS_NIVEAU[n.couleur]}"></i>${n.libelle} : ${Math.round(n.part * 100)} %</span>`).join("")}</div>`);
+      `<span><i style="background:${COULEURS_NIVEAU[n.couleur]}"></i>${n.libelle}${ponctuation(":")}${pourcent(n.part)}</span>`).join("")}</div>`);
 
-  const NOMS = { tronc:"le tronc", cou:"le cou", jambes:"les jambes", bras:"le bras",
-                 avantBras:"l'avant-bras", poignet:"le poignet" };
   const dom = s.dominantFrequent;
-  el.conclusion.innerHTML =
-    `La posture reste à <b>${s.median}</b> l'essentiel du temps et culmine à <b>${s.max}</b> ` +
-    `(${niveauMax.libelle.toLowerCase()}) à <b>${s.pire.t.toFixed(1).replace(".", ",")} s</b>. ` +
-    (dom ? `C'est <b>${NOMS[dom.nom] || dom.nom}</b> qui pèse le plus lourd, sur ${Math.round(dom.part * 100)} % des images évaluées. ` : "") +
-    `${niveauMax.action}`;
+  el.conclusion.innerHTML = [
+    T("r.conclusion", { med: s.median, max: s.max, niveau: niveauMax.libelle.toLowerCase(), t: pireA }),
+    dom ? T("r.dominant", { seg: T("le." + dom.nom), part: pourcent(dom.part) }) : "",
+    niveauMax.action].filter(Boolean).join(" ");
 
   el.chronoLegende.innerHTML = NIVEAUX.map(n =>
-    `<span style="color:${COULEURS_NIVEAU[n.couleur]}"><b>${n.min}${n.max !== n.min ? "–" + n.max : ""}</b> ${n.libelle.toLowerCase()}</span>`).join("");
-  el.noteChrono.textContent = s.ignorees
-    ? `${s.ignorees} image${s.ignorees > 1 ? "s" : ""} écartée${s.ignorees > 1 ? "s" : ""} faute de repères visibles, marquée${s.ignorees > 1 ? "s" : ""} en bas de la courbe.`
-    : "Clique la courbe pour te déplacer dans la séquence.";
+    `<span style="color:${COULEURS_NIVEAU[n.couleur]}"><b>${n.max !== n.min ? T("r.bornes", n) : n.min}</b> ${n.libelle.toLowerCase()}</span>`).join("");
+  el.noteChrono.textContent = s.ignorees ? TN("r.courbeEcartees", s.ignorees) : T("r.courbe");
 }
 
 /* ---------- Chargement d'un fichier ---------- */
@@ -729,7 +669,7 @@ async function chargerFichier(f) {
   if (!f || etat.enCours) return;
   const genre = genreFichier(f);
   if (!genre) {
-    messageSession("Ce fichier n'est pas reconnu comme une vidéo ou une photo. Essaie un fichier MP4, WebM, JPG ou PNG.");
+    messageSession("msg.genre");
     return;
   }
   // Les paramètres de l'exemple ne deviennent jamais ceux d'un poste réel.
@@ -754,11 +694,10 @@ async function chargerFichier(f) {
   etat.enCours = true;
   etat.contexteVerifie = false;
   etat.mode = genre;
-  $("#nomMedia").textContent = f.name;
+  etat.nomFichier = f.name;
   messageSession();
   el.etatVide.hidden = true;
   el.progres.hidden = false;
-  el.annuler.textContent = "Arrêter";
   reinitialiserEtapes();
 
   /* Abandonner l'analyse précédente AVANT d'afficher le nouveau fichier.
@@ -772,7 +711,6 @@ async function chargerFichier(f) {
   ecrireReperes();
   etat.t = 0;
   etat.lecture = false;
-  el.lecture.textContent = "Lecture";
   el.lecture.disabled = true;
   viderPanneau();
   effacerCalque();
@@ -791,7 +729,7 @@ async function chargerFichier(f) {
     if (genre === "image") {
       el.video.hidden = true; el.photo.hidden = false; el.photo.src = url;
       await el.photo.decode().catch(() => {
-        throw new ErreurClaire("Ce navigateur ne peut pas ouvrir cette photo. Essaie un fichier JPG ou PNG.");
+        throw new ErreurClaire("msg.photoIllisible");
       });
       resultat = await analyserImage(el.photo, params, suiviActif);
     } else {
@@ -804,7 +742,6 @@ async function chargerFichier(f) {
     }
     if (controleur.signal.aborted) throw new DOMException("Analyse interrompue", "AbortError");
     etat.analyse = recoter(resultat, lireParams());
-    el.badgeMoteur.textContent = `Moteur : ${sourceActive() || "chargé"}`;
     if (!etat.analyse?.images.length) {
       /* Sans cette remise à zéro, la cote de la démonstration resterait
          affichée par-dessus le fichier de l'utilisateur : un résultat simulé
@@ -812,7 +749,7 @@ async function chargerFichier(f) {
       etat.analyse = null;
       effacerCalque();
       viderPanneau();
-      messageSession("Aucune personne détectée. Essaie une vue plus dégagée, avec une personne entière et suffisamment grande dans le cadre.");
+      messageSession("msg.personne");
       return;
     }
     el.progres.hidden = true;
@@ -822,8 +759,11 @@ async function chargerFichier(f) {
     majAvis();
     majSynthese();
     dessinerInstant(0);
-    if (!etat.analyse.synthese) messageSession("Les repères sont trop peu visibles pour produire une synthèse. Examine le squelette et essaie une prise de vue plus dégagée.");
-    else if (etat.analyse.arret) messageSession(`${phraseArret(etat.analyse.arret)} Les scores ne portent que sur cette partie.`);
+    if (!etat.analyse.synthese) messageSession("msg.peuVisible");
+    else if (etat.analyse.arret) {
+      const { arret } = etat.analyse;
+      messageSession("msg.incompletePartie", () => jusquA(arret));
+    }
   } catch (e) {
     if (e.name !== "AbortError") console.error(e);
     /* On efface tout : laisser le squelette et la cote de la démonstration
@@ -832,9 +772,9 @@ async function chargerFichier(f) {
     etat.analyse = null;
     effacerCalque();
     viderPanneau();
-    messageSession(e.name === "AbortError" ? "Analyse arrêtée. Aucun résultat partiel n'est présenté. Tu peux importer un fichier à nouveau."
-      : e instanceof ErreurClaire ? e.message
-      : `L'analyse n'a pas abouti. Réessaie, ou choisis un autre fichier. Détail : ${e.message}`);
+    if (e.name === "AbortError") messageSession("msg.arretee");
+    else if (e instanceof ErreurClaire) messageSession(e.cle, e.valeurs);
+    else messageSession("msg.echec", { d: e.message });
   } finally {
     etat.enCours = false;
     el.progres.hidden = true;
@@ -843,14 +783,14 @@ async function chargerFichier(f) {
   }
 }
 
-const phraseArret = a => `Analyse incomplète : la vidéo n'a pu être lue que jusqu'à ${secondes(a.t)} sur ${secondes(a.duree)}.`;
+const jusquA = arret => ({ t: secondes(arret.t), duree: secondes(arret.duree) });
 
 /** Remet le panneau à zéro : aucune valeur affichée ne doit survivre à un échec. */
 function viderPanneau() {
-  el.jauge.querySelector(".jauge-valeur").textContent = "—";
+  el.jauge.querySelector(".jauge-valeur").textContent = "";
   el.jauge.querySelector(".jauge-valeur").style.fill = "";
   el.jauge.querySelector(".jauge-arc").style.strokeDasharray = "0 999";
-  el.niveauLibelle.textContent = "—";
+  el.niveauLibelle.textContent = "";
   el.niveauLibelle.style.color = "";
   el.niveauAction.textContent = "";
   el.corpsSegments.innerHTML = "";
@@ -859,7 +799,7 @@ function viderPanneau() {
   el.lecture.disabled = true;
   $(".barres-legende")?.remove();
   $("#corpsMult").replaceChildren();
-  for (const id of ["plrValeur", "poidsReel"]) $("#" + id).textContent = "—";
+  for (const id of ["plrValeur", "poidsReel"]) $("#" + id).textContent = "";
   $("#calculNiosh").textContent = "";
   $("#scoreAccessible").textContent = "";
   majQualite();
@@ -877,7 +817,7 @@ function chargerDemo() {
   etat.contexteVerifie = false;
   messageSession();
   etat.mode = "demo";
-  $("#nomMedia").textContent = "Cycle de levage · exemple simulé";
+  etat.nomFichier = null;
   $("#atelier").hidden = false;
   $("#accueil").hidden = true;
   ajusterScene(null);
@@ -897,7 +837,7 @@ function chargerDemo() {
 
 function basculerLecture() {
   etat.lecture = !etat.lecture;
-  el.lecture.textContent = etat.lecture ? "Pause" : "Lecture";
+  el.lecture.textContent = T(etat.lecture ? "bt.pause" : "bt.lecture");
   if (etat.mode === "video") {
     etat.lecture ? el.video.play() : el.video.pause();
   } else if (etat.lecture) {
@@ -948,10 +888,8 @@ function ecrireReperes() {
       if (!etat.saisies.has(prefixe + m)) $("#" + prefixe + m).value = Number.isFinite(valeur) ? valeur : "";
     }
     $("#" + prefixe + "T").textContent = r
-      ? `relevé à ${r.t.toFixed(1).replace(".", ",")} s${r.fiable ? ""
-          : r.fiableA ? " · mains peu visibles : vérifie H, V et A"
-          : " · pieds hors cadre : entre l'angle A, vérifie H et V"}`
-      : "non défini";
+      ? T("nio.releve", { t: nombre(r.t, 1) }) + (r.fiable ? "" : " · " + T(r.fiableA ? "nio.mains" : "nio.pieds"))
+      : T("nio.nonDefini");
   }
 }
 
@@ -990,13 +928,12 @@ function resultatNiosh() {
 /** Dit quelles cases remplir, là où l'on saisit et là où l'on attend le résultat. */
 function majManques() {
   const manque = etat.analyse && etat.mode !== "image" ? mesuresManquantes(entreesNiosh()) : [];
-  const liste = [["origine", "à la saisie"], ["destination", "à la dépose"]].map(([point, lieu]) => {
+  const liste = [["origine", "nio.manqueO"], ["destination", "nio.manqueD"]].map(([point, phrase]) => {
     const cles = manque.filter(m => m.point === point).map(m => m.cle);
-    return cles.length ? `${cles.join(", ")} ${lieu}` : "";
-  }).filter(Boolean).join(" ; ");
-  $("#manqueSaisie").textContent = liste ? `À compléter pour calculer l'indice : ${liste}.` : "";
-  $("#manqueResultat").textContent = liste
-    ? `Aucun indice de levage pour l'instant. À compléter dans « Contexte de la tâche » : ${liste}.` : "";
+    return cles.length ? T(phrase, { cles: cles.join(", ") }) : "";
+  }).filter(Boolean).join(ponctuation(";"));
+  $("#manqueSaisie").textContent = liste ? T("nio.completer", { liste }) : "";
+  $("#manqueResultat").textContent = liste ? T("nio.sansIndice", { liste }) : "";
   $("#manqueSaisie").hidden = $("#manqueResultat").hidden = !liste || etat.methode !== "niosh";
 }
 
@@ -1007,46 +944,46 @@ function majPanneauNiosh() {
   dessinerHauteurMains(el.chrono, etat.analyse, {
     curseur: etat.t, origine: r.origine.t, destination: r.destination.t
   });
-  el.noteChrono.textContent = "Hauteur des mains au-dessus du sol. Place-toi sur une image, puis marque la saisie ou la dépose.";
+  el.noteChrono.textContent = T("nio.courbe");
   el.chronoLegende.innerHTML = "";
   if (!res) return;                 // majInterface() masque alors le résultat précédent
 
   const fini = Number.isFinite(res.il);
-  const texte = fini ? res.il.toFixed(1).replace(".", ",") : "∞";
+  const texte = fini ? nombre(res.il, 1) : "∞";
   dessinerJauge(el.jauge, fini ? Math.min(3, res.il) : 3, res.risque, { min: 0, max: 3 }, texte);
   el.niveauLibelle.textContent = res.risque.libelle;
   el.niveauLibelle.style.color = COULEURS_NIVEAU[res.risque.couleur];
   el.niveauAction.textContent = res.risque.action;
-  $("#scoreAccessible").textContent = `Indice de levage NIOSH : ${texte}.`;
+  $("#scoreAccessible").textContent = T("nio.indiceLu", { v: texte });
 
-  $("#plrValeur").textContent = res.plr > 0 ? res.plr.toFixed(1).replace(".", ",") : "0";
+  $("#plrValeur").textContent = res.plr > 0 ? nombre(res.plr, 1) : "0";
   $("#plrValeur").style.color = COULEURS_NIVEAU[res.risque.couleur];
-  $("#poidsReel").textContent = String(+$("#poidsCharge").value).replace(".", ",");
+  $("#poidsReel").textContent = nombre(+$("#poidsCharge").value);
 
-  const MESURE = {
-    HM: () => `${Math.round(r[res.gouverne].H)} cm du corps`,
-    VM: () => `mains à ${Math.round(r[res.gouverne].V)} cm`,
-    DM: () => `${Math.round(res.D)} cm de déplacement`,
-    AM: () => `${Math.round(r[res.gouverne].A)}° de torsion`,
-    FM: () => `${$("#frequence").value}/min · ${$("#dureeTache").selectedOptions[0].text.toLowerCase()}`,
-    CM: () => $("#priseNiosh").selectedOptions[0].text.split(" : ")[0]
-  };
   $("#corpsMult").innerHTML = Object.entries(res.multiplicateurs).map(([cle, m]) => {
     const pire = cle === res.pire.nom;
     return `<tr class="${pire ? "mult-pire" : ""}">
       <td>${ETIQ_MULT[cle]}</td>
-      <td class="num discret">${MESURE[cle]()}</td>
-      <td class="num" style="${pire ? `color:${COULEURS[3]}` : ""}">${m.valeur.toFixed(2).replace(".", ",")}</td>
+      <td class="num discret">${mesureDuMultiplicateur(cle, res)}</td>
+      <td class="num" style="${pire ? `color:${COULEURS[3]}` : ""}">${nombre(m.valeur, 2)}</td>
     </tr>`;
   }).join("");
 
   const horsDomaine = res.horsDomaine.length
-    ? `<br><span style="color:${COULEURS[3]}">Hors du domaine de la méthode : ${res.horsDomaine.map(x => x.motif).join(" ; ")}.</span>`
+    ? `<br><span style="color:${COULEURS[3]}">${T("nio.hors", { liste: res.horsDomaine.map(x => x.motif).join(ponctuation(";")) })}</span>`
     : "";
   $("#calculNiosh").innerHTML =
-    `23 kg × ${Object.values(res.multiplicateurs).map(m => m.valeur.toFixed(2).replace(".", ",")).join(" × ")} `
-    + `= <b>${res.plr.toFixed(1).replace(".", ",")} kg</b> · indice ${fini ? res.il.toFixed(2).replace(".", ",") : "∞"} `
-    + `(point le plus défavorable : ${res.gouverne})` + horsDomaine;
+    `23 kg × ${Object.values(res.multiplicateurs).map(m => nombre(m.valeur, 2)).join(" × ")} `
+    + `= <b>${nombre(res.plr, 1)} kg</b> · ${T("nio.indice", { v: fini ? nombre(res.il, 2) : "∞" })} `
+    + T("nio.pirePoint", { point: T("point." + res.gouverne) }) + horsDomaine;
+}
+
+/** Ce qui a donné un multiplicateur : la distance, la cadence ou la prise retenue. */
+function mesureDuMultiplicateur(cle, res) {
+  const point = lireReperes()[res.gouverne];
+  if (cle === "FM") return `${nombre($("#frequence").value)}/min · ${T("duree." + $("#dureeTache").value).toLowerCase()}`;
+  if (cle === "CM") return T("prise." + $("#priseNiosh").value).split(/ ?: /)[0];
+  return T("mes." + cle, { v: Math.round({ HM: point.H, VM: point.V, DM: res.D, AM: point.A }[cle]) });
 }
 
 /* Le poids de la charge est un fait physique unique : REBA et NIOSH le
@@ -1069,21 +1006,12 @@ function synchroniserPoids(depuis) {
 function pertinence(cle, image, niosh) {
   const charge = +$("#charge").value;
   const assis = image?.angles?.jambes?.assis;
-  if (cle === "reba") {
-    if (assis) return "Conçue pour le corps entier debout ; RULA est plus fine sur un poste assis.";
-    return charge > 0
-      ? "Adaptée : posture et charge, corps entier."
-      : "Adaptée à la posture. Sans charge déclarée, elle n'évalue que le geste.";
-  }
-  if (cle === "rula") {
-    if (charge > 10) return "Hors de son domaine : son score de force plafonne à 10 kg, elle sature ici.";
-    if (assis) return "Adaptée : poste assis, membre supérieur.";
-    return "Adaptée au membre supérieur et aux gestes répétés.";
-  }
-  if (etat.mode === "image") return "Une photo ne montre pas un levage entier. Utilise une vidéo.";
-  if (!niosh) return "Levage à compléter. Choisis NIOSH, puis entre les mesures de la saisie et de la dépose.";
-  if (niosh.horsDomaine.length) return "Hors domaine : " + niosh.horsDomaine[0].motif + ".";
-  return `Adaptée : levage. ${niosh.plr.toFixed(1).replace(".", ",")} kg admissibles.`;
+  if (cle === "reba") return T(assis ? "per.rebaAssis" : charge > 0 ? "per.rebaCharge" : "per.reba");
+  if (cle === "rula") return T(charge > 10 ? "per.rulaCharge" : assis ? "per.rulaAssis" : "per.rula");
+  if (etat.mode === "image") return T("per.nioshPhoto");
+  if (!niosh) return T("per.nioshManque");
+  if (niosh.horsDomaine.length) return T("per.nioshHors", { motif: niosh.horsDomaine[0].motif });
+  return T("per.niosh", { v: nombre(niosh.plr, 1) });
 }
 
 function majSynoptique(image) {
@@ -1091,12 +1019,12 @@ function majSynoptique(image) {
   const niosh = resultatNiosh();
 
   const lignes = [
-    { cle: "reba", nom: "REBA", sous: "corps entier",
+    { cle: "reba", nom: "REBA",
       cote: image.resultats.reba.reba, risque: image.resultats.reba.risque, dispo: true },
-    { cle: "rula", nom: "RULA", sous: "membre supérieur",
+    { cle: "rula", nom: "RULA",
       cote: image.resultats.rula.rula, risque: image.resultats.rula.risque, dispo: true },
-    { cle: "niosh", nom: "NIOSH", sous: "levage",
-      cote: niosh ? (Number.isFinite(niosh.il) ? niosh.il.toFixed(1).replace(".", ",") : "∞") : "—",
+    { cle: "niosh", nom: "NIOSH",
+      cote: niosh ? (Number.isFinite(niosh.il) ? nombre(niosh.il, 1) : "∞") : "…",
       risque: niosh ? niosh.risque : null, dispo: !!niosh }
   ];
 
@@ -1105,8 +1033,8 @@ function majSynoptique(image) {
             data-methode="${l.cle}" aria-pressed="${l.cle === etat.methode}">
       <span class="syn-cote" style="${l.risque ? `color:${COULEURS_NIVEAU[l.risque.couleur]}` : ""}">${l.cote}${l.cle !== "niosh" ? `<small> / ${l.cle === "reba" ? "15" : "7"}</small>` : ""}</span>
       <span class="syn-corps">
-        <span class="syn-nom"><b>${l.nom}</b> <span class="discret">· ${l.sous}</span>${
-          l.risque ? ` : <span style="color:${COULEURS_NIVEAU[l.risque.couleur]}">${l.risque.libelle.toLowerCase()}</span>` : ""}</span>
+        <span class="syn-nom"><b>${l.nom}</b> <span class="discret">· ${T(`m.${l.cle}.sous`)}</span>${
+          l.risque ? `${ponctuation(":")}<span style="color:${COULEURS_NIVEAU[l.risque.couleur]}">${l.risque.libelle.toLowerCase()}</span>` : ""}</span>
         <span class="syn-note">${pertinence(l.cle, image, niosh)}</span>
       </span>
     </button>`).join(""));
@@ -1130,10 +1058,10 @@ function choisirMethode(m) {
     b.tabIndex = actif ? 0 : -1;
   });
   const levage = !!METHODES[m].levage;
-  $("#methodeRef").innerHTML = METHODES[m].ref;
-  $("#chronoTitre").textContent = METHODES[m].titreChrono || `Score ${METHODES[m].nom} dans le temps`;
+  $("#methodeRef").innerHTML = T(`m.${m}.ref`);
+  $("#chronoTitre").textContent = levage ? T("m.niosh.chrono") : T("m.chrono", { m: METHODES[m].nom });
   $("#casePronosupination").hidden = m !== "rula";
-  if (!levage) $("#introParams").textContent = METHODES[m].intro;
+  if (!levage) $("#introParams").textContent = T(`m.${m}.intro`);
 
   /* NIOSH remplace le panneau postural par le sien : ni les mêmes entrées, ni
      la même sortie. */
@@ -1156,11 +1084,9 @@ function majAvis() {
   const charge = +$("#charge").value;
   let texte = "";
   if (etat.methode === "rula" && charge > 10) {
-    texte = `RULA plafonne son score de force au-delà de 10 kg : à ${charge} kg elle sature `
-          + `et cesse de discriminer. Pour de la manutention de charge, REBA est l'instrument approprié.`;
+    texte = T("avis.rula", { v: charge });
   } else if (etat.methode === "reba" && charge === 0) {
-    texte = "Sans charge déclarée, REBA n'évalue que la posture. Pour un poste de "
-          + "précision ou assis, RULA est plus sensible au membre supérieur.";
+    texte = T("avis.reba");
   }
   let bloc = document.getElementById("avisMethode");
   if (!texte) { bloc?.remove(); return; }
@@ -1191,8 +1117,8 @@ el.fichier.addEventListener("change", e => chargerFichier(e.target.files[0]));
 el.annuler.addEventListener("click", () => {
   etat.abandon?.abort();
   el.annuler.disabled = true;
-  el.progresTexte.textContent = "Arrêt demandé…";
-  el.progresChiffres.textContent = "Fin de l'opération en cours";
+  el.progresTexte.textContent = T("suivi.arret");
+  el.progresChiffres.textContent = T("suivi.arretDetail");
 });
 el.lecture.addEventListener("click", basculerLecture);
 
@@ -1241,12 +1167,13 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fermerDetail
 el.video.addEventListener("timeupdate", () => {
   if (etat.mode === "video" && etat.analyse && !etat.rapportEnCours) { etat.t = el.video.currentTime; dessinerInstant(etat.t); }
 });
-el.video.addEventListener("ended", () => { etat.lecture = false; el.lecture.textContent = "Lecture"; });
+el.video.addEventListener("ended", () => { etat.lecture = false; el.lecture.textContent = T("bt.lecture"); });
 el.video.addEventListener("loadedmetadata", () => { ajusterScene(el.video); dimensionnerCalque(); });
 el.photo.addEventListener("load", () => { ajusterScene(el.photo); dimensionnerCalque(); });
 
 /* Plein écran sur la scène — vidéo et calque ensemble, le squelette reste
    cliquable. Pas de bouton là où l'API manque (Safari iOS). */
+const majPleinEcran = () => { el.pleinEcran.textContent = T(document.fullscreenElement ? "bt.quitterPlein" : "bt.pleinEcran"); };
 if (document.fullscreenEnabled && el.scene.requestFullscreen) {
   el.pleinEcran.hidden = false;
   el.pleinEcran.addEventListener("click", () => {
@@ -1254,7 +1181,7 @@ if (document.fullscreenEnabled && el.scene.requestFullscreen) {
     else el.scene.requestFullscreen().catch(() => {});
   });
   document.addEventListener("fullscreenchange", () => {
-    el.pleinEcran.textContent = document.fullscreenElement ? "Quitter le plein écran" : "Plein écran";
+    majPleinEcran();
     /* La scène vient de changer de taille : le calque doit suivre. */
     if (etat.analyse) dessinerInstant(etat.t); else effacerCalque();
   });
@@ -1283,8 +1210,8 @@ el.exportJson.addEventListener("click", () => {
     methode: METHODES[etat.methode].nom,
     methode_posturale: etat.analyse.methode === "rula" ? "RULA" : "REBA",
     genere: new Date().toISOString(),
-    source: etat.mode === "demo" ? "séquence de démonstration (postures simulées)" : etat.mode,
-    fichier: etat.mode === "demo" ? null : $("#nomMedia").textContent,
+    source: etat.mode === "demo" ? T("json.demo") : etat.mode,
+    fichier: etat.nomFichier,
     contexte_verifie: etat.contexteVerifie,
     analyse_incomplete: etat.analyse.arret || null,
     niosh: etat.methode === "niosh" ? { resultat: resultatNiosh(), reperes: lireReperes(),
@@ -1404,8 +1331,6 @@ async function imageDuPire() {
   try { return c.toDataURL("image/jpeg", 0.85); } catch (e) { return null; }
 }
 
-const jourFr = v => v ? new Date(v + "T12:00:00").toLocaleDateString("fr-CA",
-  { year: "numeric", month: "long", day: "numeric" }) : "—";
 const texteHTML = valeur => String(valeur ?? "").replace(/[&<>"']/g, c => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[c]));
@@ -1420,101 +1345,96 @@ async function preparerRapport() {
   const photo = etat.mode === "image";
   const demo = etat.mode === "demo";
 
-  $("#rapTitre").textContent = demo ? "Démonstration : postures simulées" : "Évaluation ergonomique du poste";
-  $("#rapSousTitre").textContent =
-    (photo ? "Analyse photo · une posture observée" : `${demo ? "Exemple simulé" : "Analyse vidéo"} · ${a.images.length} images évaluées`)
-    + (s.ignorees ? ` · ${s.ignorees} écartées faute de repères visibles` : "")
-    + (!photo && !demo ? ` · échantillonnage ${a.params.echantillonnage || 6}/s` : "")
-    + ` · ${M.nom} · contexte ${etat.contexteVerifie ? "vérifié par l'observateur" : "à vérifier"}`
-    + (a.arret ? `. ${phraseArret(a.arret)}` : "");
+  const nomMethode = M.levage ? "REBA" : M.nom;
+  const pireA = nombre(s.pire.t, 1);
+  const { titre: visibilite, avertissements } = decrireQualite(pire, { demo });
+
+  $("#rapTitre").textContent = T(demo ? "rap.titreDemo" : "rap.titre");
+  $("#rapSousTitre").textContent = [
+    photo ? T("rap.photo") : `${T(demo ? "rap.demo" : "rap.video")} · ${T("rap.images", { n: a.images.length })}`,
+    s.ignorees ? T("rap.ecartees", { n: s.ignorees }) : "",
+    !photo && !demo ? T("rap.echantillon", { n: a.params.echantillonnage || 6 }) : "",
+    M.nom,
+    T(etat.contexteVerifie ? "rap.contexteVerifie" : "rap.contexteAVerifier")
+  ].filter(Boolean).join(" · ") + (a.arret ? `. ${T("msg.incomplete", jusquA(a.arret))}` : "");
 
   const id = [
-    ["Poste", $("#idPoste").value], ["Travailleur", $("#idTravailleur").value],
-    ["Observateur", $("#idObservateur").value], ["Observation", jourFr($("#idDate").value)],
-    ["Rapport", jourFr(dateDuJour())]
+    ["poste", $("#idPoste").value], ["travailleur", $("#idTravailleur").value],
+    ["observateur", $("#idObservateur").value], ["observation", dateLongue($("#idDate").value)],
+    ["rapport", dateLongue(dateDuJour())]
   ];
   $("#rapId").innerHTML = id.map(([k, v]) =>
-    `<div><dt>${k}</dt><dd>${texteHTML(v || "—")}</dd></div>`).join("");
+    `<div><dt>${T("rap." + k)}</dt><dd>${texteHTML(v || T("rap.nonPrecise"))}</dd></div>`).join("");
 
   const img = await imageDuPire();
   $("#rapImage").src = img || "";
   $("#rapImage").style.display = img ? "" : "none";
   $("#rapLegende").textContent =
-    (photo ? "Posture observée sur la photo. " : `Instant retenu selon ${M.levage ? "REBA" : M.nom}, à ${s.pire.t.toFixed(1).replace(".", ",")} s. `)
-    + `Squelette coloré par segment ; les scores figurent au tableau ci-dessous.`;
+    (photo ? T("rap.legendePhoto") : T("rap.legende", { m: nomMethode, t: pireA })) + " " + T("rap.legendeSquelette");
 
-  /* Les trois lectures, chacune sur son échelle — jamais additionnées. */
+  /* Les trois lectures, chacune sur son échelle, jamais additionnées. */
   const lignes = [
-    { n: "REBA", s: "corps entier", v: pire.resultats.reba.reba, r: pire.resultats.reba.risque, e: "sur 15" },
-    { n: "RULA", s: "membre supérieur", v: pire.resultats.rula.rula, r: pire.resultats.rula.risque, e: "sur 7" },
-    niosh ? { n: "NIOSH", s: "indice de levage", r: niosh.risque, e: `${niosh.plr.toFixed(1).replace(".", ",")} kg admissibles`,
-              v: Number.isFinite(niosh.il) ? niosh.il.toFixed(1).replace(".", ",") : "∞" } : null
+    { n: "REBA", s: T("m.reba.sous"), v: pire.resultats.reba.reba, r: pire.resultats.reba.risque, e: T("rap.sur", { max: 15 }) },
+    { n: "RULA", s: T("m.rula.sous"), v: pire.resultats.rula.rula, r: pire.resultats.rula.risque, e: T("rap.sur", { max: 7 }) },
+    niosh ? { n: "NIOSH", s: T("rap.indice"), r: niosh.risque, e: T("rap.admissibles", { v: nombre(niosh.plr, 1) }),
+              v: Number.isFinite(niosh.il) ? nombre(niosh.il, 1) : "∞" } : null
   ].filter(Boolean);
   $("#rapLectures").innerHTML = lignes.map(l =>
     `<div class="rap-lec" style="border-left-color:${COULEURS_NIVEAU[l.r.couleur]}">
        <b>${l.v}</b> <span style="display:inline;font-size:8.5pt">${l.e}</span>
-       <span><b style="font-size:9.5pt">${l.n}</b> · ${l.s} : ${l.r.libelle.toLowerCase()}</span>
+       <span><b style="font-size:9.5pt">${l.n}</b> · ${l.s}${ponctuation(":")}${l.r.libelle.toLowerCase()}</span>
        <span>${l.r.action}</span>
      </div>`).join("");
 
   const parNiveau = s.parNiveau.filter(n => n.part > 0.001);
-  $("#rapSynthese").innerHTML = `
-    <h2>Synthèse de la séquence · ${M.levage ? "REBA" : M.nom}</h2>
+  $("#rapSynthese").innerHTML = photo
+    ? `<h2>${T("rap.posture", { m: nomMethode })}</h2><p>${T("rap.posturePhoto")}</p>`
+    : `
+    <h2>${T("rap.synthese", { m: nomMethode })}</h2>
     <div class="rap-stats">
-      <div><b>${s.median}</b><span>Score médian : la posture habituelle</span></div>
-      <div><b>${s.max}</b><span>Pire score, à ${s.pire.t.toFixed(1).replace(".", ",")} s</span></div>
-      <div><b>${s.p90}</b><span>9<sup>e</sup> décile</span></div>
-      <div><b>${a.images.length}</b><span>Images évaluées</span></div>
+      <div><b>${s.median}</b><span>${T("r.median")}</span></div>
+      <div><b>${s.max}</b><span>${T("r.pire", { t: pireA })}</span></div>
+      <div><b>${s.p90}</b><span>${T("rap.decile")}</span></div>
+      <div><b>${a.images.length}</b><span>${T("r.images")}</span></div>
     </div>
     <div class="rap-barres">${parNiveau.map(n =>
       `<i style="width:${(n.part * 100).toFixed(1)}%;background:${COULEURS_NIVEAU[n.couleur]}"></i>`).join("")}</div>
-    <p class="rap-legende">${parNiveau.map(n =>
-      `${n.libelle} ${Math.round(n.part * 100)} %`).join(" · ")}</p>
+    <p class="rap-legende">${parNiveau.map(n => `${n.libelle} ${pourcent(n.part)}`).join(" · ")}</p>
     <p class="rap-legende">${el.conclusion.textContent}</p>`;
-  if (photo) $("#rapSynthese").innerHTML = `<h2>Posture analysée · ${M.nom}</h2><p>Une seule photo : aucune durée d'exposition ni répétition ne peut être déduite de cette image.</p>`;
 
   const r = pire.resultat;
   const lignesSeg = (M.levage ? METHODES.reba : M).lignes;
+  const entetes = cles => `<thead><tr>${cles.map(c => `<th>${T(c)}</th>`).join("")}</tr></thead>`;
   $("#rapDetail").innerHTML = `
-    <h2>${photo ? "Détail de la posture analysée" : "Décomposition à l'instant retenu"}</h2>
-    <table><thead><tr><th>Segment</th><th>Angle mesuré</th><th>Score</th><th>État</th></tr></thead>
+    <h2>${T(photo ? "rap.detailPhoto" : "rap.detail")}</h2>
+    <table>${entetes(["p.segment", "rap.angleMesure", "p.score", "p.etat"])}
     <tbody>${lignesSeg.map(l => {
       const seg = r.segments[l.cle]; if (!seg) return "";
       const v = l.cle === "jambes" && pire.avertissements?.includes("jambes") ? null : l.angle(pire.angles);
-      return `<tr><td>${l.nom}</td>
-        <td>${Number.isFinite(v) ? Math.round(v) + " ° " + l.unite.replace("° ", "") : "déclaré"}</td>
+      return `<tr><td>${T("seg." + l.cle)}</td>
+        <td>${Number.isFinite(v) ? `${Math.round(v)} ° ${T("u." + l.unite)}` : T("r.declare")}</td>
         <td>${seg.cote} / ${seg.max}</td>
         <td>${ETIQUETTES_SEVERITE[severite(seg.cote, seg.max)]}</td></tr>`;
     }).join("")}</tbody></table>
-    ${niosh ? `<h2>Levage : équation révisée du NIOSH</h2>
-      <table><thead><tr><th>Multiplicateur</th><th>Mesure</th><th>Valeur</th></tr></thead><tbody>
+    ${niosh ? `<h2>${T("rap.levage")}</h2>
+      <table>${entetes(["p.multiplicateur", "p.mesure", "p.valeur"])}<tbody>
       ${Object.entries(niosh.multiplicateurs).map(([k, m]) =>
-        `<tr><td>${ETIQ_MULT[k]}</td><td>${k === "HM" ? Math.round(lireReperes()[niosh.gouverne].H) + " cm du corps"
-          : k === "VM" ? "mains à " + Math.round(lireReperes()[niosh.gouverne].V) + " cm"
-          : k === "DM" ? Math.round(niosh.D) + " cm de déplacement"
-          : k === "AM" ? Math.round(lireReperes()[niosh.gouverne].A) + "° de torsion"
-          : k === "FM" ? $("#frequence").value + "/min" : $("#priseNiosh").selectedOptions[0].text.split(" : ")[0]}</td>
-        <td>${m.valeur.toFixed(2).replace(".", ",")}</td></tr>`).join("")}
+        `<tr><td>${ETIQ_MULT[k]}</td><td>${mesureDuMultiplicateur(k, niosh)}</td>
+        <td>${nombre(m.valeur, 2)}</td></tr>`).join("")}
       </tbody></table>
-      <p class="rap-legende">Poids limite recommandé ${niosh.plr.toFixed(1).replace(".", ",")} kg
-      pour ${niosh.poids} kg manipulés.</p>` : ""}`;
+      <p class="rap-legende">${T("rap.plr", { plr: nombre(niosh.plr, 1), poids: nombre(niosh.poids) })}</p>` : ""}`;
 
   const p = a.params;
+  const activite = [p.statique && "statique", p.repete && "repete", p.instable && "instable"]
+    .filter(Boolean).map(c => T("rap." + c)).join(", ");
   $("#rapPied").innerHTML = `
-    <b>Visibilité des repères :</b> ${texteHTML(decrireQualite(pire, { demo }).titre)}.
-    ${texteHTML(decrireQualite(pire, { demo }).avertissements.join(" "))}<br>
-    <b>Paramètres déclarés :</b> charge ${p.chargeKg || 0} kg ·
-    prise ${["bonne", "correcte", "mauvaise", "inacceptable"][p.prise || 0]} ·
-    ${[p.statique && "posture tenue", p.repete && "geste répété", p.instable && "amplitude brusque"]
-      .filter(Boolean).join(", ") || "activité non majorée"} ·
-    côté ${p.cote === "auto" ? "automatique" : p.cote === "G" ? "gauche" : "droit"}.<br>
-    <b>Portée et limites :</b> Les angles sont mesurés sur une estimation de pose à partir d'une
-    seule caméra. La charge, la prise et la nature de l'activité sont déclarées par l'observateur, non
-    mesurées. Le score du poignet est le moins fiable. Une évaluation reste un jugement professionnel :
-    cet outil l'accélère et la rend reproductible, il ne la remplace pas.<br>
-    <b>Méthodes :</b> REBA : Hignett &amp; McAtamney, Applied Ergonomics 31 (2000).
-    RULA : McAtamney &amp; Corlett, Applied Ergonomics 24 (1993).
-    NIOSH : Waters, Putz-Anderson, Garg &amp; Fine, Ergonomics 36 (1993).`;
+    <b>${T("rap.visibilite")}</b> ${texteHTML(visibilite)}. ${texteHTML(avertissements.join(" "))}<br>
+    <b>${T("rap.parametres")}</b> ${T("rap.charge", { v: nombre(p.chargeKg || 0) })} · ${T("rap.prise" + (p.prise || 0))} ·
+    ${activite || T("rap.sansActivite")} · ${T({ G: "rap.coteG", D: "rap.coteD" }[p.cote] || "rap.coteAuto")}.<br>
+    <b>${T("rap.portee")}</b> ${T("rap.porteeTexte")}<br>
+    <b>${T("rap.methodes")}</b> REBA${ponctuation(":")}Hignett &amp; McAtamney, Applied Ergonomics 31 (2000).
+    RULA${ponctuation(":")}McAtamney &amp; Corlett, Applied Ergonomics 24 (1993).
+    NIOSH${ponctuation(":")}Waters, Putz-Anderson, Garg &amp; Fine, Ergonomics 36 (1993).`;
   return true;
 }
 
@@ -1523,23 +1443,30 @@ el.imprimer.addEventListener("click", async () => {
   const tAvant = etat.t;
   etat.rapportEnCours = true;
   etat.lecture = false;
-  el.lecture.textContent = "Lecture";
   el.video.pause();
   cancelAnimationFrame(etat.horlogeDemo);
   majInterface();
-  el.imprimer.textContent = "Préparation…";
   try {
     if (await preparerRapport()) window.print();
   } finally {
     etat.rapportEnCours = false;
     etat.t = tAvant;
-    el.imprimer.textContent = "Rapport PDF";
     /* Remettre la vidéo là où l'utilisateur l'avait laissée. */
     if (etat.mode === "video") { el.video.currentTime = etat.t; dessinerInstant(etat.t); }
     majInterface();
   }
 });
 window.addEventListener("resize", () => etat.analyse && dessinerInstant(etat.t));
+
+/* Passer d'une langue à l'autre sans perdre la vidéo ni l'analyse. Un clic avec Ctrl ou Cmd
+   ouvre l'autre page, comme n'importe quel lien. */
+document.querySelectorAll(".langues a").forEach(a => a.addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  try { localStorage.setItem("tms_lang", a.lang); } catch (_) { /* navigation privée : le lien suffit */ }
+  changerLangue(a.lang);
+  history.replaceState(null, "", a.href);
+}));
 
 initialiserParcours();
 majSorties();
