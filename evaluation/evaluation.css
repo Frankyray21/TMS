@@ -449,7 +449,7 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 .ev-debut-cta{margin:.2rem 0 1.4rem;max-width:420px}
 #evaluation,.ev-plan,.ev-corps,.ev-facteurs{scroll-margin-top:118px}
 .ev-main .sim-page .sim-bilan{scroll-margin-top:124px}
-.pl-facteur{scroll-margin-top:130px}
+.pl-facteur,.pl-ident{scroll-margin-top:130px}
 #form-sim{scroll-margin-top:130px}
 .bl-zone-puce,#sim-voir-bilan,.sim-boutons #sim-raz{min-height:44px}
 /* bilan court : diapos repliées */
@@ -744,7 +744,7 @@ html{scroll-padding-bottom:110px}
   .mini-risque{order:10;flex:0 1 auto}
   .ev-suite{padding-top:.3rem;padding-bottom:calc(.3rem + env(safe-area-inset-bottom))}
   .ev-suite-b{min-height:44px;padding:.3rem 1.1rem;font-size:.95rem}
-  #evaluation,.ev-plan,.ev-corps,.ev-facteurs,.bl-suite,.ev-rien-c,.pl-facteur,#form-sim,.bl-panneau,.bl .sb-conseil,.ev-main .sim-page .sim-bilan{scroll-margin-top:40px}
+  #evaluation,.ev-plan,.ev-corps,.ev-facteurs,.bl-suite,.ev-rien-c,.pl-facteur,.pl-ident,#form-sim,.bl-panneau,.bl .sb-conseil,.ev-main .sim-page .sim-bilan{scroll-margin-top:40px}
   html{scroll-padding-bottom:64px}
   .ev-body .pwa-toast{top:calc(58px + env(safe-area-inset-top))}
   .ev-body .pwa-install{bottom:calc(4.2rem + env(safe-area-inset-bottom))}

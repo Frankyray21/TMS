@@ -85,8 +85,8 @@ test('plan et PDF reçus : « Transmis », la copie du PDF est libérée', async
 const { app } = require('./page-simulee.cjs');
 const ALICE = { name: 'Alice Gagnon', empId: 'recALICE' }, BRUNO = { name: 'Bruno Roy', empId: 'recBRUNO' };
 const TEXTES = {
-  fr: { relie: /Relié à la liste des employés/, pasToi: /Ce n'est pas toi/, inactif: /30 minutes sans activité/, session: /Quelqu'un vient de s'identifier/ },
-  en: { relie: /Linked to the employee list/, pasToi: /Not you/, inactif: /30 minutes without activity/, session: /Someone has just signed in/ }
+  fr: { relie: /Relié à la liste des employés/, pasToi: /Ce n'est pas toi/, cestToi: /^Es-tu Alice Gagnon \? Ton plan sera enregistré à ce nom\.$/, inactif: /30 minutes sans activité/, session: /Quelqu'un vient de s'identifier/ },
+  en: { relie: /Linked to the employee list/, pasToi: /Not you/, cestToi: /^Are you Alice Gagnon\? Your plan will be saved under this name\.$/, inactif: /30 minutes without activity/, session: /Someone has just signed in/ }
 };
 function tablette(lang) {
   const o = { lang, stockage: new Map(), horloge: { t: Date.parse('2026-12-22T14:00:00Z') }, onglets: [], reseau: { ok: true } }, lignes = new Map();
@@ -111,7 +111,7 @@ for (const lang of ['fr', 'en']) {
     a.cocher('s-efforts', 's-postures', 's-douleur'); a.mesures(); a.ecrireNom('Alice Gagnon'); await a.enregistrer();
     assert.deepEqual(t.lignes(), [['Alice Gagnon', 'recALICE', 3]]);
     a.fermer(); t.identifier(BRUNO);
-    a = await t.ouvrir();
+    a = await t.ouvrir(); a.window.confirm = q => { throw new Error('question inutile : ' + q); };
     assert.deepEqual(a.coches(), [], 'les réponses d\'Alice, douleur comprise, ne sont plus là');
     assert.equal(a.nom(), 'Bruno Roy'); assert.match(a.aide(), T.relie); assert.match(a.bandeau(), T.session);
     assert.equal([...t.stockage].filter(([k]) => /^tms-(eval|plan)/.test(k) && k !== 'tms-plan-envois').some(([, v]) => /Alice|douleur/.test(v)), false);
@@ -147,6 +147,25 @@ for (const lang of ['fr', 'en']) {
     a = await t.ouvrir(); assert.deepEqual([a.nom(), a.coches()], ['', ['s-postures']], 'évaluation commencée par la personne suivante : pas au nom d\'Alice');
     a.mesures(); await a.enregistrer(); a.fini(); a.fermer();
     a = await t.ouvrir(); assert.equal(a.nom(), 'Alice Gagnon');
+  });
+
+  test(lang + ' : nom de la session revenu dans une app vidée : « es-tu … ? » avant d\'enregistrer ; un non n\'enregistre rien à ce nom', async () => {
+    for (const session of [ALICE, { name: 'Alice Gagnon', empId: '' }]) {   /* nom choisi dans la liste du site, ou tapé puis relié ici */
+      const t = tablette(lang), questions = []; let oui = false; t.identifier(session);
+      const ouvrir = async () => { const p = await t.ouvrir(); p.window.confirm = q => { questions.push(q); return oui; }; return p; };
+      let a = await ouvrir(); a.cocher('s-efforts'); a.mesures(); await a.enregistrer();
+      assert.deepEqual([questions, t.lignes().length], [[], 1], 'Alice vient de s\'identifier : pas de question');
+      a.fini(); a.fermer();
+      a = await ouvrir(); a.evenement('online'); await a.calme(); assert.match(a.aide(), T.relie);   /* liste relue : le nom tapé est relié, la question reste due */
+      a.cocher('s-douleur'); a.mesures(); await a.enregistrer();   /* la personne suivante n'a pas vu le nom */
+      assert.equal(questions.length, 1); assert.match(questions[0], T.cestToi);
+      assert.deepEqual(t.lignes(), [['Alice Gagnon', 'recALICE', 1]], 'rien au dossier d\'Alice');
+      assert.deepEqual([a.nom(), a.coches()], ['', ['s-douleur']], 'ses réponses restent, son nom est à écrire');
+      a.ecrireNom('Bruno Roy'); await a.enregistrer(); a.fini(); a.fermer();
+      assert.deepEqual([questions.length, t.lignes()], [1, [['Alice Gagnon', 'recALICE', 1], ['Bruno Roy', 'recBRUNO', 1]]]);
+      a = await ouvrir(); a.cocher('s-efforts', 's-postures'); a.mesures(); oui = true; await a.enregistrer(); await a.enregistrer();
+      assert.deepEqual([questions.length, t.lignes()[2][0], t.lignes()[2][2]], [2, 'Alice Gagnon', 2], 'Alice elle-même : un oui suffit');
+    }
   });
 
   test(lang + ' : 30 minutes sans activité effacent encore les réponses, page ouverte ou rouverte', async () => {

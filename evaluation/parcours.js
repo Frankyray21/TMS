@@ -118,7 +118,7 @@
     else if (e === 1) { txt = T.plan; action = function () { aller(secPlan); }; }
     else if (p.enregistre) { txt = T.fini; action = function () { var f = secPlan.querySelector(".pl-fini"); if (f) f.click(); }; }
     else if (!p.mesures) { txt = T.mesure; action = function () { aller(secPlan); }; }
-    else if (!p.signe && !sigVu) { txt = T.signe; action = function () { sigVu = true; var s = secPlan.querySelector(".pl-sigs"); if (s) s.scrollIntoView({ block: "center" }); demande(); }; }
+    else if (!p.signe && !sigVu) { txt = T.signe; action = function () { sigVu = true; var s = secPlan.querySelector(".pl-ident"); if (s) s.scrollIntoView({ block: "start" }); demande(); }; }   /* le nom d'abord, bien en vue, puis les signatures */
     else { txt = T.enreg; action = function () { var s = secPlan.querySelector(".pl-enregistrer"); if (s && !s.disabled) s.click(); }; }
     /* tout en haut, le bouton « Commencer » de la page est déjà à l'écran : pas de doublon */
     var vue = function (sel) { var x = document.querySelector(sel), r = x ? x.getBoundingClientRect() : null; return !!(r && r.bottom > 0 && r.top < (window.innerHeight || 0)); };

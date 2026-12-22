@@ -42,6 +42,7 @@
     nomL: "Your name (optional)", anonyme: "Anonymous",
     nomPh: "Start typing your name…",
     nomRelie: "✓ Linked to the employee list", pasToi: "Not you? Change the name.",
+    cestToi: function (n) { return "Are you " + n + "? Your plan will be saved under this name."; },
     enreg: "✓ PDF ready on this device.",
     pdfErreur: "The PDF could not be created on this device. Try again, or use Share.",
     ENV: {
@@ -113,6 +114,7 @@
     nomL: "Ton nom (facultatif)", anonyme: "Anonyme",
     nomPh: "Commence à taper ton nom…",
     nomRelie: "✓ Relié à la liste des employés", pasToi: "Ce n'est pas toi ? Change le nom.",
+    cestToi: function (n) { return "Es-tu " + n + " ? Ton plan sera enregistré à ce nom."; },
     enreg: "✓ PDF prêt sur l'appareil.",
     pdfErreur: "Le PDF n'a pas pu être créé sur cet appareil. Réessaie, ou utilise Partager.",
     ENV: {
@@ -1134,7 +1136,7 @@
     var t = plat(identite.name);
     var memes = employes.liste.filter(function (r) { return plat(r.name) === t; });
     if (memes.length !== 1) return false;
-    identite = { name: memes[0].name, empId: memes[0].id, manual: false, session: identite.session };  /* orthographe de la liste */
+    identite = { name: memes[0].name, empId: memes[0].id, manual: false, session: identite.session, averifier: identite.averifier };  /* orthographe de la liste */
     ecrire(CLE_IDENT, identite); majAideNom(); if (typeof rendreEnvoi === "function") rendreEnvoi();
     return true;
   }
@@ -1595,6 +1597,17 @@
 
   function enregistrer() {
     var nom = (champNom && champNom.value || "").replace(/\s+/g, " ").trim();
+    /* Nom de la session revenu dans une app vidée (« J'ai fini », longue absence) : l'appareil a pu changer de mains.
+       Une question avant d'enregistrer : sans elle, ce plan irait au dossier de la personne d'avant. */
+    if (nom && identite.averifier) {
+      if (!window.confirm(T.cestToi(nom))) {
+        identite = { name: "", empId: "", manual: false, anonyme: true }; ecrire(CLE_IDENT, identite);
+        champNom.value = ""; majAideNom(); rendreEnvoi();
+        champNom.scrollIntoView({ block: "center" }); champNom.focus({ preventScroll: true });
+        return;
+      }
+      delete identite.averifier;
+    }
     /* le nom est facultatif : sans nom, le plan est enregistré et envoyé comme « Anonyme », sans lien à un dossier */
     var anonyme = !nom;
     if (anonyme) identite = { name: "", empId: "", manual: false, anonyme: true };
@@ -1822,6 +1835,8 @@
     var s = sessionSite();
     if (!s || (s.since && s.since === sessionFinie)) return;
     var avant = { name: identite.name, employeeId: identite.empId }, lui = { name: s.name, employeeId: s.empId };
+    /* app vidée, puis nom repris d'une session plus ancienne que le dernier geste : à vérifier avant d'enregistrer */
+    var averifier = !sessionRecente(s) && (!identite.name || !!identite.averifier);
     if (identite.name && memePersonne(avant, lui)) {
       /* même personne : le dossier choisi ou le nom corrigé ensuite sur le site est repris, sauf si son plan est déjà enregistré */
       if (identite.empId || lireFile()[lire(CLE_REF, "")] || !(s.empId || identite.session && s.name !== identite.name)) return;
@@ -1833,6 +1848,7 @@
       if (reponses) avisSession = bandeau(T.avisSession);
     }
     identite = { name: String(s.name), empId: String(s.empId || ""), manual: !s.empId, session: s.since || "site" };
+    if (averifier) identite.averifier = true;
     ecrire(CLE_IDENT, identite);
     if (champNom) champNom.value = identite.name;
     majAideNom(); rendreEnvoi();
