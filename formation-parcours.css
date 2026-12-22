@@ -65,3 +65,7 @@
 .fg-zoom{position:fixed;inset:0;z-index:2200;overflow:auto;overscroll-behavior:contain;background:#000}
 .fg-zoom img{display:block;width:max(100%,1000px);height:auto}
 .fg-zoom-x{position:fixed;z-index:1;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-height:48px;padding:0 1.1rem;border-radius:999px;border:1px solid #64748b;background:#111c2e;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+
+/* Corps 3D : pastilles cachées et message tant que le modèle n'est pas affiché. */
+.corps-3d-etat{margin:0 0 .8rem;padding:.7rem 1rem;border:1px solid #334155;border-radius:10px;background:#0d1320;color:#e2e8f0;font-size:1rem;text-align:center}
+.fg-kb .corps-3d:not(.mv-ready) .hotspot3d{visibility:hidden;animation:none}

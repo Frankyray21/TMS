@@ -173,3 +173,19 @@ for (const [langue, mot] of [['fr', 'Agrandir'], ['en', 'Enlarge']]) {
     assert.ok(vues >= 9, 'diapos : ' + vues);
   });
 }
+
+/* Corps 3D : un message pendant le chargement et en cas d'échec, jamais un cadre vide avec des pastilles empilées. */
+for (const [langue, attend, echec] of [['fr', 'Chargement du modèle 3D', 'ne s\'affiche pas'], ['en', 'Loading the 3D model', 'is not showing']]) {
+  test(`${langue} : le corps 3D dit s'il charge ou s'il ne s'affiche pas`, () => {
+    const { f } = formation(langue);
+    assert.match(f.renderCustom({ custom: 'cZones' }), new RegExp('id="corps3dEtat" role="status">' + attend));
+    const source = fs.readFileSync(path.join(__dirname, '..', langue === 'fr' ? 'formation-guidee.js' : 'formation-guidee.en.js'), 'utf8');
+    const code = /  function etatModele\(pret\) \{[\s\S]*?\n  \}/.exec(source)[0];
+    const msg = { hidden: false, textContent: attend }, classes = {};
+    const etat = new Function('document', code + '; return etatModele;')({
+      querySelector: () => ({ classList: { toggle: (c, oui) => { classes[c] = oui; } } }), getElementById: () => msg
+    });
+    etat(true); assert.deepEqual([classes['mv-ready'], msg.hidden], [true, true]);
+    etat(false); assert.deepEqual([classes['mv-ready'], msg.hidden], [false, false]); assert.ok(msg.textContent.includes(echec));
+  });
+}

@@ -942,7 +942,7 @@
       return '<button type="button" class="fg-zone-chip' + (vu ? ' vu' : '') + '" data-zone="' + z.z + '"><span class="zc-ico">' + z.icone + '</span>' + esc(z.nom) + '<span class="zc-check" aria-hidden="true">✓</span></button>';
     }).join('');
     return '<div class="fg-kb"><p class="lead">Underground, the most exposed areas range from the neck to the ankles. <strong style="color:#e2e8f0">Rotate the 3D model</strong> and display the structures (muscles, bones, joints, nerves):</p>'
-      + '<div class="corps-3d"><model-viewer id="corps3d" src="' + MODEL_SRC + '" loading="eager" reveal="auto" alt="3D anatomical model: rotate it to explore the at-risk areas" camera-controls touch-action="pan-y" interaction-prompt="none" auto-rotate environment-image="neutral" tone-mapping="aces" shadow-intensity="0.85" shadow-softness="0.75" exposure="1.05" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" style="width:100%;max-width:560px;height:min(64vh,560px)">' + hot + '</model-viewer>'
+      + '<p class="corps-3d-etat" id="corps3dEtat" role="status">Loading the 3D model…</p><div class="corps-3d"><model-viewer id="corps3d" src="' + MODEL_SRC + '" loading="eager" reveal="auto" alt="3D anatomical model: rotate it to explore the at-risk areas" camera-controls touch-action="pan-y" interaction-prompt="none" auto-rotate environment-image="neutral" tone-mapping="aces" shadow-intensity="0.85" shadow-softness="0.75" exposure="1.05" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" style="width:100%;max-width:560px;height:min(64vh,560px)">' + hot + '</model-viewer>'
       + '<div class="corps-layers" role="group" aria-label="Body structures to display"><p class="cl-title">Structures</p>' + layers + '</div>'
       + '<p class="corps-3d-note corps-3d-note-lg">Rotate the body, display the structures, then <strong>click an area</strong> to open its card.</p></div>'
       + '<div class="fg-zone-pick"><p class="fg-zone-pick-t">The most affected body areas: click an area to see the frequent MSDs and the good reflexes. <span class="fg-zone-prog" id="fgZoneProg"></span></p><div class="fg-zone-chips">' + chips + '</div></div>'
@@ -1187,16 +1187,24 @@
       document.head.appendChild(s);
     }
   }
+  /* Tant que le corps 3D n'est pas affiché, ses pastilles sont cachées (elles s'empileraient dans un
+     coin) et un message dit ce qui se passe. La liste des zones sous le cadre marche toujours. */
+  function etatModele(pret) {
+    var cadre = document.querySelector('.corps-3d'), msg = document.getElementById('corps3dEtat');
+    if (cadre) cadre.classList.toggle('mv-ready', pret);
+    if (msg) { msg.hidden = pret; if (!pret) msg.textContent = 'The 3D model is not showing. Pick an area in the list below the frame.'; }
+  }
   function initModel() {
     ensureModelViewer();
     if (mvInterval) clearInterval(mvInterval);
-    var tries = 0;
+    var tries = 0, mv0 = document.getElementById('corps3d');
+    if (mv0) mv0.addEventListener('error', function () { etatModele(false); });
     // attend que le modèle soit chargé, applique les calques UNE fois, puis s'arrête
     // (avant : ré-application de tous les matériaux toutes les 700 ms, indéfiniment)
     mvInterval = setInterval(function () {
       var mv = document.getElementById('corps3d');
-      if (mv && mv.model) { applyLayers(); clearInterval(mvInterval); mvInterval = null; }
-      else if (++tries > 90) { clearInterval(mvInterval); mvInterval = null; } // ~1 min : modèle jamais chargé, on abandonne
+      if (mv && mv.model) { applyLayers(); etatModele(true); clearInterval(mvInterval); mvInterval = null; }
+      else if (++tries > 90) { etatModele(false); clearInterval(mvInterval); mvInterval = null; } // ~1 min : modèle jamais chargé, on abandonne
     }, 700);
   }
   function toggleLayer(mat) {
