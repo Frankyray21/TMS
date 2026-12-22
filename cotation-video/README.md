@@ -18,9 +18,10 @@ Les deux sont calculées à chaque image : basculer de l'une à l'autre ne relan
 rien. RULA plafonne sa cote de force à 10 kg — un avis le signale quand la
 charge déclarée dépasse ce seuil.
 
-**Projet distinct du site de formation TMS.** Il vit dans ce dépôt pour ne pas
-être perdu, mais il est exclu du déploiement (voir `.github/workflows/deploy-pages.yml`)
-et n'est lié depuis aucune page du site.
+**Outil distinct du site de formation TMS.** Il est publié avec le site
+(`.github/workflows/deploy-pages.yml` ne l'exclut pas) et lié au bas
+de l'accueil, en français et en anglais, avec la mention « bêta ». Il n'entre pas
+dans le cache hors ligne du site : il demande du réseau.
 
 ---
 
