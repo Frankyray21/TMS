@@ -77,3 +77,16 @@ for (const f of ["formation-guidee.js", "formation-guidee.en.js"]) {
     for (const q of quiz(f)) assert.doesNotMatch(JSON.stringify(q), /[—–]/, q.ou);
   });
 }
+
+/* Durée de l'autoévaluation : l'affiche promettait 2 minutes, le premier écran en annonçait 10, sans dire pourquoi. */
+test("durée annoncée : cocher prend 2 minutes, avec le plan environ 10, partout pareil", () => {
+  for (const f of ["evaluation/index.html", "evaluation/index.en.html"]) {
+    const s = lire(f), choix = s.match(/ev-choix-eval[\s\S]*?class="ev-choix-m">([^<]+)</)[1];
+    assert.match(choix, /(Cocher|Checking)\s?: 2 min · (avec le plan|with the plan)\s?: (environ|about) 10 min/, f);
+    assert.match(s, /(Cocher prend 2 minutes ; avec le plan, environ 10|Checking takes 2 minutes; with the plan, about 10)\./, f);
+  }
+  /* 10 minutes ne s'annonce jamais sans le plan */
+  for (const f of ["evaluation/index.html", "evaluation/index.en.html", "evaluation/manifest.webmanifest", "evaluation/manifest.en.webmanifest", "evaluation/evaluation.js", "evaluation/affiche.html", "index.html", "index.en.html", "formation.html", "formation.en.html"]) {
+    for (const m of lire(f).matchAll(/(?:environ|about) 10\b/gi)) assert.match(lire(f).slice(Math.max(0, m.index - 40), m.index + 30), /plan/, f);
+  }
+});

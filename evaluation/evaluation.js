@@ -254,7 +254,7 @@
     natif.addEventListener("click", function () {
       navigator.share({
         title: EN ? "MSD self-assessment" : "Autoévaluation TMS",
-        text: EN ? "MSD self-assessment: assess your workstation in 2 minutes." : "Autoévaluation TMS : évalue ton poste de travail en 2 minutes.",
+        text: EN ? "MSD self-assessment: assess your workstation in 2 minutes (about 10 with the action plan)." : "Autoévaluation TMS : évalue ton poste de travail en 2 minutes (environ 10 avec le plan d'action).",
         url: URL_APP
       }).catch(function () {});
     });
