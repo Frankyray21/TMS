@@ -71,3 +71,9 @@ test("« Les bons réflexes » : le bas de la fenêtre mène à la partie qui le
     assert.match(lire(cible), /id="reflexes"/, page + " -> " + cible);
   }
 });
+
+for (const f of ["formation-guidee.js", "formation-guidee.en.js"]) {
+  test(f + " : le quiz, sa correction et sa source s'écrivent sans tiret long", () => {
+    for (const q of quiz(f)) assert.doesNotMatch(JSON.stringify(q), /[—–]/, q.ou);
+  });
+}

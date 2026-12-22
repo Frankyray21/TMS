@@ -27,15 +27,15 @@
       ],
       quiz: [
         { q: "In most cases, an MSD is…", options: ["A sudden, one-time accident", "An injury that sets in gradually", "A contagious disease"], answer: 1,
-          explain: "An MSD rarely comes from one single movement. It builds up little by little, when the effort goes beyond what your body can recover from.", ref: "CNESST – MSDs (2023)" },
+          explain: "An MSD rarely comes from one single movement. It builds up little by little, when the effort goes beyond what your body can recover from.", ref: "CNESST, MSDs (2023)" },
         { q: "Which body area is most often affected in workers?", options: ["The fingertips", "The lower back (low-back pain)", "The ears"], answer: 1,
-          explain: "The lower back is by far the most affected area. Material handling, awkward postures and repeated efforts all concentrate there.", ref: "INSPQ – Overview of MSDs" },
+          explain: "The lower back is by far the most affected area. Material handling, awkward postures and repeated efforts all concentrate there.", ref: "INSPQ, Overview of MSDs" },
         { q: "Among these injuries, which one is an MSD?", options: ["Shoulder tendinitis", "A fracture from a fall", "A cut"], answer: 0,
-          explain: "Tendinitis, bursitis, low-back pain and carpal tunnel syndrome are MSDs. A fracture or a cut is an accidental injury, not an MSD.", ref: "CNESST – MSDs (2023)" },
+          explain: "Tendinitis, bursitis, low-back pain and carpal tunnel syndrome are MSDs. A fracture or a cut is an accidental injury, not an MSD.", ref: "CNESST, MSDs (2023)" },
         { q: "Carpal tunnel syndrome is…", options: ["An inflammation of the knee", "A compression of the median nerve at the wrist", "A pain in the neck"], answer: 1,
-          explain: "At the wrist, the median nerve passes through a narrow tunnel. Repeated movements and forced postures squeeze it. The hand tingles and loses strength.", ref: "INSPQ – Upper-limb MSD fact sheets" },
+          explain: "At the wrist, the median nerve passes through a narrow tunnel. Repeated movements and forced postures squeeze it. The hand tingles and loses strength.", ref: "INSPQ, Upper-limb MSD fact sheets" },
         { q: "Why should you act at the very first sign of discomfort?", options: ["To get paid more", "Because an early injury is easier to deal with than an established one", "Because it's mandatory every day"], answer: 1,
-          explain: "The longer the pain lasts, the more it becomes chronic and slow to recover from. Acting early (reporting it, adjusting the workstation) prevents lasting injury.", ref: "CNESST – MSD prevention" }
+          explain: "The longer the pain lasts, the more it becomes chronic and slow to recover from. Acting early (reporting it, adjusting the workstation) prevents lasting injury.", ref: "CNESST, MSD prevention" }
       ] },
     { id: 'charge', num: '02', title: 'Fatigue & load',
       notions: [
@@ -52,19 +52,19 @@
       ],
       quiz: [
         { q: "The Borg scale is used to…", options: ["Measure the exact weight of a load", "Count the number of breaks in your shift", "Estimate the intensity of the effort you feel"], answer: 2,
-          explain: "The Borg scale rates the effort you feel, from “no effort” to “maximal effort”. It is a simple marker to use during a task.", ref: "INSPQ – Assessing physical load" },
+          explain: "The Borg scale rates the effort you feel, from “no effort” to “maximal effort”. It is a simple marker to use during a task.", ref: "INSPQ, Assessing physical load" },
         { q: "On the effort scale, at what level should you lighten the load or take a break?", options: ["When the effort stays “hard” for a good while", "Only at maximal effort, when you can't take any more", "As soon as it gets a bit more than “very easy”"], answer: 0,
-          explain: "Between “easy” and “somewhat hard”, you can keep going (green/yellow zones). Past “hard” (orange/red zones), the risk climbs fast: you need to lighten up, take a micro-break or alternate.", ref: "INSPQ – Physical work load" },
+          explain: "Between “easy” and “somewhat hard”, you can keep going (green/yellow zones). Past “hard” (orange/red zones), the risk climbs fast: you need to lighten up, take a micro-break or alternate.", ref: "INSPQ, Physical work load" },
         { q: "A tired muscle…", options: ["Works as usual, fatigue changes nothing", "Being warmer, it protects the joint even better", "Supports the joint less well and gets injured more easily"], answer: 2,
-          explain: "A tired muscle supports and cushions less well: it protects what surrounds it less, and injury becomes more likely.", ref: "INSPQ – Muscle fatigue" },
+          explain: "A tired muscle supports and cushions less well: it protects what surrounds it less, and injury becomes more likely.", ref: "INSPQ, Muscle fatigue" },
         { q: "Which habits help limit fatigue over a shift?", multi: true, answers: [0, 1, 3], options: ["Taking regular micro-breaks", "Varying tasks and postures", "Giving it everything at the start of the shift to finish sooner", "Moving and hydrating between efforts", "Holding the same position as long as possible"],
-          explain: "Micro-breaks, varying tasks and postures, hydration and small movements spread the load and delay fatigue. Going all out or staying frozen does the opposite.", ref: "CNESST – Work organization" },
+          explain: "Micro-breaks, varying tasks and postures, hydration and small movements spread the load and delay fatigue. Going all out or staying frozen does the opposite.", ref: "CNESST, Work organization" },
         { q: "How often should you take micro-breaks to relax the muscles?", options: ["A single long break in the middle of the shift is enough", "A few seconds (15 to 30 s), 3 to 4 times an hour", "A full five minutes, once an hour"], answer: 1,
-          explain: "Micro-breaks of 15 to 30 seconds, 3 to 4 times an hour, are enough. Your muscles relax and your blood keeps moving, without breaking your rhythm.", ref: "CNESST – Control measures" },
+          explain: "Micro-breaks of 15 to 30 seconds, 3 to 4 times an hour, are enough. Your muscles relax and your blood keeps moving, without breaking your rhythm.", ref: "CNESST, Control measures" },
         { q: "Sitting or standing without moving for a long time…", options: ["Is restful for the muscles since you're not moving", "Carries no risk as long as you don't carry a load", "Is tiring too: staying frozen is a static load"], answer: 2,
-          explain: "Staying still tenses the muscles and slows blood flow. Changing position every 20 to 30 minutes reduces the tension.", ref: "INSPQ – Static postures" },
+          explain: "Staying still tenses the muscles and slows blood flow. Changing position every 20 to 30 minutes reduces the tension.", ref: "INSPQ, Static postures" },
         { q: "How do the discs in your spine get nourished, mainly?", options: ["By staying very still so as not to wear them out", "Through movement, which varies the pressure and circulates water and nutrients through them", "Mainly by drinking a lot of water during the shift"], answer: 1,
-          explain: "The discs have no blood vessels. They feed by “pumping”: moving brings in water, nutrients and oxygen. A pressure that never changes starves and weakens them.", ref: "INSPQ – The spine and intervertebral discs" }
+          explain: "The discs have no blood vessels. They feed by “pumping”: moving brings in water, nutrients and oxygen. A pressure that never changes starves and weakens them.", ref: "INSPQ, The spine and intervertebral discs" }
       ] },
     { id: 'sommeil', num: '03', title: 'Sleep & recovery',
       notions: [
@@ -76,17 +76,17 @@
       ],
       quiz: [
         { q: "You finish a shift after staying awake for about 17 hours straight. Your alertness level is…", options: ["About the same as at the start of your shift", "Comparable to a blood alcohol level of about 0.05", "Intact as long as you stay on your feet and active"], answer: 1,
-          explain: "After about 17 h awake, your alertness drops as it does with a blood alcohol level of about 0.05. Your reflexes and judgment slow down. The risk of a wrong move climbs.", ref: "INSPQ – Fatigue and alertness" },
+          explain: "After about 17 h awake, your alertness drops as it does with a blood alcohol level of about 0.05. Your reflexes and judgment slow down. The risk of a wrong move climbs.", ref: "INSPQ, Fatigue and alertness" },
         { q: "How many hours of sleep should you aim for per 24-hour period to recover well?", options: ["4 to 5 h if you feel fine", "7 to 9 h", "Doesn't matter on weekdays, you catch up on the weekend"], answer: 1,
-          explain: "The target is 7 to 9 h per 24 h. Below that, the debt builds up and tissue repair happens poorly.", ref: "INSPQ – Sleep needs" },
+          explain: "The target is 7 to 9 h per 24 h. Below that, the debt builds up and tissue repair happens poorly.", ref: "INSPQ, Sleep needs" },
         { q: "Can you make up a week's accumulated fatigue with one big sleep-in?", options: ["Yes, a long morning wipes out the debt", "No, fatigue builds up like a debt that can't be cleared all at once", "Yes, as long as you have a coffee when you wake up"], answer: 1,
-          explain: "Fatigue can't be made up all at once: it behaves like a debt. Only enough regular sleep truly clears it.", ref: "INSPQ – Sleep debt" },
+          explain: "Fatigue can't be made up all at once: it behaves like a debt. Only enough regular sleep truly clears it.", ref: "INSPQ, Sleep debt" },
         { q: "After a night shift, which habits really protect your daytime sleep?", multi: true, answers: [0, 1, 3], options: ["A dark, quiet, cool room", "No caffeine in the 6 h before sleep", "Keeping the TV on for background noise", "Letting those around you know and turning off notifications", "Having a coffee right before going to bed"],
-          explain: "A dark, quiet, cool room feels like night. Cutting caffeine and notifications protects your sleep. The TV on and a coffee right before bed break it up.", ref: "INSPQ – Sleep and atypical schedules" },
+          explain: "A dark, quiet, cool room feels like night. Cutting caffeine and notifications protects your sleep. The TV on and a coffee right before bed break it up.", ref: "INSPQ, Sleep and atypical schedules" },
         { q: "Before a night shift, a good nap lasts…", options: ["2 to 3 hours", "20 to 30 minutes", "As long as possible"], answer: 1,
-          explain: "A nap of 20 to 30 min brings back your alertness. A longer one leads to deep sleep, and waking up is hard.", ref: "INSPQ – Napping and alertness" },
+          explain: "A nap of 20 to 30 min brings back your alertness. A longer one leads to deep sleep, and waking up is hard.", ref: "INSPQ, Napping and alertness" },
         { q: "When you wake up, to quickly boost your alertness, it's best to…", options: ["Stay in the dark for a while longer", "Expose yourself to bright light", "Take another short nap"], answer: 1,
-          explain: "Bright light tells your body it is time to be awake. Staying in the dark keeps you drowsy.", ref: "INSPQ – Light and the circadian rhythm" }
+          explain: "Bright light tells your body it is time to be awake. Staying in the dark keeps you drowsy.", ref: "INSPQ, Light and the circadian rhythm" }
       ] },
     { id: 'hygiene', num: '04', title: 'Healthy lifestyle',
       notions: [
@@ -97,15 +97,15 @@
       ],
       quiz: [
         { q: "When should you drink to stay well hydrated during the shift?", options: ["Only when you feel thirsty", "Regularly, before you even feel thirsty", "Only at meal breaks"], answer: 1,
-          explain: "Thirst is already a sign of dehydration: by then, you've already fallen behind. Drinking regularly, before you're thirsty, keeps the muscles performing.", ref: "CNESST – Thermal stress" },
+          explain: "Thirst is already a sign of dehydration: by then, you've already fallen behind. Drinking regularly, before you're thirsty, keeps the muscles performing.", ref: "CNESST, Thermal stress" },
         { q: "Why limit fast sugars (sugary drinks, candy) during the shift?", options: ["They hydrate less well than water but feed the muscle", "They don't provide lasting energy and they trigger cravings, fatigue and a drop in focus", "They replace a full meal with no downside"], answer: 1,
-          explain: "Fast sugar gives an energy spike followed by a crash: cravings, fatigue and loss of focus. It is the opposite of stable energy.", ref: "INSPQ – Nutrition and work" },
+          explain: "Fast sugar gives an energy spike followed by a crash: cravings, fatigue and loss of focus. It is the opposite of stable energy.", ref: "INSPQ, Nutrition and work" },
         { q: "Among these habits, which ones harm recovery or alertness?", multi: true, answers: [0, 2, 4], options: ["Smoking", "Regular physical activity", "Alcohol before sleep", "Good hydration", "Cannabis"],
-          explain: "Smoking reduces blood flow. Alcohol breaks up deep sleep. Cannabis slows your alertness and reflexes. Moving and drinking water, on the other hand, help you recover.", ref: "INSPQ – Healthy lifestyle habits" },
+          explain: "Smoking reduces blood flow. Alcohol breaks up deep sleep. Cannabis slows your alertness and reflexes. Moving and drinking water, on the other hand, help you recover.", ref: "INSPQ, Healthy lifestyle habits" },
         { q: "Smoking slows tissue healing because it…", options: ["Reduces blood flow to the tissues", "Increases muscle flexibility", "Improves deep sleep"], answer: 0,
-          explain: "Smoking reduces blood flow. The tissues get less oxygen and fewer nutrients. Injuries and muscles heal more slowly.", ref: "INSPQ – Tobacco and health" },
+          explain: "Smoking reduces blood flow. The tissues get less oxygen and fewer nutrients. Injuries and muscles heal more slowly.", ref: "INSPQ, Tobacco and health" },
         { q: "You work sitting for several hours straight. The best thing for your body is to…", options: ["Stay still to save your energy", "Move a little each hour to stay supple", "Wait until the end of the shift to stretch"], answer: 1,
-          explain: "Sitting for a long time stiffens the body. Short movements each hour keep you supple and the blood flowing. It works far better than a single stretch at the end of the shift.", ref: "INSPQ – Sedentary behaviour" }
+          explain: "Sitting for a long time stiffens the body. Short movements each hour keep you supple and the blood flowing. It works far better than a single stretch at the end of the shift.", ref: "INSPQ, Sedentary behaviour" }
       ] },
     { id: 'reflexes', num: '05', title: 'Good habits on the job',
       notions: [
@@ -121,15 +121,15 @@
       ],
       quiz: [
         { q: "To lift a load off the ground, you should…", options: ["Bend your back, legs straight", "Bend your knees, back in its natural position", "Twist your trunk as you lift"], answer: 1,
-          explain: "Bend your knees, keep your back in its natural position and the load close to your body. Your legs are stronger: they do the work. Not your lower back.", ref: "CNESST – Safe material handling" },
+          explain: "Bend your knees, keep your back in its natural position and the load close to your body. Your legs are stronger: they do the work. Not your lower back.", ref: "CNESST, Safe material handling" },
         { q: "When discomfort persists, the right thing to do is to…", options: ["Report it early", "Wait for it to get worse", "Say nothing"], answer: 0,
-          explain: "Reporting early helps adjust the workstation and act before an injury. It also protects co-workers exposed to the same risk.", ref: "CNESST – Reporting and prevention" },
+          explain: "Reporting early helps adjust the workstation and act before an injury. It also protects co-workers exposed to the same risk.", ref: "CNESST, Reporting and prevention" },
         { q: "Between pushing and pulling a heavy load, it's better to…", options: ["Pull, it's always safer", "Push using your body weight", "It doesn't matter, it's the same"], answer: 1,
-          explain: "Pushing uses your body weight and keeps your back in a neutral position. Pulling puts more strain on the shoulders and lower back.", ref: "INSPQ – Handling loads" },
+          explain: "Pushing uses your body weight and keeps your back in a neutral position. Pulling puts more strain on the shoulders and lower back.", ref: "INSPQ, Handling loads" },
         { q: "Working with your arms above your shoulders for a long time…", options: ["Rests the shoulders", "Increases the risk of a shoulder MSD", "Has no effect"], answer: 1,
-          explain: "Raised arms pull on the shoulder tendons and reduce their blood supply. It is a common cause of shoulder tendinitis.", ref: "INSPQ – Shoulder MSDs" },
+          explain: "Raised arms pull on the shoulder tendons and reduce their blood supply. It is a common cause of shoulder tendinitis.", ref: "INSPQ, Shoulder MSDs" },
         { q: "Who should you report a workstation-related discomfort to first?", options: ["No one, it'll pass", "Your supervisor", "Only if it's serious"], answer: 1,
-          explain: "The supervisor can adjust the task, the workstation or the equipment. Early reporting is part of prevention.", ref: "CNESST – OHS roles" }
+          explain: "The supervisor can adjust the task, the workstation or the equipment. Early reporting is part of prevention.", ref: "CNESST, OHS roles" }
       ] }
   ];
 

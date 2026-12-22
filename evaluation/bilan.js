@@ -297,7 +297,7 @@
     });
     ch.appendChild(fl);
     var axe = el("div", "bl-chrono-axe"); axe.setAttribute("aria-hidden", "true");
-    ["0", "4–6", "6", "9", "12", "18", "21+"].forEach(function (v) { axe.appendChild(el("span", null, v)); });
+    ["0", "4-6", "6", "9", "12", "18", "21+"].forEach(function (v) { axe.appendChild(el("span", null, v)); });
     ch.appendChild(axe);
     ch.appendChild(el("p", "bl-chrono-axe-l", C.axe));
     var bas = el("div", "bl-chrono-bas"), ul = el("ul", "bl-chrono-points");
