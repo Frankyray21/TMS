@@ -3,6 +3,10 @@
      https://frankyray21.github.io/TMS/evaluation/ (adresse qui ne doit jamais changer).
      Sans navigateur compatible (Chrome bloqué…), repli sur la WebView d'Android. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sans cette permission, le repli sur la WebView n'affiche qu'une page d'erreur. Avec Chrome,
+         c'est le navigateur qui va sur le réseau : l'oubli ne se voyait pas. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:label="@string/appName"
         android:icon="@mipmap/ic_launcher"
