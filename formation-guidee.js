@@ -1568,4 +1568,10 @@
   }
   if (document.readyState !== 'loading') init();
   else document.addEventListener('DOMContentLoaded', init);
+
+  /* Hors ligne : cette page ne charge pas app.js, elle installe donc elle-même le site sur
+     l'appareil. Sans cela, qui ouvre la formation par son lien direct n'a rien sous terre. */
+  if (window.navigator && 'serviceWorker' in window.navigator) {
+    window.addEventListener('load', function () { window.navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
 })();
