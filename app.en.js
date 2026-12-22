@@ -2318,11 +2318,16 @@ if ("serviceWorker" in navigator) {
   });
   /* MAJ auto : si un nouveau service worker prend le contrôle (après un déploiement),
      on recharge une fois pour appliquer tout de suite la dernière version (PWA incluse).
-     Le garde sur .controller évite de recharger lors de la toute première installation. */
+     Le garde sur .controller évite de recharger lors de la toute première installation.
+     Dès que la personne a touché à la page, on ne recharge plus sous ses doigts : un nom
+     ou une signature en cours serait perdu. La nouvelle version arrive à la page suivante. */
   if (navigator.serviceWorker.controller) {
-    var _swReloading = false;
+    var _swReloading = false, _pageEntamee = false;
+    ["pointerdown", "touchstart", "keydown"].forEach(function (t) {
+      document.addEventListener(t, function () { _pageEntamee = true; }, { capture: true, once: true, passive: true });
+    });
     navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (_swReloading) return;
+      if (_swReloading || _pageEntamee) return;
       _swReloading = true;
       window.location.reload();
     });
