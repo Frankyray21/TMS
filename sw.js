@@ -5,6 +5,7 @@ const CORE = [
   "./",
   "index.html",
   "index.en.html",
+  "404.html",
   "formation.html",
   "formation.en.html",
   "formation-2.html", "formation-3.html", "formation-4.html", "formation-5.html",
@@ -220,9 +221,11 @@ async function pageEnCache(req) {
    L'app redemande donc cette liste à chaque ouverture (« app-download ») et affiche le résultat. */
 const APP_ALL = Array.from(new Set(PAGES.concat(CORE)));
 
+/* 404.html ne compte pas : GitHub peut la servir avec le statut 404, que cache.add refuse, et « Prête hors ligne »
+   n'arriverait jamais. Sans réseau, une adresse inconnue ouvre l'accueil. */
 async function offlineMissing(cache, liste) {
   const out = [];
-  for (const u of (liste || OFFLINE_ALL)) if (!(await cache.match(u, { ignoreSearch: true }))) out.push(u);
+  for (const u of (liste || OFFLINE_ALL)) if (u !== "404.html" && !(await cache.match(u, { ignoreSearch: true }))) out.push(u);
   return out;
 }
 
