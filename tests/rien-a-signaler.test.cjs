@@ -30,10 +30,11 @@ class Element {
   trouver(classe) { for (const e of this.enfants) { if (e.classList.contains(classe)) return e; const x = e.trouver(classe); if (x) return x; } return null; }
 }
 
-function app(lang) {
+function app(lang, case1) {
   const barre = new Element("header"), coquille = new Element("div"), section = coquille.appendChild(new Element("section"));
   const form = section.appendChild(new Element("form")), bilan = section.appendChild(new Element("div")), plan = section.appendChild(new Element("div"));
   bilan.hidden = true; plan.haut = 5000;
+  if (case1) form.querySelector = () => case1;
   const accueil = new Element("a"), ecoutes = {}, window = { innerHeight: 740, TMS_EVAL: { coches: [] }, addEventListener() {} };
   const ids = { evaluation: section, "sim-bilan": bilan, plan, "form-sim": form };
   const document = {
@@ -86,5 +87,44 @@ for (const [lang, choix, titre, fini, coche] of [
     a.cocher([]);
     assert.equal(a.choix.hidden, false);
     assert.equal(a.bilanCourt.hidden, true);
+  });
+}
+
+/* Au téléphone, la première case est deux écrans sous le titre : le bouton du bas doit y mener, pas rester inerte. */
+for (const [lang, coche] of [["fr", "Coche ce qui s'applique à ton poste"], ["en", "Check what applies to your workstation"]]) {
+  test(`${lang} : cases hors de l'écran, le bouton du bas y mène ; cases en vue, il redevient une consigne`, () => {
+    const case1 = new Element("input"); case1.haut = 1360;
+    const a = app(lang, case1);
+    assert.equal(a.bas.textContent, coche + " ↓");
+    assert.equal(a.bas.attributs["aria-disabled"], "false");
+    assert.equal(a.bas.classList.contains("inactif"), false);
+    a.bas.click();
+    assert.equal(case1.focalise, 1, "le clavier arrive sur la première case");
+    case1.haut = 200; a.cocher([]);
+    assert.equal(a.bas.textContent, coche);
+    assert.equal(a.bas.attributs["aria-disabled"], "true");
+    a.bas.click();
+    assert.equal(case1.focalise, 1);
+  });
+}
+
+test("les cases restent dans la page pour le clavier et le lecteur d'écran", () => {
+  const css = fs.readFileSync(path.join(__dirname, "..", "styles.css"), "utf8"), regle = /\.case input \{([^}]*)\}/.exec(css)[1];
+  assert.doesNotMatch(regle, /display:\s*none|visibility:\s*hidden/);
+  assert.match(regle, /width: 100%; height: 100%/, "le lecteur d'écran tactile trouve la case sur toute la ligne");
+});
+
+/* Le résumé, au-dessus des cases, grandit de 258 px au téléphone à la première case cochée. */
+for (const nom of ["app.js", "app.en.js"]) {
+  test(`${nom} : cocher ne déplace pas la ligne touchée`, () => {
+    const src = fs.readFileSync(path.join(__dirname, "..", nom), "utf8"), i = src.indexOf('formSim.addEventListener("change"');
+    let ecoute, haut = 182, defile = 0;
+    const ligne = { getBoundingClientRect: () => ({ top: haut - defile }) };
+    vm.runInNewContext(src.slice(i, src.indexOf("\n});", i) + 4), {
+      formSim: { addEventListener: (t, f) => { ecoute = f; } }, calculerSim: () => { haut += 258; },
+      window: { scrollBy: o => { defile += o.top; assert.equal(o.behavior, "instant"); } }
+    });
+    ecoute({ target: { closest: s => s === ".case" ? ligne : null } });
+    assert.equal(ligne.getBoundingClientRect().top, 182);
   });
 }

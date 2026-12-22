@@ -457,6 +457,8 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 #evaluation,.ev-plan,.ev-corps,.ev-facteurs{scroll-margin-top:118px}
 .ev-main .sim-page .sim-bilan{scroll-margin-top:124px}
 .pl-facteur{scroll-margin-top:130px}
+#form-sim{scroll-margin-top:130px}
+.bl-zone-puce,#sim-voir-bilan,.sim-boutons #sim-raz{min-height:44px}
 /* bilan court : diapos repliées */
 .bl-plus{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:rgba(10,14,23,.5)}
 .bl-plus>summary{display:flex;align-items:center;gap:.6rem;min-height:50px;padding:.5rem 1rem;font-weight:700;color:var(--text);cursor:pointer;list-style:none}

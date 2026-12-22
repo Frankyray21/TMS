@@ -106,7 +106,11 @@
     if (rien) { txt = T.rienFin; action = finRien; }
     else if (!n) {
       if (e !== 0) { txt = T.debut; action = function () { aller(secEval); }; }
-      else { txt = T.coche; inactif = true; action = null; }
+      else {   /* au téléphone, les cases sont deux écrans plus bas : tant qu'aucune n'est en vue, le bouton y mène */
+        var c1 = form && form.querySelector("input[type=checkbox]"), loin = !!c1 && c1.getBoundingClientRect().top > (window.innerHeight || 0) - 100;
+        txt = T.coche + (loin ? " ↓" : ""); inactif = !loin;
+        action = loin ? function () { aller(form, c1); } : null;
+      }
     } else if (e <= 0) { txt = T.bilan(n); action = function () { aller(bilan || secPlan); }; }
     else if (e === 1) { txt = T.plan; action = function () { aller(secPlan); }; }
     else if (p.enregistre) { txt = T.fini; action = function () { var f = secPlan.querySelector(".pl-fini"); if (f) f.click(); }; }
