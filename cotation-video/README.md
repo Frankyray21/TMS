@@ -80,8 +80,8 @@ navigateur sait produire un PDF, inutile d'embarquer une bibliothèque pour
 refaire ça moins bien. Le document contient l'identification du poste, l'image
 du pire instant avec son squelette, les trois lectures, la synthèse de la
 séquence, la décomposition segment par segment, le bloc NIOSH quand un levage
-est repéré, et un pied qui rappelle les paramètres déclarés, les limites de la
-méthode et les trois références.
+est repéré, et un pied qui rappelle **tous** les renseignements déclarés, les réglages
+d'analyse, les limites de la méthode et les trois références.
 
 L'image est reconstruite en pleine résolution : on se replace sur le pire
 instant, on dessine la vidéo puis le squelette sur un canevas hors écran, et la
@@ -160,6 +160,7 @@ vidéo → estimation de pose ┤   (angles.js)          (reba, rula)
 | `js/mesures.js` | Les distances du levage — hauteur des mains, éloignement de la charge, angle d'asymétrie — en centimètres, étalonnées sur la taille du travailleur. |
 | `js/angles.js` | Géométrie : des 33 repères 3D aux angles du tronc, du cou, des genoux, du bras, du coude et du poignet. |
 | `js/priorite.js` | « À corriger en premier » : refait le calcul en remettant au repos un seul élément à la fois, et classe ceux qui font le plus baisser le score. Aucune règle ajoutée aux méthodes. |
+| `js/declare.js` | Tout ce que l'observateur a déclaré, en mots, pour le pied du rapport. |
 | `js/pose.js` | La seule dépendance à MediaPipe. Changer de détecteur ne toucherait que ce fichier. |
 | `js/analyse.js` | Parcours de la vidéo, lissage, cotation, recotation. |
 | `js/rendu.js` | Squelette coloré, jauge, chronologie. |

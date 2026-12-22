@@ -83,7 +83,9 @@ export function decrireQualite(image, { demo = false, seuil = 0.5 } = {}) {
 
   // Le poignet impose toujours une vérification, sans faire passer l'ensemble
   // des repères pour une détection insuffisante à chaque image.
-  const aVerifier = segments.slice(0, 4).some(s => s.etat !== "visible");
+  // Des jambes bien vues dont la position est déclarée non plus : c'est un choix, pas un défaut.
+  const jambesBienVues = jambesDeclarees && angles.jambesObservables !== false;
+  const aVerifier = segments.slice(0, 4).some(s => s.etat !== "visible" && !(s === jambes && jambesBienVues));
   return {
     etat: aVerifier ? "a_verifier" : "visible",
     titre: t(aVerifier ? "q.aVerifier" : "q.visibles"),

@@ -20,6 +20,7 @@ import { DEFAUTS, ErreurClaire } from "./config.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
 import { leviers, leviersLevage } from "./priorite.js";
+import { declarationsPosture, declarationsLevage, reglagesAnalyse } from "./declare.js";
 import { t as T, tn as TN, nombre, pourcent, secondes, dateLongue, ponctuation,
          langue, choisirLangue, ecrireTextes } from "./textes.js";
 
@@ -1579,13 +1580,12 @@ async function preparerRapport() {
       </tbody></table>
       <p class="rap-legende">${T("rap.plr", { plr: nombre(niosh.plr, 1), poids: nombre(niosh.poids) })}</p>` : ""}`;
 
-  const p = a.params;
-  const activite = [p.statique && "statique", p.repete && "repete", p.instable && "instable"]
-    .filter(Boolean).map(c => T("rap." + c)).join(", ");
+  const ligne = (titre, l, fin = "") => `<b>${T(titre)}</b> ${l.join(" · ")}.${fin}<br>`;
   $("#rapPied").innerHTML = `
     <b>${T("rap.visibilite")}</b> ${texteHTML(visibilite)}. ${texteHTML(avertissements.join(" "))}<br>
-    <b>${T("rap.parametres")}</b> ${T("rap.charge", { v: nombre(p.chargeKg || 0) })} · ${T("rap.prise" + (p.prise || 0))} ·
-    ${activite || T("rap.sansActivite")} · ${T({ G: "rap.coteG", D: "rap.coteD" }[p.cote] || "rap.coteAuto")}.<br>
+    ${ligne("rap.parametres", declarationsPosture(a.params, pire.jambes === "supposees"), " " + T("rap.nonNomme"))}
+    ${niosh ? ligne("rap.levageDeclare", declarationsLevage({ ...entreesNiosh(), tailleCm: a.params.tailleCm })) : ""}
+    ${demo ? "" : ligne("rap.reglages", reglagesAnalyse(a.params, { photo }))}
     <b>${T("rap.portee")}</b> ${T("rap.porteeTexte")}<br>
     <b>${T("rap.methodes")}</b> REBA${ponctuation(":")}Hignett &amp; McAtamney, Applied Ergonomics 31 (2000).
     RULA${ponctuation(":")}McAtamney &amp; Corlett, Applied Ergonomics 24 (1993).

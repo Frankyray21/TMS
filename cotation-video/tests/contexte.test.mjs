@@ -6,6 +6,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { P } from "../js/angles.js";
 import { coter } from "../js/analyse.js";
+import { declarationsPosture, declarationsLevage, reglagesAnalyse } from "../js/declare.js";
+import { choisirLangue } from "../js/textes.js";
 import { corps } from "./corps.mjs";
 
 const lire = f => readFileSync(new URL(f, import.meta.url), "utf8");
@@ -61,4 +63,36 @@ test("chaque champ de « Ce que la vidéo ne montre pas » est lu, et recote aus
     assert.ok(lecture.includes(`$("#${id}")`), `${id} : lu dans les paramètres`);
     assert.ok(recote.includes(`"${id}"`), `${id} : recote dès qu'il change`);
   }
+});
+
+/** Les clés d'un objet renvoyé par une fonction de l'interface, lues dans son code. */
+const cles = (nom, fin) => {
+  const app = lire("../js/app.js"), corpsFn = app.slice(app.indexOf(`function ${nom}()`), app.indexOf(fin));
+  return [...corpsFn.matchAll(/^\s+(\w+): /gm)].map(m => m[1]);
+};
+
+test("le rapport reprend tous les renseignements du contexte, en français et en anglais", () => {
+  const defaut = { chargeKg: 0, prise: 0, cote: "auto", jambesManuel: "auto", siege: null, precision: "full", echantillonnage: 6, lissage: 3 };
+  const saisi = { chargeKg: 12, prise: 2, statique: true, repete: true, instable: true, effortBrusque: true, cote: "D", jambesManuel: "accroupi",
+                  siege: true, dosAppuye: true, epauleHaussee: true, brasSoutenu: true, pronosupination: true,
+                  precision: "lite", echantillonnage: 10, lissage: 5 };
+  const ailleurs = ["methode", "tailleCm"];              // le titre du rapport, et la ligne du levage
+  const champs = cles("lireParams", "function appliquerParamsAuFormulaire");
+  assert.ok(champs.includes("chargeKg") && champs.includes("brasSoutenu"), "les clés sont bien lues dans le code");
+  for (const l of ["fr", "en"]) {
+    choisirLangue(l);
+    const dire = p => [...declarationsPosture(p), ...reglagesAnalyse(p)].join(" · "), depart = dire(defaut);
+    for (const cle of champs.filter(c => !ailleurs.includes(c))) {
+      assert.ok(cle in saisi, `${cle} : nouveau renseignement, à ajouter au rapport et ici`);
+      assert.notEqual(dire({ ...defaut, [cle]: saisi[cle] }), depart, `${l}, ${cle} : absent du rapport`);
+    }
+    const levage = { origine: { H: 44, V: 60, A: 10 }, destination: { H: 41, V: 80, A: 25 }, controleDestination: true, poids: 12.5, frequence: 3.5,
+                     duree: "longue", prise: "mauvaise", tailleCm: 181 };
+    const texte = declarationsLevage(levage).join(" · ");
+    for (const v of [44, 60, 10, 41, 80, 25, l === "fr" ? "12,5" : "12.5", l === "fr" ? "3,5" : "3.5", 181]) assert.ok(texte.includes(String(v)), `${l} : ${v}`);
+    for (const [cle, autre] of [["controleDestination", false], ["duree", "courte"], ["prise", "bonne"]])
+      assert.notEqual(declarationsLevage({ ...levage, [cle]: autre }).join(), declarationsLevage(levage).join(), `${l}, ${cle}`);
+    for (const cle of cles("entreesNiosh", "function resultatNiosh")) assert.ok(cle in levage, `${cle} : à ajouter au rapport`);
+  }
+  choisirLangue("fr");
 });
