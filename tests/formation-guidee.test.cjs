@@ -174,6 +174,18 @@ for (const [langue, mots, page] of [['fr', ['aide mécanique', 'tiges ou des boy
   });
 }
 
+/* Au téléphone, l'anneau n'a de place que pour le pourcentage : « QUIZ VALIDÉS » débordait sur le trait rouge. */
+for (const [langue, libelle] of [['fr', 'quiz validés'], ['en', 'quizzes passed']]) {
+  test(`${langue} : l'anneau de progression ne contient que le pourcentage, son libellé est dessous`, () => {
+    const { f, app } = formation(langue);
+    f.go('sommaire');
+    const debut = app.innerHTML.indexOf('<div class="fg-ring"'), avant = app.innerHTML.slice(debut, app.innerHTML.indexOf('>' + libelle + '<', debut) + 1);
+    assert.ok(debut > 0 && avant.length > 100);
+    assert.equal(texte(avant), '0%');
+    assert.equal(avant.split('<div').length - avant.split('</div>').length, 1, 'l\'anneau est refermé avant le libellé');
+  });
+}
+
 /* Quiz terminé : chaque question manquée mène à la leçon qui y répond. */
 for (const langue of ['fr', 'en']) {
   test(`${langue} : après un quiz manqué, « À revoir » ouvre les bonnes leçons`, () => {
