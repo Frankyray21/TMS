@@ -98,13 +98,13 @@
         { q: "When should you drink to stay well hydrated during the shift?", options: ["Only when you feel thirsty", "Regularly, before you even feel thirsty", "Only at meal breaks"], answer: 1,
           explain: "Thirst is already a sign of dehydration: by then, you've already fallen behind. Drinking regularly, before you're thirsty, keeps the muscles performing.", ref: "CNESST – Thermal stress" },
         { q: "Why limit fast sugars (sugary drinks, candy) during the shift?", options: ["They hydrate less well than water but feed the muscle", "They don't provide lasting energy and they trigger cravings, fatigue and a drop in focus", "They replace a full meal with no downside"], answer: 1,
-          explain: "Fast sugar gives an energy spike followed by a crash: cravings, fatigue and loss of focus — the opposite of stable energy.", ref: "INSPQ – Nutrition and work" },
+          explain: "Fast sugar gives an energy spike followed by a crash: cravings, fatigue and loss of focus. It is the opposite of stable energy.", ref: "INSPQ – Nutrition and work" },
         { q: "Among these habits, which ones harm recovery or alertness?", multi: true, answers: [0, 2, 4], options: ["Smoking", "Regular physical activity", "Alcohol before sleep", "Good hydration", "Cannabis"],
           explain: "Smoking (reduced circulation), alcohol (fragmented deep sleep) and cannabis (impaired alertness and reflexes) harm recovery or alertness. Physical activity and hydration, on the other hand, help it.", ref: "INSPQ – Healthy lifestyle habits" },
         { q: "Smoking slows tissue healing because it…", options: ["Reduces blood flow to the tissues", "Increases muscle flexibility", "Improves deep sleep"], answer: 0,
           explain: "By reducing circulation, smoking starves the tissues of oxygen and nutrients: injuries and muscles heal more slowly.", ref: "INSPQ – Tobacco and health" },
         { q: "You work sitting for several hours straight. The best thing for your body is to…", options: ["Stay still to save your energy", "Move a little each hour to stay supple", "Wait until the end of the shift to stretch"], answer: 1,
-          explain: "Sitting for a long time stiffens the body. Short movements each hour keep you supple and the blood flowing — far better than a single stretch at the end of the shift.", ref: "INSPQ – Sedentary behaviour" }
+          explain: "Sitting for a long time stiffens the body. Short movements each hour keep you supple and the blood flowing. It works far better than a single stretch at the end of the shift.", ref: "INSPQ – Sedentary behaviour" }
       ] },
     { id: 'reflexes', num: '05', title: 'Good habits on the job',
       notions: [
@@ -112,7 +112,7 @@
           points: [ { title: 'Arm too far', text: "An arm held far from the body puts more strain on the shoulder." }, { title: 'Arm raised', text: "Working with a raised arm puts more strain on the shoulder and neck." }, { title: 'Trunk bent', text: "A bent trunk puts more strain on the back and the muscles." }, { title: 'Fingers spread', text: "A grip with the fingers wide apart takes more effort. Keep them closer together." }, { title: 'The angles', text: "0 to 20°: comfort zone. 20 to 45°: zone to watch. Over 45°: awkward zone. In sustained work over 60°, the risk rises sharply." } ] },
         { id: 'principes', title: "The 4 principles of good posture", extra: 'gallery', images: [ { src: 'images/posture_intro.jpg', alt: "The 4 principles of good posture: reduce the strain on your back and prevent MSDs" } ], intro: "Four simple habits to adopt so you lift and work while protecting your back. We'll go through them one by one." },
         { id: 'principe1', title: '1. Load close to the body', extra: 'gallery', images: [ { src: 'images/posture_p1.webp', alt: '1. Load close to the body: the closer the load is to the body, the less the back has to work' } ], intro: "Keeping the load close to the body reduces the strain on your lower back.", points: [ { title: 'Protects', text: "Load close: less tension on your lower back." }, { title: 'Avoid', text: "Load far away: more leverage and more pressure on your back." } ] },
-        { id: 'principe2', title: '2. Back in its natural position', extra: 'gallery', images: [ { src: 'images/posture_p2.webp', alt: "2. Back in its natural position: keep the back's natural curves during effort — a rounded back puts more pressure on the discs and ligaments" } ], intro: "Keeping your back in its natural position during effort helps spread the pressure across the discs and ligaments.", points: [ { title: 'Protects', text: "Natural back: less pressure on the discs and ligaments." }, { title: 'Avoid', text: "Rounded back: more pressure on the discs and ligaments." } ] },
+        { id: 'principe2', title: '2. Back in its natural position', extra: 'gallery', images: [ { src: 'images/posture_p2.webp', alt: "2. Back in its natural position: keep the back's natural curves during effort. A rounded back puts more pressure on the discs and ligaments" } ], intro: "Keeping your back in its natural position during effort helps spread the pressure across the discs and ligaments.", points: [ { title: 'Protects', text: "Natural back: less pressure on the discs and ligaments." }, { title: 'Avoid', text: "Rounded back: more pressure on the discs and ligaments." } ] },
         { id: 'principe3', title: '3. Pivot with your feet', extra: 'gallery', images: [ { src: 'images/posture_p3.webp', alt: '3. Pivot with your feet: turn with your feet, not with your trunk' } ], intro: "When you change direction, turn with your feet, not with your trunk.", points: [ { title: 'Protects', text: "Pivoting with your feet: less twisting and less risk for your back." }, { title: 'Avoid', text: "Twisting your trunk: more risk of back injury." } ] },
         { id: 'principe4', title: '4. Suitable working height', extra: 'gallery', images: [ { src: 'images/posture_p4.webp', alt: '4. Suitable working height: keep the load between hip and shoulder height' } ], intro: "Working between hip and shoulder height limits the strain on your back, neck and shoulders.", points: [ { title: 'Protects', text: "Right height: less tension on your back, neck and shoulders." }, { title: 'Avoid', text: "Arms held out for a long time: more tension on your shoulders, neck and upper back." } ] },
         { id: 'pousser', title: 'Push rather than pull', custom: 'cPousser' },
@@ -510,7 +510,7 @@
   function appSignBlock() {
     return '<div class="att-sign" style="margin:0 0 20px">'
       + '<label style="display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e2e8f0;margin-bottom:8px"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#d22325;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800">2</span> Sign your certificate</label>'
-      + '<p style="color:#8694ad;font-size:.84rem;margin:0 0 10px">Draw your signature in the box — with your finger, stylus or mouse.</p>'
+      + '<p style="color:#8694ad;font-size:.84rem;margin:0 0 10px">Draw your signature in the box with your finger, stylus or mouse.</p>'
       + '<div class="fg-sig-wrap" style="position:relative;background:#fff;border:1px solid #1e293b;border-radius:10px;overflow:hidden">'
       + '<canvas id="attSig" class="fg-sig" style="display:block;width:100%;height:150px;touch-action:none;cursor:crosshair"></canvas>'
       + '<span id="attSigPh" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:.95rem;font-style:italic;pointer-events:none">✍ Sign here</span>'
@@ -732,7 +732,7 @@
       + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>Who to talk to</h4><ul class="plainlist"><li>Your immediate supervisor, first</li><li>The health and safety advisor or committee</li><li>The on-site first-aiders if needed</li><li>Don\'t wait for it to get worse</li></ul></div>' + '</div></div>';
     if (n.custom === 'cIntro') return '<div class="fg-kb"><p class="lead">A musculoskeletal disorder (MSD) is an injury to the <strong>muscles</strong>, <strong>tendons</strong>, <strong>nerves</strong>, <strong>ligaments</strong> or <strong>joints</strong>, caused or made worse by work. It is rarely the result of a single accident: it <strong style="color:var(--accent-l)">sets in gradually</strong>, when repeated movements, efforts and postures exceed the <strong>body\'s ability to recover</strong>. It starts with simple <strong style="color:var(--accent-l)">discomfort</strong> and can end in <strong style="color:var(--accent-l)">lasting injury</strong>.</p><div class="alert"><div class="i">' + svg('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2, 22) + '</div><div>An MSD has no single cause: effort, posture, repetition, fatigue and environment add up. Acting at the very first discomfort keeps the problem from setting in.</div></div></div>';
     if (n.custom === 'cTypes') return '<div class="fg-kb"><p class="lead">The most common forms of MSD in workers. <strong style="color:var(--accent-l)">The lower back is by far the most affected area.</strong></p><div class="icards tms-c">'
-      + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="View details: Low-back pain" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Most common</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Low-back pain" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Low-back pain</h4><p>Pain in the lower back — <strong style="color:#e2e8f0">the most affected area</strong> in workers.</p></div></article>'
+      + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="View details: Low-back pain" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Most common</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Low-back pain" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Low-back pain</h4><p>Pain in the lower back: <strong style="color:#e2e8f0">the most affected area</strong> in workers.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="tendinite" role="button" tabindex="0" aria-label="View details: Tendinitis" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_tendinite.jpeg" alt="Tendinitis" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Tendinitis</h4><p>Inflammation of a tendon: shoulder, elbow, wrist.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="bursite" role="button" tabindex="0" aria-label="View details: Bursitis" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_bursite.jpeg" alt="Bursitis" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Bursitis</h4><p>Inflammation of the bursae: knees, shoulders.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="carpien" role="button" tabindex="0" aria-label="View details: Carpal tunnel" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_carpien.jpeg" alt="Carpal tunnel syndrome" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Carpal tunnel syndrome</h4><p>Compression of the median nerve at the wrist.</p></div></article></div></div>';
@@ -761,7 +761,7 @@
       conseils: ["Bend your knees and keep the load close to your body.", "Pivot with your feet rather than your trunk.", "Use the mechanical aids available."] },
     { z: 'coudes', nom: 'Elbows', icone: '🦾', img: 'images/zone_coudes.jpeg',
       tms: ['Lateral epicondylitis (tennis elbow)', 'Medial epicondylitis'],
-      desc: "Your elbows flare up when you grip, screw and twist repeatedly — the well-known tennis elbow.",
+      desc: "Your elbows flare up when you grip, screw and twist repeatedly. This is the well-known tennis elbow.",
       conseils: ["Reduce your gripping force with better tools.", "Avoid repeated wrist rotations under effort.", "Take breaks before the burning sensation sets in."] },
     { z: 'poignets-mains', nom: 'Wrists / hands', icone: '✋', img: 'images/zone_poignets.jpeg',
       tms: ['Carpal tunnel syndrome', "De Quervain's tendinitis", 'Hand-arm vibration (white fingers)'],
@@ -913,7 +913,7 @@
       + '<div class="corps-3d"><model-viewer id="corps3d" src="' + MODEL_SRC + '" loading="eager" reveal="auto" alt="3D anatomical model: rotate it to explore the at-risk areas" camera-controls touch-action="pan-y" interaction-prompt="none" auto-rotate environment-image="neutral" tone-mapping="aces" shadow-intensity="0.85" shadow-softness="0.75" exposure="1.05" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" style="width:100%;max-width:560px;height:min(64vh,560px)">' + hot + '</model-viewer>'
       + '<div class="corps-layers" role="group" aria-label="Body structures to display"><p class="cl-title">Structures</p>' + layers + '</div>'
       + '<p class="corps-3d-note corps-3d-note-lg">Rotate the body, display the structures, then <strong>click an area</strong> to open its card.</p></div>'
-      + '<div class="fg-zone-pick"><p class="fg-zone-pick-t">The most affected body areas — click an area to see the frequent MSDs and the good reflexes. <span class="fg-zone-prog" id="fgZoneProg"></span></p><div class="fg-zone-chips">' + chips + '</div></div>'
+      + '<div class="fg-zone-pick"><p class="fg-zone-pick-t">The most affected body areas: click an area to see the frequent MSDs and the good reflexes. <span class="fg-zone-prog" id="fgZoneProg"></span></p><div class="fg-zone-chips">' + chips + '</div></div>'
       + '<div id="zoneFiche" class="zfm-overlay" hidden></div>'
       + '</div>';
   }
@@ -930,7 +930,7 @@
   }
 
   function renderEvolution() {
-    return '<div class="fg-kb"><p class="lead">An MSD sets in by stages. The same injury goes from simple <strong style="color:var(--accent-l)">discomfort</strong> to nagging <strong style="color:var(--accent-l)">pain</strong>, then to lasting <strong style="color:var(--accent-l)">injury</strong>. The longer the pain lasts, the longer the recovery — which is why acting early matters.</p>'
+    return '<div class="fg-kb"><p class="lead">An MSD sets in by stages. The same injury goes from simple <strong style="color:var(--accent-l)">discomfort</strong> to nagging <strong style="color:var(--accent-l)">pain</strong>, then to lasting <strong style="color:var(--accent-l)">injury</strong>. The longer the pain lasts, the longer the recovery. That is why acting early matters.</p>'
       + '<div class="evo3"><div class="evo-banner">'
       + '<div class="eb-stage eb1"><span class="eb-num" aria-hidden="true">1</span><div><span class="eb-name">Discomfort</span><span class="eb-phase">Acute phase · 0 to 6 weeks</span></div></div>' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24)
       + '<div class="eb-stage eb2"><span class="eb-num" aria-hidden="true">2</span><div><span class="eb-name">Pain</span><span class="eb-phase">Subacute phase · 6 to 12 weeks</span></div></div>' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24)
@@ -979,9 +979,9 @@
     }).join('');
 
     var resultText, resultColor, retryBtn = '';
-    if (sc.passed) { resultText = '✓ Module passed (' + sc.score + ' / ' + sc.total + ') — you can unlock the next module.'; resultColor = '#34d399'; }
+    if (sc.passed) { resultText = '✓ Module passed (' + sc.score + ' / ' + sc.total + '). You can unlock the next module.'; resultColor = '#34d399'; }
     else if (sc.answered === sc.total) {
-      resultText = sc.score + ' / ' + sc.total + ' — you need at least ' + sc.need + ' correct answers (80 %).'; resultColor = '#f87171';
+      resultText = sc.score + ' / ' + sc.total + ': you need at least ' + sc.need + ' correct answers (80 %).'; resultColor = '#f87171';
       // sans ce bouton, toutes les options restent désactivées après un échec : le module serait bloqué à jamais
       retryBtn = '<button class="fg-nav" data-retry="' + m.id + '" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.86rem;color:#e2e8f0;background:rgba(17,24,39,.6);border:1px solid #3b4a63;border-radius:999px;padding:9px 20px;cursor:pointer">↺ Retake this quiz</button>';
     }
@@ -1185,7 +1185,7 @@
   function attRecorded() { return ['sent', 'incomplete', 'legacy'].indexOf(attStatus().status) !== -1; }
   function attStatusLabel() {
     var s = attStatus().status;
-    return s === 'sent' ? attText('Transmise', 'Sent') : s === 'incomplete' ? attText('Enregistrée — signature à vérifier', 'Recorded — check signature')
+    return s === 'sent' ? attText('Transmise', 'Sent') : s === 'incomplete' ? attText('Enregistrée, signature à vérifier', 'Recorded, check signature')
       : s === 'legacy' ? attText('Enregistrement antérieur', 'Previous submission')
       : s === 'waiting' ? attText('En attente de connexion', 'Waiting for a connection')
       : s === 'uncertain' ? attText('Transmission à vérifier', 'Transmission to verify') : attText('À signer', 'To sign');
@@ -1462,7 +1462,7 @@
     function hl(name, term) { var t = db(name.toLowerCase()), q = db((term || '').toLowerCase()), i = q ? t.indexOf(q) : -1; if (i < 0) return esc(name); return esc(name.slice(0, i)) + '<b>' + esc(name.slice(i, i + q.length)) + '</b>' + esc(name.slice(i + q.length)); }
     function renderSugg(list, term) {
       if (!sugg) return;
-      if (!list.length) { hideSugg(); setHint('No match — your name will be saved as entered.'); return; }
+      if (!list.length) { hideSugg(); setHint('No match: your name will be saved as entered.'); return; }
       sugg.innerHTML = '';
       list.forEach(function (it) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'emp-item'; b.innerHTML = hl(it.name, term);

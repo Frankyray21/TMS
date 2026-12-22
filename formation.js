@@ -20,20 +20,20 @@
     lbl: 'My progress', done: 'Training complete ✓', prev: 'Previous', next: 'Next', nextPart: 'Next part', finish: 'Finish ✓',
     attEy: 'Certificate', attH: 'Your training certificate',
     gateMsg: 'Complete the 5 parts to unlock your certificate.', gateFrac: 'parts done',
-    congrats: 'Congratulations — you completed the training!', nameLbl: 'Your full name', namePh: 'First and last name',
+    congrats: 'Congratulations, you completed the training!', nameLbl: 'Your full name', namePh: 'First and last name',
     gen: 'Generate / print (save as PDF)', certTitle: 'TRAINING CERTIFICATE', certSub: 'Prevention of musculoskeletal disorders (MSD)',
     certTo: 'Awarded to', certOn: 'On', certScore: 'Quiz score', certOrg: 'Machines Roger International',
-    empHint: 'Start typing your name, then pick it from the list', empLinked: 'Linked to your employee file ✓', empNone: 'No match — your name will be saved as typed',
+    empHint: 'Start typing your name, then pick it from the list', empLinked: 'Linked to your employee file ✓', empNone: 'No match: your name will be saved as typed',
     validatedH: 'Training validated ✓', validatedP: 'Recorded. Thanks for completing the training!',
     sending: 'Sending your certificate…', notSent: 'Sending not confirmed. Stay on this page, check the connection, then try again. Your certificate will not be counted twice.', retry: 'Try again'
   } : {
     lbl: 'Ma progression', done: 'Formation terminée ✓', prev: 'Précédent', next: 'Suivant', nextPart: 'Partie suivante', finish: 'Terminer ✓',
     attEy: 'Attestation', attH: 'Ton attestation de formation',
     gateMsg: 'Termine les 5 parties pour débloquer ton attestation.', gateFrac: 'parties faites',
-    congrats: 'Félicitations — tu as complété la formation !', nameLbl: 'Ton nom complet', namePh: 'Prénom et nom',
+    congrats: 'Félicitations, tu as complété la formation !', nameLbl: 'Ton nom complet', namePh: 'Prénom et nom',
     gen: 'Générer / imprimer (enregistrer en PDF)', certTitle: 'ATTESTATION DE FORMATION', certSub: 'Prévention des troubles musculosquelettiques (TMS)',
     certTo: 'Délivrée à', certOn: 'Le', certScore: 'Score au quiz', certOrg: 'Machines Roger International',
-    empHint: 'Commence à taper ton nom, puis choisis-le dans la liste', empLinked: 'Relié à ton dossier employé ✓', empNone: 'Aucune correspondance — ton nom sera enregistré tel quel',
+    empHint: 'Commence à taper ton nom, puis choisis-le dans la liste', empLinked: 'Relié à ton dossier employé ✓', empNone: 'Aucune correspondance : ton nom sera enregistré tel quel',
     validatedH: 'Formation validée ✓', validatedP: 'Enregistrée. Merci pour ta participation !',
     sending: 'Envoi de ton attestation…', notSent: 'Envoi non confirmé. Reste sur cette page, vérifie la connexion, puis réessaie. Ton attestation ne sera pas comptée deux fois.', retry: 'Réessayer'
   };
