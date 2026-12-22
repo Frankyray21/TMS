@@ -310,7 +310,7 @@
 .ev-intro .ev-recit{margin-bottom:1.6rem}
 .ev-intro-cta{margin-bottom:.4rem}
 #evaluation{margin-top:2.6rem;border-top:1px solid var(--border)}
-.ev-comment{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:14px;padding:1rem 1.2rem;margin:0 0 1.6rem}
+.ev-comment{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem 1.2rem;margin:0 0 1.6rem}
 .ev-comment-t{font-family:var(--font-display);font-weight:800;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text);margin:0 0 .5rem}
 .ev-comment ol{margin:0;padding-left:1.3rem;display:grid;gap:.4rem;color:#cbd5e1;line-height:1.55}
 .ev-comment strong{color:#fff}

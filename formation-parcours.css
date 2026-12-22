@@ -21,7 +21,7 @@
 .fg-page #certName,.fg-page .fg-receipt{overflow-wrap:anywhere}
 .fg-page .fg-receipt{max-width:100%;padding:16px;border:1px solid #334155;border-radius:12px;background:#101a28;line-height:1.5}
 .fg-page .fg-receipt button,.fg-page .fg-att-summary button,.fg-page .fg-att-details button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
-.legacy-training-notice{position:relative;margin:90px auto 18px;max-width:900px;padding:18px 22px;border:1px solid #475569;border-left:4px solid #ef5a5c;border-radius:12px;background:#131d2c;color:#cbd5e1;line-height:1.5;overflow-wrap:anywhere}
+.legacy-training-notice{position:relative;margin:90px auto 18px;max-width:900px;padding:18px 22px;border:1px solid #475569;border-radius:12px;background:#131d2c;color:#cbd5e1;line-height:1.5;overflow-wrap:anywhere}
 .legacy-training-notice h2{margin:0 0 6px;font-size:1.05rem;color:#fff}
 .legacy-training-notice p{margin:0 0 10px;font-size:.9rem}
 .legacy-training-notice a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;background:#b92326;color:#fff;font-weight:700;text-decoration:none}
