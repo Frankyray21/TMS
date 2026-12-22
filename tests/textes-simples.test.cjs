@@ -139,3 +139,13 @@ test("agir tôt : le site dit « plus facilement », jamais « vite guéri »", 
     assert.equal(promesse && promesse[0], null, f);
   }
 });
+
+/* Le disque L4-L5 n'est pas « tout en bas de la colonne » : L5-S1, le sacrum et le coccyx sont plus bas. */
+test("disque L4-L5 : dans le bas du dos, jamais tout en bas de la colonne", () => {
+  const pages = fs.readdirSync(path.join(__dirname, "..")).filter(f => f.endsWith(".html") && /assis_basdudos/.test(lire(f)));
+  assert.equal(pages.length, 20);
+  for (const f of pages) {
+    assert.match(lire(f), /<figcaption>(?:La zone L4-L5, dans le bas du dos,|The L4-L5 area, in the lower back,)/, f);
+    assert.doesNotMatch(lire(f), /tout en bas de la colonne|right at the bottom of the spine/, f);
+  }
+});
