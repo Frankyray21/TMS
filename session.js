@@ -31,6 +31,7 @@
   var K_AFTER_SWITCH = 'tms_after_switch';// drapeau (sessionStorage) : rouvrir le panneau en mode « identifier »
   var K_EPOCH = 'tms_session_epoch';      // identifiant de remise à zéro, partagé entre les onglets
   var K_FILE = 'tms_fg_file';             // attestations signées qui attendent le réseau (formation-attestation.js)
+  var K_PLANS = 'tms-plan-envois';        // plans d'action enregistrés qui attendent le réseau (evaluation/plan-envoi.js)
 
   /* Progression de la formation, effacée quand on passe la main à un autre travailleur. */
   var PROGRESS_KEYS = ['tms_form_progress', 'tms_form_answers', 'tms_form_name', 'tms_form_zones',
@@ -83,6 +84,8 @@
       switch_file: 'Ton attestation signée n’est pas encore partie. Elle reste gardée sur cet appareil. Elle partira toute seule, à ton nom, quand il y aura du réseau.',
       file_note: function (n) { return n > 1 ? n + ' attestations signées attendent le réseau sur cet appareil. Elles partiront toutes seules quand ce site sera ouvert avec du réseau.' : 'Une attestation signée attend le réseau sur cet appareil. Elle partira toute seule quand ce site sera ouvert avec du réseau.'; },
       toast_file: 'Une attestation gardée sur cet appareil vient d’être transmise.',
+      plan_note: function (n) { return n > 1 ? n + ' plans d’action attendent le réseau sur cet appareil. Ils partiront tout seuls quand ce site sera ouvert avec du réseau.' : 'Un plan d’action attend le réseau sur cet appareil. Il partira tout seul quand ce site sera ouvert avec du réseau.'; },
+      toast_plan: 'Un plan d’action gardé sur cet appareil vient d’être transmis.',
       switch_title: 'Passer au prochain travailleur ?',
       switch_desc: 'La progression de la formation et l’autoévaluation en cours seront effacées de cet appareil pour laisser la place au prochain travailleur. Les attestations déjà transmises à Machines Roger International, elles, restent enregistrées.',
       switch_yes: 'Oui, passer la main',
@@ -156,6 +159,8 @@
       switch_file: 'Your signed certificate has not been sent yet. It stays on this device. It will be sent on its own, under your name, once there is a network.',
       file_note: function (n) { return n > 1 ? n + ' signed certificates are waiting for a network on this device. They will be sent on their own when this site is open with a network.' : 'A signed certificate is waiting for a network on this device. It will be sent on its own when this site is open with a network.'; },
       toast_file: 'A certificate kept on this device has just been sent.',
+      plan_note: function (n) { return n > 1 ? n + ' action plans are waiting for a network on this device. They will be sent on their own when this site is open with a network.' : 'An action plan is waiting for a network on this device. It will be sent on its own when this site is open with a network.'; },
+      toast_plan: 'An action plan kept on this device has just been sent.',
       switch_title: 'Hand over to the next worker?',
       switch_desc: 'Training progress and the current self-assessment on this device will be cleared for the next worker. Certificates already sent to Machines Roger International stay on record.',
       switch_yes: 'Yes, hand over',
@@ -227,6 +232,19 @@
   function attestationGardee() {
     var s = TMSSession.get();
     return !!s && enAttente().some(function (d) { return d.name === s.name && (d.employeeId || '') === (s.empId || ''); });
+  }
+
+  /* ------------------------------------- plans d'action qui attendent le réseau */
+  /* Enregistrés sans réseau dans l'autoévaluation, puis app fermée : n'importe quelle page du site les fait partir. */
+  function plansEnAttente() {
+    try { var f = JSON.parse(lsGet(K_PLANS) || '{}'); return Object.keys(f).filter(function (r) { return f[r] && f[r].payload && f[r].etat !== 'envoye'; }).length; }
+    catch (e) { return 0; }
+  }
+  function envoyerPlans() {
+    if (window.TMSPlanEnvoi || !plansEnAttente()) return;   /* déjà chargé : il refait ses essais tout seul */
+    var s = document.createElement('script');
+    s.src = 'evaluation/plan-envoi.js'; s.onload = function () { window.TMSPlanEnvoi.duSite(ROSTER_ENDPOINT); };
+    document.head.appendChild(s);
   }
 
   /* ------------------------------------------------------------ session state */
@@ -490,6 +508,7 @@
       html += '</div>';
     }
     if (!correcting && enAttente().length) html += '<p class="sess-note">⏳ ' + esc(T.file_note(enAttente().length)) + '</p>';
+    if (!correcting && plansEnAttente()) html += '<p class="sess-note">⏳ ' + esc(T.plan_note(plansEnAttente())) + '</p>';
     /* Pied commun : relancer la visite guidée. */
     html += '<div class="sess-foot"><button type="button" class="sess-tourlink" data-act="tour"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg> ' + esc(T.btn_tour) + '</button></div>';
 
@@ -619,7 +638,13 @@
   }
 
   /* ------------------------------------------------------------- toast léger */
+  var finToast = 0;
   function toast(msg) {
+    var libre = finToast - Date.now();
+    if (libre > 0) { finToast += 3600; setTimeout(function () { montrerToast(msg); }, libre); return; }   /* l'un après l'autre, pas l'un sur l'autre */
+    finToast = Date.now() + 3600; montrerToast(msg);
+  }
+  function montrerToast(msg) {
     var t = document.createElement('div');
     t.className = 'sess-toast'; t.setAttribute('role', 'status'); t.textContent = msg;
     document.body.appendChild(t);
@@ -810,6 +835,10 @@
     /* Attestations signées sous terre : les faire partir, et le dire quand c'est fait. */
     window.addEventListener('tms:attestations', function (e) { if (e.detail && e.detail.receipt) toast(T.toast_file); });
     if (lsGet(K_FILE)) avecFile(function () {});
+    /* Plans d'action enregistrés sans réseau : pareil. */
+    window.addEventListener('tms:plans', function () { toast(T.toast_plan); });
+    window.addEventListener('online', envoyerPlans);
+    envoyerPlans();
 
     /* Après un « changer d'utilisateur » : rouvrir le panneau pour identifier le suivant. */
     if (ssGet(K_AFTER_SWITCH)) {

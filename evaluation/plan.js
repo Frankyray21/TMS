@@ -45,12 +45,12 @@
     enreg: "✓ PDF ready on this device.",
     pdfErreur: "The PDF could not be created on this device. Try again, or use Share.",
     ENV: {
-      attente: "⏳ Waiting for a connection: your plan will be sent to Machines Roger automatically.",
+      attente: "⏳ No network: your plan is kept on this device. It will be sent on its own when the app or the site is open with a network.",
       envoi: "Sending to Machines Roger…",
       ok: function (d) { return "✓ Sent to Machines Roger on " + d + "."; },
       modifie: "Your plan has changed since it was sent: save it again to send the update.",
       erreur: "⚠ Sending failed. It will retry automatically as soon as possible.",
-      service: "⏳ Sending is not available yet: your plan is kept and will be sent automatically.",
+      service: "⏳ Sending is not available yet: your plan is kept on this device. It will be sent on its own when the app or the site is open with a network.",
       reessayer: "Retry now",
       autres: function (n) { return "⏳ " + n + (n > 1 ? " other saved plans are" : " other saved plan is") + " waiting to be sent."; },
       volatile: "⚠ This device cannot keep your plan. Stay on this page until you see “Sent”, or download the PDF."
@@ -69,7 +69,8 @@
     effacer: "Clear my plan",
     effacerQ: "Clear your plan, your answers and your name on this device? A saved plan will still be sent.",
     fini: "✓ I'm done: clear the screen",
-    avisFini: "🔒 Cleared. The next worker won't see anything from your plan. If it hasn't been sent yet, it will be sent automatically.",
+    avisFini: "🔒 Cleared. The next worker won't see anything from your plan.",
+    avisReste: " It has not been sent yet: it is kept on this device. It will be sent on its own when the app or the site is open with a network.",
     avisInactif: "🔒 Screen cleared after 30 minutes without activity, to protect the previous worker's information. A saved plan will still be sent.",
     avisSession: "🔒 Someone has just signed in on the site. The previous answers are cleared from this screen. A saved plan will still be sent.",
     docT: "My action plan",
@@ -115,12 +116,12 @@
     enreg: "✓ PDF prêt sur l'appareil.",
     pdfErreur: "Le PDF n'a pas pu être créé sur cet appareil. Réessaie, ou utilise Partager.",
     ENV: {
-      attente: "⏳ En attente de connexion : ton plan sera transmis automatiquement à Machines Roger.",
+      attente: "⏳ Pas de réseau : ton plan est gardé sur cet appareil. Il partira tout seul quand l'app ou le site sera ouvert avec du réseau.",
       envoi: "Transmission à Machines Roger…",
       ok: function (d) { return "✓ Transmis à Machines Roger le " + d + "."; },
       modifie: "Ton plan a changé depuis l'envoi : enregistre-le de nouveau pour transmettre la mise à jour.",
       erreur: "⚠ La transmission n'a pas abouti. Nouvel essai automatique dès que possible.",
-      service: "⏳ Transmission pas encore disponible : ton plan est gardé et sera envoyé automatiquement.",
+      service: "⏳ Transmission pas encore disponible : ton plan est gardé sur cet appareil. Il partira tout seul quand l'app ou le site sera ouvert avec du réseau.",
       reessayer: "Réessayer maintenant",
       autres: function (n) { return "⏳ " + n + (n > 1 ? " autres plans enregistrés attendent" : " autre plan enregistré attend") + " d'être transmis."; },
       volatile: "⚠ Cet appareil ne peut pas garder ton plan. Reste sur cette page jusqu'à « Transmis », ou télécharge le PDF."
@@ -139,7 +140,8 @@
     effacer: "Effacer mon plan",
     effacerQ: "Effacer ton plan, tes réponses et ton nom sur cet appareil ? Un plan déjà enregistré sera quand même transmis.",
     fini: "✓ J'ai fini : effacer l'écran",
-    avisFini: "🔒 C'est effacé. Le prochain travailleur ne verra rien de ton plan. S'il n'est pas encore parti, il sera transmis automatiquement.",
+    avisFini: "🔒 C'est effacé. Le prochain travailleur ne verra rien de ton plan.",
+    avisReste: " Il n'est pas encore parti : il est gardé sur cet appareil. Il partira tout seul quand l'app ou le site sera ouvert avec du réseau.",
     avisInactif: "🔒 Écran effacé après 30 minutes sans activité, pour protéger les infos du travailleur précédent. Un plan déjà enregistré sera quand même transmis.",
     avisSession: "🔒 Quelqu'un vient de s'identifier sur le site. Les réponses d'avant sont effacées de cet écran. Un plan déjà enregistré sera quand même transmis.",
     docT: "Mon plan d'action",
@@ -1600,64 +1602,37 @@
     });
   }
 
-  function aEnvoyer(f) { return Object.keys(f).map(function (r) { return f[r]; }).filter(function (x) { return x && x.payload && x.etat !== "envoye"; }).sort(function (a, b) { return a.maj - b.maj; }); }
+  function aEnvoyer(f) { return Object.keys(f).map(function (r) { return f[r]; }).filter(function (x) { return x && x.payload && x.etat !== "envoye"; }); }
   function majEntree(ref, modif) { var f = lireFile(); if (!f[ref]) return; modif(f[ref]); ecrireFile(f); }
 
   /* ================================================================
      ENVOI DIFFÉRÉ vers Airtable : chaque plan reste dans la file de
      l'appareil tant que le Worker n'a pas confirmé. Réessais : au
      chargement, au retour du réseau, au retour dans l'app et toutes les
-     minutes. La même « ref » met à jour la même ligne : réessayer ne crée
-     jamais de doublon.
+     minutes. La logique est dans evaluation/plan-envoi.js, chargé au besoin :
+     les pages du site s'en servent aussi quand l'app est fermée (session.js).
      ================================================================ */
-  var envoiEnCours = false;
-  function avecDelai(promesse, ms) {
-    return Promise.race([promesse, new Promise(function (_, ko) { setTimeout(function () { ko(new Error("délai")); }, ms); })]);
-  }
+  var expedition = null, chargementEnvoi = false;
   function envoyer() {
-    if (envoiEnCours) return;
+    if (expedition) { expedition.envoyer(); return; }
     var liste = aEnvoyer(lireFile());
-    if (!liste.length) { rendreEnvoi(); return; }
-    if (!enLigne()) { liste.forEach(function (x) { majEntree(x.ref, function (e) { e.etat = "attente"; }); }); rendreEnvoi(); return; }
-    envoiEnCours = true; rendreEnvoi();
-    /* l'ancien Worker traiterait le plan comme une attestation : on vérifie d'abord qu'il connaît /plan */
-    avecDelai(fetch(ENDPOINT + "/plan", { method: "GET", cache: "no-store" }).then(function (r) { return r.json(); }), 12000)
-      .then(function (d) {
-        if (!d || d.plans !== true) { var e = new Error("service"); e.service = true; throw e; }
-        /* les plans en attente partent l'un après l'autre, du plus ancien au plus récent */
-        return liste.reduce(function (suite, x) { return suite.then(function () { return envoyerUn(x); }); }, Promise.resolve());
-      })
-      .catch(function (e) {
-        aEnvoyer(lireFile()).forEach(function (x) { majEntree(x.ref, function (g) { g.etat = e && e.service ? "service" : (enLigne() ? "erreur" : "attente"); }); });
-      })
-      .then(function () {
-        envoiEnCours = false; rendreEnvoi();
-        /* réenregistré pendant l'envoi : la nouvelle version part tout de suite */
-        if (aEnvoyer(lireFile()).some(function (x) { return x.etat === "attente"; }) && enLigne()) envoyer();
-      });
-  }
-  function envoyerUn(x) {
-    var version = x.maj;
-    return avecDelai(fetch(ENDPOINT + "/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(x.payload) }), 45000)
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }, function () { return { ok: false }; }); })
-      .then(function (res) {
-        var recu = res.ok && res.d && res.d.ok === true && res.d.id;
-        /* ligne reçue mais PDF signé non déposé : pas encore « Transmis », le plan repart avec son PDF */
-        var sansPdf = recu && res.d.pdf === false && !!x.payload.pdf, reussi = recu && !sansPdf;
-        majEntree(x.ref, function (g) {
-          if (g.maj !== version) return;   /* une version plus récente a été enregistrée entre-temps */
-          if (sansPdf) g.essaisPdf = (g.essaisPdf || 0) + 1;
-          if (reussi) { g.etat = "envoye"; g.envoyeLe = new Date().toISOString(); g.id = res.d.id; g.payload.pdf = ""; }   /* PDF libéré : il est dans Airtable et sur l'appareil */
-          else g.etat = "erreur";
-        });
-      }, function () {
-        majEntree(x.ref, function (g) { if (g.maj === version) g.etat = enLigne() ? "erreur" : "attente"; });
-      });
+    if (!liste.length || chargementEnvoi) { rendreEnvoi(); return; }
+    chargementEnvoi = true;
+    var s = document.createElement("script");
+    s.src = "evaluation/plan-envoi.js";   /* <base href="../"> : racine du site */
+    s.onload = function () {
+      chargementEnvoi = false;
+      expedition = window.TMSPlanEnvoi.creer({ ENDPOINT: ENDPOINT, lireFile: lireFile, majEntree: majEntree, enLigne: enLigne, rendre: rendreEnvoi });
+      expedition.envoyer();
+    };
+    s.onerror = function () { chargementEnvoi = false; liste.forEach(function (x) { majEntree(x.ref, function (g) { g.etat = enLigne() ? "erreur" : "attente"; }); }); rendreEnvoi(); };
+    document.head.appendChild(s);
+    rendreEnvoi();
   }
 
   function rendreEnvoi() {
     if (!zoneEnvoi) return;
-    var file = lireFile(), refCourante = lire(CLE_REF, "");
+    var file = lireFile(), refCourante = lire(CLE_REF, ""), envoiEnCours = chargementEnvoi || !!(expedition && expedition.enCours());
     var f = file[refCourante] || null;
     var autres = aEnvoyer(file).filter(function (x) { return x.ref !== refCourante; }).length;
     zoneEnvoi.innerHTML = "";
@@ -1704,7 +1679,7 @@
   window.addEventListener("offline", function () { majAideNom(); rendreEnvoi(); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") envoyer(); });
   /* un PDF refusé cinq fois ne repart plus chaque minute : seulement à l'ouverture, au retour du réseau ou avec « Réessayer » */
-  setInterval(function () { if (aEnvoyer(lireFile()).some(function (x) { return !(x.essaisPdf >= 5); }) && enLigne()) envoyer(); }, 60000);
+  setInterval(function () { if (expedition) expedition.minute(); else if (enLigne()) envoyer(); }, 60000);
 
   /* Plus de bouton « Passer à mon plan d'action » sous le bilan : le plan suit directement le bilan (v2.43). */
   var cta = null;
@@ -1786,8 +1761,8 @@
     else if (f) { f.querySelectorAll("input:checked").forEach(function (i) { i.checked = false; }); f.dispatchEvent(new Event("change")); }
     evalEnCours = window.TMS_EVAL && window.TMS_EVAL.coches && !window.TMS_EVAL.coches.length ? window.TMS_EVAL : { coches: [] };
     rendre();
-    /* plan gardé seulement par la page : « sera transmis automatiquement » serait faux si on la ferme */
-    if (avis === T.avisFini && fileVolatile && aEnvoyer(lireFile()).length) avis = T.avisVolatil;
+    /* plan pas encore parti : dire comment il partira. Gardé seulement par la page : il faut la laisser ouverte. */
+    if (avis === T.avisFini && aEnvoyer(lireFile()).length) avis = fileVolatile ? T.avisVolatil : T.avisFini + T.avisReste;
     if (zoneAvis) { zoneAvis.textContent = avis || ""; zoneAvis.hidden = !avis; }
     noterActivite();
   }
@@ -1845,7 +1820,7 @@
   window.addEventListener("storage", function (e) {
     if (e.key === "tms_session_epoch") { if (aDesDonnees() || identite.name) toutEffacer(); }
     else if (e.key === "tms_session") suivreSession();
-    else return;
+    else { if (e.key === CLE_ENVOI) rendreEnvoi(); return; }   /* plan parti depuis une page du site */
     sessionVue = cleSession();
   });
   /* un autre onglet a pu servir plus récemment : garder la date la plus récente */

@@ -63,7 +63,7 @@ test('mémoire refusée : le plan reste à envoyer dans la page et le travailleu
 
 // Le plan n'est « Transmis » que si son PDF signé est aussi arrivé.
 async function envoyerPlan(reponse) {
-  const code = /  function envoyerUn\(x\) \{[\s\S]*?\n  \}/.exec(source)[0];
+  const code = /    function envoyerUn\(x\) \{[\s\S]*?\n    \}/.exec(fs.readFileSync(path.join(__dirname, '..', 'evaluation', 'plan-envoi.js'), 'utf8'))[0];
   const entree = { ref: 'pa-essai', maj: 1, etat: 'attente', payload: { name: 'Test', pdf: PDF } };
   const api = new Function('fetch', 'avecDelai', 'majEntree', 'enLigne', 'ENDPOINT', code + '; return envoyerUn;');
   const envoyerUn = api(async () => ({ ok: true, json: async () => reponse }), p => p, (ref, modif) => modif(entree), () => true, 'https://exemple.test');
