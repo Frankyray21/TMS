@@ -207,6 +207,17 @@
         <div id="corpsPriorite"></div>
       </section>
 
+      <section class="carte" id="carteSiege" aria-labelledby="titreSiege" hidden>
+        <h2 id="titreSiege" data-t="siege.titre">Sitting on a seat, or squatting?</h2>
+        <p class="intro" data-t="siege.texte">The hips are at knee height. Seated, the seat carries the weight. Squatting, the knees work hard, and the leg score goes up.</p>
+        <p class="intro" id="siegeLu" role="status"></p>
+        <div class="exports">
+          <button type="button" class="bouton mince" data-siege="oui" aria-pressed="false" data-t="siege.oui">Sitting on a seat</button>
+          <button type="button" class="bouton mince" data-siege="non" aria-pressed="false" data-t="siege.non">Squatting, no seat</button>
+          <button type="button" class="bouton mince" id="siegeAutre" data-t="siege.autre">Another position</button>
+        </div>
+      </section>
+
       <!-- NIOSH : résultat du levage, pas un score par image -->
       <div class="carte" id="carteNiosh" hidden>
         <h2 data-t="p.plr">Recommended weight limit</h2>
@@ -216,9 +227,10 @@
           <div><span class="plr-v" id="poidsReel"></span><span class="plr-u" data-t="p.plrReel">kg handled</span></div>
         </div>
         <table class="segments">
-          <thead><tr><th data-t="p.multiplicateur">Multiplier</th><th data-t="p.mesure">Measurement</th><th data-t="p.valeur">Value</th></tr></thead>
+          <thead><tr><th data-t="p.multiplicateur">Factor</th><th data-t="p.mesure">Measurement</th><th data-t="p.valeur">Value</th></tr></thead>
           <tbody id="corpsMult"></tbody>
         </table>
+        <p class="intro discret" data-t="p.multAide">Each factor goes from 0 to 1. The smaller it is, the more it cuts the weight allowed.</p>
         <p class="calcul" id="calculNiosh"></p>
       </div>
 
@@ -268,7 +280,7 @@
             <option value="moyenne" data-t="duree.moyenne">More than 1 h, up to 2 h</option>
             <option value="longue" selected data-t="duree.longue">More than 2 h, up to 8 h</option>
           </select>
-          <span class="discret" id="dureeAide" data-t="p.dureeAide">“1 h or less” holds if light work follows, for at least 1.2 times as long. “Up to 2 h”: at least 0.3 times as long. If not, add the lifting periods together. Source: NIOSH guide, 94-110.</span>
+          <span class="discret" id="dureeAide" data-t="p.dureeAide">“1 h or less” holds if light work follows, for at least 1.2 times as long. “Up to 2 h”: at least 0.3 times as long. If not, add the lifting periods together and pick the duration of the total. Source: NIOSH guide, 94-110.</span>
         </label>
         <label class="champ">
           <span data-t="p.prise">Grip quality (coupling)</span>
@@ -286,11 +298,12 @@
 
       <div class="carte" id="carteSegments">
         <h2 data-t="p.segments">Understand each segment</h2>
-        <p class="intro" data-t="p.segmentsTexte">Select a segment to see the pictogram and the rule applied.</p>
+        <p class="intro" data-t="p.segmentsTexte">Choose a segment to see its picture and the rule applied.</p>
         <table class="segments">
           <thead><tr><th data-t="p.segment">Segment</th><th data-t="p.angle">Angle</th><th data-t="p.score">Score</th><th data-t="p.etat">Status</th></tr></thead>
           <tbody id="corpsSegments"></tbody>
         </table>
+        <button type="button" class="bouton mince" id="versLexique" data-t="lex.lien">What do these words mean?</button>
         <p class="calcul" id="calcul"></p>
       </div>
 
@@ -322,23 +335,32 @@
           <label class="case"><input type="checkbox" id="repete"><span data-t="p.repete">Movement repeated more than 4 times a minute</span></label>
           <label class="case"><input type="checkbox" id="instable"><span data-t="p.instable">Rapid large changes in posture or unstable base</span></label>
           <label class="case"><input type="checkbox" id="brusque"><span data-t="p.brusque">Shock or rapid build-up of force</span></label>
-          <label class="case" id="casePronosupination" hidden><input type="checkbox" id="pronosupination"><span data-t="p.prono">Lower arm twisted to the end of its range</span></label>
+          <label class="case" id="casePronosupination" hidden><input type="checkbox" id="pronosupination"><span data-t="p.prono">Lower arm twisted all the way, palm up or palm down</span></label>
         </fieldset>
 
         <label class="champ">
           <span><span data-t="p.jambes">Leg position</span> <span id="jambesEtat" class="discret"></span></span>
           <select id="jambesManuel">
+            <option value="auto" data-t="jambes.auto">Automatic: read from the image</option>
             <option value="debout" data-t="jambes.debout">Standing, weight on both feet</option>
             <option value="unilateral" data-t="jambes.unilateral">Weight on one foot, or unstable</option>
             <option value="flechi" data-t="jambes.flechi">Knees bent (30 to 60°)</option>
             <option value="accroupi" data-t="jambes.accroupi">Squatting or kneeling</option>
-            <option value="assis" data-t="jambes.assis">Seated</option>
-            <option value="mesure" data-t="jambes.mesure">Measure from the image anyway</option>
+            <option value="assis" data-t="jambes.assis">Sitting on a seat</option>
+            <option value="mesure" data-t="jambes.mesure">Read from the image, even if hard to see</option>
           </select>
         </label>
+        <label class="case" id="caseDosAppuye" hidden><input type="checkbox" id="dosAppuye"><span data-t="p.dosAppuye">Seated: the back is well supported by a backrest</span></label>
+
+        <fieldset class="champ">
+          <legend data-t="p.epauleBras">Shoulder and arm assessed</legend>
+          <label class="case"><input type="checkbox" id="epauleHaussee"><span data-t="p.epauleHaussee">Shoulder raised, up toward the ear</span></label>
+          <label class="case"><input type="checkbox" id="brasSoutenu"><span data-t="p.brasSoutenu">Arm supported, or person leaning</span></label>
+          <span class="discret" data-t="p.epauleAide">Applies to every image. Tick it if it is true at the hardest moment.</span>
+        </fieldset>
 
         <label class="champ">
-          <span data-t="p.cote">Side assessed</span>
+          <span><span data-t="p.cote">Side assessed</span> <span id="coteEtat" class="discret" role="status"></span></span>
           <select id="cote">
             <option value="auto" data-t="cote.auto">Automatic: the arm working the hardest</option>
             <option value="D" data-t="cote.D">Right</option>
@@ -368,7 +390,7 @@
           </span>
         </label>
         <label class="champ">
-          <span data-t="p.lissage">Smoothing (moving median)</span>
+          <span data-t="p.lissage">Smoothing: steadies the skeleton</span>
           <span class="ligne">
             <input type="range" id="lissage" min="0" max="9" step="1" value="3">
             <output id="lissageVal">3</output>
@@ -396,6 +418,28 @@
     <div class="exports"><button class="bouton mince" id="exportJson" disabled data-t="p.json">Export the data (JSON)</button><button class="bouton principal" id="imprimer" disabled data-t="bt.rapport">PDF report</button></div>
   </section>
 
+  <details class="limites" id="lexique">
+    <summary><h2 data-t="lex.titre">The words of the tool</h2></summary>
+    <ul class="lexique">
+      <li data-t="lex.reba"><b>REBA</b>: scores the posture of the whole body, from 1 to 15. The higher it is, the sooner you must act.</li>
+      <li data-t="lex.rula"><b>RULA</b>: mainly scores the arm, the hand, the neck and the back, from 1 to 7.</li>
+      <li data-t="lex.niosh"><b>NIOSH</b>: calculates the weight not to exceed for a lift. The index compares your load with that weight. Above 1, the risk goes up.</li>
+      <li data-t="lex.reperes"><b>Landmarks</b>: the body points the tool finds in the image, such as the shoulders, the hips and the knees.</li>
+      <li data-t="lex.segment"><b>Segment</b>: a part of the body. The trunk is the back, from the hips to the shoulders.</li>
+      <li data-t="lex.flexion"><b>Flexion</b>: bending forward. At the knee and the elbow, it is how far the joint is bent.</li>
+      <li data-t="lex.extension"><b>Extension</b>: bending backward. With the back bent and the head level, the neck is in extension.</li>
+      <li data-t="lex.elevation"><b>Elevation</b>: how far the arm is raised. At 0° it is beside the body. At 90° it is at shoulder height.</li>
+      <li data-t="lex.torsion"><b>Twisting</b>: the shoulders and the hips do not face the same way.</li>
+      <li data-t="lex.inclinaison"><b>Side bending</b>: leaning to one side.</li>
+      <li data-t="lex.deviation"><b>Deviation</b>: the hand is bent sideways, toward the thumb or toward the little finger.</li>
+      <li data-t="lex.rotation"><b>Wrist twist</b>: turning the palm up or down.</li>
+      <li data-t="lex.median"><b>Median score</b>: half of the images have this score or less. It is the usual posture.</li>
+      <li data-t="lex.decile"><b>90<sup>th</sup> percentile</b>: nine images in ten have this score or less. Above it are the hardest moments.</li>
+      <li data-t="lex.tables"><b>Tables and postures A, B, C</b>: the tables published with the method. One for the arm and the hand, one for the back, the neck and the legs. The last one combines both.</li>
+      <li data-t="lex.activite"><b>Activity, muscle use</b>: what tires you on top of the posture, such as holding it for long or repeating it.</li>
+    </ul>
+  </details>
+
   <details class="limites">
     <summary><h2 data-t="p.portee">Understand what the results cover</h2></summary>
     <div class="limites-grille">
@@ -403,16 +447,17 @@
         <h3 data-t="p.mesureTitre">Measured from the image</h3>
         <ul>
           <li data-t="p.mesure1">Angles of the trunk, the neck and the knees</li>
-          <li data-t="p.mesure2">Upper arm elevation and abduction, elbow flexion</li>
+          <li data-t="p.mesure2">Upper arm raised or away from the body, elbow bent</li>
           <li data-t="p.mesure3">Twisting from 20°, side bending from 12°, arm out from 45°, wrist deviation from 15°. These thresholds are the tool's own: the methods give none.</li>
         </ul>
       </div>
       <div>
-        <h3 data-t="p.saisiTitre">Entered by the operator</h3>
+        <h3 data-t="p.saisiTitre">Declared by the observer</h3>
         <ul>
           <li data-t="p.saisi1">Load, and shock when it is taken</li>
           <li data-t="p.saisi2">Grip quality</li>
           <li data-t="p.saisi3">Static, repeated or unstable activity</li>
+          <li data-t="p.saisi4">Seat, back support, raised shoulder, supported arm, lower arm twisted all the way</li>
         </ul>
       </div>
       <div>

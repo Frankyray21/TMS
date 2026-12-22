@@ -80,8 +80,8 @@ navigateur sait produire un PDF, inutile d'embarquer une bibliothèque pour
 refaire ça moins bien. Le document contient l'identification du poste, l'image
 du pire instant avec son squelette, les trois lectures, la synthèse de la
 séquence, la décomposition segment par segment, le bloc NIOSH quand un levage
-est repéré, et un pied qui rappelle les paramètres déclarés, les limites de la
-méthode et les trois références.
+est repéré, et un pied qui rappelle **tous** les renseignements déclarés, les réglages
+d'analyse, les limites de la méthode et les trois références.
 
 L'image est reconstruite en pleine résolution : on se replace sur le pire
 instant, on dessine la vidéo puis le squelette sur un canevas hors écran, et la
@@ -160,6 +160,7 @@ vidéo → estimation de pose ┤   (angles.js)          (reba, rula)
 | `js/mesures.js` | Les distances du levage — hauteur des mains, éloignement de la charge, angle d'asymétrie — en centimètres, étalonnées sur la taille du travailleur. |
 | `js/angles.js` | Géométrie : des 33 repères 3D aux angles du tronc, du cou, des genoux, du bras, du coude et du poignet. |
 | `js/priorite.js` | « À corriger en premier » : refait le calcul en remettant au repos un seul élément à la fois, et classe ceux qui font le plus baisser le score. Aucune règle ajoutée aux méthodes. |
+| `js/declare.js` | Tout ce que l'observateur a déclaré, en mots, pour le pied du rapport. |
 | `js/pose.js` | La seule dépendance à MediaPipe. Changer de détecteur ne toucherait que ce fichier. |
 | `js/analyse.js` | Parcours de la vidéo, lissage, cotation, recotation. |
 | `js/rendu.js` | Squelette coloré, jauge, chronologie. |
@@ -254,6 +255,9 @@ révélerait.
 `analyse.test.mjs` parcourt des vidéos simulées : une vidéo illisible, ou lue en
 partie, ne doit jamais passer pour une analyse complète.
 
+`jambes.test.mjs` vérifie qu'une personne accroupie n'est jamais prise pour une
+personne assise, et que la position déclarée par l'observateur l'emporte.
+
 `angles.test.mjs` fabrique des squelettes dont les angles sont connus d'avance
 et vérifie que le calcul les retrouve, y compris que **tourner le sujet devant
 la caméra ne change pas ses angles**.
@@ -265,7 +269,9 @@ la caméra ne change pas ses angles**.
 **Mesuré depuis l'image** — angles du tronc, du cou, des genoux ; élévation et
 abduction du bras, flexion du coude ; torsion et inclinaison, par seuil.
 
-**Saisi par l'opérateur** — la charge, la qualité de la prise, la
+**Saisi par l'opérateur** — la charge, la qualité de la prise, la position des
+jambes quand l'image la lit mal, le dos appuyé d'une personne assise (RULA),
+l'épaule haussée, le bras soutenu, la
 pronosupination de l'avant-bras (RULA), le caractère statique / répété /
 instable de l'activité, la fréquence et la durée de la tâche (NIOSH). Les méthodes en ont besoin, aucune image ne les
 contient. L'interface les demande explicitement plutôt que de les supposer :
@@ -309,9 +315,27 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
 - **Le tronc peut être lu en extension à tort** quand le visage est de trois
   quarts ou partiellement masqué : le sens « avant » est déduit du nez et des
   oreilles, et devient fragile si la tête est tournée.
-- **Jambes hors cadre.** Elles ne sont plus cotées depuis des repères
-  extrapolés : l'interface bascule sur la position déclarée par l'opérateur et
-  l'indique. Filmer le corps entier reste préférable de loin.
+- **Inclinaison de côté.** Elle se mesure à mi-chemin entre la ligne des épaules et celle
+  des hanches. Les épaules tournent avec le dos : seules, elles faisaient voir une
+  inclinaison dès qu'une personne penchée se tordait. Les hanches seules tremblent trop de
+  profil. Dos penché de plus de 60°, une inclinaison de 20° peut encore passer inaperçue.
+  Vérifié sur des squelettes calculés : aucune vidéo d'une personne à la fois penchée et
+  tordue n'a encore servi d'essai.
+- **Jambes hors cadre ou mal vues.** Elles ne sont plus cotées depuis des repères
+  extrapolés : l'outil les compte debout, le dit, et demande leur position. De profil, une
+  jambe cache l'autre : celle qu'on voit en entier suffit pour mesurer le genou, et l'appui
+  sur un seul pied ne se juge que si on voit les deux. Filmer le corps entier reste
+  préférable de loin.
+- **Assis ou accroupi ?** Dans les deux cas, les hanches sont à la hauteur des genoux,
+  et l'image ne montre pas toujours le siège. L'outil regarde où tombe le poids du
+  corps (parts du poids par segment : Winter, *Biomechanics and Motor Control of Human
+  Movement*, table 4.1). Loin derrière les pieds, un siège le porte : assis. Sinon :
+  accroupi, qui cote plus haut. Il pose ensuite la question, et la réponse l'emporte.
+  La position choisie dans « Contexte de la tâche » l'emporte aussi, jambes visibles ou
+  non. Vérifié sur des squelettes calculés et sur l'image du site qui montre une personne
+  accroupie (`images/posture_p2.webp`) ; aucune image de personne assise n'a encore servi d'essai.
+- **RULA, dos appuyé.** Le tronc à 1 suppose une personne assise et bien soutenue. L'image
+  ne montre pas l'appui : une case le déclare, sinon le tronc est coté selon son angle.
 - **Un seul sujet à la fois.** S'il y a deux personnes dans le cadre, une seule est
   suivie. L'outil prévient quand le squelette saute d'une personne à l'autre
   (`sautsDePersonne`, `js/analyse.js`), ou quand il en trouve deux sur une photo.
@@ -340,9 +364,9 @@ C'est la variable qui pèse le plus sur la justesse, avant tout réglage :
   au tronc droit sans chiffrer l'écart, et comptent le cou en extension dès qu'il part en arrière. Sur une image, l'angle ne tombe jamais à 0° pile.
   Les deux méthodes appliquent donc la même limite ; c'est un choix de l'outil,
   pas un seuil publié.
-- **L'épaule haussée et le bras soutenu** ne sont pas détectés : ce sont des
-  majorations REBA laissées au jugement de l'opérateur.
-- Les images où les repères sont masqués sont **écartées et comptées**, jamais
+- **L'épaule haussée (+1) et le bras soutenu (−1)** ne sont pas détectés. REBA et RULA
+  les comptent toutes les deux : deux cases du contexte les déclarent, le score suit.
+- Les images où le tronc ou le bras évalué sont masqués sont **écartées et comptées**, jamais
   silencieusement ignorées : le nombre s'affiche sous la chronologie.
 
 ### Sur le code couleur

@@ -27,6 +27,12 @@ const rotY = (p, deg) => {
   return { ...p, x: p.x * c + p.z * s, z: -p.x * s + p.z * c };
 };
 
+/* Rotation autour de l'axe z : un point au-dessus des hanches part vers +x, la gauche du sujet. */
+const rotZ = (p, deg) => {
+  const c = Math.cos(rad(deg)), s = Math.sin(rad(deg));
+  return { ...p, x: p.x * c - p.y * s, y: p.x * s + p.y * c };
+};
+
 /**
  * Sujet debout face à la caméra (+z). Repères MediaPipe : la gauche du sujet
  * est du côté +x, sa droite du côté −x.
@@ -36,11 +42,12 @@ const rotY = (p, deg) => {
  * @param o.coudeDDeg     flexion du coude droit
  * @param o.genouDeg      flexion des deux genoux
  * @param o.torsionDeg    torsion des épaules par rapport aux hanches
+ * @param o.coteDeg       inclinaison du tronc vers sa gauche
  * @param o.couDeg        flexion du cou par rapport au tronc
  */
 function corps(o = {}) {
   const { troncDeg = 0, brasDDeg = 0, brasDAbdDeg = 0, coudeDDeg = 0,
-          genouDeg = 0, torsionDeg = 0, couDeg = 0 } = o;
+          genouDeg = 0, torsionDeg = 0, coteDeg = 0, couDeg = 0 } = o;
 
   const pt = (x, y, z) => ({ x, y, z, visibility: 0.95 });
   const L = {};
@@ -101,6 +108,7 @@ function corps(o = {}) {
       p = { ...rotY({ ...p, y: p.y - centre }, torsionDeg), y: 0 };
       p.y = haut[k].y;
     }
+    if (coteDeg) p = { ...rotZ(p, coteDeg), visibility: 0.95 };
     L[k] = troncDeg ? { ...rotX(p, troncDeg), visibility: 0.95 } : p;
   }
   return Array.from({ length: 33 }, (_, i) => L[i] || pt(0, 0, 0));
@@ -146,6 +154,22 @@ for (const deg of [0, 45, 60, 80, 100]) {
   /* La torsion se juge dans l'axe du tronc : vue du dessus, elle s'efface à mesure que le dos plie. */
   const pts = corps({ troncDeg: deg, torsionDeg: 35 });
   proche(`torsion 35°, dos plié à ${deg}°`, anglesTronc(pts, repereDuCorps(pts)).torsionDeg, 35, 1);
+}
+for (const plie of [0, 30, 45, 60]) {
+  /* RULA ajoute un point pour la torsion et un autre pour l'inclinaison : l'une ne doit pas faire
+     apparaître l'autre, et un dos penché ne doit pas cacher une vraie inclinaison. */
+  for (const tordu of [-35, 35]) {
+    const t = extraireAngles(corps({ troncDeg: plie, torsionDeg: tordu })).versREBA.tronc;
+    vrai(`dos plié à ${plie}°, tordu de ${tordu}° : tordu, pas incliné`, t.torsion && !t.inclinaison);
+  }
+  const t = extraireAngles(corps({ troncDeg: plie, coteDeg: 20 })).versREBA.tronc;
+  vrai(`dos plié à ${plie}°, incliné de 20° : incliné, pas tordu`, t.inclinaison && !t.torsion);
+}
+{
+  /* De profil, une hanche cache l'autre et leur ligne se lit de travers. Un levage simple n'y gagne rien. */
+  const pts = corps({ troncDeg: 60 });
+  for (const h of [P.HANCHE_G, P.HANCHE_D]) pts[h] = { ...rotY(pts[h], 15), visibility: 0.95 };
+  vrai("dos plié à 60°, hanches lues 15° de travers : pas incliné", !extraireAngles(pts).versREBA.tronc.inclinaison);
 }
 
 /* ---------- Cou ---------- */

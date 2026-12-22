@@ -113,8 +113,12 @@ export function anglesTronc(pts, R) {
   const avantH = mul(unite(cross(droiteH, R.vertical)), R.sens);
   const flexion = angleSigne(T, R.vertical, avantH);
 
-  /* Inclinaison latérale : ce qui sort du plan sagittal. */
-  const inclinaisonDeg = angleHorsPlan(T, droiteH);
+  /* Inclinaison latérale : ce qui sort du plan sagittal. Les épaules tournent avec le dos : sur leur
+     seule ligne, un dos penché et tordu paraissait aussi incliné, et un dos penché et vraiment incliné
+     ne le paraissait plus. Les hanches seules tremblent trop de profil, où l'une cache l'autre. Le plan
+     est donc pris à mi-chemin des deux lignes. */
+  const hanchesH = unite(projPlan(R.axeHanches, R.vertical));
+  const inclinaisonDeg = angleHorsPlan(T, unite(add(droiteH, hanchesH)));
 
   /* Torsion : décalage entre la ligne des épaules et celle des hanches, vues dans l'axe du tronc.
      Vue du dessus, la torsion disparaît quand le dos est plié : c'est là qu'elle est la plus dure. */
@@ -138,7 +142,32 @@ export function anglesCou(pts, R) {
 }
 
 /* ---------- Jambes ---------- */
-export function anglesJambes(pts, R) {
+
+/* Assis ou accroupi ? Dans les deux cas, les hanches sont à la hauteur des genoux. Sans siège, le
+   poids du corps doit tomber au-dessus des pieds, sinon la personne tombe : s'il tombe loin derrière
+   les chevilles, c'est qu'un siège le porte. Parts du poids et centres des segments : Winter,
+   « Biomechanics and Motor Control of Human Movement », table 4.1 (tête, bras et tronc 67,8 % du
+   poids, à 62,6 % du trajet hanche-épaule ; cuisses 20 %, à 43,3 % ; jambes et pieds 12,2 %, à 60,6 %).
+   Le seuil, lui, est celui de l'outil : un cinquième de la longueur de la jambe, soit environ 17 cm. */
+const SEUIL_SIEGE = 0.2;
+
+/** De combien le poids du corps tombe derrière les chevilles, rapporté à la longueur de la jambe. */
+function reculDuPoids(epaules, hanches, genoux, chevilles) {
+  const sur = (a, b, part) => add(a, mul(sub(b, a), part));
+  const poids = [[sur(hanches, epaules, 0.626), 0.678], [sur(hanches, genoux, 0.433), 0.2], [sur(genoux, chevilles, 0.606), 0.122]]
+    .reduce((somme, [centre, part]) => add(somme, mul(centre, part)), { x: 0, y: 0, z: 0 });
+  const avant = unite(projPlan(sub(genoux, hanches), { x: 0, y: -1, z: 0 }));
+  return dot(sub(chevilles, poids), avant)
+    / Math.max(0.15, norme(sub(genoux, hanches)) + norme(sub(chevilles, genoux)));
+}
+
+/* Hanche, genou et cheville d'une même jambe. */
+const JAMBES = {
+  G: [P.HANCHE_G, P.GENOU_G, P.CHEVILLE_G],
+  D: [P.HANCHE_D, P.GENOU_D, P.CHEVILLE_D]
+};
+
+export function anglesJambes(pts, R, seuil = 0.5) {
   const flexionG = 180 - angleArticulaire(v(pts[P.HANCHE_G]), v(pts[P.GENOU_G]), v(pts[P.CHEVILLE_G]));
   const flexionD = 180 - angleArticulaire(v(pts[P.HANCHE_D]), v(pts[P.GENOU_D]), v(pts[P.CHEVILLE_D]));
 
@@ -147,19 +176,26 @@ export function anglesJambes(pts, R) {
   const chevilleG = v(pts[P.CHEVILLE_G]), chevilleD = v(pts[P.CHEVILLE_D]);
   const longueurJambe = Math.max(0.15, norme(sub(v(pts[P.HANCHE_G]), chevilleG)));
   const denivele = Math.abs(chevilleG.y - chevilleD.y) / longueurJambe;
-  const appuiBilateral = denivele < 0.15;
 
-  /* Position assise : hanches et genoux à peu près à la même hauteur,
-     genoux fléchis. */
-  const hancheY = milieu(v(pts[P.HANCHE_G]), v(pts[P.HANCHE_D])).y;
-  const genouY = milieu(v(pts[P.GENOU_G]), v(pts[P.GENOU_D])).y;
-  const assis = (Math.abs(genouY - hancheY) / longueurJambe < 0.25)
-             && Math.max(flexionG, flexionD) > 60;
+  /* De profil, une jambe cache l'autre. Celle qu'on voit suffit pour mesurer le genou ; celle qu'on
+     devine ne compte pas, et l'appui sur un seul pied ne se juge que si on voit les deux. */
+  const vues = Object.keys(JAMBES).filter(c => JAMBES[c].every(i => (pts[i].visibility ?? 1) >= seuil));
+  const appuiBilateral = denivele < 0.15 || vues.length === 1;
+  const flexions = { G: flexionG, D: flexionD };
+  const flexionGenou = Math.max(...(vues.length ? vues : ["G", "D"]).map(c => flexions[c]));
+
+  /* Hanches et genoux à peu près à la même hauteur, genoux fléchis : la personne est assise ou
+     accroupie. L'image ne montre pas toujours le siège, donc l'interface pose la question. En
+     attendant la réponse, seul un poids porté loin derrière les pieds se lit « assis » : le doute
+     reste du côté accroupi, qui cote plus haut. */
+  const genoux = milieu(v(pts[P.GENOU_G]), v(pts[P.GENOU_D]));
+  const hanchesBasses = (Math.abs(genoux.y - R.midHanches.y) / longueurJambe < 0.25) && flexionGenou > 60;
+  const recul = reculDuPoids(R.midEpaules, R.midHanches, genoux, milieu(chevilleG, chevilleD));
 
   return {
-    flexionGenou: Math.max(flexionG, flexionD),
+    flexionGenou,
     flexionGenouG: flexionG, flexionGenouD: flexionD,
-    appuiBilateral, assis, denivele
+    appuiBilateral, hanchesBasses, assis: hanchesBasses && recul > SEUIL_SIEGE, recul, denivele
   };
 }
 
@@ -218,24 +254,24 @@ export function anglesBras(pts, R, cote /* 'G' | 'D' */) {
 const GROUPES_CRITIQUES = {
   tronc:  [P.EPAULE_G, P.EPAULE_D, P.HANCHE_G, P.HANCHE_D],
   cou:    [P.OREILLE_G, P.OREILLE_D, P.EPAULE_G, P.EPAULE_D],
-  jambes: [P.HANCHE_G, P.HANCHE_D, P.GENOU_G, P.GENOU_D, P.CHEVILLE_G, P.CHEVILLE_D],
   brasG:  [P.EPAULE_G, P.COUDE_G, P.POIGNET_G],
   brasD:  [P.EPAULE_D, P.COUDE_D, P.POIGNET_D]
 };
 
-export function evaluerFiabilite(pts, seuil = 0.5) {
+/** `cote` : le bras qu'on évalue. L'autre, bien visible, ne dit rien de celui-là. Sans côté : le mieux vu. */
+export function evaluerFiabilite(pts, seuil = 0.5, cote = null) {
   const visibilite = {};
   for (const [nom, idx] of Object.entries(GROUPES_CRITIQUES)) {
     visibilite[nom] = Math.min(...idx.map(i => pts[i]?.visibility ?? 0));
   }
-  const tronc = visibilite.tronc >= seuil;
-  const jambes = visibilite.jambes >= seuil;
-  const brasVisible = Math.max(visibilite.brasG, visibilite.brasD) >= seuil;
+  /* Une jambe entière bien vue suffit : de profil, l'autre est derrière. */
+  visibilite.jambes = Math.max(...Object.values(JAMBES).map(idx => Math.min(...idx.map(i => pts[i]?.visibility ?? 0))));
+  const bras = cote ? visibilite["bras" + cote] : Math.max(visibilite.brasG, visibilite.brasD);
+  const global = Math.min(visibilite.tronc, bras);
   return {
-    visibilite,
-    fiable: tronc && brasVisible,        // le tronc et un bras au minimum
-    jambesFiables: jambes,
-    global: Math.min(visibilite.tronc, Math.max(visibilite.brasG, visibilite.brasD))
+    visibilite, global,
+    fiable: global >= seuil,             // le tronc et le bras évalué au minimum
+    jambesFiables: visibilite.jambes >= seuil
   };
 }
 
@@ -247,13 +283,12 @@ export function evaluerFiabilite(pts, seuil = 0.5) {
  * @param {object} opts — { cote: 'auto'|'G'|'D', seuilTorsion, seuilInclinaison }
  */
 export function extraireAngles(pts, opts = {}) {
-  const { seuilTorsion = 20, seuilInclinaison = 12, seuilDeviation = 15 } = opts;
+  const { seuilTorsion = 20, seuilInclinaison = 12, seuilDeviation = 15, seuilVisibilite = 0.5 } = opts;
   const R = repereDuCorps(pts);
-  const fiabilite = evaluerFiabilite(pts, opts.seuilVisibilite);
 
   const tronc = anglesTronc(pts, R);
   const cou = anglesCou(pts, R);
-  const jambes = anglesJambes(pts, R);
+  const jambes = anglesJambes(pts, R, seuilVisibilite);
   const brasG = anglesBras(pts, R, "G");
   const brasD = anglesBras(pts, R, "D");
 
@@ -262,11 +297,13 @@ export function extraireAngles(pts, opts = {}) {
      alors que du bruit d'extrapolation. */
   let choisi = opts.cote;
   if (!choisi || choisi === "auto") {
-    const vG = fiabilite.visibilite.brasG, vD = fiabilite.visibilite.brasD;
-    if (Math.abs(vG - vD) > 0.25) choisi = vD > vG ? "D" : "G";
+    const { brasG: vG, brasD: vD } = evaluerFiabilite(pts).visibilite;
+    const unSeulVu = (vG >= seuilVisibilite) !== (vD >= seuilVisibilite);
+    if (unSeulVu || Math.abs(vG - vD) > 0.25) choisi = vD > vG ? "D" : "G";
     else choisi = Math.abs(brasD.flexionBras) >= Math.abs(brasG.flexionBras) ? "D" : "G";
   }
   const bras = choisi === "G" ? brasG : brasD;
+  const fiabilite = evaluerFiabilite(pts, seuilVisibilite, choisi);
 
   /* Les jambes sont le segment le plus souvent hors cadre : un plan taille
      coupe genoux et chevilles, et le détecteur les extrapole quand même. Un

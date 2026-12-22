@@ -49,6 +49,21 @@ test("les jambes déclarées ne sont pas présentées comme des mesures", () => 
   assert.ok(q.avertissements.some(a => a.includes("position déclarée")));
 });
 
+test("jambes bien vues mais déclarées : c'est un choix, pas un défaut de visibilité", () => {
+  const q = decrireQualite(observation({ avertissements: ["jambes"], jambes: "declarees" }));
+  assert.equal(segment(q, "jambes").etat, "declare");
+  assert.equal(q.etat, "visible");
+});
+
+test("jambes mal vues et rien de déclaré : supposées, donc à vérifier, jamais dites déclarées", () => {
+  const image = observation({ avertissements: ["jambes"], jambes: "supposees" });
+  image.angles.jambesObservables = false;
+  const q = decrireQualite(image);
+  assert.equal(segment(q, "jambes").etat, "a_verifier");
+  assert.match(segment(q, "jambes").detail, /comptées debout/);
+  assert.ok(!q.avertissements.some(a => a.includes("déclarée")));
+});
+
 test("une mesure forcée des jambes hors cadre reste à vérifier, pas déclarée", () => {
   const image = observation();
   image.angles.jambesObservables = false;
