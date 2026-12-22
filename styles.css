@@ -68,7 +68,7 @@ html.fmode .part-nav,html.fmode .scroll-cue,html.fmode .foot{display:none!import
 .fnav .fn-prev:hover:not(:disabled){color:#fff;border-color:var(--brand)}
 .fnav .fn-prev:disabled{opacity:.32;cursor:default}
 .fnav .fn-next{background:var(--g-red);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(210,35,37,.35)}
-.fnav .fn-next.fn-final{background:linear-gradient(90deg,#10b981,#34d399);box-shadow:0 5px 16px rgba(16,185,129,.4)}
+.fnav .fn-next.fn-final{background:linear-gradient(90deg,#047857,#065f46);box-shadow:0 5px 16px rgba(16,185,129,.4)}
 .fnav .fn-pos{font-size:.82rem;font-weight:800;color:var(--dim);white-space:nowrap}
 /* attestation de formation */
 .form-gate{display:flex;flex-direction:column;align-items:center;gap:.7rem;text-align:center;padding:2rem 1rem;color:var(--muted)}
@@ -263,7 +263,7 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 .imgcard .body{padding:1rem 1.15rem 1.2rem}
 .imgcard .body h4{font-size:1.05rem;font-weight:700;margin-bottom:.2rem}
 .imgcard .body p{color:var(--muted);font-size:.85rem}
-.imgcard .cta{display:inline-flex;align-items:center;gap:.3rem;margin-top:.7rem;font-size:.82rem;font-weight:600;color:var(--accent)}
+.imgcard .cta{display:inline-flex;align-items:center;gap:.3rem;margin-top:.7rem;font-size:.82rem;font-weight:600;color:var(--accent-l)}
 .imgcard .cta svg{transition:transform .3s}
 .imgcard:hover .cta svg{transform:translateX(3px)}
 

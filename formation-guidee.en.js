@@ -410,7 +410,7 @@
     var cards = MODULES.map(function (m, mi) {
       var isDone = passed(m.id), isStarted = moduleStarted(m), isCur = started && mi === resumeStep.mi && !isDone;
       var numGlyph = isDone ? '✓' : m.num;
-      var numBg = isDone ? 'linear-gradient(135deg,#10b981,#0e9f6e)' : (isCur ? 'rgba(210,35,37,.16)' : '#1a2332');
+      var numBg = isDone ? 'linear-gradient(135deg,#047857,#065f46)' : (isCur ? 'rgba(210,35,37,.16)' : '#1a2332');
       var numBorder = isDone ? 'transparent' : (isCur ? 'rgba(210,35,37,.5)' : '#1e293b');
       var numColor = isDone ? '#fff' : (isCur ? '#ef5a5c' : '#64748b');
       var cardBg = isDone ? 'rgba(16,185,129,.05)' : (isCur ? 'rgba(17,24,39,.8)' : 'rgba(17,24,39,.5)');
@@ -440,7 +440,7 @@
     var attKick = allDone ? '#34d399' : '#8694ad';
     var attTitle = allDone ? attText('Formation réussie', 'Training passed') : 'Complete all 5 modules to unlock';
     var attDesc = allDone ? attStatusDescription() : "Read the notions and pass each module quiz to generate your certificate.";
-    var attBtnBg = allDone ? 'linear-gradient(135deg,#10b981,#0e9f6e)' : '#1a2332';
+    var attBtnBg = allDone ? 'linear-gradient(135deg,#047857,#065f46)' : '#1a2332';
     var attBtnColor = allDone ? '#fff' : '#64748b';
     var att = '<div id="attestation" tabindex="-1" style="margin-top:18px;border-radius:18px;border:1px solid ' + attBorder + ';background:' + attBg + ';padding:28px">'
       + '<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between">'
@@ -552,7 +552,7 @@
       + appSignBlock()
       + '<details style="margin-bottom:20px"><summary style="cursor:pointer;padding:8px 0">' + attText('Donner un avis (facultatif)', 'Leave feedback (optional)') + '</summary>' + appSurveyBlock() + '</details>'
       + '<label style="display:flex;align-items:center;gap:9px;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#e2e8f0;margin-bottom:8px"><span style="flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#d22325;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:800">3</span> Save your training</label>'
-      + '<button class="fg-cta" data-act="save" id="attSave" disabled style="width:100%;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,#10b981,#0e9f6e);border:none;border-radius:12px;padding:15px 24px;cursor:pointer;box-shadow:0 6px 18px rgba(16,185,129,.35);opacity:.5;transition:opacity .2s">✔ Send my certificate</button>'
+      + '<button class="fg-cta" data-act="save" id="attSave" disabled style="width:100%;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,#047857,#065f46);border:none;border-radius:12px;padding:15px 24px;cursor:pointer;box-shadow:0 6px 18px rgba(16,185,129,.35);opacity:.5;transition:opacity .2s">✔ Send my certificate</button>'
       + '</div>')
       + '<div id="saveMsg" role="status" aria-live="polite" hidden style="margin-top:14px;border-radius:10px;padding:12px 14px;font-size:.92rem;font-weight:600;line-height:1.5"></div>'
       + '</div>';
@@ -579,7 +579,7 @@
     if (cur.kind === 'quiz') {
       var sc = moduleScore(m);
       nextLabel = state.vientDeFinir ? 'Continue to my certificate →' : last ? 'Finish →' : 'Next module →';
-      nextBg = sc.passed ? 'linear-gradient(135deg,#10b981,#0e9f6e)' : 'linear-gradient(135deg,#e23a3c,#a81a1c)';
+      nextBg = sc.passed ? 'linear-gradient(135deg,#047857,#065f46)' : 'linear-gradient(135deg,#e23a3c,#a81a1c)';
     } else { nextLabel = 'Next →'; nextBg = 'linear-gradient(135deg,#e23a3c,#a81a1c)'; }
     var prevDis = state.idx <= 0;
 
@@ -1489,7 +1489,7 @@
       if (pickedId && input.value.trim().toLowerCase() !== pickedName.toLowerCase()) { pickedId = ''; input.dataset.empId = ''; setHint('Start typing your name, then pick it from the list.'); }
       // name changed: re-arm the "Save" button and hide the previous message
       var btn = document.getElementById('attSave');
-      if (btn && btn.dataset.done) { delete btn.dataset.done; btn.textContent = '✔ Save my training'; btn.style.background = 'linear-gradient(135deg,#10b981,#0e9f6e)'; var msg = document.getElementById('saveMsg'); if (msg) msg.hidden = true; }
+      if (btn && btn.dataset.done) { delete btn.dataset.done; btn.textContent = '✔ Save my training'; btn.style.background = 'linear-gradient(135deg,#047857,#065f46)'; var msg = document.getElementById('saveMsg'); if (msg) msg.hidden = true; }
       syncSaveBtn();
     }
     syncSaveBtn();
