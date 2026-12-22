@@ -158,3 +158,18 @@ for (const langue of ['fr', 'en']) {
     });
   });
 }
+
+/* Sur téléphone, une diapo mesure 300 px de large : chacune doit pouvoir s'ouvrir en grand. */
+for (const [langue, mot] of [['fr', 'Agrandir'], ['en', 'Enlarge']]) {
+  test(`${langue} : chaque diapo de leçon a un bouton pour l'agrandir`, () => {
+    const { f } = formation(langue);
+    let vues = 0;
+    f.MODULES.forEach(m => m.notions.filter(n => n.extra && !n.custom).forEach(n => {
+      const html = f.renderGeneric(n);
+      const boutons = [...html.matchAll(/<button type="button" class="fg-diapo" data-zoom><img src="([^"]+)" alt="([^"]+)"[^>]*><span class="fg-diapo-t">🔍 (\w+)<\/span><\/button>/g)];
+      for (const [, src, , texte] of boutons) { vues++; assert.equal(texte, mot); assert.ok(fs.existsSync(path.join(__dirname, '..', src)), src); }
+      assert.equal(boutons.length, (html.match(/fg-diapo"/g) || []).length);
+    }));
+    assert.ok(vues >= 9, 'diapos : ' + vues);
+  });
+}

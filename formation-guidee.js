@@ -605,8 +605,28 @@
     return renderExtra(n);
   }
 
-  function imgBlock(src, alt) {
-    return '<div style="margin-top:24px;border-radius:16px;overflow:hidden;border:1px solid #1e293b;background:#000"><img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></div>';
+  function imgBlock(src, alt) { return '<div style="margin-top:24px">' + diapo(src, alt) + '</div>'; }
+  /* Sur un téléphone, le texte d'une diapo est trop petit : la toucher l'ouvre en grand. */
+  function diapo(src, alt) {
+    return '<button type="button" class="fg-diapo" data-zoom><img src="' + src + '" alt="' + esc(alt) + '" loading="lazy" decoding="async"><span class="fg-diapo-t">🔍 Agrandir</span></button>';
+  }
+  function ouvrirDiapo(el) {
+    var img = el.querySelector('img'), ov = document.createElement('div'), defile = document.body.style.overflow;
+    ov.className = 'fg-zoom'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Image agrandie');
+    ov.innerHTML = '<button type="button" class="fg-zoom-x">Fermer ✕</button><img src="' + esc(img.getAttribute('src')) + '" alt="' + esc(img.getAttribute('alt') || '') + '">';
+    var x = ov.querySelector('.fg-zoom-x');
+    function fermer() {
+      document.removeEventListener('keydown', touche, true); ov.remove(); document.body.style.overflow = defile;
+      try { el.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function touche(e) {
+      if (e.key === 'Escape') { e.preventDefault(); fermer(); }
+      else if (e.key === 'Tab') { e.preventDefault(); x.focus(); }
+    }
+    x.addEventListener('click', fermer);
+    document.addEventListener('keydown', touche, true);
+    document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+    x.focus();
   }
 
   function renderExtra(n) {
@@ -718,7 +738,7 @@
 
   function galleryWidget(n) {
     return '<div style="margin-top:24px;display:flex;flex-direction:column;gap:18px">' + (n.images || []).map(function (g) {
-      return '<div style="border-radius:16px;overflow:hidden;border:1px solid #1e293b;background:#000"><img src="' + g.src + '" alt="' + esc(g.alt) + '" loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></div>';
+      return diapo(g.src, g.alt);
     }).join('') + '</div>';
   }
 
@@ -1530,6 +1550,9 @@
         else if (a === 'save') saveCert();
         else if (a === 'printCert' && allModulesDone() && attRecorded()) window.print();
       });
+    });
+    app.querySelectorAll('[data-zoom]').forEach(function (el) {
+      el.addEventListener('click', function () { ouvrirDiapo(el); });
     });
     app.querySelectorAll('[data-open]').forEach(function (el) {
       el.addEventListener('click', function () { var i = +el.getAttribute('data-open'); if (i >= 0) go('viewer', i); });

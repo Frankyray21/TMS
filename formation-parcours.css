@@ -56,3 +56,12 @@
 @media print{
   .fg-header,.legacy-training-notice{display:none!important}
 }
+
+/* Diapos des leçons : touchées, elles s'ouvrent en grand et se déplacent au doigt. */
+.fg-diapo{display:block;width:100%;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1e293b;background:#000;color:#fff;font:inherit;cursor:zoom-in}
+.fg-diapo img{display:block;width:100%;height:auto}
+.fg-diapo-t{display:block;padding:.7rem 1rem;background:#0d1320;border-top:1px solid #1e293b;font-weight:700;font-size:1rem}
+.fg-diapo:focus-visible{outline:3px solid #ef5a5c;outline-offset:3px}
+.fg-zoom{position:fixed;inset:0;z-index:2200;overflow:auto;overscroll-behavior:contain;background:#000}
+.fg-zoom img{display:block;width:max(100%,1000px);height:auto}
+.fg-zoom-x{position:fixed;z-index:1;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-height:48px;padding:0 1.1rem;border-radius:999px;border:1px solid #64748b;background:#111c2e;color:#fff;font:inherit;font-weight:700;cursor:pointer}
