@@ -1304,12 +1304,18 @@
     var receipt = attStatus();
     var date = receipt.sentAt ? new Date(receipt.sentAt) : receipt.date ? new Date(receipt.date + 'T12:00:00') : null;
     var when = date && !isNaN(date.getTime()) ? date.toLocaleString(ATT_EN ? 'en-CA' : 'fr-CA', receipt.sentAt ? {} : { year: 'numeric', month: 'long', day: 'numeric' }) : '';
-    return '<div class="fg-receipt" role="status" style="margin:16px 0;padding:16px;border:1px solid #334155;border-radius:12px;color:#cbd5e1;overflow-wrap:anywhere">'
+    return '<div class="fg-receipt" role="status" tabindex="-1" style="margin:16px 0;padding:16px;border:1px solid #334155;border-radius:12px;color:#cbd5e1;overflow-wrap:anywhere">'
       + '<strong style="display:block;color:#fff">' + esc(attStatusLabel()) + '</strong><p style="margin:6px 0">' + esc(attStatusDescription()) + '</p>'
       + (when ? '<p style="margin:6px 0">' + esc(when) + '</p>' : '')
       + (receipt.recordId ? '<p style="margin:6px 0">' + attText('Référence : ', 'Reference: ') + esc(receipt.recordId) + '</p>' : '')
       + (receipt.status === 'queued' && navigator.onLine !== false ? '<button class="fg-ghost" data-act="renvoyer" style="font:inherit;font-weight:700;margin:0 10px 10px 0;padding:10px 16px;border:0;border-radius:8px;background:#047857;color:#fff;cursor:pointer">' + attText('Envoyer maintenant', 'Send now') + '</button>' : '')
       + (attRecorded() ? '<button class="fg-ghost" data-act="printCert" style="font:inherit;padding:10px 16px;border:1px solid #64748b;border-radius:8px;background:#111c2e;color:#fff;cursor:pointer">' + attText('Imprimer / enregistrer une copie', 'Print / save a copy') + '</button>' : '') + '</div>';
+  }
+  /* L'envoi vient de répondre : le reçu (« Transmise », « Gardée sur cet appareil ») vient à l'écran et le clavier y arrive.
+     Sinon, au téléphone, la personne reste devant le bas de l'attestation, sans savoir si c'est parti. */
+  function montrerRecu() {
+    var recu = app.querySelector('.fg-receipt'); if (!recu) return;
+    try { recu.scrollIntoView({ block: 'center', behavior: 'instant' }); recu.focus({ preventScroll: true }); } catch (e) {}
   }
   function resetAttestation(clear) {
     attRevision++; attSending = false; attMemory = null;
@@ -1340,7 +1346,10 @@
       var d = event.detail || {}, person = attPerson();
       if (d.name !== person.name || (d.employeeId || '') !== person.employeeId) return;
       if (d.receipt) attMemory = d.receipt;
-      if (!attSending && state.view === 'sommaire') render(true);
+      if (attSending || state.view !== 'sommaire') return;
+      var ici = document.activeElement, surRecu = !!(ici && ici.closest && ici.closest('.fg-receipt'));
+      render(true);
+      if (surRecu) montrerRecu();
     });
     ['online', 'offline'].forEach(function (type) {
       window.addEventListener(type, function () { if (!attSending && state.view === 'sommaire' && attStatus().status === 'queued') render(true); });
@@ -1418,6 +1427,7 @@
       if (result.persisted === false && result.receipt) showSaveMsg('warn', attText('Enregistrement reçu, mais ce navigateur n’a pas conservé le reçu. Imprime une copie maintenant.', 'The submission was received, but this browser could not save the receipt. Print a copy now.'));
       else if (result.status === 'invalid') showSaveMsg('warn', attText('Le dossier est incomplet. Vérifie les quiz, le nom et la signature.', 'The submission is incomplete. Check the quizzes, name and signature.'));
       else if (result.persisted === false && attStatus().status !== 'queued') showSaveMsg('warn', attText('Le navigateur ne peut pas sauvegarder l’état. Garde cette page ouverte pour réessayer.', 'The browser cannot save the status. Keep this page open to retry.'));
+      else montrerRecu();
     });
   }
   // Le verrou réseau et le reçu sont gérés par formation-attestation.js.

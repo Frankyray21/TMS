@@ -173,12 +173,12 @@ function page(langue) {
     modernScreenshot: { domToPng: async () => COPIE }
   };
   const navigator = { get onLine() { return b.etat.enLigne; } };
-  const noeud = { style: {}, setAttribute() {}, remove() {}, innerHTML: '' };
+  const noeud = { style: {}, setAttribute() {}, remove() {}, innerHTML: '' }, vu = [], actif = { closest: () => null };
   const context = vm.createContext({
     window, navigator, AbortController,
     localStorage: { getItem: k => donnees.get(k) ?? null, setItem: (k, v) => { donnees.set(k, String(v)); }, removeItem: k => { donnees.delete(k); } },
-    testApp: { innerHTML: '', querySelectorAll: () => [] },
-    document: { readyState: 'loading', addEventListener() {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [],
+    testApp: { innerHTML: '', querySelectorAll: () => [], querySelector: sel => sel === '.fg-receipt' ? { scrollIntoView: o => vu.push('écran ' + o.block), focus: () => vu.push('clavier') } : null },
+    document: { readyState: 'loading', addEventListener() {}, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], activeElement: actif,
       createElement: () => noeud, body: { appendChild() {} }, documentElement: { scrollTop: 0 } },
     fetch: b.srv.fetch, setTimeout: () => 1, clearTimeout() {}, setInterval: () => 1, clearInterval() {}
   });
@@ -193,7 +193,7 @@ function page(langue) {
   const c = context.cours;
   c.load(); c.initAttestationEvents();
   c.state.completed = Array.from(c.MODULES, m => m.id); c.state.sigData = SIGNATURE; c.state.certVisible = true;
-  return { ...b, c, donnees, laFile, emettre: (t, detail) => (ecouteurs[t] || []).forEach(f => f({ detail })) };
+  return { ...b, c, donnees, laFile, vu, actif, emettre: (t, detail) => (ecouteurs[t] || []).forEach(f => f({ detail })) };
 }
 const unPeu = async () => { for (let i = 0; i < 40; i++) await Promise.resolve(); };
 
@@ -204,6 +204,7 @@ for (const langue of ['fr', 'en']) {
     await unPeu();
     assert.equal(p.srv.recus.length, 0);
     assert.equal(p.c.attStatus().status, 'queued');
+    assert.deepEqual(p.vu.splice(0), ['écran center', 'clavier'], 'la réponse vient à l’écran');
     const dossier = [...p.store.dossiers.values()][0];
     assert.equal(dossier.payload.signature, SIGNATURE);
     assert.equal(dossier.payload.image, COPIE, 'la copie est faite sans réseau aussi');
@@ -219,6 +220,10 @@ for (const langue of ['fr', 'en']) {
     const [fait] = await p.laFile.envoyer('retour');
     p.emettre('tms:attestations', { ...ALICE, receipt: fait.receipt });
     assert.equal(p.c.attStatus().status, 'sent');
+    assert.deepEqual(p.vu, [], 'un envoi en arrière-plan ne déplace pas la page');
+    p.actif.closest = sel => sel === '.fg-receipt' ? p.actif : null;
+    p.emettre('tms:attestations', { ...ALICE, receipt: fait.receipt });
+    assert.deepEqual(p.vu, ['écran center', 'clavier'], 'depuis « Envoyer maintenant », on voit la réponse');
     assert.match(p.c.certBlock(), /ligne-1/);
     assert.equal(p.srv.lignes.length, 1);
   });

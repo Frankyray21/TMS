@@ -47,7 +47,7 @@ function harness(language, { seed = {}, blockedStorage = false, online = false }
   };
   const context = vm.createContext({
     window, localStorage: storage, navigator: { onLine: online }, AbortController,
-    testApp: { innerHTML: '', querySelectorAll: () => [] },
+    testApp: { innerHTML: '', querySelectorAll: () => [], querySelector: () => null },
     document: { readyState: 'loading', addEventListener() {}, getElementById: key => elements[key] || null, querySelector: () => null, querySelectorAll: () => [], documentElement: { scrollTop: 0 } },
     Image: class { constructor() { images.push(this); } },
     fetch: async (...args) => { network.push(args); throw new Error('simulated lost response; no network performed'); },
