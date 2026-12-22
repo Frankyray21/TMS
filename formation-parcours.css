@@ -76,3 +76,6 @@
   .fg-barre-t{order:3;flex:1 1 100%!important}
   .fg-barre-t>div{white-space:normal!important;font-size:.88rem!important}
 }
+
+/* Tablette debout : la carte de progression est centrée sous le texte. */
+@media (min-width:641px) and (max-width:980px){.fg-hero-visual{margin:0 auto}}
