@@ -2010,6 +2010,15 @@ if (voileSim) {
   var $=function(s){return document.querySelector(s);};
   /* Surcouche ouverte depuis le bilan de l'évaluation : l'évaluation reste ouverte dessous */
   function simOuvert(){var s=document.getElementById("voile-sim");return !!(s&&s.classList.contains("ouvert"));}
+  /* Tab reste dans la fenêtre du dessus : sinon le clavier passe derrière, dans une page qu'on ne voit plus.
+     La fiche (.voile) a déjà la sienne ; les boutons d'une vidéo restent atteignables. */
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Tab"||document.querySelector(".voile.ouvert"))return;
+    var v=document.querySelector(".voile-sim.ouvert:not(#voile-sim)")||document.querySelector(".voile-sim.ouvert");if(!v)return;
+    var f=[].filter.call(v.querySelectorAll("a[href],button:not([disabled]),input,select,textarea,video,[tabindex]:not([tabindex='-1'])"),function(x){return x.getClientRects().length;});
+    var a=document.activeElement,vers=!v.contains(a)?f[0]:e.shiftKey?(a===f[0]&&f[f.length-1]):(a===f[f.length-1]&&a.tagName!=="VIDEO"&&f[0]);
+    if(vers){e.preventDefault();vers.focus();}
+  });
   /* ---- Échelle de Borg ---- */
   var BORG=[
     ["Aucun effort","Pas d'effort."],

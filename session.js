@@ -703,6 +703,7 @@
     }
     function onKey(e) {
       if (e.key === 'Escape') { e.preventDefault(); finish(); }
+      else if (e.key === 'Enter' && e.target.closest('.tour-skip,.tour-prev')) return;   // « Passer » et « Précédent » font ce qu'ils disent
       else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); if (idx >= seq.length - 1) finishToFormation(); else go(idx + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
       else if (e.key === 'Tab') { trapFocus(pop, e); }
