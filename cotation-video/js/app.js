@@ -258,7 +258,7 @@ function changerLangue(l) {
 function initialiserParcours() {
   el.scene.before(el.etatVide);
   const resultats = $("#vueResultats"), contexte = $("#vueContexte");
-  for (const sel of [".jauge-bloc", "#carteNiosh", "#carteSegments", "#carteSynoptique"]) resultats.append($(sel));
+  for (const sel of [".jauge-bloc", "#cartePriorite", "#carteNiosh", "#carteSegments", "#carteSynoptique"]) resultats.append($(sel));
   for (const sel of ["#panneauPostural", "#panneauNiosh", "#carteIdentification", "#reglagesAnalyse"]) contexte.append($(sel));
   contexte.insertAdjacentHTML("beforeend", `<div class="contexte-validation"><label class="case"><input type="checkbox" id="contexteVerifie"><span data-t="p.verifie">${T("p.verifie")}</span></label><button class="bouton principal" id="retourResultats" type="button" data-t="p.voirResultats">${T("p.voirResultats")}</button></div>`);
   for (const cle of ["Resultats", "Contexte"]) {

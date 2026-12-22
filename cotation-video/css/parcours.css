@@ -110,7 +110,7 @@ select,input[type=text],input[type=date] { min-height:40px; border-radius:6px; }
 .message-session[hidden] { display:none; }
 .message-session p { flex:1 1 16rem; }
 #reglageAttente { margin-bottom:.85rem; }
-#cartePriorite { border-left:3px solid var(--accent); }
+#cartePriorite { border-color:var(--accent); }
 .priorites { margin:0; padding-left:1.35rem; display:grid; gap:.5rem; font-size:.92rem; }
 .priorites li { color:var(--texte-2); }
 .priorites b { color:var(--texte); }
