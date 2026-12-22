@@ -65,6 +65,7 @@ const CORE = [
   "images/icon-512.png",
   "images/icon-maskable-512.png",
   "images/info_micro_ab.jpg",
+  "images/info_micro_ab_en.jpg",
   "images/logo_roger.png",
   "images/og.jpg",
   /* dessins sans mots des diapos (diapos.js) */
@@ -86,9 +87,13 @@ const CORE = [
   "images/position-doigts.webp",
   "images/moyens-controle.svg",
   "images/sd_circulation.jpg",
+  "images/sd_circulation_en.jpg",
   "images/sd_compression.jpg",
+  "images/sd_compression_en.jpg",
   "images/sd_tubes_dynamique.jpg",
+  "images/sd_tubes_dynamique_en.jpg",
   "images/sd_tubes_statique.jpg",
+  "images/sd_tubes_statique_en.jpg",
   "images/tms_bursite.jpeg",
   "images/tms_carpien.jpeg",
   "images/tms_lombalgie.jpeg",
@@ -103,7 +108,6 @@ const CORE = [
   "images/zones_corps_en.webp",
   "images/hero-anatomy.webp",
   "images/hero-corps.webp",
-  "images/positions-contraignantes-angles.webp",
   "videos/preserver-son-corps-affiche.jpg"
 ];
 /* pages + manifeste : doivent rester frais a chaque deploiement */
