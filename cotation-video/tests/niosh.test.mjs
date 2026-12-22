@@ -164,6 +164,14 @@ eq("IL infini → très élevé",  niveauDeRisque(Infinity).niveau, 4);
 eq("IL 1,0004 → risque accru", niveauDeRisque(1.0004).niveau, 2);
 eq("IL 2,0004 → risque élevé", niveauDeRisque(2.0004).niveau, 3);
 
+console.log("Cadence : hauteur des mains à la saisie, même quand on évalue la dépose");
+{
+  const r = calculerNIOSH({ origine: { H: 25, V: 100, A: 0 }, destination: { H: 25, V: 60, A: 0 },
+    poids: 2, frequence: 9, duree: "longue", prise: "bonne", controleDestination: true });
+  vrai("2 kg, 9 levages/min, saisie à 100 cm et dépose à 60 cm : indice 0,67", Math.abs(r.il - 0.67) < 0.01);
+  eq("… donc acceptable, pas « Risque très élevé »", r.risque.niveau, 1);
+}
+
 console.log("Monotonie de la PLR");
 const base = { V: 75, A: 0, D: 30, frequence: 1, duree: "courte", prise: "bonne" };
 let m = true, prec = Infinity;

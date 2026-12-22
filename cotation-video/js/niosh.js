@@ -135,14 +135,16 @@ export function niveauDeRisque(il) {
 
 /**
  * Poids limite recommandé en un point du levage.
- * @param {object} p — { H, V, D, A, frequence, duree, prise }
+ * @param {object} p — { H, V, D, A, frequence, duree, prise, Vorigine }
  */
 export function calculerPLR(p = {}) {
   const HM = multiplicateurH(p.H);
   const VM = multiplicateurV(p.V);
   const DM = multiplicateurD(p.D);
   const AM = multiplicateurA(p.A);
-  const FM = multiplicateurF(p.frequence, p.duree, p.V);
+  /* La cadence se lit avec la hauteur des mains à la SAISIE, même quand on évalue la dépose
+     (guide d'application du NIOSH, « Frequency Multiplier »). */
+  const FM = multiplicateurF(p.frequence, p.duree, p.Vorigine ?? p.V);
   const CM = multiplicateurC(p.prise, p.V);
 
   const multiplicateurs = { HM, VM, DM, AM, FM, CM };
@@ -195,7 +197,7 @@ export function calculerNIOSH(e = {}) {
   const origine = calculerPLR({ H: o.H, V: o.V, A: o.A, D, ...commun });
   const utiliseDestination = e.controleDestination && Number.isFinite(d.H) && Number.isFinite(d.V);
   const destination = utiliseDestination
-    ? calculerPLR({ H: d.H, V: d.V, A: d.A ?? o.A, D, ...commun })
+    ? calculerPLR({ H: d.H, V: d.V, A: d.A ?? o.A, D, Vorigine: o.V, ...commun })
     : null;
 
   const poids = e.poids ?? 0;
