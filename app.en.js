@@ -926,7 +926,7 @@ const DETAILS = {
   },
   "agir-tot": {
     categorie: "Worth remembering", titre: "Acting early changes everything", icone: "💡", couleur: "#d6111e",
-    description: "An MSD sets in by stages, and caught early it's easily fixed, while once it's settled in it can take months to heal, if it heals.",
+    description: "An MSD sets in by stages. Caught early, it's easier to fix. Once it's settled in, it can take months to heal, if it heals.",
     exemples: [
       "Stage 1: discomfort at the end of the day, gone after rest.",
       "Stage 2: pain during work that hangs on into the evening.",
@@ -1073,7 +1073,7 @@ const SIM_COMBOS = [
 ];
 /* What to do for each level (cards "Acting early", "Combination" and the "Report it" part) */
 const SIM_ACTIONS = {
-  "faible": { etiquette: "Low risk", titre: "Watch for the first signals: discomfort, stiffness, tingling.", texte: "An MSD sets in by stages: caught early, it's easily fixed.", fiche: "agir-tot" },
+  "faible": { etiquette: "Low risk", titre: "Watch for the first signals: discomfort, stiffness, tingling.", texte: "An MSD sets in by stages: caught early, it's easier to fix.", fiche: "agir-tot" },
   "modere": { etiquette: "Moderate risk", titre: "Adjust your workstation or your pace quickly.", texte: "Vary your movements, rotate tasks and take real breaks before you're worn out.", ouvrir: "reflexes" },
   "eleve": { etiquette: "High risk", titre: "Talk to your supervisor.", texte: "Your factors combine and multiply: reported early, the workstation or the task can be adjusted.", contacts: true, fiche: "agir-tot" },
   "tres-eleve": { etiquette: "Very high risk", titre: "Don't wait for it to get worse.", texte: "Report your situation now: the workstation or the task can be adjusted, and your report protects your co-workers too.", contacts: true, fiche: "agir-tot" }
@@ -2305,7 +2305,7 @@ if (voileSim) {
      a:2,f:"The same damage goes from simple discomfort to stubborn pain, then to a lasting lesion. The longer you wait, the longer recovery takes: that's why you need to act as soon as the discomfort shows up."},
     {q:"When should you act to keep an MSD from setting in?",
      o:["As soon as the first discomfort appears","Only when the pain keeps you from working","When the lesion is confirmed by a doctor","When a coworker notices it"],
-     a:0,f:"The window to act is the discomfort stage. At this stage the damage is still reversible: acting early (recovery, adjustments) keeps the micro-injuries from building up toward pain and then a lesion."},
+     a:0,f:"The window to act is the discomfort stage. At this stage, the damage can still heal: acting early (recovery, adjustments) helps keep the micro-injuries from building up toward pain, and then a lesion."},
     {q:"An MSD usually has…",
      o:["A single specific cause","Several causes that combine","Always an environmental cause","A purely genetic cause"],
      a:1,f:"Effort, posture, repetition, fatigue and environment add up. Ticking off several families of factors at once drives the risk up faster, because the factors multiply with one another."},

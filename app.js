@@ -926,7 +926,7 @@ const DETAILS = {
   },
   "agir-tot": {
     categorie: "À retenir", titre: "Agir tôt, ça change tout", icone: "💡", couleur: "#d6111e",
-    description: "Un TMS s'installe par étapes, et pris tôt tout se corrige facilement, alors qu'installé il peut prendre des mois à guérir, quand il guérit.",
+    description: "Un TMS s'installe par étapes. Pris tôt, il se corrige plus facilement. Installé, il peut prendre des mois à guérir, quand il guérit.",
     exemples: [
       "Stade 1 : gêne en fin de journée, qui disparaît au repos.",
       "Stade 2 : douleur pendant le travail qui persiste le soir.",
@@ -1073,7 +1073,7 @@ const SIM_COMBOS = [
 ];
 /* Quoi faire selon le niveau (fiches « Agir tôt », « Combinaison » et partie « Signaler ») */
 const SIM_ACTIONS = {
-  "faible": { etiquette: "Risque faible", titre: "Surveille les premiers signaux : gêne, raideur, fourmillements.", texte: "Un TMS s'installe par étapes : pris tôt, tout se corrige facilement.", fiche: "agir-tot" },
+  "faible": { etiquette: "Risque faible", titre: "Surveille les premiers signaux : gêne, raideur, fourmillements.", texte: "Un TMS s'installe par étapes : pris tôt, il se corrige plus facilement.", fiche: "agir-tot" },
   "modere": { etiquette: "Risque modéré", titre: "Ajuste vite ton poste ou ton rythme.", texte: "Varie tes gestes, alterne les tâches et prends de vraies pauses avant l'épuisement.", ouvrir: "reflexes" },
   "eleve": { etiquette: "Risque élevé", titre: "Parles-en à ton superviseur.", texte: "Tes facteurs se combinent et se multiplient : signalé tôt, on peut ajuster le poste ou la tâche.", contacts: true, fiche: "agir-tot" },
   "tres-eleve": { etiquette: "Risque très élevé", titre: "N'attends pas que ça empire.", texte: "Signale ta situation maintenant : on peut ajuster le poste ou la tâche, et ton signalement protège aussi tes collègues.", contacts: true, fiche: "agir-tot" }
@@ -2305,7 +2305,7 @@ if (voileSim) {
      a:2,f:"La même atteinte passe d'un simple inconfort à une douleur tenace, puis à une lésion durable. Plus on attend, plus la récupération est longue : c'est pourquoi il faut agir dès l'inconfort."},
     {q:"À quel moment faut-il agir pour éviter qu'un TMS s'installe ?",
      o:["Dès les premiers inconforts","Seulement quand la douleur empêche de travailler","Quand la lésion est confirmée par un médecin","Quand un collègue le remarque"],
-     a:0,f:"La fenêtre d'action, c'est le stade inconfort. À ce stade l'atteinte reste réversible : agir tôt (récupération, ajustements) évite que les microlésions s'accumulent vers la douleur puis la lésion."},
+     a:0,f:"La fenêtre d'action, c'est le stade inconfort. À ce stade, l'atteinte peut encore guérir : agir tôt (récupération, ajustements) aide à éviter que les microlésions s'accumulent vers la douleur, puis la lésion."},
     {q:"Un TMS a généralement…",
      o:["Une seule cause précise","Plusieurs causes qui se combinent","Toujours une cause environnementale","Une cause purement génétique"],
      a:1,f:"Effort, posture, répétition, fatigue et environnement se cumulent. Cocher plusieurs familles de facteurs à la fois fait grimper le risque plus vite, car les facteurs se multiplient entre eux."},

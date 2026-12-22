@@ -126,3 +126,16 @@ test("vidéo en français : chaque page anglaise l'annonce au menu et près de l
     assert.doesNotMatch(lire(f.replace(".en.html", ".html")), /in French/, f);
   }
 });
+
+/* Agir tôt aide, sans garantie : le CCHST dit que l'atteinte peut devenir chronique et parfois irréversible.
+   Le site promettait « pris tôt, tout se corrige facilement ». */
+const PROMESSES = /se règle vite|se soigne vite|(?:tout )?se corrige facilement|reste réversible|récupération rapide|évite que (?:le problème|ça|les microlésions)|sorted out fast|heals fast|easily fixed|still reversible|fast recovery|keeps (?:the problem|it|the micro-injuries) from/i;
+test("agir tôt : le site dit « plus facilement », jamais « vite guéri »", () => {
+  const racine = path.join(__dirname, "..");
+  const fichiers = fs.readdirSync(racine).filter(n => /\.(html|js)$/.test(n) && !/\.min\.|-design\./.test(n));
+  assert.ok(fichiers.includes("partie-5.en.html") && fichiers.includes("app.js"));
+  for (const f of fichiers) {
+    const promesse = PROMESSES.exec(lire(f));
+    assert.equal(promesse && promesse[0], null, f);
+  }
+});
