@@ -40,6 +40,17 @@ test("titres du bilan, familles de contraintes et leçons : des mots courants", 
   }
 });
 
+/* Le site tutoie partout : « Continuez » accueillait encore la première fiche ouverte. */
+test("le site tutoie : ni « vous », ni « votre », ni verbe en -ez dans les textes français", () => {
+  const dossiers = ["", "evaluation/"], racine = path.join(__dirname, "..");
+  const fichiers = dossiers.flatMap(d => fs.readdirSync(path.join(racine, d)).filter(n => /\.(html|js)$/.test(n) && !/\.en\.|\.min\./.test(n)).map(n => d + n));
+  assert.ok(fichiers.includes("app.js") && fichiers.includes("index.html") && fichiers.includes("evaluation/bilan.js"));
+  for (const f of fichiers) {
+    const trouves = (lire(f).match(/(?<!\p{L})(?:vous|votre|vos|vôtres?|\p{L}+ez)(?!\p{L})/giu) || []).filter(m => !/^(?:chez|assez|nez)$/i.test(m));
+    assert.deepEqual(trouves, [], f);
+  }
+});
+
 /* Un même conseil partout : à qui parler d'une douleur, et à quelle hauteur travailler. */
 test("douleur : le superviseur d'abord, jamais « un collègue » ; bras levés : entre les hanches et les épaules", () => {
   for (const f of ["app.js", "app.en.js", "evaluation/plan.js"]) {

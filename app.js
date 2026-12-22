@@ -1192,7 +1192,7 @@ function marquerVisite(cle) {
   majProgression();
   if (!ORDRE_PRINCIPAL.includes(cle)) return; // sous-facteur : passe au vert, sans compter dans la progression
   const n = ORDRE_PRINCIPAL.filter(c => visites.has(c)).length;
-  if (n === 1) toast("Première fiche explorée ! Continuez : " + (ORDRE_PRINCIPAL.length - 1) + " restantes.", "🚀");
+  if (n === 1) toast("Première fiche explorée ! Continue : " + (ORDRE_PRINCIPAL.length - 1) + " restantes.", "🚀");
   else if (n === 7) toast("Plus de la moitié du schéma exploré !", "⭐");
   else if (n === ORDRE_PRINCIPAL.length) {
     toast("Bravo ! Tu as exploré tout le schéma. Prêt pour la formation guidée ?", "🏆");
