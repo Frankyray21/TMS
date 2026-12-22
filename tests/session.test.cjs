@@ -233,3 +233,13 @@ test('failed session removal keeps an explicit failure rather than claiming anon
   env.flush();
   assert.equal(env.reloads, 0);
 });
+
+test('handover forgets the language of the previous worker: the French QR code opens the French app', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'evaluation', 'index.html'), 'utf8');
+  const script = /<script>(\/\* langue mémorisée[\s\S]*?)<\/script>/.exec(page)[1];
+  const ouvre = data => { let vers = null; const ss = {}; vm.runInNewContext(script, { localStorage: { getItem: k => data.get(k) ?? null }, sessionStorage: { getItem: k => ss[k] ?? null, setItem: (k, v) => { ss[k] = v; } }, location: { pathname: '/TMS/evaluation/', search: '', hash: '', replace: u => { vers = u; } } }); return vers; };
+  const env = harness({ ...signedSeed(), tms_lang: 'en' });
+  assert.match(ouvre(env.data), /index\.en\.html/, 'the same worker finds the app in English again');
+  assert.equal(env.api.resetAll(), true);
+  assert.equal(ouvre(env.data), null, 'the next worker stays on the French page');
+});

@@ -37,6 +37,7 @@
   var PROGRESS_KEYS = ['tms_form_progress', 'tms_form_answers', 'tms_form_name', 'tms_form_zones',
     'tms_form_times', 'tms_form_quiz', 'tms_form_done', 'tms_form_sent', 'tms_fg_sent', 'tms_fg_pending',
     'tms_fg_apprec', 'tms_fg_resume', 'tms_fg_receipt',
+    'tms_lang',   /* langue choisie : sinon le code QR français ouvre l'app en anglais pour la personne suivante */
     /* Autoévaluation (evaluation/plan.js) : cases cochées, douleur, plan et nom sont des
        renseignements de santé. La file « tms-plan-envois » reste : un plan enregistré part quand même.
        Pareil pour « tms_fg_file » : une attestation signée part au nom de la personne qui l'a signée. */
