@@ -1631,6 +1631,7 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
   .sim-cat.c-ind h3 { border-color: var(--orange-clair); color: #ffb567; }
   .sim-cat.c-env h3 { border-color: var(--vert-clair); color: #a4d96c; }
   .case {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -1644,7 +1645,12 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
     font-size: .92rem;
   }
   .case:hover { border-color: #555; }
-  .case input { display: none; }
+  /* La vraie case couvre toute la ligne, transparente : le clavier et le lecteur d'écran la trouvent, le carré visible reste .boite. */
+  .case input {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+    -webkit-appearance: none; appearance: none; background: none; border: 0; border-radius: 12px; cursor: pointer;
+  }
+  .case input:focus-visible { outline-offset: -2px; }
   .case .boite {
     width: 22px; height: 22px;
     border: 2px solid #555;
