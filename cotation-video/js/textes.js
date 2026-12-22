@@ -366,7 +366,7 @@ export const TEXTES = {
     "From 10 to 20°: score 2. Beyond 20°: 3. From 5° of extension: 4, the highest score. Twisting +1, side bending +1."],
   "regle.rula.jambes.repere": ["Jambes appuyées et équilibrées, ou non. RULA ne mesure pas l'angle du genou.",
     "Legs supported and balanced, or not. RULA does not measure the knee angle."],
-  "regle.rula.jambes.seuils": ["Appuyées et équilibrées : 1. Sinon : 2.", "Supported and balanced: 1. Otherwise: 2."],
+  "regle.rula.jambes.seuils": ["Appuyées et équilibrées, assis ou debout : 1. Sinon : 2. Accroupi, l'outil compte 2.", "Supported and balanced, seated or standing: 1. Otherwise: 2. When squatting, the tool counts 2."],
   "regle.rula.bras.repere": ["Élévation mesurée par rapport au tronc, bras au repos = 0°. Positif = vers l'avant.",
     "Elevation measured relative to the trunk, arm at rest = 0°. Positive = forward."],
   "regle.rula.bras.seuils": ["Au-delà de 20° : score 2. De 45 à 90° : 3. Au-delà de 90° : 4. Bras écarté du corps : +1. À déclarer dans le contexte : épaule haussée +1, bras soutenu −1.",
