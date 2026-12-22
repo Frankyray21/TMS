@@ -82,6 +82,26 @@ export function raison(methode, cle, image) {
   return phrase && phrase[0].toUpperCase() + phrase.slice(1) + ".";
 }
 
+/* Genoux pliés au point de peser dans le score : au-delà de 30° pour REBA, dès 60° pour RULA. */
+const genouxPlies = (methode, { assis, flexionGenou }) => !assis && (methode === "rula" ? flexionGenou >= 60 : flexionGenou > 30);
+
+/**
+ * Le conseil et son effet : « Dos droit, le score passerait de 8 à 5. »
+ * Des genoux pliés demandent de corriger la hauteur du travail, pas le geste : pour lever du sol,
+ * la formation enseigne de plier les genoux.
+ * @param {number} depart — le score d'aujourd'hui
+ * @param {number|null} apres — le score si ce seul élément était au repos ; nul quand aucun changement seul ne suffit
+ */
+export function conseil(methode, cle, image, depart, apres = null) {
+  const j = image.entrees.reba.jambes;
+  if (cle !== "jambes" || !genouxPlies(methode, j))
+    return apres === null ? "" : t("prio.effet", { si: t("prio.si." + cle), a: depart, b: apres });
+  const hauteur = t("prio.genoux.hauteur");
+  return [!j.appuiBilateral && t("prio.genoux.appui"),
+          apres === null ? hauteur + "." : t("prio.genoux.effet", { si: hauteur, a: depart, b: apres }),
+          t("prio.genoux.sol")].filter(Boolean).join(" ");
+}
+
 /**
  * La même question pour un levage : quel multiplicateur retire le plus de poids permis ?
  * @param {object} niosh — sortie de calculerNIOSH

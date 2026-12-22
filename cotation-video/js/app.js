@@ -19,7 +19,7 @@ import { sourceActive, libererDetecteur } from "./pose.js";
 import { DEFAUTS, ErreurClaire } from "./config.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
-import { leviers, leviersLevage, raison } from "./priorite.js";
+import { conseil, leviers, leviersLevage, raison } from "./priorite.js";
 import { declarationsPosture, declarationsLevage, reglagesAnalyse } from "./declare.js";
 import { t as T, tn as TN, nombre, pourcent, secondes, dateLongue, ponctuation,
          langue, choisirLangue, ecrireTextes } from "./textes.js";
@@ -767,13 +767,13 @@ function prioriteHTML() {
   if (!s) return "";
   const image = imageALInstant(a, s.pire.t), depart = image.resultat;
   const trouves = leviers(etat.methode, image.entrees[etat.methode]).slice(0, 3);
-  const pourquoi = cle => raison(etat.methode, cle, image);
+  const ligne = (cle, apres) => [T("prio.nom." + cle),
+    [raison(etat.methode, cle, image), conseil(etat.methode, cle, image, depart.score, apres)].filter(Boolean).join(" ")];
   if (!trouves.length) {
     const premier = depart.score > depart.echelle.min ? depart.dominant?.nom : null;
-    return premier ? liste([[T("prio.nom." + premier), pourquoi(premier)]]) + note(T("prio.ensemble")) : note(T("prio.rien"));
+    return premier ? liste([ligne(premier)]) + note(T("prio.ensemble")) : note(T("prio.rien"));
   }
-  return liste(trouves.map(l => [T("prio.nom." + l.cle),
-    pourquoi(l.cle) + " " + T("prio.effet", { si: T("prio.si." + l.cle), a: depart.score, b: l.score })]))
+  return liste(trouves.map(l => ligne(l.cle, l.score)))
     + note(etat.mode === "image" ? T("prio.expliquePhoto") : T("prio.explique", { t: nombre(s.pire.t, 1) }));
 }
 
