@@ -83,7 +83,7 @@
           explain: "La fatigue ne se rattrape pas en une fois : elle se comporte comme une dette. Seul un sommeil suffisant et régulier la résorbe vraiment.", ref: "INSPQ – Dette de sommeil" },
         { q: "Après un quart de nuit, quels réflexes protègent réellement ton sommeil de jour ?", multi: true, answers: [0, 1, 3], options: ["Chambre noire, calme et fraîche", "Pas de caféine dans les 6 h avant de dormir", "Garder la télé allumée pour le bruit de fond", "Avertir l'entourage et couper les notifications", "Boire un café juste avant de te coucher"],
           explain: "Une chambre noire, calme et fraîche imite la nuit. Couper la caféine et les notifications protège ton sommeil. La télé allumée et le café juste avant le coupent en morceaux.", ref: "INSPQ – Sommeil et horaires atypiques" },
-        { q: "Avant un quart de nuit, la sieste stratégique dure idéalement…", options: ["2 à 3 heures", "20 à 30 minutes", "Le plus longtemps possible"], answer: 1,
+        { q: "Avant un quart de nuit, une bonne sieste dure…", options: ["2 à 3 heures", "20 à 30 minutes", "Le plus longtemps possible"], answer: 1,
           explain: "Une sieste de 20 à 30 min redonne de la vigilance. Plus longue, elle mène au sommeil profond, et le réveil est pénible.", ref: "INSPQ – Sieste et vigilance" },
         { q: "Au réveil, pour relancer rapidement ta vigilance, le mieux est de…", options: ["Rester dans le noir encore un moment", "T'exposer à une lumière vive", "Refaire une courte sieste"], answer: 1,
           explain: "La lumière vive dit à ton corps qu'il est temps d'être éveillé. Rester dans le noir garde la somnolence.", ref: "INSPQ – Lumière et rythme circadien" }
@@ -182,11 +182,11 @@
   };
   var NUIT = [
     { title: 'Chambre noire et fraîche', text: "Rideaux opaques, bouchons, masque. Le noir imite la nuit.", icon: '<path d="M20 13.4A7 7 0 1 1 10.6 4a5.5 5.5 0 0 0 9.4 9.4z"/><path d="M18 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L16 5.5l1.5-.5z"/>' },
-    { title: 'Routine fixe', text: "Même rituel avant de dormir, même si c'est le matin.", icon: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/><path d="M3 12a9 9 0 0 0 3 6.7"/><path d="M3 20v-4h4"/>' },
-    { title: 'Caféine maîtrisée', text: "Pas de café dans les 6 h avant le sommeil prévu.", icon: '<path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><line x1="6" y1="3" x2="6" y2="5"/><line x1="10" y1="3" x2="10" y2="5"/><line x1="14" y1="3" x2="14" y2="5"/>' },
-    { title: 'Sieste stratégique', text: "Une courte sieste de 20 à 30 min avant un quart de nuit.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
-    { title: 'Lumière au réveil', text: "S'exposer à la lumière vive pour relancer la vigilance.", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
-    { title: 'Protéger son sommeil', text: "Avertir l'entourage, couper les notifications.", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' }
+    { title: 'Routine fixe', text: "Fais toujours les mêmes gestes avant de dormir, même le matin.", icon: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/><path d="M3 12a9 9 0 0 0 3 6.7"/><path d="M3 20v-4h4"/>' },
+    { title: 'Pas de café trop tard', text: "Pas de café dans les 6 h avant de dormir.", icon: '<path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><line x1="6" y1="3" x2="6" y2="5"/><line x1="10" y1="3" x2="10" y2="5"/><line x1="14" y1="3" x2="14" y2="5"/>' },
+    { title: 'Courte sieste', text: "Dors 20 à 30 min avant un quart de nuit.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
+    { title: 'Lumière au réveil', text: "Mets-toi à la lumière vive : ça te réveille.", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
+    { title: 'Protège ton sommeil', text: "Avertis ton entourage. Coupe les notifications.", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' }
   ];
   var IC = {
     drop: '<path d="M12 3c3.5 4.5 6 7.2 6 10.2A6 6 0 0 1 6 13.2C6 10.2 8.5 7.5 12 3z"/>',
@@ -203,24 +203,24 @@
     leaf: '<path d="M12 22V9"/><path d="M12 12c-3-1-5-4-5-8 4 0 5 3 5 5M12 12c3-1 5-4 5-8-4 0-5 3-5 5M12 16c-2-1-4-2-5-5 3 0 4 2 5 4M12 16c2-1 4-2 5-5-3 0-4 2-5 4"/>'
   };
   var LEVIERS = {
-    leviers12: { kicker: 'Leviers 1 & 2', title: 'Boire et manger pour tenir le quart', cards: [
+    leviers12: { kicker: 'Habitudes 1 et 2', title: 'Boire et manger pour tenir le quart', cards: [
       { title: "L'hydratation", icon: IC.drop, rows: [
         { icon: IC.drop, bold: "Bois avant d'avoir soif", text: "la soif est déjà un signe de déshydratation." },
         { icon: IC.bottle, bold: 'Garde une gourde au poste', text: "à portée de main, tu bois plus souvent." },
-        { icon: IC.dropCheck, bold: 'Surveille la couleur', text: "urine claire = bien hydraté, foncée = bois plus." } ] },
+        { icon: IC.dropCheck, bold: 'Surveille la couleur', text: "urine claire, tout va bien ; urine foncée, bois plus." } ] },
       { title: "L'alimentation", icon: IC.leaf, rows: [
-        { icon: IC.wheat, bold: 'Énergie stable', text: "repas complets : grains entiers, légumes, protéines." },
-        { icon: IC.meat, bold: 'Protéines pour réparer', text: "viande, poisson, œufs, légumineuses reconstruisent le muscle." },
-        { icon: IC.noSugar, bold: 'Limiter le sucre rapide', text: "il ne donne pas d'énergie durable et favorise fringales, fatigue et baisse de concentration." } ] } ] },
-    leviers34: { kicker: 'Leviers 3 & 4', title: 'Bouger plus, saines habitudes', cards: [
+        { icon: IC.wheat, bold: 'Énergie stable', text: "prends des repas complets, avec grains entiers, légumes et protéines." },
+        { icon: IC.meat, bold: 'Protéines pour réparer', text: "viande, poisson, œufs et légumineuses reconstruisent le muscle." },
+        { icon: IC.noSugar, bold: 'Limite le sucre rapide', text: "son énergie ne dure pas. Ensuite, tu as faim, tu es fatigué et tu te concentres moins." } ] } ] },
+    leviers34: { kicker: 'Habitudes 3 et 4', title: 'Bouger plus, saines habitudes', cards: [
       { title: 'Bouger', icon: IC.stretch, rows: [
-        { icon: IC.torso, bold: 'Renforcer le tronc et le dos', text: "un dos et des abdos solides protègent la colonne en manutention." },
-        { icon: IC.stretch, bold: 'Garder la souplesse', text: "des muscles souples bougent sans se blesser." },
-        { icon: IC.sitting, bold: 'Contrer la sédentarité', text: "rester assis longtemps raidit le corps ; bouge un peu chaque heure pour rester souple." } ] },
+        { icon: IC.torso, bold: 'Renforce le ventre et le dos', text: "un dos et des abdos solides protègent ta colonne quand tu portes." },
+        { icon: IC.stretch, bold: 'Garde ta souplesse', text: "des muscles souples bougent sans se blesser." },
+        { icon: IC.sitting, bold: 'Bouge un peu chaque heure', text: "rester assis longtemps raidit le corps." } ] },
       { title: 'Habitudes', icon: IC.noSmoke, rows: [
-        { icon: IC.noSmoke, bold: 'Tabac', text: "réduit la circulation : les tissus guérissent plus lentement." },
-        { icon: IC.wine, bold: 'Alcool', text: "fragmente le sommeil profond : moins de réparation, plus de fatigue." },
-        { icon: IC.leaf, bold: 'Cannabis', text: "altère vigilance et réflexes, parfois plusieurs heures après." } ] } ] }
+        { icon: IC.noSmoke, bold: 'Tabac', text: "il réduit la circulation du sang. Tes tissus guérissent plus lentement." },
+        { icon: IC.wine, bold: 'Alcool', text: "il coupe le sommeil profond. Ton corps se répare moins, tu es plus fatigué." },
+        { icon: IC.leaf, bold: 'Cannabis', text: "il ralentit l'attention et les réflexes, parfois plusieurs heures après." } ] } ] }
   };
 
   /* ---------------- ÉTAT ---------------- */
@@ -612,7 +612,12 @@
   function renderGeneric(n) {
     // Maquette Claude Design : les notions génériques n'affichent que le visuel
     // (échelle de Borg, infographies, images…), sans intro ni cartes de points.
-    return renderExtra(n);
+    // Le message d'une diapo reste écrit pour le lecteur d'écran, qui ne lit pas l'image.
+    var diapos = ['statique', 'disque', 'controle', 'gallery'].indexOf(n.extra) >= 0;
+    return renderExtra(n) + (diapos ? '<div class="fg-lu">' + texteDiapo(n) + '</div>' : '');
+  }
+  function texteDiapo(n) {
+    return '<p>' + esc(n.intro) + '</p><ul>' + (n.points || n.cards || []).map(function (p) { return '<li>' + esc(p.title) + ' : ' + esc(p.text) + '</li>'; }).join('') + '</ul>';
   }
 
   function imgBlock(src, alt) { return '<div style="margin-top:24px">' + diapo(src, alt) + '</div>'; }
@@ -659,18 +664,18 @@
     return imgBlock('images/moyens_controle.webp', 'Moyens de contrôle : micro-pauses, rotation des tâches, étirements, alterner les postures');
   }
 
+  /* Le détail s'ouvre juste sous le niveau touché : au bas de la liste, il était hors de l'écran d'un téléphone. */
+  var BORG_DETAIL = '<div id="borgDetail">';
   function borgWidget() {
     var rows = BORG_LEVELS.map(function (l) {
       var on = state.borgSel === l.num;
       return '<button class="fg-opt" data-borg="' + l.num + '" aria-expanded="' + on + '" style="display:flex;align-items:center;gap:16px;text-align:left;cursor:pointer;background:' + (on ? 'rgba(255,255,255,.06)' : 'rgba(17,24,39,.5)') + ';border:1px solid ' + (on ? l.badge : '#1e293b') + ';border-radius:11px;padding:9px 14px;width:100%">'
         + '<span style="flex:0 0 auto;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.35rem;color:#0a0e17;background:' + l.badge + '">' + l.num + '</span>'
-  /* Le détail s'ouvre juste sous le niveau touché : au bas de la liste, il était hors de l'écran d'un téléphone. */
-  var BORG_DETAIL = '<div id="borgDetail">';
         + '<span style="flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px"><span style="flex:0 0 auto;min-width:128px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.98rem;color:#fff">' + esc(l.name) + '</span>'
         + '<span style="flex:1 1 180px;min-width:0;color:#9aa7bd;font-size:.9rem">' + esc(l.desc) + '</span></span></button>' + (on ? BORG_DETAIL + borgDetail() + '</div>' : '');
     }).join('');
     return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;color:#ef5a5c;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px">Échelle de l\'effort perçu <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(échelle de Borg)</span></div>'
-      + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Clique un niveau : son sens au travail et la conduite à tenir s\'affichent juste en dessous.</p>'
+      + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Choisis un niveau : tu verras ce qu\'il veut dire au travail, et quoi faire.</p>'
       + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(48px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Intensité<br>faible</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.62rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">Intensité<br>élevée</span></div>'
       + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + (state.borgSel == null ? BORG_DETAIL + '</div>' : '') + '</div></div></div>';
   }
@@ -682,7 +687,7 @@
       + '<div><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem;color:#fff">' + esc(l.name) + '</div><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem;color:' + z.color + '">' + z.label + '</div></div></div>'
       + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:#1e293b">'
       + '<div style="background:#0a0e17;padding:14px 18px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;color:#8694ad;margin-bottom:5px">Au travail</div><p style="color:#dbe3ee;font-size:.95rem;margin:0">' + esc(z.work) + '</p></div>'
-      + '<div style="background:#0a0e17;padding:14px 18px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;color:' + z.color + ';margin-bottom:5px">Conduite à tenir</div><p style="color:#dbe3ee;font-size:.95rem;margin:0">' + esc(z.action) + '</p></div></div></div>';
+      + '<div style="background:#0a0e17;padding:14px 18px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;color:' + z.color + ';margin-bottom:5px">Quoi faire</div><p style="color:#dbe3ee;font-size:.95rem;margin:0">' + esc(z.action) + '</p></div></div></div>';
   }
 
   function fatigueWidget() {
@@ -711,7 +716,7 @@
   }
   function balanceWidget() {
     var load = balanceCol('Ce qui augmente la charge', BALANCE.load, '#ef5a5c', '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3-1.5 4-1.5 6.5A4 4 0 0 0 14 12c.3-1 .2-1.8-.2-2.8 1.8.9 3.2 2.9 3.2 5.3a5 5 0 1 1-10 0c0-3.6 3.5-5 5.2-12.5z"></path></svg>', 'rgba(210,35,37,.16)', 'rgba(210,35,37,.4)');
-    var rest = balanceCol('Ce qui restaure la capacité', BALANCE.restore, '#34d399', svg('<path d="M3 12h3l2 5 4-10 2 5h4"></path>', 2.3, 24), 'rgba(16,185,129,.16)', 'rgba(16,185,129,.4)');
+    var rest = balanceCol('Ce qui t\'aide à récupérer', BALANCE.restore, '#34d399', svg('<path d="M3 12h3l2 5 4-10 2 5h4"></path>', 2.3, 24), 'rgba(16,185,129,.16)', 'rgba(16,185,129,.4)');
     return '<div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">' + load + rest + '</div>';
   }
 
@@ -719,7 +724,7 @@
     function card(ic, t, p) { return '<div style="border:1px solid #1e293b;border-radius:14px;background:rgba(13,19,32,.6);padding:20px"><div style="display:flex;align-items:center;gap:14px;border-bottom:1px solid #1e293b;padding-bottom:13px;margin-bottom:13px"><span style="flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#d22325;display:flex;align-items:center;justify-content:center;color:#fff">' + svg(ic, 2.2, 22) + '</span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.2rem;color:#fff;line-height:1.05">' + t + '</span></div><p style="color:#cbd5e1;font-size:1rem;margin:0">' + p + '</p></div>'; }
     return '<div style="margin-top:24px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.86rem;color:#ef5a5c;margin-bottom:6px">Le réparateur n°1</div><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.005em;font-size:clamp(1.6rem,3.2vw,2.2rem);color:#fff;line-height:1.02;margin-bottom:20px">Pendant que tu dors, ton corps se répare</div>'
       + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">'
-      + card('<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2 2.5-2.5z"></path>', 'Le corps se répare', 'Muscles et articulations sollicités le jour récupèrent surtout pendant ton sommeil.')
+      + card('<path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2 2.5-2.5z"></path>', 'Le corps se répare', 'Tes muscles et tes articulations récupèrent surtout pendant ton sommeil.')
       + card('<path d="M9 12h6"></path><path d="M10 8H7a4 4 0 0 0 0 8h3"></path><path d="M14 8h3a4 4 0 0 1 0 8h-3"></path>', 'Moins de blessures', "En manque de sommeil, le risque d'accident et de faux mouvement augmente nettement.")
       + card('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 'Vigilance', "Éveillé 17 h d'affilée, ta vigilance équivaut à un taux d'alcool de 0,05.")
       + '</div>'
@@ -740,7 +745,7 @@
     var g = LEVIERS[which];
     var cards = g.cards.map(function (card) {
       var rows = card.rows.map(function (row) {
-        return '<div style="display:flex;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)"><span style="flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(210,35,37,.55);display:flex;align-items:center;justify-content:center;color:#fff">' + svg(row.icon, 2, 22) + '</span><span style="flex:0 0 auto;width:2px;height:38px;background:#d22325;border-radius:2px"></span><span style="color:#9aa7bd;font-size:.97rem"><b style="color:#fff;font-weight:700">' + esc(row.bold) + '</b> ' + esc(row.text) + '</span></div>';
+        return '<div style="display:flex;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)"><span style="flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(210,35,37,.55);display:flex;align-items:center;justify-content:center;color:#fff">' + svg(row.icon, 2, 22) + '</span><span style="flex:0 0 auto;width:2px;height:38px;background:#d22325;border-radius:2px"></span><span style="color:#9aa7bd;font-size:.97rem"><b style="color:#fff;font-weight:700">' + esc(row.bold) + '&nbsp;:</b> ' + esc(row.text) + '</span></div>';
       }).join('');
       return '<div style="border:1px solid rgba(210,35,37,.4);border-radius:16px;overflow:hidden;background:rgba(13,19,32,.5)"><div style="display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#d22325,#a81a1c);padding:14px 18px"><span style="flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:#0a0e17;display:flex;align-items:center;justify-content:center;color:#fff">' + svg(card.icon, 2, 22) + '</span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.4rem;color:#fff;line-height:1">' + esc(card.title) + '</span></div><div style="padding:8px 18px 14px">' + rows + '</div></div>';
     }).join('');
@@ -750,7 +755,12 @@
   function galleryWidget(n) {
     return '<div style="margin-top:24px;display:flex;flex-direction:column;gap:18px">' + (n.images || []).map(function (g) {
       return diapo(g.src, g.alt);
-    }).join('') + '</div>';
+    }).join('') + '</div>' + (n.id === 'principes' ? listePrincipes() : '');
+  }
+  /* La diapo d'ouverture ne montre qu'un titre : les 4 règles qui suivent sont nommées dessous. */
+  function listePrincipes() {
+    var regles = [].concat.apply([], MODULES.map(function (m) { return m.notions; })).filter(function (n) { return /^principe\d$/.test(n.id); });
+    return '<div class="fg-kb" style="margin-top:18px"><div class="card green" style="border-color:rgba(16,185,129,.4)"><ul class="plainlist">' + regles.map(function (n) { return '<li>' + esc(n.title) + '</li>'; }).join('') + '</ul></div></div>';
   }
 
   /* ---------- Module 1 : notions « base de connaissances » ---------- */
@@ -766,12 +776,12 @@
     if (n.custom === 'cSignaler') return '<div class="fg-kb"><div class="alert"><div class="i" aria-hidden="true">' + svg('<path d="M3 11l18-7v18L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 11-5.8-1.6"></path>', 2, 22) + '</div><div><strong>Un inconfort qui revient n\'est pas une faiblesse à cacher.</strong> C\'est une information à partager vite.</div></div><div class="grid g2" style="margin-top:18px">'
       + '<div class="card" style="border-color:rgba(210,35,37,.4)"><h4>Pourquoi signaler tôt</h4><ul class="plainlist"><li>Un TMS pris tôt se soigne vite</li><li>On peut ajuster le poste de travail ou la tâche</li><li>On évite que ça devienne chronique</li><li>Ton signalement protège tes collègues</li></ul></div>'
       + '<div class="card green" style="border-color:rgba(16,185,129,.4)"><h4>À qui en parler</h4><ul class="plainlist"><li>Ton superviseur immédiat, en premier</li><li>Le conseiller ou comité santé-sécurité</li><li>Les secouristes du site au besoin</li><li>N\'attends pas que ça empire</li></ul></div>' + '</div></div>';
-    if (n.custom === 'cIntro') return '<div class="fg-kb"><p class="lead">Un trouble musculosquelettique (TMS), c\'est une atteinte des <strong>muscles</strong>, des <strong>tendons</strong>, des <strong>nerfs</strong>, des <strong>ligaments</strong> ou des <strong>articulations</strong>, causée ou aggravée par le travail. Rarement le résultat d\'un seul accident : il <strong style="color:var(--accent-l)">s\'installe progressivement</strong>, quand les gestes répétés, les efforts et les postures dépassent la <strong>capacité du corps à récupérer</strong>. Ça commence par un simple <strong style="color:var(--accent-l)">inconfort</strong> et ça peut finir en <strong style="color:var(--accent-l)">lésion durable</strong>.</p><div class="alert"><div class="i">' + svg('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2, 22) + '</div><div>Un TMS n\'a pas une seule cause : effort, posture, répétition, fatigue et environnement se cumulent. Agir dès le premier inconfort évite que le problème s\'installe.</div></div></div>';
+    if (n.custom === 'cIntro') return '<div class="fg-kb"><p class="lead">Un trouble musculosquelettique (TMS), c\'est une atteinte des <strong>muscles</strong>, des <strong>tendons</strong>, des <strong>nerfs</strong>, des <strong>ligaments</strong> ou des <strong>articulations</strong>. Le travail la cause ou l\'aggrave.</p><p class="lead">Elle vient rarement d\'un seul accident : elle <strong style="color:var(--accent-l)">s\'installe progressivement</strong>. Les gestes répétés, les efforts et les postures s\'accumulent. Ton corps <strong>ne récupère plus assez</strong>.</p><p class="lead">Ça commence par un simple <strong style="color:var(--accent-l)">inconfort</strong>. Ça peut finir en <strong style="color:var(--accent-l)">lésion durable</strong>.</p><div class="alert"><div class="i">' + svg('<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 2, 22) + '</div><div>Un TMS n\'a pas une seule cause : effort, posture, répétition, fatigue et environnement se cumulent. Agir dès le premier inconfort évite que le problème s\'installe.</div></div></div>';
     if (n.custom === 'cTypes') return '<div class="fg-kb"><p class="lead">Les formes de TMS les plus fréquentes chez les travailleurs. <strong style="color:var(--accent-l)">Le bas du dos est de loin la zone la plus touchée.</strong></p><div class="icards tms-c">'
       + '<article class="imgcard fg-typecard" data-type="lombalgie" role="button" tabindex="0" aria-label="Voir la fiche : Lombalgie" style="cursor:pointer;border:2px solid #d22325;box-shadow:0 0 0 4px rgba(210,35,37,.16),0 14px 38px rgba(0,0,0,.45)"><div style="position:absolute;top:.65rem;left:.65rem;z-index:3;background:linear-gradient(135deg,#e23a3c,#a81a1c);color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;padding:.28rem .6rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4)">★ Le plus fréquent</div><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_lombalgie.jpeg" alt="Lombalgie" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4 style="color:#ef5a5c">Lombalgie</h4><p>Douleur du bas du dos : <strong style="color:#e2e8f0">la zone la plus atteinte</strong> chez les travailleurs.</p></div></article>'
       + '<article class="imgcard fg-typecard" data-type="tendinite" role="button" tabindex="0" aria-label="Voir la fiche : Tendinite" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_tendinite.jpeg" alt="Tendinite" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Tendinite</h4><p>Inflammation d\'un tendon : épaule, coude, poignet.</p></div></article>'
-      + '<article class="imgcard fg-typecard" data-type="bursite" role="button" tabindex="0" aria-label="Voir la fiche : Bursite" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_bursite.jpeg" alt="Bursite" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Bursite</h4><p>Inflammation des bourses séreuses : genoux, épaules.</p></div></article>'
-      + '<article class="imgcard fg-typecard" data-type="carpien" role="button" tabindex="0" aria-label="Voir la fiche : Canal carpien" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_carpien.jpeg" alt="Canal carpien" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Canal carpien</h4><p>Compression du nerf médian au poignet.</p></div></article></div></div>';
+      + '<article class="imgcard fg-typecard" data-type="bursite" role="button" tabindex="0" aria-label="Voir la fiche : Bursite" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_bursite.jpeg" alt="Bursite" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Bursite</h4><p>Inflammation des petits coussins des articulations&nbsp;: genoux, épaules.</p></div></article>'
+      + '<article class="imgcard fg-typecard" data-type="carpien" role="button" tabindex="0" aria-label="Voir la fiche : Canal carpien" style="cursor:pointer"><div class="media" style="height:220px;background:#0a0e17"><img src="images/tms_carpien.jpeg" alt="Canal carpien" loading="lazy" decoding="async" style="object-fit:contain;display:block"></div><div class="body"><h4>Canal carpien</h4><p>Un nerf est comprimé au poignet&nbsp;: le nerf médian.</p></div></article></div></div>';
     if (n.custom === 'cZones') return renderZones();
     if (n.custom === 'cFacteurs') return renderFacteurs();
     if (n.custom === 'cEvolution') return renderEvolution();
@@ -780,36 +790,36 @@
 
   var ZONE_FICHES = [
     { z: 'cou', nom: 'Cou / nuque', icone: '🧣', img: 'images/zone_cou.jpeg',
-      tms: ['Cervicalgie', 'Tensions de la nuque', "Maux de tête d'origine cervicale"],
-      desc: "Ton cou porte le poids de ta tête toute la journée, et chaque fois que tu le penches vers l'avant, l'effort sur tes muscles cervicaux explose.",
+      tms: ['Douleur au cou (cervicalgie)', 'Tensions de la nuque', 'Maux de tête qui partent du cou'],
+      desc: "Ton cou porte ta tête toute la journée. Chaque fois que tu la penches vers l'avant, ses muscles forcent beaucoup plus.",
       conseils: ["Travaille entre la hauteur de tes hanches et celle de tes épaules : ton cou force moins.", "Relâche ta nuque par de courts mouvements réguliers.", "Garde la tête dans l'axe plutôt que tordue sur le côté."] },
     { z: 'epaules', nom: 'Épaules', icone: '💪', img: 'images/zone_epaules.jpeg',
-      tms: ['Tendinite de la coiffe des rotateurs', 'Bursite', 'Capsulite'],
-      desc: "Ton épaule est très mobile mais peu stable, et travailler les bras levés ou loin du corps use vite ses tendons.",
+      tms: ["Tendinite de l'épaule (coiffe des rotateurs)", 'Bursite', 'Épaule gelée (capsulite)'],
+      desc: "Ton épaule bouge dans tous les sens, mais elle est peu stable. Travailler les bras levés ou loin du corps use vite ses tendons.",
       conseils: ["Travaille les coudes près du corps.", "Garde le plan de travail sous le niveau de tes épaules.", "Alterne les tâches qui sollicitent les bras en hauteur."] },
     { z: 'haut-dos', nom: 'Haut du dos', icone: '🦴', img: 'images/zone_dos.jpeg',
-      tms: ['Dorsalgie', 'Tensions entre les omoplates'],
-      desc: "Ton haut du dos encaisse les postures penchées et le travail des bras vers l'avant, et les tensions entre les omoplates en sont le premier signal.",
+      tms: ['Douleur au haut du dos (dorsalgie)', 'Tensions entre les omoplates'],
+      desc: "Ton haut du dos force quand tu te penches ou que tu travailles les bras vers l'avant. Premier signal : ça tire entre les omoplates.",
       conseils: ["Règle la hauteur du plan de travail.", "Ouvre les épaules et varie ta posture régulièrement.", "Rapproche la tâche pour ne pas travailler bras tendus."] },
     { z: 'bas-dos', nom: 'Bas du dos', icone: '🦴', img: 'images/zone_dos.jpeg',
-      tms: ['Lombalgie', 'Hernie discale', 'Sciatalgie'],
-      desc: "Ton bas du dos est la zone la plus touchée par les TMS, car tes disques encaissent des pressions énormes dès que tu te plies ou te tords en charge.",
+      tms: ['Douleur au bas du dos (lombalgie)', 'Hernie discale', 'Douleur du nerf sciatique (sciatalgie)'],
+      desc: "Ton bas du dos est la zone la plus touchée par les TMS. Tes disques encaissent des pressions énormes dès que tu te plies ou te tords avec une charge.",
       conseils: ["Plie les genoux et garde la charge près du corps.", "Pivote avec tes pieds plutôt qu'avec le tronc.", "Utilise les aides mécaniques disponibles."] },
     { z: 'coudes', nom: 'Coudes', icone: '🦾', img: 'images/zone_coudes.jpeg',
-      tms: ['Épicondylite (tennis elbow)', 'Épitrochléite'],
-      desc: "Tes coudes s'enflamment quand tu serres, visses et tournes à répétition, c'est la fameuse épicondylite.",
+      tms: ['Épicondylite (tennis elbow)', 'Épitrochléite (intérieur du coude)'],
+      desc: "Tes coudes s'enflamment quand tu serres, visses et tournes à répétition. C'est la fameuse épicondylite.",
       conseils: ["Réduis ta force de serrage avec de meilleurs outils.", "Évite les rotations répétées du poignet sous effort.", "Fais des pauses avant la sensation de brûlure."] },
     { z: 'poignets-mains', nom: 'Poignets / mains', icone: '✋', img: 'images/zone_poignets.jpeg',
-      tms: ['Syndrome du canal carpien', 'Tendinite de De Quervain', 'Syndrome des doigts blancs'],
-      desc: "Tes poignets font passer tendons et nerf dans un tunnel étroit, où gestes répétés, prise en pince, vibrations et froid se combinent vite.",
+      tms: ['Syndrome du canal carpien', 'Tendinite du pouce (De Quervain)', 'Syndrome des doigts blancs'],
+      desc: "Dans ton poignet, des tendons et un nerf passent par un tunnel étroit. Gestes répétés, prise en pince, vibrations et froid s'additionnent vite.",
       conseils: ["Garde ton poignet aligné avec l'avant-bras.", "Alterne les mains et les types de prise.", "Signale tôt les fourmillements et engourdissements nocturnes."] },
     { z: 'genoux', nom: 'Genoux', icone: '🦵', img: 'images/zone_genoux.jpeg',
-      tms: ['Bursite du genou', 'Lésion du ménisque', 'Syndrome fémoro-patellaire'],
-      desc: "Tes genoux ne sont pas faits pour servir d'appui, et le travail agenouillé ou accroupi répété use leurs structures.",
+      tms: ['Bursite du genou', 'Lésion du ménisque', 'Douleur à la rotule (syndrome fémoro-patellaire)'],
+      desc: "Tes genoux ne sont pas faits pour servir d'appui. Travailler souvent à genoux ou accroupi les use.",
       conseils: ["Porte des genouillères adaptées à ton métier.", "Utilise un tapis ou un banc bas.", "Relève-toi et déplie tes jambes souvent."] },
     { z: 'chevilles-pieds', nom: 'Chevilles / pieds', icone: '🦶', img: '',
-      tms: ["Tendinite d'Achille", 'Fasciite plantaire', 'Entorses à répétition'],
-      desc: "Tes pieds et ton tendon d'Achille fatiguent debout sur sol dur, et un sol inégal ou glissant ajoute les faux mouvements.",
+      tms: ["Tendinite d'Achille", 'Douleur sous le pied (fasciite plantaire)', 'Entorses à répétition'],
+      desc: "Tes pieds et ton tendon d'Achille fatiguent quand tu restes debout sur un sol dur. Un sol inégal ou glissant ajoute les faux mouvements.",
       conseils: ["Porte des chaussures de travail amortissantes et adaptées.", "Garde les zones de circulation planes et dégagées."] }
   ];
   function zoneByKey(k) { for (var i = 0; i < ZONE_FICHES.length; i++) { if (ZONE_FICHES[i].z === k) return ZONE_FICHES[i]; } return null; }
@@ -876,7 +886,7 @@
     lombalgie: { title: 'Lombalgie', img: 'images/tms_lombalgie.jpeg', desc: "Atteinte du bas du dos touchant les vertèbres lombaires, les disques et les muscles. C'est le trouble musculosquelettique le plus répandu en milieu de travail.", risk: ['Manutention de charges lourdes', 'Flexions et torsions répétées du tronc', 'Postures penchées ou assises prolongées', 'Vibrations transmises au corps entier'], prev: ['Plier les genoux, dos en position naturelle', 'Garder la charge près du corps', 'Ne pas tourner le tronc en soulevant', "Utiliser une aide mécanique ou demander de l'aide"] },
     tendinite: { title: 'Tendinite', img: 'images/tms_tendinite.jpeg', desc: "Inflammation d'un tendon, le plus souvent à l'épaule, au coude ou au poignet. Apparaît quand le tendon est trop sollicité sans récupération suffisante.", risk: ['Mouvements répétitifs', 'Efforts intenses ou prolongés', 'Prises et serrages fréquents', 'Vibrations des outils'], prev: ['Alterner les tâches et les gestes', 'Prendre des micro-pauses', "S'échauffer avant l'effort", "Adapter l'outil et la hauteur de travail"] },
     bursite: { title: 'Bursite', img: 'images/tms_bursite.jpeg', desc: "Inflammation des bourses séreuses, ces petits coussinets qui amortissent les articulations. Fréquente aux genoux et aux épaules.", risk: ['Position à genoux prolongée', 'Appuis et frottements répétés', 'Chocs ou pressions directes', 'Travail bras levés'], prev: ['Porter des genouillères', 'Varier les postures régulièrement', 'Éviter les appuis prolongés', 'Aménager un support sous les genoux'] },
-    carpien: { title: 'Canal carpien', img: 'images/tms_carpien.jpeg', desc: "Compression du nerf médian dans le poignet. Provoque engourdissements, fourmillements et perte de force dans la main.", risk: ['Mouvements répétitifs du poignet', 'Force de préhension élevée', 'Poignet plié longtemps', 'Vibrations des outils'], prev: ['Garder le poignet en position neutre', 'Utiliser des outils ergonomiques', 'Réduire la force de serrage', 'Faire des pauses et des étirements'] }
+    carpien: { title: 'Canal carpien', img: 'images/tms_carpien.jpeg', desc: "Compression du nerf médian dans le poignet. Provoque engourdissements, fourmillements et perte de force dans la main.", risk: ['Mouvements répétitifs du poignet', 'Serrer fort avec la main', 'Poignet plié longtemps', 'Vibrations des outils'], prev: ['Garder le poignet droit', 'Utiliser des outils ergonomiques', 'Réduire la force de serrage', 'Faire des pauses et des étirements'] }
   };
   /* La fiche de type a son PROPRE conteneur (persistant dans le body) : les cartes
      de types sont dans la notion « types », où la modale des zones n'est pas rendue. */
@@ -926,9 +936,9 @@
 
   function renderZones() {
     var hot = [
-      ['h3-t', 'cou', '0 1.45 0.08', '0 0 1', 'Cou / nuque', 'Cervicalgie · Tensions de la nuque', 'cou'],
-      ['h3-l', 'ep', '-0.18 1.37 0.05', '0 0 1', 'Épaules', 'Tendinite de la coiffe · Bursite', 'epaules'],
-      ['h3-r', 'hd', '0 1.20 -0.10', '0 0 -1', 'Haut du dos', 'Dorsalgie · Tensions entre les omoplates', 'haut-dos'],
+      ['h3-t', 'cou', '0 1.45 0.08', '0 0 1', 'Cou / nuque', 'Douleur au cou · Tensions de la nuque', 'cou'],
+      ['h3-l', 'ep', '-0.18 1.37 0.05', '0 0 1', 'Épaules', 'Tendinite · Bursite', 'epaules'],
+      ['h3-r', 'hd', '0 1.20 -0.10', '0 0 -1', 'Haut du dos', 'Douleur · Tensions entre les omoplates', 'haut-dos'],
       ['h3-r', 'bd', '0 0.97 -0.12', '0 0 -1', 'Bas du dos', 'Lombalgie · Hernie discale', 'bas-dos'],
       ['h3-l', 'co', '-0.21 1.02 0', '0 0 1', 'Coudes', 'Épicondylite · Épitrochléite', 'coudes'],
       ['h3-l', 'po', '-0.22 0.80 0.02', '0 0 1', 'Poignets / mains', 'Canal carpien · De Quervain', 'poignets-mains'],
@@ -948,8 +958,8 @@
     return '<div class="fg-kb"><p class="lead">Sous terre, les zones les plus exposées vont de la nuque aux chevilles. <strong style="color:#e2e8f0">Tourne le modèle 3D</strong> et affiche les structures (muscles, os, articulations, nerfs) :</p>'
       + '<p class="corps-3d-etat" id="corps3dEtat" role="status">Chargement du modèle 3D…</p><div class="corps-3d"><model-viewer id="corps3d" src="' + MODEL_SRC + '" loading="eager" reveal="auto" alt="Modèle anatomique 3D : tourne-le pour explorer les zones à risque" camera-controls touch-action="pan-y" interaction-prompt="none" auto-rotate environment-image="neutral" tone-mapping="aces" shadow-intensity="0.85" shadow-softness="0.75" exposure="1.05" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" style="width:100%;max-width:560px;height:min(64vh,560px)">' + hot + '</model-viewer>'
       + '<div class="corps-layers" role="group" aria-label="Structures du corps à afficher"><p class="cl-title">Structures</p>' + layers + '</div>'
-      + '<p class="corps-3d-note corps-3d-note-lg">Tourne le corps, affiche les structures, puis <strong>clique une zone</strong> pour ouvrir sa fiche.</p></div>'
-      + '<div class="fg-zone-pick"><p class="fg-zone-pick-t">Les zones du corps les plus touchées : clique une zone pour voir les TMS fréquents et les bons réflexes. <span class="fg-zone-prog" id="fgZoneProg"></span></p><div class="fg-zone-chips">' + chips + '</div></div>'
+      + '<p class="corps-3d-note corps-3d-note-lg">Tourne le corps, affiche les structures, puis <strong>choisis une zone</strong> pour ouvrir sa fiche.</p></div>'
+      + '<div class="fg-zone-pick"><p class="fg-zone-pick-t">Les zones du corps les plus touchées : choisis une zone pour voir les TMS fréquents et les bons réflexes. <span class="fg-zone-prog" id="fgZoneProg"></span></p><div class="fg-zone-chips">' + chips + '</div></div>'
       + '<div id="zoneFiche" class="zfm-overlay" hidden></div>'
       + '</div>';
   }
@@ -1044,7 +1054,7 @@
     }
     else { resultText = 'Réponds à toutes les questions (' + sc.answered + ' / ' + sc.total + ').'; resultColor = '#8694ad'; }
 
-    return '<p class="lead">Réponds aux ' + sc.total + ' questions du module <b style="color:#fff">' + esc(m.title) + '</b>. <span style="color:#9aa7bd">La correction et l\'explication s\'affichent dès que tu choisis une réponse</span> ; obtiens au moins 80 % de bonnes réponses dans chaque module pour débloquer ton attestation.</p>'
+    return '<p class="lead">Choisis une réponse : tu vois tout de suite si elle est bonne. Il te faut <b style="color:#fff">' + sc.need + ' bonnes réponses sur ' + sc.total + '</b>. <span style="color:#9aa7bd">Réussis les ' + MODULES.length + ' quiz pour avoir ton attestation.</span></p>'
       + '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 22px"><div style="flex:1 1 200px;max-width:340px;height:9px;border-radius:999px;background:#1a2332;overflow:hidden"><div style="height:100%;width:' + barPct + '%;border-radius:999px;background:' + barColor + ';transition:width .4s"></div></div><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:.92rem;color:' + statColor + '">' + statText + '</span></div>'
       + '<div style="display:flex;flex-direction:column;gap:22px">' + qs + '</div>'
       + '<div style="margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-weight:700;font-size:1rem;color:' + resultColor + '">' + resultText + '</span>' + retryBtn + '</div>'
@@ -1172,6 +1182,7 @@
       var badge = BORG_LEVELS[+b.getAttribute('data-borg')].badge;
       b.style.background = on ? 'rgba(255,255,255,.06)' : 'rgba(17,24,39,.5)';
       b.style.borderColor = on ? badge : '#1e293b';
+      b.setAttribute('aria-expanded', on);
     });
   }
 
@@ -1205,14 +1216,17 @@
      coin) et un message dit ce qui se passe. La liste des zones sous le cadre marche toujours. */
   function etatModele(pret) {
     var cadre = document.querySelector('.corps-3d'), msg = document.getElementById('corps3dEtat');
-    if (cadre) cadre.classList.toggle('mv-ready', pret);
-    if (msg) { msg.hidden = pret; if (!pret) msg.textContent = 'Le modèle 3D ne s\'affiche pas. Choisis une zone dans la liste sous le cadre.'; }
+    if (cadre) { cadre.classList.toggle('mv-ready', pret); cadre.classList.toggle('mv-absent', !pret); }
+    if (msg) { msg.hidden = pret; if (!pret) msg.textContent = 'Le modèle 3D ne s\'affiche pas. Choisis une zone dans la liste ci-dessous.'; }
   }
   function initModel() {
     ensureModelViewer();
     if (mvInterval) clearInterval(mvInterval);
     var tries = 0, mv0 = document.getElementById('corps3d');
-    if (mv0) mv0.addEventListener('error', function () { etatModele(false); });
+    if (mv0) {
+      mv0.addEventListener('error', function () { etatModele(false); });
+      mv0.addEventListener('load', function () { applyLayers(); etatModele(true); }); // réseau lent : arrivé après l'abandon
+    }
     // attend que le modèle soit chargé, applique les calques UNE fois, puis s'arrête
     // (avant : ré-application de tous les matériaux toutes les 700 ms, indéfiniment)
     mvInterval = setInterval(function () {
