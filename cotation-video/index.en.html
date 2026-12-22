@@ -202,6 +202,11 @@
         </div>
       </div>
 
+      <section class="carte" id="cartePriorite" aria-labelledby="titrePriorite" hidden>
+        <h2 id="titrePriorite" data-t="prio.titre">Fix this first</h2>
+        <div id="corpsPriorite"></div>
+      </section>
+
       <!-- NIOSH : résultat du levage, pas un score par image -->
       <div class="carte" id="carteNiosh" hidden>
         <h2 data-t="p.plr">Recommended weight limit</h2>
@@ -433,6 +438,7 @@
     </div>
     <dl class="rap-id" id="rapId"></dl>
   </header>
+  <div class="rap-priorite" id="rapPriorite"></div>
   <div class="rap-corps">
     <figure class="rap-figure"><img id="rapImage" alt=""><figcaption id="rapLegende"></figcaption></figure>
     <div class="rap-lectures" id="rapLectures"></div>

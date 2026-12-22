@@ -19,6 +19,7 @@ import { sourceActive, libererDetecteur } from "./pose.js";
 import { ErreurClaire } from "./config.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
+import { leviers, leviersLevage } from "./priorite.js";
 import { t as T, tn as TN, nombre, pourcent, secondes, dateLongue, ponctuation,
          langue, choisirLangue, ecrireTextes } from "./textes.js";
 
@@ -174,6 +175,7 @@ function majInterface() {
     : !dispo ? "i.nouvelle" : etat.contexteVerifie ? "i.contexteVerifie" : "i.contexteACompleter");
   document.querySelectorAll("[data-importer], [data-relancer], #voirDemo, .methode").forEach(b => { b.disabled = etat.enCours || etat.rapportEnCours; });
   majReglages();
+  majPriorite();
   $("#vueContexte").inert = etat.enCours || etat.rapportEnCours;
   $("#atelier").inert = etat.rapportEnCours;
   if (dispo) {
@@ -686,15 +688,53 @@ function majSynthese() {
     `<div class="barres-legende">${visibles.map(n =>
       `<span><i style="background:${COULEURS_NIVEAU[n.couleur]}"></i>${n.libelle}${ponctuation(":")}${pourcent(n.part)}</span>`).join("")}</div>`);
 
-  const dom = s.dominantFrequent;
-  el.conclusion.innerHTML = [
-    T("r.conclusion", { med: s.median, max: s.max, niveau: niveauMax.libelle.toLowerCase(), t: pireA }),
-    dom ? T("r.dominant", { seg: T("le." + dom.nom), part: pourcent(dom.part) }) : "",
-    niveauMax.action].filter(Boolean).join(" ");
+  el.conclusion.innerHTML = conclusionDe(s, NIVEAUX);
 
   el.chronoLegende.innerHTML = NIVEAUX.map(n =>
     `<span style="color:${COULEURS_NIVEAU[n.couleur]}"><b>${n.max !== n.min ? T("r.bornes", n) : n.min}</b> ${n.libelle.toLowerCase()}</span>`).join("");
   el.noteChrono.textContent = s.ignorees ? TN("r.courbeEcartees", s.ignorees) : T("r.courbe");
+}
+
+/** Ce que dit la séquence, en trois phrases. Sert à l'écran et au rapport. */
+function conclusionDe(s, niveaux) {
+  const pire = niveaux.find(n => s.max >= n.min && s.max <= n.max), dom = s.dominantFrequent;
+  return [
+    T("r.conclusion", { med: s.median, max: s.max, niveau: pire.libelle.toLowerCase(), t: nombre(s.pire.t, 1) }),
+    dom ? T("r.dominant", { seg: T("le." + dom.nom), part: pourcent(dom.part) }) : "",
+    pire.action].filter(Boolean).join(" ");
+}
+
+/* ---------- À corriger en premier ---------- */
+
+/** Au plus trois éléments, du plus utile au moins utile, avec l'effet de chacun sur le résultat.
+    Vide tant qu'il n'y a pas de résultat. Même contenu à l'écran et dans le rapport. */
+function prioriteHTML() {
+  const a = etat.analyse, s = a?.synthese;
+  const liste = l => `<ol class="priorites">${l.map(([nom, texte]) => `<li><b>${nom}.</b> ${texte}</li>`).join("")}</ol>`;
+  const note = texte => `<p class="discret">${texte}</p>`;
+  if (METHODES[etat.methode].levage) {
+    const r = resultatNiosh();
+    if (!r) return "";
+    if (r.il <= 1) return note(T("prio.levageBon"));
+    return liste(leviersLevage(r).slice(0, 3).map(l => [T("prio.nom." + l.cle),
+      T("prio.si." + l.cle) + (l.plr ? " " + T("prio.limite", { a: nombre(r.plr, 1), b: nombre(l.plr, 1) })
+                              : l.motif ? ` <i>(${l.motif})</i>` : "")])) + note(T("prio.expliqueLevage"));
+  }
+  if (!s) return "";
+  const image = imageALInstant(a, s.pire.t), depart = image.resultat;
+  const trouves = leviers(etat.methode, image.entrees[etat.methode]).slice(0, 3);
+  if (!trouves.length) {
+    return note(depart.dominant ? T("prio.ensemble", { seg: T("le." + depart.dominant.nom) }) : T("prio.rien"));
+  }
+  return liste(trouves.map(l => [T("prio.nom." + l.cle),
+    T("prio.effet", { si: T("prio.si." + l.cle), a: depart.score, b: l.score })]))
+    + note(etat.mode === "image" ? T("prio.expliquePhoto") : T("prio.explique", { t: nombre(s.pire.t, 1) }));
+}
+
+function majPriorite() {
+  const html = etat.enCours ? "" : prioriteHTML();
+  $("#cartePriorite").hidden = !html;
+  $("#corpsPriorite").innerHTML = html;
 }
 
 /* ---------- Chargement d'un fichier ---------- */
@@ -1347,6 +1387,7 @@ $("#taille").addEventListener("change", () => {
   if (etat.niosh.destination) etat.niosh.destination = relever(etat.niosh.destination.t);
   ecrireReperes();
   dessinerInstant(etat.t);
+  majPriorite();
 });
 
 /* ---------- Rapport ----------
@@ -1408,7 +1449,12 @@ async function preparerRapport() {
     !photo && !demo ? T("rap.echantillon", { n: a.params.echantillonnage || 6 }) : "",
     M.nom,
     T(etat.contexteVerifie ? "rap.contexteVerifie" : "rap.contexteAVerifier")
-  ].filter(Boolean).join(" · ") + (a.arret ? `. ${T("msg.incomplete", jusquA(a.arret))}` : "");
+  ].filter(Boolean).join(" · ") + (a.arret ? `. ${T("msg.incomplete", jusquA(a.arret))}` : "")
+    + (a.sauts?.length ? `. ${T("rap.saut", { t: secondes(a.sauts[0]) })}.` : "");
+
+  const priorite = prioriteHTML();
+  $("#rapPriorite").innerHTML = priorite ? `<h2>${T("prio.titre")}</h2>${priorite}` : "";
+  $("#rapPriorite").hidden = !priorite;
 
   const id = [
     ["poste", $("#idPoste").value], ["travailleur", $("#idTravailleur").value],
@@ -1452,7 +1498,7 @@ async function preparerRapport() {
     <div class="rap-barres">${parNiveau.map(n =>
       `<i style="width:${(n.part * 100).toFixed(1)}%;background:${COULEURS_NIVEAU[n.couleur]}"></i>`).join("")}</div>
     <p class="rap-legende">${parNiveau.map(n => `${n.libelle} ${pourcent(n.part)}`).join(" · ")}</p>
-    <p class="rap-legende">${el.conclusion.textContent}</p>`;
+    <p class="rap-legende">${conclusionDe(s, niveaux)}</p>`;
 
   const r = pire.resultat;
   const lignesSeg = (M.levage ? METHODES.reba : M).lignes;

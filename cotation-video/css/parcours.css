@@ -110,6 +110,11 @@ select,input[type=text],input[type=date] { min-height:40px; border-radius:6px; }
 .message-session[hidden] { display:none; }
 .message-session p { flex:1 1 16rem; }
 #reglageAttente { margin-bottom:.85rem; }
+#cartePriorite { border-left:3px solid var(--accent); }
+.priorites { margin:0; padding-left:1.35rem; display:grid; gap:.5rem; font-size:.92rem; }
+.priorites li { color:var(--texte-2); }
+.priorites b { color:var(--texte); }
+#corpsPriorite > .discret { margin-top:.65rem; }
 .export-barre { padding:1.2rem 1.3rem; border-top:1px solid var(--bord-fort); display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .export-barre h2 { font-size:1.3rem; margin-bottom:.3rem; }
 .export-barre p { color:var(--sourd); font-size:.85rem; }

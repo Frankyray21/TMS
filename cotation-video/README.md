@@ -159,6 +159,7 @@ vidéo → estimation de pose ┤   (angles.js)          (reba, rula)
 | `js/niosh.js` | **L'équation révisée du NIOSH.** Les six multiplicateurs, la table des fréquences, le poids limite recommandé et l'indice de levage. |
 | `js/mesures.js` | Les distances du levage — hauteur des mains, éloignement de la charge, angle d'asymétrie — en centimètres, étalonnées sur la taille du travailleur. |
 | `js/angles.js` | Géométrie : des 33 repères 3D aux angles du tronc, du cou, des genoux, du bras, du coude et du poignet. |
+| `js/priorite.js` | « À corriger en premier » : refait le calcul en remettant au repos un seul élément à la fois, et classe ceux qui font le plus baisser le score. Aucune règle ajoutée aux méthodes. |
 | `js/pose.js` | La seule dépendance à MediaPipe. Changer de détecteur ne toucherait que ce fichier. |
 | `js/analyse.js` | Parcours de la vidéo, lissage, cotation, recotation. |
 | `js/rendu.js` | Squelette coloré, jauge, chronologie. |
@@ -311,8 +312,10 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
 - **Jambes hors cadre.** Elles ne sont plus cotées depuis des repères
   extrapolés : l'interface bascule sur la position déclarée par l'opérateur et
   l'indique. Filmer le corps entier reste préférable de loin.
-- **Un seul sujet à la fois.** S'il y a deux personnes dans le cadre, seule la
-  plus proéminente est suivie.
+- **Un seul sujet à la fois.** S'il y a deux personnes dans le cadre, une seule est
+  suivie. L'outil prévient quand le squelette saute d'une personne à l'autre
+  (`sautsDePersonne`, `js/analyse.js`), ou quand il en trouve deux sur une photo.
+  Il ne voit pas tout : deux personnes côte à côte peuvent passer sans avis.
 - **Le parcours se fait par déplacements, pas en lecture.** La lecture semblait
   naturelle, mais `requestVideoFrameCallback` ne se déclenche que lorsqu'une
   image est *présentée à l'écran* : il se tait dans un onglet en arrière-plan ou

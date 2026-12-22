@@ -437,6 +437,12 @@ select{
   .rap-id dt{color:#777}
   .rap-id dd{margin:0;font-weight:600}
 
+  .rap-priorite{border:1.5pt solid #111;padding:.15rem .7rem .6rem;margin-bottom:.9rem;break-inside:avoid}
+  .rap-priorite h2{margin-top:.45rem;border:0}
+  .rap-priorite ol{margin:0;padding-left:1.3rem;font-size:10.5pt}
+  .rap-priorite li{color:#333;margin-bottom:.15rem}
+  .rap-priorite li b{color:#111}
+  .rap-priorite .discret{color:#555;font-size:8.5pt;margin-top:.3rem}
   .rap-corps{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;break-inside:avoid}
   .rap-figure{margin:0;flex:0 0 52%}
   .rap-figure img{width:100%;border:1px solid #bbb;display:block}
