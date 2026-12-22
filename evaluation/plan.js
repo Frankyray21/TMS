@@ -1785,6 +1785,8 @@
   window.addEventListener("scroll", function () { if (Date.now() - derniereActivite > 10000) noterActivite(); }, { passive: true });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") verifierInactivite(); else ecrire(CLE_ACTIVITE, derniereActivite || Date.now()); });
   window.addEventListener("pageshow", function (e) { if (e.persisted) verifierInactivite(); });
+  /* « Passer au prochain travailleur » touché sur le site, dans un autre onglet (session.js) */
+  window.addEventListener("storage", function (e) { if (e.key === "tms_session_epoch" && aDesDonnees()) toutEffacer(); });
   window.addEventListener("pagehide", function () { if (derniereActivite) ecrire(CLE_ACTIVITE, derniereActivite); });
   setInterval(verifierInactivite, 30000);
 

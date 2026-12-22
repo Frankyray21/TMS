@@ -131,6 +131,17 @@ test('storage refused here, then another worker signs in from another tab: their
   assert.equal(stale.reloads, 1);
 });
 
+test('handover clears the self-assessment of the previous worker but keeps saved plans waiting to be sent', () => {
+  const evaluation = {
+    'tms-eval-coches': '["douleur"]', 'tms-eval-identite': '{"name":"Travailleur Test","empId":"test-only"}',
+    'tms-plan-fr': '{"douleur":[]}', 'tms-plan-en': '{}', 'tms-plan-auto-fr': '[]', 'tms-plan-auto-en': '[]', 'tms-plan-ref': '"pa-test"'
+  };
+  const env = harness({ ...signedSeed(), ...evaluation, 'tms-plan-envois': '{"pa-test":{"etat":"attente"}}' });
+  assert.equal(env.api.resetAll(), true);
+  for (const key of Object.keys(evaluation)) assert.equal(env.data.has(key), false, key + ' must be cleared');
+  assert.equal(env.data.get('tms-plan-envois'), '{"pa-test":{"etat":"attente"}}');
+});
+
 test('another tab cancels stale work and reloads once after handover without storage write loops', () => {
   const origin = harness(signedSeed());
   const other = harness({}, origin.data);

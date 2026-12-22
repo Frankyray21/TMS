@@ -34,7 +34,10 @@
   /* Progression de la formation, effacée quand on passe la main à un autre travailleur. */
   var PROGRESS_KEYS = ['tms_form_progress', 'tms_form_answers', 'tms_form_name', 'tms_form_zones',
     'tms_form_times', 'tms_form_quiz', 'tms_form_done', 'tms_form_sent', 'tms_fg_sent', 'tms_fg_pending',
-    'tms_fg_apprec', 'tms_fg_resume', 'tms_fg_receipt'];
+    'tms_fg_apprec', 'tms_fg_resume', 'tms_fg_receipt',
+    /* Autoévaluation (evaluation/plan.js) : cases cochées, douleur, plan et nom sont des
+       renseignements de santé. La file « tms-plan-envois » reste : un plan enregistré part quand même. */
+    'tms-eval-coches', 'tms-eval-identite', 'tms-plan-fr', 'tms-plan-en', 'tms-plan-auto-fr', 'tms-plan-auto-en', 'tms-plan-ref'];
   var IDENTITY_KEYS = ['tms_form_sent', 'tms_fg_sent', 'tms_fg_pending', 'tms_fg_receipt'];
 
   /* ------------------------------------------------------------------ i18n */
@@ -68,14 +71,14 @@
       btn_continue_anon: 'Continuer sans m’identifier',
       btn_myformation: 'Voir ma formation guidée',
       btn_tour: 'Revoir la visite guidée',
-      shared_note: 'Cet appareil conserve une seule progression, pour la session affichée. Passer au prochain travailleur efface cette progression locale ; les attestations déjà transmises restent enregistrées.',
+      shared_note: 'Cet appareil conserve une seule progression, pour la session affichée. Passer au prochain travailleur efface cette progression et l’autoévaluation en cours ; les attestations déjà transmises restent enregistrées.',
       fix_title: 'Corriger le nom de cette session',
       fix_desc: 'Cette option garde ta progression : elle sert à corriger ton identité, pas à changer de travailleur. Tu devras signer de nouveau une attestation non transmise. Une correction ne modifie pas les attestations déjà transmises.',
       fix_cancel: 'Annuler la correction',
       fix_pending: 'Un envoi n’a pas encore été confirmé. Corriger le nom annulera cette tentative locale ; vérifie ensuite ton attestation et signe de nouveau.',
       switch_pending: 'Attention : un envoi d’attestation n’a pas encore été confirmé. Passer la main supprime cette tentative locale. Si tu veux la conserver, annule et retourne à ta formation.',
       switch_title: 'Passer au prochain travailleur ?',
-      switch_desc: 'La progression de la formation sur cet appareil sera effacée pour laisser la place au prochain travailleur. Les attestations déjà transmises à Machines Roger International, elles, restent enregistrées.',
+      switch_desc: 'La progression de la formation et l’autoévaluation en cours seront effacées de cet appareil pour laisser la place au prochain travailleur. Les attestations déjà transmises à Machines Roger International, elles, restent enregistrées.',
       switch_yes: 'Oui, passer la main',
       switch_cancel: 'Annuler',
       switch_failed: 'La session n’a pas pu être entièrement effacée sur cet appareil. Ne passe pas ce poste au prochain travailleur. Ferme les fenêtres de ce site, puis efface les données de ce site dans les paramètres du navigateur avant de le rouvrir. Cela ne supprime pas les attestations déjà transmises.',
@@ -136,14 +139,14 @@
       btn_continue_anon: 'Continue without signing in',
       btn_myformation: 'Open my guided training',
       btn_tour: 'Replay the guided tour',
-      shared_note: 'This device keeps one training record for the session shown. Handing over to the next worker clears this local progress; certificates already sent stay on record.',
+      shared_note: 'This device keeps one training record for the session shown. Handing over to the next worker clears this progress and the current self-assessment; certificates already sent stay on record.',
       fix_title: 'Correct this session’s name',
       fix_desc: 'This keeps your progress: use it to correct your identity, not to change workers. You will need to sign an unsent certificate again. A correction does not change certificates already sent.',
       fix_cancel: 'Cancel the correction',
       fix_pending: 'A certificate delivery has not been confirmed. Correcting the name cancels this local attempt; check your certificate and sign again afterwards.',
       switch_pending: 'Warning: a certificate delivery has not been confirmed. Handing over removes this local attempt. To keep it, cancel and return to your training.',
       switch_title: 'Hand over to the next worker?',
-      switch_desc: 'Training progress on this device will be cleared for the next worker. Certificates already sent to Machines Roger International stay on record.',
+      switch_desc: 'Training progress and the current self-assessment on this device will be cleared for the next worker. Certificates already sent to Machines Roger International stay on record.',
       switch_yes: 'Yes, hand over',
       switch_cancel: 'Cancel',
       switch_failed: 'This device could not fully clear the session. Do not hand it over to the next worker. Close this site’s windows, then clear this site’s data in your browser settings before reopening it. This does not delete certificates already sent.',
