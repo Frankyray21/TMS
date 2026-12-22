@@ -255,11 +255,12 @@
         </label>
         <label class="champ">
           <span data-t="p.duree">Task duration</span>
-          <select id="dureeTache">
+          <select id="dureeTache" aria-describedby="dureeAide">
             <option value="courte" data-t="duree.courte">1 h or less</option>
             <option value="moyenne" data-t="duree.moyenne">More than 1 h, up to 2 h</option>
             <option value="longue" selected data-t="duree.longue">More than 2 h, up to 8 h</option>
           </select>
+          <span class="discret" id="dureeAide" data-t="p.dureeAide">“1 h or less” holds if light work follows, for at least 1.2 times as long. “Up to 2 h”: at least 0.3 times as long. If not, add the lifting periods together. Source: NIOSH guide, 94-110.</span>
         </label>
         <label class="champ">
           <span data-t="p.prise">Grip quality (coupling)</span>
@@ -391,7 +392,7 @@
         <ul>
           <li data-t="p.mesure1">Angles of the trunk, the neck and the knees</li>
           <li data-t="p.mesure2">Upper arm elevation and abduction, elbow flexion</li>
-          <li data-t="p.mesure3">Twisting and side bending, by threshold</li>
+          <li data-t="p.mesure3">Twisting from 20°, side bending from 12°, arm out from 45°, wrist deviation from 15°. These thresholds are the tool's own: the methods give none.</li>
         </ul>
       </div>
       <div>
