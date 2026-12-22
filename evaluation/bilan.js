@@ -17,7 +17,7 @@
     plus: ["Learn more: when pain sets in", "Learn more: awkward positions"],
     sections: ["", "", "My body: the areas to watch", "Go further"],
     postures: { t: "Awkward positions", aide: "Swipe sideways to see the whole slide (in French).",
-      alt: "Slide “Awkward positions – shoulders, wrists and hands”: 1. arm too far out, 2. raised arm, 3. bent trunk, 4. fingers spread wide. 0° to 20°: comfort zone; 20° to 45°: zone to watch; over 45°: straining zone. The further the position is from neutral, the greater the strain." },
+      alt: "Slide “Awkward positions: shoulders, wrists and hands”. 1. arm too far out, 2. raised arm, 3. bent trunk, 4. fingers spread wide. 0° is the arm hanging down or the trunk upright. 0° to 20°: comfort zone; 20° to 45°: zone to watch; over 45°: straining zone. The further the position is from neutral, the greater the strain." },
     chrono: { sur: "Progression", t: "When pain sets in",
       etapes: [["discomfort", "pain that comes and goes"], ["constant", "there every day"], ["chronic", "over 12 weeks (3 months)"]],
       axe: "How long the pain has lasted (weeks)",
@@ -40,7 +40,7 @@
     plus: ["En savoir plus : quand la douleur s'installe", "En savoir plus : les positions contraignantes"],
     sections: ["", "", "Mon corps : les zones à surveiller", "Aller plus loin"],
     postures: { t: "Positions contraignantes", aide: "Glisse de côté pour voir toute la diapo.",
-      alt: "Diapo « Positions contraignantes – épaules, poignets et mains » : 1. bras trop loin, 2. bras élevé, 3. tronc incliné, 4. doigts écartés. 0° à 20° : zone de confort ; 20° à 45° : zone à surveiller ; plus de 45° : zone contraignante. Plus la position s'éloigne de la position neutre, plus la contrainte augmente." },
+      alt: "Diapo « Positions contraignantes : épaules, poignets et mains ». 1. bras trop loin, 2. bras élevé, 3. tronc incliné, 4. doigts écartés. 0°, c'est le bras pendant ou le tronc droit. 0° à 20° : zone de confort ; 20° à 45° : zone à surveiller ; plus de 45° : zone contraignante. Plus la position s'éloigne de la position neutre, plus la contrainte augmente." },
     chrono: { sur: "Évolution", t: "Quand la douleur s'installe",
       etapes: [["inconfort", "douleur passagère"], ["constante", "présente au quotidien"], ["chronique", "plus de 12 semaines (3 mois)"]],
       axe: "Durée de la douleur (semaines)",
@@ -144,14 +144,14 @@
     var s = det.querySelector("summary");
     if (s) s.focus({ preventScroll: true });
   }
-  /* Diapo « Positions contraignantes » : l'image originale de la formation, telle quelle (images/positions-contraignantes.webp,
-     en cache hors ligne). Sur téléphone, elle défile de côté pour rester lisible. */
+  /* Diapo « Positions contraignantes » de la formation, en cache hors ligne ; seules les zones de couleur sont redessinées :
+     0° = bras pendant, tronc droit (comme images/posture_positions-angles.jpg). Sur téléphone, elle défile de côté pour rester lisible. */
   function blocPostures() {
     var P = T.postures, b = el("figure", "bl-postures");
     var cadre = el("div", "bl-postures-cadre"); cadre.tabIndex = 0;
     cadre.setAttribute("role", "group"); cadre.setAttribute("aria-label", P.t);
     var img = document.createElement("img");
-    img.src = "images/positions-contraignantes.webp"; img.alt = P.alt;
+    img.src = "images/positions-contraignantes-angles.webp"; img.alt = P.alt;
     img.width = 786; img.height = 473; img.loading = "lazy"; img.decoding = "async";
     cadre.appendChild(img); b.appendChild(cadre);
     b.appendChild(el("figcaption", "bl-postures-aide", P.aide));

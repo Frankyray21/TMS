@@ -448,7 +448,7 @@ const DETAILS = {
     voirAussi: ["charges", "efforts", "torsion"]
   },
   "bras-leves": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
     categorie: "Risk situation · biomechanical family", titre: "Working with arms raised", icone: "🙆", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Working with your hands above your shoulders keeps your shoulder tendons under tension and starves them of blood.",
     exemples: [
@@ -499,7 +499,7 @@ const DETAILS = {
     voirAussi: ["postures", "espace-travail"]
   },
   "prise-serree": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
     categorie: "Risk situation · biomechanical family", titre: "Tight grip", icone: "✊", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Gripping a tool hard, especially with your fingertips, puts a heavy strain on the tendons in your hand and forearm.",
     exemples: [
@@ -614,7 +614,7 @@ const DETAILS = {
     voirAussi: ["manutention", "charges", "prise-serree"]
   },
   "postures": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Awkward shoulder, wrist and hand positions: arms too far out, arm raised, trunk bent, fingers spread" },
     categorie: "Biomechanical sub-factor", titre: "Posture", icone: "🧘", couleur: "#2e8fc0", famille: "biomecanique",
     description: "A joint that moves away from its neutral position, like a rounded back or a bent neck, gets overloaded fast.",
     exemples: [

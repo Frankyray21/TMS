@@ -448,7 +448,7 @@ const DETAILS = {
     voirAussi: ["charges", "efforts", "torsion"]
   },
   "bras-leves": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
     categorie: "Situation à risque · famille biomécanique", titre: "Travail bras levés", icone: "🙆", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Travailler les mains au-dessus des épaules garde les tendons de ton épaule en tension et les irrigue mal.",
     exemples: [
@@ -499,7 +499,7 @@ const DETAILS = {
     voirAussi: ["postures", "espace-travail"]
   },
   "prise-serree": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
     categorie: "Situation à risque · famille biomécanique", titre: "Prise serrée", icone: "✊", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Serrer fort un outil, surtout du bout des doigts, sollicite intensément les tendons de ta main et de ton avant-bras.",
     exemples: [
@@ -614,7 +614,7 @@ const DETAILS = {
     voirAussi: ["manutention", "charges", "prise-serree"]
   },
   "postures": {
-    image: { src: "images/positions-contraignantes.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
+    image: { src: "images/positions-contraignantes-angles.webp", alt: "Positions contraignantes des épaules, poignets et mains : bras trop loin, bras élevé, tronc incliné, doigts écartés" },
     categorie: "Sous-facteur biomécanique", titre: "Posture", icone: "🧘", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Une articulation qui s'éloigne de sa position neutre, comme un dos courbé ou un cou fléchi, se surcharge vite.",
     exemples: [
