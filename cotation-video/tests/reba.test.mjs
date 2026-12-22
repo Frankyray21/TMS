@@ -8,6 +8,8 @@ import {
   calculerREBA, coteTronc, coteCou, coteJambes, coteCharge,
   coteBras, coteAvantBras, cotePoignet, severiteSegment, synthetiser, TABLES
 } from "../js/reba.js";
+import { coteTronc as coteTroncRULA } from "../js/rula.js";
+import { BANDES } from "../js/picto.js";
 
 let ok = 0, ko = 0;
 const eq = (nom, obtenu, attendu) => {
@@ -20,6 +22,19 @@ const vrai = (nom, cond) => cond ? ok++ : (ko++, console.error(`  ÉCHEC  ${nom}
 /* ---------- Cotations élémentaires ---------- */
 console.log("Cotations par segment");
 eq("tronc droit",                coteTronc({ flexion: 0 }).cote, 1);
+/* Un tronc droit filmé n'est jamais à 0° pile : l'écart de mesure ne le rend
+   pas « penché ». Même limite que RULA, vérifiée sur les deux modules. */
+for (const v of [-4.9, -1, 0.4, 3, 4.9]) {
+  eq(`tronc droit mesuré à ${v}°`,      coteTronc({ flexion: v }).cote, 1);
+  eq(`tronc droit à ${v}°, même avis que RULA`, coteTroncRULA({ flexion: v }).cote, 1);
+}
+eq("tronc fléchi 5°",            coteTronc({ flexion: 5 }).cote, 2);
+eq("tronc en extension 5°",      coteTronc({ flexion: -5 }).cote, 2);
+eq("tronc fléchi 20°",           coteTronc({ flexion: 20 }).cote, 2);
+eq("tronc fléchi 21°",           coteTronc({ flexion: 21 }).cote, 3);
+eq("tronc en extension 20°",     coteTronc({ flexion: -20 }).cote, 2);
+eq("tronc en extension 21°",     coteTronc({ flexion: -21 }).cote, 3);
+eq("tronc fléchi 60°",           coteTronc({ flexion: 60 }).cote, 3);
 eq("tronc fléchi 15°",           coteTronc({ flexion: 15 }).cote, 2);
 eq("tronc en extension 10°",     coteTronc({ flexion: -10 }).cote, 2);
 eq("tronc fléchi 45°",           coteTronc({ flexion: 45 }).cote, 3);
@@ -165,6 +180,18 @@ vrai("table C bornée 1..12", TABLE_C.slice(1).every(r => r.slice(1).every(v => 
 
 /* Dernière ligne de la table A (cou 3, tronc 5), telle que publiée : 7, 8, 9, 9. */
 eq("table A, cou 3 et tronc 5", TABLE_A[3][5].slice(1).join(" "), "7 8 9 9");
+
+/* ---------- Les plages dessinées dans la fiche ---------- */
+console.log("Plages du schéma");
+for (const [cle, cote] of Object.entries({
+  tronc:     v => coteTronc({ flexion: v }).base,
+  cou:       v => coteCou({ flexion: v }).base,
+  jambes:    v => coteJambes({ flexionGenou: v }).cote,
+  bras:      v => coteBras({ flexion: v }).base,
+  avantBras: v => coteAvantBras({ flexion: v }).base,
+  poignet:   v => cotePoignet({ flexion: v }).base
+})) for (const [a, z, c] of BANDES.reba[cle].b)
+  eq(`${cle}, plage de ${a} à ${z}°`, cote((a + z) / 2), c);
 
 /* ---------- Sévérité par segment ---------- */
 console.log("Sévérité");

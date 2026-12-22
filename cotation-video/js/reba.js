@@ -88,15 +88,20 @@ const borne = (v, min, max) => Math.min(max, Math.max(min, v));
 
 /* ---------- Groupe A : tronc, cou, jambes ---------------------------------- */
 
+/* La méthode donne 1 au tronc « droit », sans chiffrer l'écart. Mesuré sur une
+   image, un tronc droit ne tombe jamais à 0° pile : sans tolérance, il était
+   toujours coté 2. On prend la même que RULA (rula.js), pour qu'une posture
+   droite le soit dans les deux méthodes. */
+const TOLERANCE_TRONC_DROIT = 5;
+
 /** Tronc. `flexion` en degrés : positif = flexion avant, négatif = extension. */
 export function coteTronc({ flexion = 0, torsion = false, inclinaison = false } = {}) {
   const f = flexion;
   let base;
-  if (f > 60) base = 4;
+  if (Math.abs(f) < TOLERANCE_TRONC_DROIT) base = 1;   // tronc droit
+  else if (f > 60) base = 4;
   else if (f > 20) base = 3;
-  else if (f > 0) base = 2;
-  else if (f === 0) base = 1;
-  else if (f >= -20) base = 2;   // extension jusqu'à 20°
+  else if (f >= -20) base = 2;   // penché ou cambré jusqu'à 20°
   else base = 3;                 // extension marquée
   const ajust = (torsion || inclinaison) ? 1 : 0;
   return { base, ajust, cote: borne(base + ajust, 1, 5), max: 5 };

@@ -217,9 +217,9 @@ inclinaison) sont réévalués ensuite.
 ## Les tests
 
 ```bash
-node tests/reba.test.mjs      # 69 vérifications
+node tests/reba.test.mjs      # 110 vérifications
 node tests/rula.test.mjs      # 68 vérifications
-node tests/niosh.test.mjs     # 61 vérifications
+node tests/niosh.test.mjs     # 63 vérifications
 node tests/angles.test.mjs    # 39 vérifications
 ```
 
@@ -311,6 +311,10 @@ C'est la variable qui pèse le plus sur la justesse, avant tout réglage :
 4. **Caméra fixe**, à hauteur de hanche, à 3–5 m.
 5. **Le cycle complet**, du départ au retour : c'est le pic qui compte, et il
    dure souvent moins d'une seconde.
+- **Le tronc « droit » a une tolérance de 5°.** REBA et RULA donnent 1 au tronc
+  droit sans chiffrer l'écart. Sur une image, l'angle ne tombe jamais à 0° pile.
+  Les deux méthodes appliquent donc la même limite ; c'est un choix de l'outil,
+  pas un seuil publié.
 - **L'épaule haussée et le bras soutenu** ne sont pas détectés : ce sont des
   majorations REBA laissées au jugement de l'opérateur.
 - Les images où les repères sont masqués sont **écartées et comptées**, jamais

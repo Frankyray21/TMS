@@ -261,7 +261,7 @@ const REGLES = {
   reba: {
     tronc: {
       repere: "Mesuré entre l'axe du tronc et la verticale. Positif = penché vers l'avant, négatif = cambré vers l'arrière.",
-      seuils: "Au-delà de 20° : score 3. Au-delà de 60° : score 4. Une torsion ou une inclinaison latérale ajoute 1."
+      seuils: "Droit, à moins de 5° : score 1. Penché ou cambré jusqu'à 20° : score 2. Au-delà de 20° : score 3. Penché au-delà de 60° : score 4. Une torsion ou une inclinaison latérale ajoute 1."
     },
     cou: {
       repere: "Mesuré par rapport au tronc, pas à la verticale. Penché en avant, quelqu'un qui garde la tête droite est donc en extension du cou — c'est bien ce que subit la nuque.",
@@ -287,7 +287,7 @@ const REGLES = {
   rula: {
     tronc: {
       repere: "Mesuré entre l'axe du tronc et la verticale. Assis avec appui et tronc droit, le score reste à 1.",
-      seuils: "Au-delà de 20° : score 3. Au-delà de 60° : 4. Torsion +1, inclinaison +1, cumulables."
+      seuils: "Droit, à moins de 5° : score 1. Jusqu'à 20° : 2. Au-delà de 20° : 3. Au-delà de 60° : 4. Torsion +1, inclinaison +1, cumulables."
     },
     cou: {
       repere: "Mesuré par rapport au tronc, pas à la verticale. Penché en avant, quelqu'un qui garde la tête droite est donc en extension du cou.",
