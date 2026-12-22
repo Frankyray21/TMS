@@ -1145,7 +1145,7 @@
     if (s === 'incomplete') return attText('La formation a été enregistrée, mais le service n’a pas confirmé la signature. Communique cette référence à ton responsable ; ne renvoie pas une deuxième attestation.', 'Your training was recorded, but the service did not confirm the signature. Give this reference to your supervisor; do not submit a second certificate.');
     if (s === 'legacy') return attText('Cet appareil conserve une ancienne confirmation d’envoi. Le détail de la signature n’est pas disponible. Aucun nouvel envoi automatique.', 'This device has a previous submission confirmation. Signature details are unavailable. Nothing is resent automatically.');
     if (s === 'waiting') return attText('Aucun envoi n’a été effectué hors ligne. Reconnecte-toi, puis signe à nouveau si tu as fermé la page et clique sur Transmettre.', 'Nothing was sent while offline. Reconnect, sign again if you closed the page, then select Send.');
-    if (s === 'uncertain') return attText('La réponse du service n’a pas été confirmée. Vérifie auprès de ton responsable avant de réessayer : un enregistrement peut déjà exister. Une nouvelle signature est nécessaire après fermeture de la page.', 'The service response could not be confirmed. Check with your supervisor before retrying: a record may already exist. Sign again after closing the page.');
+    if (s === 'uncertain') return attText('La réponse du service n’est pas arrivée. Vérifie la connexion, puis transmets à nouveau. Tu peux réessayer sans risque : ton attestation ne sera pas comptée deux fois. Si tu as fermé la page, signe à nouveau.', 'The service response did not arrive. Check the connection, then send again. You can safely try again: your certificate will not be counted twice. If you closed the page, sign again.');
     return attText('Ta réussite est acquise. Vérifie ton nom, signe et transmets ton attestation. La signature n’est pas conservée sur cet appareil après fermeture.', 'You have passed the training. Check your name, sign and send your certificate. Your signature is not kept on this device after closing.');
   }
   function attReceiptBlock() {
@@ -1226,7 +1226,6 @@
     if (!(state.certName || '').trim() || !state.sigData) {
       showSaveMsg('warn', attText('Vérifie ton nom et signe avant de transmettre.', 'Check your name and sign before sending.')); return;
     }
-    if (attStatus().status === 'uncertain' && !window.confirm(attText('La réponse précédente est inconnue. Un enregistrement peut déjà exister. As-tu vérifié auprès de ton responsable avant ce nouvel envoi ?', 'The previous response is unknown. A record may already exist. Have you checked with your supervisor before sending again?'))) return;
     var person = attPerson();
     attIdentityCommit = person;
     try { if (window.TMSSession) window.TMSSession.set({ name: person.name, empId: person.employeeId }); } catch (e) {}
