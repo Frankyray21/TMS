@@ -241,3 +241,15 @@ test('un corps 3D qui ne vient pas ne laisse pas de cadre vide au-dessus de la l
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'formation-parcours.css'), 'utf8'), /\.corps-3d\.mv-absent\{display:none!important\}/);
   for (const nom of ['formation-guidee.js', 'formation-guidee.en.js']) assert.match(fs.readFileSync(path.join(__dirname, '..', nom), 'utf8'), /classList\.toggle\('mv-absent', !pret\)/, nom);
 });
+
+/* En-tête du site mesuré : 123 px jusqu'à 640 px de large, 103 px jusqu'à 980, 77 px au-delà. */
+test('la barre du module se colle sous l\'en-tête, jamais dessous à moitié', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'formation-parcours.css'), 'utf8');
+  assert.match(css, /\.fg-barre-fixe\{position:sticky;top:77px\}/);
+  assert.match(css, /max-width:980px\)\{\.fg-barre-fixe\{top:103px\}/);
+  assert.match(css, /max-width:640px\),\(max-height:520px\)\{\.fg-barre-fixe\{position:static\}/);
+  for (const nom of ['formation-guidee.js', 'formation-guidee.en.js']) {
+    const src = fs.readFileSync(path.join(__dirname, '..', nom), 'utf8');
+    assert.equal(src.split('class="fg-barre-fixe"').length, 2, nom); assert.doesNotMatch(src, /position:sticky;top:59px/, nom);
+  }
+});
