@@ -316,8 +316,10 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
   quarts ou partiellement masqué : le sens « avant » est déduit du nez et des
   oreilles, et devient fragile si la tête est tournée.
 - **Jambes hors cadre ou mal vues.** Elles ne sont plus cotées depuis des repères
-  extrapolés : l'outil les compte debout, le dit, et demande leur position.
-  Filmer le corps entier reste préférable de loin.
+  extrapolés : l'outil les compte debout, le dit, et demande leur position. De profil, une
+  jambe cache l'autre : celle qu'on voit en entier suffit pour mesurer le genou, et l'appui
+  sur un seul pied ne se juge que si on voit les deux. Filmer le corps entier reste
+  préférable de loin.
 - **Assis ou accroupi ?** Dans les deux cas, les hanches sont à la hauteur des genoux,
   et l'image ne montre pas toujours le siège. L'outil regarde où tombe le poids du
   corps (parts du poids par segment : Winter, *Biomechanics and Motor Control of Human

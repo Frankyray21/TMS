@@ -5,6 +5,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import { P } from "../js/angles.js";
 import { coter } from "../js/analyse.js";
 import { corps } from "./corps.mjs";
 
@@ -52,6 +53,21 @@ test("jambes mal vues, rien de déclaré : comptées debout, et c'est dit", () =
   assert.equal(im.jambes, "supposees");
   assert.deepEqual(im.avertissements, ["jambes"]);
   assert.deepEqual(jambes(image({ ...ACCROUPI, ...CACHEES }, { siege: false })), [3, 2], "la réponse compte aussi");
+});
+
+test("de profil, la jambe qu'on voit suffit : le genou est mesuré, pas supposé droit", () => {
+  const derriere = { caches: ["GENOU_G", "CHEVILLE_G"] };
+  const im = image({ tibia: 20, cuisse: 50, tronc: 30, ...derriere });
+  assert.equal(im.jambes, "mesurees");
+  assert.equal(Math.round(im.angles.jambes.flexionGenou), 70);
+  assert.deepEqual(jambes(im), [3, 2]);
+  /* La jambe cachée est devinée : son genou plié et son pied levé ne comptent pas. */
+  const pts = corps(derriere);
+  pts[P.GENOU_G].z += 0.4; pts[P.CHEVILLE_G].y -= 0.3;
+  const debout = () => coter([{ t: 0, monde: pts, ecran: pts }], { cote: "D", lissage: 0 }).images[0];
+  assert.deepEqual(jambes(debout()), [1, 1]);
+  pts[P.GENOU_G].visibility = pts[P.CHEVILLE_G].visibility = 0.9;
+  assert.deepEqual(jambes(debout()), [4, 2], "bien vue, elle compte : genou plié, un seul pied au sol");
 });
 
 test("RULA : le tronc d'une personne assise reste à 1 seulement si le dos est appuyé", () => {

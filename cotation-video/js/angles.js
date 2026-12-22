@@ -157,7 +157,13 @@ function reculDuPoids(epaules, hanches, genoux, chevilles) {
     / Math.max(0.15, norme(sub(genoux, hanches)) + norme(sub(chevilles, genoux)));
 }
 
-export function anglesJambes(pts, R) {
+/* Hanche, genou et cheville d'une même jambe. */
+const JAMBES = {
+  G: [P.HANCHE_G, P.GENOU_G, P.CHEVILLE_G],
+  D: [P.HANCHE_D, P.GENOU_D, P.CHEVILLE_D]
+};
+
+export function anglesJambes(pts, R, seuil = 0.5) {
   const flexionG = 180 - angleArticulaire(v(pts[P.HANCHE_G]), v(pts[P.GENOU_G]), v(pts[P.CHEVILLE_G]));
   const flexionD = 180 - angleArticulaire(v(pts[P.HANCHE_D]), v(pts[P.GENOU_D]), v(pts[P.CHEVILLE_D]));
 
@@ -166,19 +172,24 @@ export function anglesJambes(pts, R) {
   const chevilleG = v(pts[P.CHEVILLE_G]), chevilleD = v(pts[P.CHEVILLE_D]);
   const longueurJambe = Math.max(0.15, norme(sub(v(pts[P.HANCHE_G]), chevilleG)));
   const denivele = Math.abs(chevilleG.y - chevilleD.y) / longueurJambe;
-  const appuiBilateral = denivele < 0.15;
+
+  /* De profil, une jambe cache l'autre. Celle qu'on voit suffit pour mesurer le genou ; celle qu'on
+     devine ne compte pas, et l'appui sur un seul pied ne se juge que si on voit les deux. */
+  const vues = Object.keys(JAMBES).filter(c => JAMBES[c].every(i => (pts[i].visibility ?? 1) >= seuil));
+  const appuiBilateral = denivele < 0.15 || vues.length === 1;
+  const flexions = { G: flexionG, D: flexionD };
+  const flexionGenou = Math.max(...(vues.length ? vues : ["G", "D"]).map(c => flexions[c]));
 
   /* Hanches et genoux à peu près à la même hauteur, genoux fléchis : la personne est assise ou
      accroupie. L'image ne montre pas toujours le siège, donc l'interface pose la question. En
      attendant la réponse, seul un poids porté loin derrière les pieds se lit « assis » : le doute
      reste du côté accroupi, qui cote plus haut. */
   const genoux = milieu(v(pts[P.GENOU_G]), v(pts[P.GENOU_D]));
-  const hanchesBasses = (Math.abs(genoux.y - R.midHanches.y) / longueurJambe < 0.25)
-                     && Math.max(flexionG, flexionD) > 60;
+  const hanchesBasses = (Math.abs(genoux.y - R.midHanches.y) / longueurJambe < 0.25) && flexionGenou > 60;
   const recul = reculDuPoids(R.midEpaules, R.midHanches, genoux, milieu(chevilleG, chevilleD));
 
   return {
-    flexionGenou: Math.max(flexionG, flexionD),
+    flexionGenou,
     flexionGenouG: flexionG, flexionGenouD: flexionD,
     appuiBilateral, hanchesBasses, assis: hanchesBasses && recul > SEUIL_SIEGE, recul, denivele
   };
@@ -239,7 +250,6 @@ export function anglesBras(pts, R, cote /* 'G' | 'D' */) {
 const GROUPES_CRITIQUES = {
   tronc:  [P.EPAULE_G, P.EPAULE_D, P.HANCHE_G, P.HANCHE_D],
   cou:    [P.OREILLE_G, P.OREILLE_D, P.EPAULE_G, P.EPAULE_D],
-  jambes: [P.HANCHE_G, P.HANCHE_D, P.GENOU_G, P.GENOU_D, P.CHEVILLE_G, P.CHEVILLE_D],
   brasG:  [P.EPAULE_G, P.COUDE_G, P.POIGNET_G],
   brasD:  [P.EPAULE_D, P.COUDE_D, P.POIGNET_D]
 };
@@ -250,6 +260,8 @@ export function evaluerFiabilite(pts, seuil = 0.5, cote = null) {
   for (const [nom, idx] of Object.entries(GROUPES_CRITIQUES)) {
     visibilite[nom] = Math.min(...idx.map(i => pts[i]?.visibility ?? 0));
   }
+  /* Une jambe entière bien vue suffit : de profil, l'autre est derrière. */
+  visibilite.jambes = Math.max(...Object.values(JAMBES).map(idx => Math.min(...idx.map(i => pts[i]?.visibility ?? 0))));
   const bras = cote ? visibilite["bras" + cote] : Math.max(visibilite.brasG, visibilite.brasD);
   const global = Math.min(visibilite.tronc, bras);
   return {
@@ -272,7 +284,7 @@ export function extraireAngles(pts, opts = {}) {
 
   const tronc = anglesTronc(pts, R);
   const cou = anglesCou(pts, R);
-  const jambes = anglesJambes(pts, R);
+  const jambes = anglesJambes(pts, R, seuilVisibilite);
   const brasG = anglesBras(pts, R, "G");
   const brasD = anglesBras(pts, R, "D");
 
