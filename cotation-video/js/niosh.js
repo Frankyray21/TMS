@@ -48,9 +48,9 @@ export const DUREES = [
 ];
 
 export const PRISES = [
-  { cle: "bonne", libelle: "Bonne — poignée ou prise franche", index: 0 },
-  { cle: "correcte", libelle: "Correcte — prise acceptable", index: 1 },
-  { cle: "mauvaise", libelle: "Mauvaise — pas de prise adaptée", index: 2 }
+  { cle: "bonne", libelle: "Bonne : poignée ou prise franche", index: 0 },
+  { cle: "correcte", libelle: "Correcte : prise acceptable", index: 1 },
+  { cle: "mauvaise", libelle: "Mauvaise : pas de prise adaptée", index: 2 }
 ];
 
 /* ---------- Les six multiplicateurs ---------- */

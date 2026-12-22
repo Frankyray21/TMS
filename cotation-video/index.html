@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TMS — Analyse ergonomique vidéo et photo</title>
+<title>TMS : analyse ergonomique vidéo et photo</title>
 <meta name="description" content="Explorez les postures d'un poste de travail en vidéo ou en photo avec REBA, RULA et NIOSH. Traitement local dans votre navigateur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,7 +211,7 @@
 
         <div class="reperes">
           <div>
-            <div class="lab">Origine — la saisie</div>
+            <div class="lab">Origine : la saisie</div>
             <button class="bouton mince plein" id="marquerOrigine" aria-label="Marquer ici la saisie" title="Relever les distances sur l'image affichée">Marquer ici</button>
             <div class="mesures-champs">
               <label>H <input type="number" id="oH" min="0" max="120" step="1" inputmode="numeric" aria-label="H à la saisie, distance horizontale en centimètres"> cm</label>
@@ -221,7 +221,7 @@
             <span class="repere-t" id="oT"></span>
           </div>
           <div>
-            <div class="lab">Destination — la dépose</div>
+            <div class="lab">Destination : la dépose</div>
             <button class="bouton mince plein" id="marquerDestination" aria-label="Marquer ici la dépose" title="Relever les distances sur l'image affichée">Marquer ici</button>
             <div class="mesures-champs">
               <label>H <input type="number" id="dH" min="0" max="120" step="1" inputmode="numeric" aria-label="H à la dépose, distance horizontale en centimètres"> cm</label>
@@ -254,13 +254,13 @@
         <label class="champ">
           <span>Qualité de la prise</span>
           <select id="priseNiosh">
-            <option value="bonne">Bonne — poignée ou prise franche</option>
-            <option value="correcte" selected>Correcte — prise acceptable</option>
-            <option value="mauvaise">Mauvaise — pas de prise adaptée</option>
+            <option value="bonne">Bonne : poignée ou prise franche</option>
+            <option value="correcte" selected>Correcte : prise acceptable</option>
+            <option value="mauvaise">Mauvaise : pas de prise adaptée</option>
           </select>
         </label>
         <label class="champ">
-          <span>Taille du travailleur <span class="discret">— étalonne les distances</span></span>
+          <span>Taille du travailleur <span class="discret">(étalonne les distances)</span></span>
           <span class="ligne"><input type="range" id="taille" min="140" max="205" step="1" value="175"><output id="tailleVal">175 cm</output></span>
         </label>
       </div>
@@ -292,10 +292,10 @@
         <label class="champ">
           <span>Qualité de la prise</span>
           <select id="prise">
-            <option value="0">Bonne — poignée adaptée</option>
-            <option value="1">Correcte — prise acceptable</option>
-            <option value="2">Mauvaise — possible mais non adaptée</option>
-            <option value="3">Inacceptable — pas de prise sûre</option>
+            <option value="0">Bonne : poignée adaptée</option>
+            <option value="1">Correcte : prise acceptable</option>
+            <option value="2">Mauvaise : possible mais non adaptée</option>
+            <option value="3">Inacceptable : pas de prise sûre</option>
           </select>
         </label>
 
@@ -325,7 +325,7 @@
         <label class="champ">
           <span>Côté évalué</span>
           <select id="cote">
-            <option value="auto">Automatique — le bras le plus sollicité</option>
+            <option value="auto">Automatique : le bras le plus sollicité</option>
             <option value="D">Droit</option>
             <option value="G">Gauche</option>
           </select>
@@ -337,8 +337,8 @@
         <label class="champ">
           <span>Précision du modèle</span>
           <select id="precision">
-            <option value="full">Standard — plus juste</option>
-            <option value="lite">Rapide — moins juste</option>
+            <option value="full">Standard : plus juste</option>
+            <option value="lite">Rapide : moins juste</option>
           </select>
         </label>
         <label class="champ">
