@@ -219,12 +219,20 @@ async function essayerReseau() {
 }
 
 /* Jamais deux versions dans la même page :
-   - une page servie par la copie prend aussi ses scripts et ses styles dans la copie ;
+   - une page servie par la copie, ou identique à la copie, prend aussi ses scripts et ses styles dans la copie ;
+   - une page plus vieille que la copie sort du cache HTTP du navigateur (10 minutes) : la copie la remplace ;
+   - une page plus récente que la copie prend tout au serveur ; si un script n'arrive pas, elle se rouvre au complet
+     depuis la copie ;
    - la copie installée reste entière : ce qu'on voit en ligne ne la remplace pas morceau par morceau (sauf sans
-     numéro de version, « tms-auto » : là, rien d'autre ne la rafraîchirait) ;
-   - une page plus récente que la copie, dont un script n'arrive pas, se rouvre au complet depuis la copie. */
+     numéro de version, « tms-auto » : là, rien d'autre ne la rafraîchirait). */
 const pagesCopie = new Set(), pagesNeuves = new Map();
-const autreVersion = (a, b) => ["etag", "last-modified"].some((h) => a.headers.get(h) && b.headers.get(h) && a.headers.get(h) !== b.headers.get(h));
+/* -1 : a est plus vieille que b ; 0 : même version ; 1 : a est plus récente ; undefined : le serveur n'en dit rien. */
+function comparer(a, b) {
+  const lire = (r, h) => (r.headers.get(h) || "").replace(/^W\//, ""), dits = ["etag", "last-modified"].filter((h) => lire(a, h) && lire(b, h));
+  if (!dits.length) return undefined;
+  if (dits.every((h) => lire(a, h) === lire(b, h))) return 0;
+  return Date.parse(lire(a, "last-modified")) < Date.parse(lire(b, "last-modified")) ? -1 : 1;
+}
 
 /* Réseau d'abord ; la copie si le réseau échoue ou se tait ; sinon le secours. Sans rien de tout ça, on attend le réseau. */
 async function reseauPuisCache(e, chercher, secours) {
@@ -245,10 +253,12 @@ async function reseauPuisCache(e, chercher, secours) {
     const r = await copie();
     if (r) return r;
   }
-  /* no-cache : le cache HTTP du navigateur peut encore tenir les scripts de la version d'avant */
+  /* no-cache : le cache HTTP du navigateur tient encore les scripts de la version d'avant */
   const debut = Date.now(), connue = enCache(), init = pagesNeuves.has(id) ? { cache: "no-cache" } : undefined;
   const net = Promise.all([fetch(e.request, init), connue]).then(([r, c]) => {
-    if (r.ok && c && page && id && autreVersion(r, c)) pagesNeuves.set(id, Date.now());
+    const ecart = r.ok && c && page && id && VERSION !== "tms-auto" ? comparer(r, c) : undefined;
+    if (ecart === 1) pagesNeuves.set(id, Date.now());
+    else if (ecart !== undefined) { pagesCopie.add(id); if (ecart) return c; }
     if (r.ok && (!c || VERSION === "tms-auto")) { /* ne pas écraser une copie saine du cache par une page d'erreur */
       const double = r.clone();
       e.waitUntil(caches.open(VERSION).then((x) => x.put(e.request, double)).catch(() => {}));
@@ -258,7 +268,7 @@ async function reseauPuisCache(e, chercher, secours) {
   e.waitUntil(net.catch(() => {}));
   try {
     const r = await avecDelai(net, (await connue) ? DELAI_RESEAU : DELAI_SANS_COPIE);
-    if (r.status < 500) { if (page) pagesCopie.delete(id); return r; }
+    if (r.status < 500) return r;
   } catch (_) {
     if (Date.now() - debut >= REPONSE_LENTE) e.waitUntil(noterReseau(SITE, true));
   }

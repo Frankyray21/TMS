@@ -36,7 +36,7 @@ function banc(reseau, { version = 'tms-auto', memoire = new Map() } = {}) {
     b.duree = heure - debut; return p;
   };
   class Requete { constructor(u, o) { this.url = cle(u); Object.assign(this, o); } }
-  const ctx = vm.createContext({ caches: api, fetch: chercher, URL, Response, Request: Requete, AbortController, console, Date: { now: () => heure },
+  const ctx = vm.createContext({ caches: api, fetch: chercher, URL, Response, Request: Requete, AbortController, console, Date: { now: () => heure, parse: Date.parse },
     setTimeout: (f, ms) => { const m = { f, t: heure + ms }; minuteries.push(m); return m; }, clearTimeout: m => { const i = minuteries.indexOf(m); if (i >= 0) minuteries.splice(i, 1); },
     self: { location: { href: BASE + 'sw.js', origin: 'https://exemple.test' }, clients: { claim: async () => {} }, skipWaiting() {}, addEventListener: (t, f) => { ecoute[t] = f; } } });
   const source = fs.readFileSync(path.join(racine, 'sw.js'), 'utf8').replace(/const VERSION = "[^"]*";/, `const VERSION = "${version}";`);
@@ -126,7 +126,7 @@ test('le réseau revient : la page suivante le retrouve ; tant qu\'il se tait, u
   assert.deepEqual(b.appels, [['HEAD', '', 'no-store']]);
   b.reseau = site('v1'); await ouvrirPage(b, 'partie-3.html', 'C'); b.appels.length = 0;
   await ouvrirPage(b, 'partie-4.html', 'D');
-  assert.deepEqual(b.appels.map(x => x[1]), ['partie-4.html', 'styles.css', 'app.js'], 'le réseau d\'abord, comme avant');
+  assert.deepEqual(b.appels.map(x => x[1]), ['partie-4.html'], 'la page au réseau d\'abord ; même version que la copie : ses scripts sont déjà là');
 });
 
 test('page sans réseau du tout : aucune attente', async () => {
@@ -162,6 +162,19 @@ test('page plus récente que la copie, puis le réseau se tait : elle se rouvre 
   /* plus tard, la personne a peut-être rempli la page : on ne la recharge plus sous ses doigts */
   b.reseau = site('v2'); await b.texte('index.html', 'navigate', 'B'); await b.texte('index.html', 'navigate', 'C'); b.passer(60000); b.reseau = panne;
   assert.equal(await b.texte('vendor/jspdf.umd.min.js', 'no-cors', 'C'), 'v1');
+});
+
+test('mise à jour il y a moins de 10 minutes : le cache HTTP du navigateur rend encore l\'ancienne page ou les anciens scripts, jamais de mélange', async () => {
+  const date = { v1: 'Tue, 22 Dec 2026 14:00:00 GMT', v2: 'Tue, 22 Dec 2026 15:00:00 GMT' }, tient = new Set();
+  const rendre = v => new Response(v, { headers: { etag: `W/"${v}"`, 'last-modified': date[v] } });
+  const b = banc(async () => rendre('v2'), { version: 'tms-v2' }); await b.installer(); await b.activer();
+  b.reseau = async (u, o) => rendre(tient.has(u.replace(BASE, '')) && !o.cache ? 'v1' : 'v2');
+  ['index.html', 'styles.css', 'app.js'].forEach(u => tient.add(u));
+  assert.deepEqual((await ouvrirPage(b, 'index.html', 'A')).textes, ['v2', 'v2', 'v2'], 'page vue avant la mise à jour');
+  assert.deepEqual((await ouvrirPage(b, 'partie-2.html', 'B')).textes, ['v2', 'v2', 'v2'], 'page neuve, scripts vus avant');
+  /* l'inverse : une version 3 vient de sortir, la copie est encore la 2 */
+  date.v3 = 'Tue, 22 Dec 2026 16:00:00 GMT'; b.reseau = async (u, o) => rendre(tient.has(u.replace(BASE, '')) && !o.cache ? 'v2' : 'v3');
+  assert.deepEqual((await ouvrirPage(b, 'partie-2.html', 'C')).textes, ['v3', 'v3', 'v3']);
 });
 
 test('après un silence, la nouvelle version s\'installe toujours, d\'un bloc, et remplace l\'ancienne', async () => {
