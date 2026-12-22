@@ -113,8 +113,12 @@ export function anglesTronc(pts, R) {
   const avantH = mul(unite(cross(droiteH, R.vertical)), R.sens);
   const flexion = angleSigne(T, R.vertical, avantH);
 
-  /* Inclinaison latérale : ce qui sort du plan sagittal. */
-  const inclinaisonDeg = angleHorsPlan(T, droiteH);
+  /* Inclinaison latérale : ce qui sort du plan sagittal. Les épaules tournent avec le dos : sur leur
+     seule ligne, un dos penché et tordu paraissait aussi incliné, et un dos penché et vraiment incliné
+     ne le paraissait plus. Les hanches seules tremblent trop de profil, où l'une cache l'autre. Le plan
+     est donc pris à mi-chemin des deux lignes. */
+  const hanchesH = unite(projPlan(R.axeHanches, R.vertical));
+  const inclinaisonDeg = angleHorsPlan(T, unite(add(droiteH, hanchesH)));
 
   /* Torsion : décalage entre la ligne des épaules et celle des hanches, vues dans l'axe du tronc.
      Vue du dessus, la torsion disparaît quand le dos est plié : c'est là qu'elle est la plus dure. */

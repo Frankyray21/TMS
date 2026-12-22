@@ -315,6 +315,12 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
 - **Le tronc peut être lu en extension à tort** quand le visage est de trois
   quarts ou partiellement masqué : le sens « avant » est déduit du nez et des
   oreilles, et devient fragile si la tête est tournée.
+- **Inclinaison de côté.** Elle se mesure à mi-chemin entre la ligne des épaules et celle
+  des hanches. Les épaules tournent avec le dos : seules, elles faisaient voir une
+  inclinaison dès qu'une personne penchée se tordait. Les hanches seules tremblent trop de
+  profil. Dos penché de plus de 60°, une inclinaison de 20° peut encore passer inaperçue.
+  Vérifié sur des squelettes calculés : aucune vidéo d'une personne à la fois penchée et
+  tordue n'a encore servi d'essai.
 - **Jambes hors cadre ou mal vues.** Elles ne sont plus cotées depuis des repères
   extrapolés : l'outil les compte debout, le dit, et demande leur position. De profil, une
   jambe cache l'autre : celle qu'on voit en entier suffit pour mesurer le genou, et l'appui
@@ -326,8 +332,8 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
   Movement*, table 4.1). Loin derrière les pieds, un siège le porte : assis. Sinon :
   accroupi, qui cote plus haut. Il pose ensuite la question, et la réponse l'emporte.
   La position choisie dans « Contexte de la tâche » l'emporte aussi, jambes visibles ou
-  non. Vérifié sur des squelettes calculés et sur une vraie photo de personne accroupie ;
-  aucune photo de personne assise n'a encore servi d'essai.
+  non. Vérifié sur des squelettes calculés et sur l'image du site qui montre une personne
+  accroupie (`images/posture_p2.webp`) ; aucune image de personne assise n'a encore servi d'essai.
 - **RULA, dos appuyé.** Le tronc à 1 suppose une personne assise et bien soutenue. L'image
   ne montre pas l'appui : une case le déclare, sinon le tronc est coté selon son angle.
 - **Un seul sujet à la fois.** S'il y a deux personnes dans le cadre, une seule est
