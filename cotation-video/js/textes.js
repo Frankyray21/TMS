@@ -440,6 +440,8 @@ export const TEXTES = {
                    "Nobody detected. Try a clearer view, with one whole person who is large enough in the frame."],
   "msg.peuVisible": ["Les repères sont trop peu visibles pour produire une synthèse. Examine le squelette et essaie une prise de vue plus dégagée.",
                      "The landmarks are too hard to see to produce a summary. Look at the skeleton and try a clearer shot."],
+  "msg.brasCache": ["Le bras choisi est caché : il ne peut pas être évalué. Dans « Côté évalué », choisis l'autre bras, ou « Automatique ».",
+                    "The arm chosen is hidden: it cannot be assessed. Under “Side assessed”, choose the other arm, or “Automatic”."],
   "msg.incomplete": ["Analyse incomplète : la vidéo n'a pu être lue que jusqu'à {t} sur {duree}.", "Incomplete analysis: the video could only be read up to {t} out of {duree}."],
   "msg.incompletePartie": ["Analyse incomplète : la vidéo n'a pu être lue que jusqu'à {t} sur {duree}. Les scores ne portent que sur cette partie.",
                            "Incomplete analysis: the video could only be read up to {t} out of {duree}. The scores only cover that part."],
@@ -490,6 +492,7 @@ export const TEXTES = {
   "r.courbeEcartees.un": ["{n} image écartée faute de repères visibles, marquée en bas de la courbe.", "{n} image left out because its landmarks were not visible, marked at the bottom of the curve."],
   "r.courbeEcartees.plusieurs": ["{n} images écartées faute de repères visibles, marquées en bas de la courbe.", "{n} images left out because their landmarks were not visible, marked at the bottom of the curve."],
   "r.aucun": ["aucun", "none"],
+  "r.coteCache.un": ["(bras caché sur {n} image)", "(arm hidden on {n} image)"], "r.coteCache.plusieurs": ["(bras caché sur {n} images)", "(arm hidden on {n} images)"],
 
   /* ---------- Levage NIOSH ---------- */
   "nio.releve": ["relevé à {t} s", "read at {t} s"], "nio.nonDefini": ["non défini", "not set"],

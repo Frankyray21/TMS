@@ -357,7 +357,7 @@ C'est la variable qui pèse le plus sur la justesse, avant tout réglage :
   pas un seuil publié.
 - **L'épaule haussée (+1) et le bras soutenu (−1)** ne sont pas détectés. REBA et RULA
   les comptent toutes les deux : deux cases du contexte les déclarent, le score suit.
-- Les images où les repères sont masqués sont **écartées et comptées**, jamais
+- Les images où le tronc ou le bras évalué sont masqués sont **écartées et comptées**, jamais
   silencieusement ignorées : le nombre s'affiche sous la chronologie.
 
 ### Sur le code couleur

@@ -16,7 +16,7 @@ import { dessinerHauteurMains, osAuPoint } from "./rendu.js";
 import { dessinerSquelette, dessinerJauge, dessinerChronologie,
          imageALInstant, COULEURS, COULEURS_NIVEAU } from "./rendu.js";
 import { sourceActive, libererDetecteur } from "./pose.js";
-import { ErreurClaire } from "./config.js";
+import { DEFAUTS, ErreurClaire } from "./config.js";
 import { pictogramme } from "./picto.js";
 import { decrireQualite } from "./qualite.js";
 import { leviers, leviersLevage } from "./priorite.js";
@@ -658,6 +658,12 @@ function majPanneau(image) {
   el.calcul.innerHTML = M.calcul(r)
     + (image.fiable ? "" : ` · <span style="color:${COULEURS[2]}">${T("r.peuVisibles")}</span>`);
 
+  /* Bras imposé mais caché : le dire à côté du choix, avec le nombre d'images perdues. */
+  const { params, images } = etat.analyse;
+  const caches = ["G", "D"].includes(params.cote) ? images.filter(i => !(i.angles.fiabilite.visibilite["bras" + params.cote] >= DEFAUTS.seuilVisibilite)).length : 0;
+  $("#coteEtat").textContent = caches ? TN("r.coteCache", caches) : "";
+  $("#coteEtat").style.color = COULEURS[1];
+
   const jambesSupposees = image.jambes === "supposees";
   $("#jambesEtat").textContent = T("r.jambes." + image.jambes);
   $("#jambesEtat").style.color = jambesSupposees ? COULEURS[1] : "";
@@ -873,11 +879,7 @@ async function chargerFichier(f) {
     majAvis();
     majSynthese();
     dessinerInstant(0);
-    const { arret, sauts, personnes } = etat.analyse;
-    if (!etat.analyse.synthese) messageSession("msg.peuVisible");
-    else if (arret) messageSession("msg.incompletePartie", () => jusquA(arret), { relance: true });
-    else if (sauts.length) messageSession("msg.saut", () => ({ t: secondes(sauts[0]) }));
-    else if (personnes > 1) messageSession("msg.deux");
+    direResultat();
   } catch (e) {
     if (e.name !== "AbortError") console.error(e);
     /* On efface tout : laisser le squelette et la cote de la démonstration
@@ -902,6 +904,16 @@ async function chargerFichier(f) {
 }
 
 const jusquA = arret => ({ t: secondes(arret.t), duree: secondes(arret.duree) });
+
+/** Ce qu'il faut savoir de l'analyse affichée avant de la croire, le plus grave d'abord. */
+function direResultat(o = {}) {
+  const { synthese, arret, sauts, personnes, params } = etat.analyse;
+  if (!synthese) messageSession(["G", "D"].includes(params.cote) ? "msg.brasCache" : "msg.peuVisible", {}, o);
+  else if (arret) messageSession("msg.incompletePartie", () => jusquA(arret), { ...o, relance: true });
+  else if (sauts?.length) messageSession("msg.saut", () => ({ t: secondes(sauts[0]) }), o);
+  else if (personnes > 1) messageSession("msg.deux", {}, o);
+  else messageSession();
+}
 
 /** Remet le panneau à zéro : aucune valeur affichée ne doit survivre à un échec. */
 function viderPanneau() {
@@ -1322,9 +1334,11 @@ function recoterTout() {
   majSorties();
   majAvis();
   if (!etat.analyse) return;
+  const avait = !!etat.analyse.synthese;
   etat.analyse = recoter(etat.analyse, lireParams());
   majSynthese();
   dessinerInstant(etat.t);
+  if (avait !== !!etat.analyse.synthese) direResultat({ discret: true });
 }
 /* Une seconde pression sur la même réponse la retire : on revient à la lecture de l'image. */
 document.querySelectorAll("[data-siege]").forEach(b => b.addEventListener("click", () => {

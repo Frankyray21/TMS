@@ -4,6 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { P } from "../js/angles.js";
 import { coter } from "../js/analyse.js";
 import { corps } from "./corps.mjs";
 
@@ -22,6 +23,31 @@ test("épaule haussée +1 et bras soutenu −1, dans REBA et dans RULA", () => {
     assert.equal(bras({ brasSoutenu: true }), 2, methode);
     assert.equal(bras({ epauleHaussee: true, brasSoutenu: true }), 3, methode);
   }
+});
+
+const BRAS_D = ["COUDE_D", "POIGNET_D"], BRAS_G = ["COUDE_G", "POIGNET_G"];
+const serie = (postures, params) => coter(postures.map((p, t) => ({ t, monde: corps(p), ecran: corps(p) })), { lissage: 0, ...params });
+
+test("côté imposé mais caché : l'image est écartée et comptée, jamais cotée sur un bras inventé", () => {
+  const a = serie([{ bras: 60 }, { bras: 60, caches: BRAS_D }, { bras: 60, caches: BRAS_D }], { cote: "D" });
+  assert.deepEqual(a.images.map(i => i.fiable), [true, false, false]);
+  assert.equal(a.synthese.images, 1);
+  assert.equal(a.synthese.ignorees, 2);
+  assert.equal(serie([{ caches: BRAS_D }], { cote: "D" }).synthese, null, "aucune image utilisable : aucun score");
+  assert.equal(serie([{ caches: BRAS_D }], { cote: "G" }).synthese.images, 1, "le bras gauche, lui, est visible");
+});
+
+test("en automatique, le bras visible est retenu, même quand l'autre semble plus levé", () => {
+  for (const [caches, attendu] of [[BRAS_D, "G"], [BRAS_G, "D"]]) {
+    const im = serie([{ bras: 60, caches }], { cote: "auto" }).images[0];
+    assert.equal(im.angles.cote, attendu);
+    assert.equal(im.fiable, true);
+  }
+  /* Deux visibilités voisines, de part et d'autre du seuil : le bras bien vu passe avant le plus levé. */
+  const pts = corps({ bras: 20 });
+  for (const [nom, visibility] of [["COUDE_G", 0.55], ["COUDE_D", 0.45]]) pts[P[nom]].visibility = visibility;
+  const im = coter([{ t: 0, monde: pts, ecran: pts }], { lissage: 0 }).images[0];
+  assert.deepEqual([im.angles.cote, im.fiable], ["G", true]);
 });
 
 test("chaque champ de « Ce que la vidéo ne montre pas » est lu, et recote aussitôt", () => {

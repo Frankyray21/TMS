@@ -244,19 +244,18 @@ const GROUPES_CRITIQUES = {
   brasD:  [P.EPAULE_D, P.COUDE_D, P.POIGNET_D]
 };
 
-export function evaluerFiabilite(pts, seuil = 0.5) {
+/** `cote` : le bras qu'on évalue. L'autre, bien visible, ne dit rien de celui-là. Sans côté : le mieux vu. */
+export function evaluerFiabilite(pts, seuil = 0.5, cote = null) {
   const visibilite = {};
   for (const [nom, idx] of Object.entries(GROUPES_CRITIQUES)) {
     visibilite[nom] = Math.min(...idx.map(i => pts[i]?.visibility ?? 0));
   }
-  const tronc = visibilite.tronc >= seuil;
-  const jambes = visibilite.jambes >= seuil;
-  const brasVisible = Math.max(visibilite.brasG, visibilite.brasD) >= seuil;
+  const bras = cote ? visibilite["bras" + cote] : Math.max(visibilite.brasG, visibilite.brasD);
+  const global = Math.min(visibilite.tronc, bras);
   return {
-    visibilite,
-    fiable: tronc && brasVisible,        // le tronc et un bras au minimum
-    jambesFiables: jambes,
-    global: Math.min(visibilite.tronc, Math.max(visibilite.brasG, visibilite.brasD))
+    visibilite, global,
+    fiable: global >= seuil,             // le tronc et le bras évalué au minimum
+    jambesFiables: visibilite.jambes >= seuil
   };
 }
 
@@ -268,9 +267,8 @@ export function evaluerFiabilite(pts, seuil = 0.5) {
  * @param {object} opts — { cote: 'auto'|'G'|'D', seuilTorsion, seuilInclinaison }
  */
 export function extraireAngles(pts, opts = {}) {
-  const { seuilTorsion = 20, seuilInclinaison = 12, seuilDeviation = 15 } = opts;
+  const { seuilTorsion = 20, seuilInclinaison = 12, seuilDeviation = 15, seuilVisibilite = 0.5 } = opts;
   const R = repereDuCorps(pts);
-  const fiabilite = evaluerFiabilite(pts, opts.seuilVisibilite);
 
   const tronc = anglesTronc(pts, R);
   const cou = anglesCou(pts, R);
@@ -283,11 +281,13 @@ export function extraireAngles(pts, opts = {}) {
      alors que du bruit d'extrapolation. */
   let choisi = opts.cote;
   if (!choisi || choisi === "auto") {
-    const vG = fiabilite.visibilite.brasG, vD = fiabilite.visibilite.brasD;
-    if (Math.abs(vG - vD) > 0.25) choisi = vD > vG ? "D" : "G";
+    const { brasG: vG, brasD: vD } = evaluerFiabilite(pts).visibilite;
+    const unSeulVu = (vG >= seuilVisibilite) !== (vD >= seuilVisibilite);
+    if (unSeulVu || Math.abs(vG - vD) > 0.25) choisi = vD > vG ? "D" : "G";
     else choisi = Math.abs(brasD.flexionBras) >= Math.abs(brasG.flexionBras) ? "D" : "G";
   }
   const bras = choisi === "G" ? brasG : brasD;
+  const fiabilite = evaluerFiabilite(pts, seuilVisibilite, choisi);
 
   /* Les jambes sont le segment le plus souvent hors cadre : un plan taille
      coupe genoux et chevilles, et le détecteur les extrapole quand même. Un
