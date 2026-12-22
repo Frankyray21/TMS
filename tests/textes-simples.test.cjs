@@ -15,6 +15,13 @@ for (const f of ["index.html", "index.en.html", "formation.html", "formation.en.
     assert.equal(etapes.length, 3);
     for (const e of etapes) assert.doesNotMatch(e, /\d|semaine|week|phase/i, e);
   });
+  /* « Même hors effort » puis « Même au repos » : deux fois la même chose. Stades du CCHST : après le travail, puis même au repos. */
+  test(f + " : l'étape 2 dure après le travail, l'étape 3 ne lâche plus", () => {
+    const [, deux, trois] = [...lire(f).matchAll(/class="eb-phase">([^<]+)</g)].map(m => m[1]);
+    assert.match(deux, /^(Au travail, et encore après|At work, and still afterwards)$/);
+    assert.match(trois, /^(Tout le temps, même au repos|All the time, even at rest)$/);
+    assert.match(lire(f), /<b>(après le travail|after work)<\/b>[\s\S]*<b>(tout le temps, même au repos|all the time, even at rest)<\/b>/, "les colonnes disent la même chose que la frise");
+  });
 }
 
 /* Le quiz de la formation guidée est lu dans son vrai code. */

@@ -935,11 +935,11 @@
     return '<div class="fg-kb"><p class="lead">Un TMS s\'installe par étapes. La même atteinte passe d\'un simple <strong style="color:var(--accent-l)">inconfort</strong> à une <strong style="color:var(--accent-l)">douleur</strong> tenace, puis à une <strong style="color:var(--accent-l)">lésion</strong> durable. Plus la douleur dure, plus la récupération est longue. D\'où l\'importance d\'agir tôt.</p>'
       + '<div class="evo3"><div class="evo-banner">'
       + '<div class="eb-stage eb1"><span class="eb-num" aria-hidden="true">1</span><div><span class="eb-name">Inconfort</span><span class="eb-phase">À l\'effort, puis ça passe</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
-      + '<div class="eb-stage eb2"><span class="eb-num" aria-hidden="true">2</span><div><span class="eb-name">Douleur</span><span class="eb-phase">Même hors effort</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
-      + '<div class="eb-stage eb3"><span class="eb-num" aria-hidden="true">3</span><div><span class="eb-name">Lésion</span><span class="eb-phase">Même au repos</span></div></div></div>'
+      + '<div class="eb-stage eb2"><span class="eb-num" aria-hidden="true">2</span><div><span class="eb-name">Douleur</span><span class="eb-phase">Au travail, et encore après</span></div></div>' + '<span class="eb-arrow" aria-hidden="true" style="display:flex">' + svg('<path d="M5 12h14M13 6l6 6-6 6"></path>', 2, 24) + '</span>'
+      + '<div class="eb-stage eb3"><span class="eb-num" aria-hidden="true">3</span><div><span class="eb-name">Lésion</span><span class="eb-phase">Tout le temps, même au repos</span></div></div></div>'
       + '<div class="evo-cols"><div class="evo-col ev1"><h4>Le bon moment pour agir</h4><p>Ça tire ou ça brûle <b>à l\'effort</b>, puis ça passe au repos. <span class="ec-act">C\'est ici qu\'il faut agir.</span></p></div>'
-      + '<div class="evo-col ev2"><h4>La douleur s\'installe</h4><p>Elle revient plus vite et persiste <b>même hors effort</b>. Le sommeil en souffre.</p></div>'
-      + '<div class="evo-col ev3"><h4>La douleur peut rester</h4><p>La douleur reste <b>même au repos</b> : récupération longue et incertaine.</p></div></div></div></div>';
+      + '<div class="evo-col ev2"><h4>La douleur s\'installe</h4><p>Elle revient plus vite et reste <b>après le travail</b>. Le sommeil en souffre.</p></div>'
+      + '<div class="evo-col ev3"><h4>La douleur peut rester</h4><p>La douleur est là <b>tout le temps, même au repos</b> : récupération longue et incertaine.</p></div></div></div></div>';
   }
 
   /* ---------- QUIZ ---------- */
