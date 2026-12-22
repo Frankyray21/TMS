@@ -1229,7 +1229,32 @@
   function dateISO(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
   function construirePDF(JsPDF, nom, imgsEch) {
+    /* La police du PDF ne connaît que l'alphabet occidental. Le reste sortait illisible (« Nguyễn » devenait « NguyÅn ») :
+       un signe devient son équivalent simple, une lettre perd ses accents, un émoji disparaît. Le nom complet
+       reste dans la ligne transmise. */
+    var PDF_CONNUS = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ";
+    var PDF_SIGNES = { "→": "->", "←": "<-", "↔": "<->", "⇒": "=>", "➜": "->", "➔": "->", "➡": "->", "≤": "<=", "≥": ">=", "≠": "!=", "≈": "~", "−": "-", "‐": "-", "‑": "-", "―": "-", "⁄": "/", "′": "'", "″": "\"", "ʼ": "'",
+      "●": "•", "▪": "•", "■": "•", "μ": "µ", "℃": "°C", "⅓": "1/3", "⅔": "2/3", "đ": "d", "Đ": "D", "ł": "l", "Ł": "L", "ı": "i", "ħ": "h", "Ħ": "H", "ŋ": "n", "Ŋ": "N", "ŧ": "t", "Ŧ": "T", "ə": "e", "Ə": "E" };
+    function textePDF(t) {
+      var retire = false;
+      var s = Array.from(String(t == null ? "" : t).normalize("NFC")).map(function (c) {
+        var n = c.codePointAt(0);
+        if (n > 31 && n < 127 || n > 159 && n < 256 || PDF_CONNUS.indexOf(c) !== -1) return c;
+        if (PDF_SIGNES[c]) return PDF_SIGNES[c];
+        if (n < 160 || /\s/.test(c)) return " ";
+        var nue = c.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (nue !== c) return nue && textePDF(nue);
+        if (n > 0xFFFF || n >= 0x200B && n <= 0x206F || n >= 0x20D0 && n <= 0x2BFF || n >= 0xE000 && n <= 0xF8FF || n >= 0xFE00 && n <= 0xFE0F || n === 0xFEFF) { retire = true; return ""; }
+        return "?";
+      }).join("");
+      return retire ? s.replace(/ {2,}/g, " ").trim() : s;
+    }
     var doc = new JsPDF({ unit: "pt", format: "letter", compress: true });
+    /* tout ce qui s'écrit dans le PDF, nom et mesures tapés compris, passe par textePDF */
+    ["text", "splitTextToSize", "getTextWidth"].forEach(function (f) {
+      var vraie = doc[f];
+      doc[f] = function (t) { arguments[0] = Array.isArray(t) ? t.map(textePDF) : textePDF(t); return vraie.apply(doc, arguments); };
+    });
     var W = 612, H = 792, M = 40, y;
     var ROUGE = [210, 35, 37], NOIR = [10, 14, 23], GRIS = [75, 85, 99], TRAIT = [154, 163, 178];
     var COL = [{ l: T.docContrainte, w: 190 }, { l: T.docMesure, w: 324 }, { l: "", w: 18 }];

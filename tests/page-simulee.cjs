@@ -144,13 +144,14 @@ function app(options = {}) {
   ajouter(ajouter(d.body, 'section', 'plan'), 'div', 'planApp');
   w.TMS_EVAL = { coches: [], score: 0, niveau: 'faible', niveauTexte: '' };
   p.pdf = [];
-  p.vendor = (win, src) => { if (/jspdf/.test(src)) win.jspdf = { jsPDF: class { constructor() { return new Proxy({}, { get: (_, k) => (k === 'output' ? () => new ArrayBuffer(8) : k === 'getTextWidth' ? () => 40 : k === 'splitTextToSize' ? t => [String(t)] : k === 'getNumberOfPages' ? () => 1 : (...a) => { if (k === 'text') p.pdf.push([].concat(a[0]).join(' ')); }) }); } } }; };
+  p.vendor = (win, src) => { if (/jspdf/.test(src) && options.vraiPDF) { const m = { exports: {} }; new Function('module', 'exports', 'require', fs.readFileSync(path.join(RACINE, src), 'utf8'))(m, m.exports, () => ({})); win.jspdf = m.exports; } else if (/jspdf/.test(src)) win.jspdf = { jsPDF: class { constructor() { return new Proxy({}, { get: (_, k) => (k === 'output' ? () => new ArrayBuffer(8) : k === 'getTextWidth' ? () => 40 : k === 'splitTextToSize' ? t => [String(t)] : k === 'getNumberOfPages' ? () => 1 : (...a) => { if (k === 'text') p.pdf.push([].concat(a[0]).join(' ')); }) }); } } }; };
   p.executer('evaluation/plan.js');
   return Object.assign(p, {
     cocher: (...cles) => cles.forEach(k => { const c = cases.find(x => x.dataset.cle === k); c.dispatchEvent({ type: 'pointerdown' }); c.checked = true; form.dispatchEvent({ type: 'change' }); }),
     coches: () => cases.filter(c => c.checked).map(c => c.dataset.cle),
     mesures: () => { d.querySelectorAll('.pl-facteur').forEach((_, i) => { const f = d.querySelectorAll('.pl-facteur')[i], b = f.querySelector('.pl-opt') || f.querySelector('.pl-option input'); if (b.tagName === 'INPUT') { b.checked = true; b.dispatchEvent({ type: 'change' }); } else b.click(); }); },
     nom: () => d.getElementById('plNom').value, aide: () => d.getElementById('plNomAide').textContent,
+    ajouterMesure(texte) { const f = d.querySelector('.pl-ajout'); f.querySelector('input').value = texte; f.dispatchEvent({ type: 'submit' }); },
     ecrireNom: v => { const c = d.getElementById('plNom'); c.value = v; c.dispatchEvent({ type: 'input' }); },
     async enregistrer() { d.querySelector('.pl-enregistrer').dispatchEvent({ type: 'pointerdown' }); d.querySelector('.pl-enregistrer').click(); await p.calme(); },
     fini: () => { const b = d.querySelector('.pl-fini'); b.dispatchEvent({ type: 'pointerdown' }); b.click(); },
@@ -160,4 +161,15 @@ function app(options = {}) {
   });
 }
 
-module.exports = { page, app, Element, RACINE };
+/* Lignes de texte d'un PDF fait par jsPDF (police intégrée, alphabet occidental) */
+function lignesPDF(uri) {
+  const buf = Buffer.from(uri.split(',')[1], 'base64'), brut = buf.toString('latin1'), lignes = [], cp = new TextDecoder('windows-1252');
+  for (const m of brut.matchAll(/stream\r?\n/g)) {
+    if (brut.slice(m.index - 3, m.index) === 'end') continue;
+    let page; try { page = require('node:zlib').inflateSync(buf.subarray(m.index + m[0].length)).toString('latin1'); } catch (e) { continue; }
+    for (const t of page.matchAll(/\(((?:\\.|[^\\)])*)\) Tj/g)) lignes.push(cp.decode(Buffer.from(t[1].replace(/\\(\d{3}|.)/g, (_, c) => (c.length === 3 ? String.fromCharCode(parseInt(c, 8)) : c)), 'latin1')));
+  }
+  return lignes;
+}
+
+module.exports = { page, app, lignesPDF, Element, RACINE };
