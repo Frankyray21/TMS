@@ -91,7 +91,7 @@ const CORE = [
   "images/zones_corps.webp",
   "images/zones_corps_en.webp",
   "images/hero-anatomy.webp",
-  "images/hero-systems.webp",
+  "images/hero-corps.webp",
   "images/positions-contraignantes-angles.webp",
   "videos/preserver-son-corps-affiche.jpg"
 ];
