@@ -248,6 +248,14 @@
     document.head.appendChild(s);
   }
 
+  /* La page garde en mémoire la personne d'avant : elle doit repartir à neuf. Un Retour, ou une fenêtre qu'on ferme pendant
+     que le serveur répond, annule le rechargement : on le redemande. */
+  var aRecharger = false;
+  function recharger() { aRecharger = true; location.reload(); }
+  function encore() { if (aRecharger) location.reload(); }
+  window.addEventListener('popstate', encore);
+  window.addEventListener('pageshow', encore);
+
   /* ------------------------------------------------------------ session state */
   var TMSSession = (function () {
     var subs = [];
@@ -332,7 +340,7 @@
       if (reset) emit('tms:session-reset', { reason: 'external', external: true, previous: previous, session: next });
       else emit('tms:identity', identityDetail(next, previous, true));
       notify();
-      setTimeout(function () { location.reload(); }, 0);
+      setTimeout(recharger, 0);
     }
     window.addEventListener('storage', function (e) {
       if (!e || e.key === null || e.key === K_SESSION || e.key === K_EPOCH) {
@@ -342,6 +350,7 @@
       }
     });
     window.addEventListener('focus', syncExternal);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) syncExternal(); });   /* page gardée telle quelle, retrouvée par Retour */
     function subscribe(fn) { if (typeof fn === 'function') subs.push(fn); }
     /* Bootstrap : si aucune session mais un nom déjà saisi via la formation, on l'adopte. */
     function reconcile() {
@@ -633,7 +642,7 @@
       ssSet(K_AFTER_SWITCH, '1');
       /* On recharge : la formation en mémoire (le cas échéant) repart proprement à zéro,
          puis le panneau se rouvre en mode « identifier » pour le nouvel arrivant. */
-      location.reload();
+      recharger();
     });
     setTimeout(function () { var b = panelBody.querySelector('[data-act="confirm"]'); if (b) b.focus(); }, 20);
   }
