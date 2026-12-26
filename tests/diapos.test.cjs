@@ -63,6 +63,8 @@ test('les pages de la base et du parcours portent exactement le même HTML que l
 test('plus aucune page servie ne montre une ancienne diapo en français', () => {
   const servis = fs.readdirSync(racine).filter(f => /\.(html|js|css)$/.test(f) && f !== 'formation-guidee-design.html');
   for (const nom of servis) for (const vieille of ANCIENNES) assert.ok(!lire(nom).includes('images/' + vieille), `${nom} : ${vieille}`);
+  /* Celle-ci écrivait l'ancienne règle des micro-pauses (« 15 à 30 secondes, 3 à 4 fois par heure ») : elle ne part plus en ligne du tout. */
+  assert.ok(!fs.existsSync(path.join(racine, 'images', 'moyens_controle.webp')), 'image à l\'ancienne règle encore publiée');
 });
 
 /* Images où des mots français sont dessinés. Les pages anglaises prennent leur jumelle « _en ». */
