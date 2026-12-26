@@ -61,6 +61,24 @@ for (const langue of ['fr', 'en']) {
   }
 }
 
+/* Un vrai titre prend jusqu'à quatre lignes au téléphone : aucun guillemet ni deux-points seul au bord d'une ligne,
+   et le texte prend la place qui reste sans écraser l'icône (elle tombait à 5 pixels). */
+for (const langue of ['fr', 'en']) {
+  test(`${langue} : la référence de chaque question se lit bien sur plusieurs lignes`, () => {
+    const { f, app } = formation(langue);
+    f.MODULES.forEach((m, i) => {
+      f.go('viewer', quizDe(f, i));
+      m.quiz.forEach((q, qi) => {
+        if (!q.multi) return f.pickSingle(m.id, qi, q.answer);
+        q.answers.forEach(o => f.toggleMulti(m.id, qi, o)); f.validateMulti(m.id, qi);
+      });
+      const refs = [...app.innerHTML.matchAll(/<span style="flex:1 1 0;min-width:0">(?:Référence : |Reference: )(.*?)<\/span>/g)].map(r => r[1]);
+      assert.equal(refs.length, m.quiz.length, 'module ' + m.num);
+      refs.forEach(r => assert.doesNotMatch(r, /« | [»:;!?]/, r));
+    });
+  });
+}
+
 /* « Les oreilles » ou « être payé plus » ne trompaient personne : la bonne réponse se devinait sans lire. */
 for (const [langue, zones, evident] of [
   ['fr', { 'épaules': 'Épaules', 'cou': 'Cou / nuque', 'dos': 'Bas du dos', 'genoux': 'Genoux' }, /contagieu|oreilles|bout des doigts|paie/i],
