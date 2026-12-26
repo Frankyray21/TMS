@@ -207,6 +207,7 @@ test('chaque page qui a une fenêtre charge retour.js, et il est gardé hors lig
     if (n === 'formation-guidee') assert.ok(html.indexOf('src="retour.js"') < html.indexOf(`src="formation-guidee${l}.js"`), 'avant la formation, qui s\'y branche');
   }
   assert.equal(lire('sw.js').match(/"retour\.js"/g).length, 2, 'dans CORE et dans PAGES');
+  assert.doesNotMatch(lire('cotation-video/js/app.js'), /replaceState\(null/, 'changer de langue garde la fiche ouverte dans l\'historique');
 });
 
 /* Une fenêtre que retour.js ne connaît pas ferait quitter la page. Chaque fenêtre des pages doit être dans sa liste. */

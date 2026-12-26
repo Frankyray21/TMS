@@ -1664,8 +1664,13 @@ document.querySelectorAll(".langues a").forEach(a => a.addEventListener("click",
   e.preventDefault();
   try { localStorage.setItem("tms_lang", a.lang); } catch (_) { /* navigation privée : le lien suffit */ }
   changerLangue(a.lang);
-  history.replaceState(null, "", a.href);
+  history.replaceState(history.state, "", a.href);   // l'état dit qu'une fiche est ouverte (retour.js)
 }));
+/* Bouton Retour après un changement de langue : l'adresse suit la langue affichée. */
+window.addEventListener("popstate", () => {
+  const a = document.querySelector(".langues a.on");
+  if (a && a.href !== location.href) history.replaceState(history.state, "", a.href);
+});
 
 initialiserParcours();
 majSorties();
