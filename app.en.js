@@ -249,13 +249,14 @@ document.querySelectorAll('.langswitch a').forEach(function(a){a.addEventListene
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){var t=document.getElementById(a.getAttribute('href').slice(1));if(t){t.setAttribute('tabindex','-1');setTimeout(function(){t.focus({preventScroll:true});},RM?0:450);}});});
 
 // ===== animated counters =====
+// Nombres à l'anglaise : 26,600 (milliers) et 23.3 (décimale). app.js garde l'écriture française.
 function animStat(el){
   var raw=el.getAttribute('data-final')||el.textContent.trim();el.setAttribute('data-final',raw);
   if(raw.indexOf('/')>-1)return;
-  var m=raw.match(/\d[\d  ]*(?:,\d+)?/);if(!m)return;
-  var num=m[0],pre=raw.slice(0,m.index),post=raw.slice(m.index+num.length),dec=num.indexOf(',')>-1;
-  var val=parseFloat(num.replace(/[  ]/g,'').replace(',','.'));if(isNaN(val))return;
-  function fmt(v){return dec?v.toFixed(1).replace('.',','):Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+  var m=raw.match(/\d[\d,]*(?:\.\d+)?/);if(!m)return;
+  var num=m[0],pre=raw.slice(0,m.index),post=raw.slice(m.index+num.length),dec=num.indexOf('.')>-1;
+  var val=parseFloat(num.replace(/,/g,''));if(isNaN(val))return;
+  function fmt(v){return dec?v.toFixed(1):Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
   if(RM){el.textContent=pre+fmt(val)+post;return;}
   var t0=null;el.textContent=pre+fmt(0)+post;
   function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1100,1);el.textContent=pre+fmt(val*p)+post;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);

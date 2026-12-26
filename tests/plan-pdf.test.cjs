@@ -27,6 +27,15 @@ for (const lang of ['fr', 'en']) {
   });
 }
 
+/* Le PDF anglais écrivait « Priority 1 : », avec l'espace du français. */
+for (const [lang, attendu] of [['fr', 'Priorité 1 : Efforts importants'], ['en', 'Priority 1: Efforts importants']]) {
+  test(lang + ' : les deux-points du PDF suivent la règle de la langue', async () => {
+    const { lignes } = await pdf(lang, 'Alice Tremblay', ['Palan']);
+    assert.ok(lignes.some(l => l.startsWith(attendu)), lignes.join('\n'));
+    if (lang === 'en') for (const l of lignes) assert.doesNotMatch(l, / :/, l);
+  });
+}
+
 test('un nom dans un autre alphabet ne casse pas le PDF', async () => {
   const { envoye, lignes } = await pdf('fr', 'Иван Петров', ['Chariot']);
   assert.ok(lignes.some(l => l.includes('???? ??????'))); assert.equal(envoye.name, 'Иван Петров');
