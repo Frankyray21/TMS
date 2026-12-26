@@ -1,5 +1,5 @@
 /* Attestation : choisir son nom dans la liste au clavier seulement (flèches, Entrée, Échap).
-   Le vrai code du champ est exécuté avec un petit DOM simulé, dans la formation guidée (FR, EN) et l'ancien parcours. */
+   Le vrai code du champ est exécuté avec un petit DOM simulé, dans la formation guidée (FR, EN). */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -25,26 +25,23 @@ class Element {
 /* Monte le champ « nom » du fichier : renvoie le champ, la liste, l'aide et la session gardée.
    deja = la session ouverte avant d'arriver à l'attestation, dont le nom est déjà écrit dans le champ. */
 function monter(nom, deja) {
-  const src = fs.readFileSync(path.join(__dirname, '..', nom), 'utf8'), guidee = nom.startsWith('formation-guidee');
+  const src = fs.readFileSync(path.join(__dirname, '..', nom), 'utf8');
   const input = new Element(), sugg = new Element(), hint = new Element(), cn = new Element(); sugg.hidden = true;
   if (deja) input.value = deja.champ || deja.name;
   const parId = { attName: input, empSugg: sugg, empHint: hint };
   const document = { getElementById: id => parId[id] || null, createElement: () => new Element(), activeElement: input };
   const session = [], minuteries = [];
   const fetchSimule = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ results: LISTE }) });
-  const debut = guidee ? src.indexOf('  function initCert() {') : src.indexOf("    var input = g.querySelector('#attName')");
-  const fin = guidee ? src.indexOf('  /* ---------------- LIAISON', debut) : src.indexOf("    upd(); setHint(T.empHint, false);\n  }\n", debut);
+  const debut = src.indexOf('  function initCert() {'), fin = src.indexOf('  /* ---------------- LIAISON', debut);
   assert.ok(debut > 0 && fin > debut, nom);
-  const code = guidee ? src.slice(debut, fin) + '\ninitCert();' : src.slice(debut, fin);
-  const g = { querySelector: s => ({ '#attName': input, '#certName': cn, '#empSugg': sugg, '#empHint': hint })[s] };
-  new Function('document', 'window', 'fetch', 'setTimeout', 'clearTimeout', 'ATTEST_ENDPOINT', 'esc', 'setCertName', 'syncSaveBtn', 'attText', 'g', 'T', 'localStorage', 'NKEY', code)(
-    document, { TMSSession: { get: () => deja || null, set: s => session.push(s) } }, fetchSimule, f => { minuteries.push(f); return 1; }, () => {}, 'https://exemple.test/', s => String(s), () => {}, () => {}, a => a,
-    g, { empHint: 'aide', empLinked: 'Relié à ton dossier employé ✓', empNone: 'aucun' }, { setItem() {} }, 'nom');
+  const code = src.slice(debut, fin) + '\ninitCert();';
+  new Function('document', 'window', 'fetch', 'setTimeout', 'clearTimeout', 'ATTEST_ENDPOINT', 'esc', 'setCertName', 'syncSaveBtn', 'attText', code)(
+    document, { TMSSession: { get: () => deja || null, set: s => session.push(s) } }, fetchSimule, f => { minuteries.push(f); return 1; }, () => {}, 'https://exemple.test/', s => String(s), () => {}, () => {}, a => a);
   const taper = async v => { input.value = v; input.ecoute.input.forEach(f => f()); minuteries.splice(0).forEach(f => f()); await new Promise(r => setImmediate(r)); };
   return { input, sugg, hint, session, taper };
 }
 
-for (const [nom, relie] of [['formation-guidee.js', 'Relié à ton dossier employé ✓'], ['formation-guidee.en.js', 'Linked to your employee record ✓'], ['formation.js', 'Relié à ton dossier employé ✓']]) {
+for (const [nom, relie] of [['formation-guidee.js', 'Relié à ton dossier employé ✓'], ['formation-guidee.en.js', 'Linked to your employee record ✓']]) {
   test(`${nom} : flèche du bas puis Entrée choisit le nom, sans quitter le champ`, async () => {
     const { input, sugg, hint, session, taper } = monter(nom);
     await taper('gagn');
@@ -60,7 +57,7 @@ for (const [nom, relie] of [['formation-guidee.js', 'Relié à ton dossier emplo
     assert.equal(input.touche('Enter').empeche, true);
     assert.deepEqual([input.value, input.dataset.empId, hint.textContent, sugg.hidden, input.attrs['aria-expanded'], input.attrs['aria-activedescendant']],
       ['Alice Gagnon', 'rec1', relie, true, 'false', undefined]);
-    if (nom !== 'formation.js') assert.deepEqual(session, [{ name: 'Alice Gagnon', empId: 'rec1' }]);
+    assert.deepEqual(session, [{ name: 'Alice Gagnon', empId: 'rec1' }]);
   });
 
   test(`${nom} : Échap ferme la liste, le toucher et le lecteur d'écran choisissent aussi`, async () => {

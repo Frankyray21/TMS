@@ -38,6 +38,8 @@ for (const language of ['fr', 'en']) {
       assert.ok(notice);
       assert.ok(notice.includes(`href="${guided}"`));
       assert.ok(notice.includes(language === 'en' ? 'validations are not transferred' : 'validations ne sont pas transférées'));
+      assert.match(notice, language === 'en' ? /no longer gives a certificate[\s\S]*do the guided training, then sign/ : /ne donne plus d’attestation[\s\S]*fais la formation guidée, puis signe/);
+      assert.match(notice, language === 'en' ? /Your progress here is kept/ : /Ta progression d’ici est conservée/);
       assert.ok(html.includes('src="formation.js"'));
       assert.ok(html.includes('href="formation-parcours.css"'));
       assert.ok(!notice.includes('localStorage'));

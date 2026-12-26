@@ -48,5 +48,7 @@ Le navigateur garde donc la date du premier essai. Limite : si le premier envoi
 est encore en cours d’écriture au moment du renvoi, deux lignes restent possibles.
 Annuler un appel ne retire pas une attestation déjà reçue par le service.
 
-Les anciens parcours restent accessibles avec une notice ; leurs validations
-ne sont pas transférées automatiquement vers les quiz de la formation guidée.
+L'ancien parcours (`formation.html`, `formation-2` à `-5`) reste accessible, hors du
+plan du site. Il ne délivre plus d'attestation et renvoie vers la formation guidée.
+Ses validations restent sur l'appareil ; elles ne sont pas transférées vers les quiz
+de la formation guidée (`tests/formation-classique.test.cjs`).

@@ -6,19 +6,23 @@ const path = require('node:path');
 const vm = require('node:vm');
 const RACINE = path.join(__dirname, '..');
 
-/* Sélecteurs utilisés par le site : balise, #id, .classe, [attribut], [attribut=valeur], :checked, descendants, virgules */
+/* Sélecteurs utilisés par le site : balise, #id, .classe, [attribut], [attribut=valeur], :checked, descendants, enfant direct (>), :scope, virgules */
 function morceau(e, s) {
   const reste = s.replace(/\[([\w-]+)(?:=(["']?)([^\]"']*)\2)?\]/g, (_, n, q, v) => (e.hasAttribute(n) && (v === undefined || e.getAttribute(n) === v) ? '' : '!'))
     .replace(/:checked/g, () => (e.checked ? '' : '!'));
   if (reste.includes('!')) return false;
   return (reste.match(/[#.]?[\w-]+/g) || []).every(m => (m[0] === '#' ? e.id === m.slice(1) : m[0] === '.' ? e.classList.contains(m.slice(1)) : e.tagName === m.toUpperCase()));
 }
-function correspond(e, selecteur) {
+function correspond(e, selecteur, scope) {
   return selecteur.split(',').some(s => {
     const suite = s.trim().split(/\s+/);
     if (!morceau(e, suite.pop())) return false;
     let p = e.parentNode;
-    while (suite.length) { const m = suite.pop(); while (p && !(p.tagName && morceau(p, m))) p = p.parentNode; if (!p) return false; p = p.parentNode; }
+    while (suite.length) {
+      const m = suite.pop();
+      if (m === '>') { const parent = suite.pop(); if (!p || !(parent === ':scope' ? p === scope : p.tagName && morceau(p, parent))) return false; p = p.parentNode; continue; }
+      while (p && !(p.tagName && morceau(p, m))) p = p.parentNode; if (!p) return false; p = p.parentNode;
+    }
     return true;
   });
 }
@@ -49,7 +53,7 @@ class Element {
   tous() { return this.childNodes.flatMap(e => (e.tagName ? [e, ...e.tous()] : [])); }
   matches(s) { return correspond(this, s); }
   closest(s) { for (let e = this; e && e.tagName; e = e.parentNode) if (correspond(e, s)) return e; return null; }
-  querySelectorAll(s) { return this.tous().filter(e => correspond(e, s)); }
+  querySelectorAll(s) { return this.tous().filter(e => correspond(e, s, this)); }
   querySelector(s) { return this.querySelectorAll(s)[0] || null; }
   addEventListener(t, f) { (this.ecoutes[t] ||= []).push(f); }
   dispatchEvent(ev) {
