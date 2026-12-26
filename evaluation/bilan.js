@@ -19,7 +19,7 @@
     charge: { t: "The same 10 lb load, held still:", l: [["8 in from the shoulder", "10 lb"], ["16 in", "like 20 lb"], ["24 in", "like 30 lb"]], n: "Load alone, horizontal distance." },
     chrono: { sur: "Progression", t: "When pain sets in",
       etapes: [["discomfort", "pain that comes and goes"], ["constant", "there every day"], ["chronic", "even at rest or at night"]],
-      points: ["Discomfort can settle in, then become constant pain.", "Pain lasting more than 3 months is called chronic.", "Caught early, it is easy to manage."],
+      points: ["Discomfort can settle in, then become constant pain.", "Pain lasting more than 3 months is called chronic.", "Caught early, it is easier to treat."],
       retenirT: "Remember", retenir: "The earlier you act, the simpler the recovery." },
     dp: ": ",
     cadran: function (n, t) { return "Risk level: " + n + " out of 100. " + t; },
@@ -41,7 +41,7 @@
     charge: { t: "La même charge de 10 lb, tenue sans bouger :", l: [["À 8 po de l'épaule", "10 lb"], ["À 16 po", "comme 20 lb"], ["À 24 po", "comme 30 lb"]], n: "Charge seule, distance à l'horizontale." },
     chrono: { sur: "Évolution", t: "Quand la douleur s'installe",
       etapes: [["inconfort", "douleur passagère"], ["constante", "présente au quotidien"], ["chronique", "même au repos ou la nuit"]],
-      points: ["Un inconfort peut s'installer puis devenir une douleur constante.", "Une douleur de plus de 3 mois est dite chronique.", "Repérée tôt, elle se gère bien."],
+      points: ["Un inconfort peut s'installer puis devenir une douleur constante.", "Une douleur de plus de 3 mois est dite chronique.", "Repérée tôt, elle se soigne plus facilement."],
       retenirT: "À retenir", retenir: "Plus tôt on agit, plus la récupération est simple." },
     dp: "\u00a0: ",
     cadran: function (n, t) { return "Niveau de risque : " + n + " sur 100. " + t; },
@@ -192,13 +192,14 @@
     var tete = el("div", "bl-resume-tete");
     tete.appendChild(el("h4", null, T.resume));
     resume.appendChild(tete);
-    /* le même cadran que la jauge du haut : le niveau de risque se lit d'un coup d'œil */
+    /* le même cadran que la jauge du haut : le niveau de risque se lit d'un coup d'œil.
+       L'arc est jaune dès 25 (« modéré »), orange dès 50, rouge dès 75 : 15, 50 et 85 % de sa largeur. */
     var pct = Math.max(0, Math.min(100, Number(ev.score) || 0)), coul = ev.couleur || "#e3c54a";
     var cad = el("div", "bl-cadran");
     cad.setAttribute("role", "img");
     cad.setAttribute("aria-label", T.cadran(pct, ev.niveauTexte || ""));
     cad.innerHTML = '<svg viewBox="0 0 220 130" aria-hidden="true"><defs><linearGradient id="bl-grad" x1="0" y1="0" x2="1" y2="0">' +
-      '<stop offset="0%" stop-color="#6fc24a"/><stop offset="45%" stop-color="#e3c54a"/><stop offset="75%" stop-color="#f08a2e"/><stop offset="100%" stop-color="#e8404a"/></linearGradient></defs>' +
+      '<stop offset="0%" stop-color="#6fc24a"/><stop offset="15%" stop-color="#e3c54a"/><stop offset="50%" stop-color="#f08a2e"/><stop offset="85%" stop-color="#e8404a"/></linearGradient></defs>' +
       '<path class="bl-cadran-fond" d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke-width="16" stroke-linecap="round"/>' +
       '<path d="M 22 112 A 88 88 0 0 1 198 112" fill="none" stroke="url(#bl-grad)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' +
       '<g transform="rotate(' + (-90 + pct * 1.8) + ' 110 112)"><line x1="110" y1="112" x2="110" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="110" cy="112" r="8" fill="#fff"/></g></svg>';

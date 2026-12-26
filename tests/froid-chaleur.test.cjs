@@ -4,33 +4,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
-const { page, app, lignesPDF, RACINE } = require('./page-simulee.cjs');
-
-/* Le vrai calcul et le vrai bilan de la page, avec ses vraies cases */
-function evaluation(lang) {
-  const p = page({ lang }), d = p.document, creer = d.createElement;
-  d.createElement = t => {
-    const e = creer(t);
-    if (t === 'label') Object.defineProperty(e, 'innerHTML', { set(h) { for (const m of h.matchAll(/<(\w+) (?:type|class)='(\w+)'>/g)) { const f = creer(m[1]); if (m[1] === 'span') f.className = m[2]; e.appendChild(f); } } });
-    return e;
-  };
-  ['form-sim', 'arc-niveau', 'aiguille', 'score-valeur', 'score-niveau', 'sim-combo', 'sim-zones', 'sim-bilan', 'sim-voir-bilan'].forEach(id => { const e = creer('div'); e.id = id; d.body.appendChild(e); });
-  const src = fs.readFileSync(path.join(RACINE, lang === 'en' ? 'app.en.js' : 'app.js'), 'utf8');
-  const entre = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); assert.ok(i >= 0 && j > i, a); return src.slice(i, j); };
-  const lire = code => vm.runInContext(code, p.window);
-  lire('var RM = true, voileSim = null; const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);' +
-    entre('const DETAILS', '/* ====') .replace(/$/, '\n') + entre('function elem(', '\n}\n') + '\n}\n');
-  lire(entre('const formSim = ', 'formSim.addEventListener("change"'));
-  return {
-    items: lire('SIM_ITEMS'),
-    cocher(...cles) {
-      d.querySelectorAll('input').forEach(i => { i.checked = cles.includes(i.dataset.cle); });
-      lire('calculerSim()');
-      return { score: Number(d.getElementById('score-valeur').textContent), bilan: d.getElementById('sim-bilan').textContent, eval: p.window.TMS_EVAL };
-    }
-  };
-}
+const { app, lignesPDF, RACINE } = require('./page-simulee.cjs');
+const { evaluation } = require('./evaluation-simulee.cjs');
 
 const MOTS = {
   fr: { froid: /froid|réchauff|échauffe-toi|poignets/i, chaud: /chaleur|chaud|hydrate/i, chaleur: ['La chaleur t\'épuise', 'Hydrate-toi souvent', '7 à 14 jours'], blancs: /doigts blancs/i, ancien: /courants d'air ou chaleur/i },
@@ -64,7 +39,8 @@ for (const lang of ['fr', 'en']) {
     for (const temperature of [['s-froid'], ['s-chaleur'], ['s-froid', 's-chaleur']]) assert.equal(score('s-efforts', ...temperature), 11);
     assert.equal(score(...e.items.map(i => i.cle)), 100);
     /* 33 points au total, comme quand le froid et la chaleur partageaient une case */
-    e.items.forEach(i => assert.equal(score(i.cle), Math.round(i.poids / (33 * 1.3) * 100), i.cle));
+    e.items.filter(i => i.cle !== 's-douleur').forEach(i => assert.equal(score(i.cle), Math.round(i.poids / (33 * 1.3) * 100), i.cle));
+    assert.equal(score('s-douleur'), 25, 'une douleur seule : au moins « modéré » (choix 12, voir seuils.test.cjs)');
   });
 
   test(`${lang} : le plan et son PDF proposent les mesures de la bonne case`, async () => {

@@ -1090,6 +1090,11 @@ const SIM_SUITES = [
 ];
 const SIM_TXT = {
   zones: "Zones du corps à surveiller",
+  auMoins: {
+    douleur: "Tu as déjà une douleur : ton risque est au moins modéré.",
+    combos: "Ces facteurs se combinent à ton poste : ton risque est au moins modéré.",
+    forts: "Plusieurs facteurs forts ensemble : ton risque est au moins modéré."
+  },
   bilan: "Ton bilan",
   bilanIntro: "Établi à partir des facteurs que tu as cochés. Clique un conseil, une fiche ou une zone pour le détail.",
   action: "Quoi faire maintenant",
@@ -1871,7 +1876,12 @@ function calculerSim() {
   const brut = sommePoids(coches);
   const cats = new Set(coches.map(i => i.cat));
   const mult = cats.size >= 3 ? 1.3 : cats.size === 2 ? 1.15 : 1;
-  const pct = Math.min(100, Math.round((brut * mult) / (POIDS_MAX * 1.3) * 100));
+  const cles = new Set(coches.map(i => i.cle));
+  const combos = SIM_COMBOS.filter(c => c.tous.every(g => g.some(k => cles.has(k)))).map(c => c.texte);
+  /* Jamais « faible » avec une douleur, une combinaison nommée ou deux facteurs forts (poids 3) : au moins « modéré », et la page dit pourquoi. */
+  const raison = cles.has("s-douleur") ? SIM_TXT.auMoins.douleur : combos.length ? SIM_TXT.auMoins.combos : coches.filter(i => i.poids >= 3).length >= 2 ? SIM_TXT.auMoins.forts : "";
+  const calcul = Math.min(100, Math.round((brut * mult) / (POIDS_MAX * 1.3) * 100));
+  const pct = raison ? Math.max(25, calcul) : calcul;
 
   $("#arc-niveau").setAttribute("stroke-dasharray", pct + " 100");
   $("#aiguille").style.transform = "rotate(" + (-90 + pct * 1.8) + "deg)";
@@ -1904,7 +1914,9 @@ function calculerSim() {
   }
 
   const combo = $("#sim-combo");
-  if (cats.size >= 2 && coches.length) {
+  if (pct > calcul) {
+    combo.textContent = "⚠️ " + raison;
+  } else if (cats.size >= 2 && coches.length) {
     combo.textContent = "⚠️ Cases cochées dans " + cats.size + " familles : ensemble, elles augmentent le risque (score plus haut de " + Math.round((mult - 1) * 100) + " %).";
   } else if (coches.length) {
     combo.textContent = "Facteurs d'une seule famille : le risque grimpe dès que plusieurs familles se combinent.";
@@ -1913,11 +1925,10 @@ function calculerSim() {
   }
 
   /* Bilan : zones sollicitées, quoi faire, combinaisons, conseils enrichis, pour aller plus loin */
-  const cles = new Set(coches.map(i => i.cle));
   const etat = {
     coches: coches,
     niveau: pct < 25 ? "faible" : pct < 50 ? "modere" : pct < 75 ? "eleve" : "tres-eleve",
-    combos: SIM_COMBOS.filter(c => c.tous.every(g => g.some(k => cles.has(k)))).map(c => c.texte),
+    combos: combos,
     suites: SIM_SUITES
       .map((s, n) => ({ s: s, n: n, p: Math.max(0, ...coches.filter(i => s.si.includes(i.cle)).map(i => i.poids)) }))
       .filter(x => x.p > 0)

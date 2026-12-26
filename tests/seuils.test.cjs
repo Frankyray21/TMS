@@ -88,3 +88,82 @@ test("échelle de l'effort : plus aucune trace des trois anciennes zones", () =>
   for (const f of FR) assert.match(lire(f), /id="bdZone">Zone verte · effort durable</, f);
   for (const f of EN) assert.match(lire(f), /id="bdZone">Green zone · sustainable effort</, f);
 });
+
+/* Choix 12 : deux facteurs forts (14 sur 100), vibrations et froid (7) ou une douleur seule (7) donnaient « Risque faible ».
+   Le vrai calcul et le vrai bilan sont rejoués pour chaque couple de cases. */
+const { evaluation } = require("./evaluation-simulee.cjs");
+const { app, lignesPDF } = require("./page-simulee.cjs");
+const RANG = { "faible": 0, "modere": 1, "eleve": 2, "tres-eleve": 3 };
+/* « pris tôt, il se corrige plus facilement » : seulement pour un risque faible */
+const FACILE = /se corrige plus facilement|easier to fix/;
+
+for (const lang of ["fr", "en"]) {
+  const e = evaluation(lang), cles = e.items.map(i => i.cle), poids = Object.fromEntries(e.items.map(i => [i.cle, i.poids]));
+  const grave = (...c) => c.includes("s-douleur") || c.filter(k => poids[k] >= 3).length >= 2 || e.combos.some(x => x.tous.every(g => g.some(k => c.includes(k))));
+
+  test(lang + " : une douleur seule, deux facteurs forts ou une combinaison nommée : au moins « Risque modéré »", () => {
+    assert.deepEqual([...cles].filter(k => poids[k] === 3), ["s-efforts", "s-repetition", "s-charges", "s-douleur"]);
+    assert.equal(e.combos.length, 3);
+    const paires = cles.flatMap((a, i) => cles.slice(i + 1).map(b => [a, b])), choix = [...cles.map(k => [k]), ...paires];
+    assert.equal(paires.length, 153);
+    const seule = {}; let releves = 0;
+    for (const c of choix) {
+      const r = e.cocher(...c), ou = c.join(" + ");
+      if (c.length === 1) seule[c[0]] = r.score; else assert.ok(r.score >= Math.max(...c.map(k => seule[k])), ou + " : la note baisse");
+      if (grave(...c)) {
+        releves++;
+        assert.ok(r.score >= 25 && RANG[r.eval.niveau] >= 1, ou + " : " + r.score);
+        assert.match(r.niveau, lang === "en" ? /^Moderate risk/ : /^Risque modéré/, ou);
+        assert.match(r.raison, lang === "en" ? /at least moderate\.$/ : /au moins modéré\.$/, ou);
+        assert.doesNotMatch(r.bilan, FACILE, ou);
+        assert.equal(r.eval.niveauTexte, r.niveau);
+      } else {
+        assert.equal(r.eval.niveau, "faible", ou + " : " + r.score);
+        assert.doesNotMatch(r.raison, /au moins modéré|at least moderate/, ou);
+      }
+    }
+    assert.ok(releves >= 24, releves);
+  });
+
+  test(lang + " : cocher une case de plus ne fait jamais baisser la note", () => {
+    let graine = 12; const hasard = n => { graine = (graine * 1103515245 + 12345) % 2147483648; return graine % n; };
+    for (let tour = 0; tour < 10; tour++) {
+      const reste = [...cles], coches = []; let avant = 0, texte = "";
+      while (reste.length) {
+        coches.push(reste.splice(hasard(reste.length), 1)[0]);
+        const r = e.cocher(...coches);
+        assert.ok(r.score >= avant, coches.join(" + ") + " : " + avant + " puis " + r.score + " " + texte);
+        avant = r.score; texte = r.niveau;
+      }
+      assert.equal(avant, 100);
+    }
+  });
+
+  test(lang + " : le plan, son PDF et la ligne transmise disent « modéré » comme la page", async () => {
+    for (const c of [["s-douleur"], ["s-efforts", "s-repetition"], ["s-vibrations", "s-froid"]]) {
+      const recus = [], vrai = e.cocher(...c).eval;
+      const a = app({ lang, cases: Object.fromEntries(e.items.map(i => [i.cle, i.libelle])), vraiPDF: true, repondre: async (url, q) => {
+        if (q.method === "POST") { recus.push(JSON.parse(q.body)); return { ok: true, id: "rec1", pdf: true }; }
+        return url.endsWith("/employes") ? { ok: true, employes: [] } : { plans: true };
+      } });
+      await a.calme(); a.cocher(...c);
+      a.window.TMS_EVAL = vrai; a.document.dispatchEvent(new a.window.CustomEvent("tms:evaluation", { detail: vrai }));
+      a.ecrireNom("Alice Tremblay"); a.ajouterMesure("Demander un palan"); await a.enregistrer();
+      assert.equal(recus.length, 1, a.envoi());
+      assert.deepEqual([recus[0].score, recus[0].niveau], [25, "modere"], c.join(" + "));
+      assert.match(lignesPDF(recus[0].pdf).join(" "), lang === "en" ? /25\/100 · Moderate risk/ : /25\/100 · Risque modéré/, c.join(" + "));
+    }
+  });
+}
+
+/* L'arc du cadran restait vert à 25, sous un « Risque modéré » jaune. Sur sa largeur, 25, 50 et 75 tombent à 15, 50 et 85 %. */
+test("cadrans : l'arc prend la couleur du niveau dès 25, 50 et 75 (pages, bilan et PDF)", () => {
+  const teintes = ["#6fc24a", "#e3c54a", "#f08a2e", "#e8404a"], places = [0, 15, 50, 85];
+  for (const f of [...FR, ...EN, "evaluation/bilan.js"]) {
+    const t = [...lire(f).matchAll(/<stop offset="(\d+)%" stop-color="(#6fc24a|#e3c54a|#f08a2e|#e8404a)"/g)];
+    assert.ok(t.length >= 4 && t.length % 4 === 0, f + " : " + t.length);
+    t.forEach((m, i) => assert.deepEqual([Number(m[1]), m[2]], [places[i % 4], teintes[i % 4]], f));
+  }
+  teintes.forEach((c, i) => assert.ok(lire("evaluation/plan.js").includes(`gr.addColorStop(${places[i] / 100}, "${c}")`), c));
+  for (const f of ["app.js", "app.en.js"]) assert.deepEqual([...lire(f).matchAll(/coul = "(#[0-9a-f]{6})"/g)].map(m => m[1]), teintes, f);
+});

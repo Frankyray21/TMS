@@ -1090,6 +1090,11 @@ const SIM_SUITES = [
 ];
 const SIM_TXT = {
   zones: "Body zones to watch",
+  auMoins: {
+    douleur: "You already have pain: your risk is at least moderate.",
+    combos: "These factors combine at your workstation: your risk is at least moderate.",
+    forts: "Several strong factors together: your risk is at least moderate."
+  },
   bilan: "Your report",
   bilanIntro: "Based on the factors you checked. Click a tip, a card or a zone for the details.",
   action: "What to do now",
@@ -1871,7 +1876,12 @@ function calculerSim() {
   const brut = sommePoids(coches);
   const cats = new Set(coches.map(i => i.cat));
   const mult = cats.size >= 3 ? 1.3 : cats.size === 2 ? 1.15 : 1;
-  const pct = Math.min(100, Math.round((brut * mult) / (POIDS_MAX * 1.3) * 100));
+  const cles = new Set(coches.map(i => i.cle));
+  const combos = SIM_COMBOS.filter(c => c.tous.every(g => g.some(k => cles.has(k)))).map(c => c.texte);
+  /* Never "low" with pain, a named combination or two strong factors (poids 3): at least "moderate", and the page says why. */
+  const raison = cles.has("s-douleur") ? SIM_TXT.auMoins.douleur : combos.length ? SIM_TXT.auMoins.combos : coches.filter(i => i.poids >= 3).length >= 2 ? SIM_TXT.auMoins.forts : "";
+  const calcul = Math.min(100, Math.round((brut * mult) / (POIDS_MAX * 1.3) * 100));
+  const pct = raison ? Math.max(25, calcul) : calcul;
 
   $("#arc-niveau").setAttribute("stroke-dasharray", pct + " 100");
   $("#aiguille").style.transform = "rotate(" + (-90 + pct * 1.8) + "deg)";
@@ -1904,7 +1914,9 @@ function calculerSim() {
   }
 
   const combo = $("#sim-combo");
-  if (cats.size >= 2 && coches.length) {
+  if (pct > calcul) {
+    combo.textContent = "⚠️ " + raison;
+  } else if (cats.size >= 2 && coches.length) {
     combo.textContent = "⚠️ Boxes checked in " + cats.size + " groups: together, they raise the risk (score higher by " + Math.round((mult - 1) * 100) + " %).";
   } else if (coches.length) {
     combo.textContent = "Factors from a single group: the risk climbs as soon as several groups combine.";
@@ -1913,11 +1925,10 @@ function calculerSim() {
   }
 
   /* Report: strained zones, what to do, combinations, enriched tips, going further */
-  const cles = new Set(coches.map(i => i.cle));
   const etat = {
     coches: coches,
     niveau: pct < 25 ? "faible" : pct < 50 ? "modere" : pct < 75 ? "eleve" : "tres-eleve",
-    combos: SIM_COMBOS.filter(c => c.tous.every(g => g.some(k => cles.has(k)))).map(c => c.texte),
+    combos: combos,
     suites: SIM_SUITES
       .map((s, n) => ({ s: s, n: n, p: Math.max(0, ...coches.filter(i => s.si.includes(i.cle)).map(i => i.poids)) }))
       .filter(x => x.p > 0)

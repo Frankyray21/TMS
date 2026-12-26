@@ -1308,7 +1308,7 @@
         var cv = document.createElement("canvas"); cv.width = 440; cv.height = 280;
         var g = cv.getContext("2d"), pc = Math.max(0, Math.min(100, Number(evalEnCours.score) || 0));
         var gr = g.createLinearGradient(44, 0, 396, 0);
-        gr.addColorStop(0, "#6fc24a"); gr.addColorStop(0.45, "#e3c54a"); gr.addColorStop(0.75, "#f08a2e"); gr.addColorStop(1, "#e8404a");
+        gr.addColorStop(0, "#6fc24a"); gr.addColorStop(0.15, "#e3c54a"); gr.addColorStop(0.5, "#f08a2e"); gr.addColorStop(0.85, "#e8404a");
         g.lineWidth = 32; g.lineCap = "round";
         g.strokeStyle = "#e2e6ec"; g.beginPath(); g.arc(220, 224, 176, Math.PI, 2 * Math.PI); g.stroke();
         if (pc > 0) { g.strokeStyle = gr; g.beginPath(); g.arc(220, 224, 176, Math.PI, Math.PI * (1 + pc / 100)); g.stroke(); }
