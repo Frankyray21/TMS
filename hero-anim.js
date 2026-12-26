@@ -16,7 +16,19 @@
   var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (RM) return; // mouvement réduit : on s'arrête, tout reste visible
 
-  var tl = window.gsap.timeline({ defaults: { ease: "power3.out" } });
+  // Les cartes et le repère « Défiler » ont aussi une transition CSS sur ces propriétés : GSAP prenait une valeur
+  // en cours de route pour l'arrivée, et la carte restait 34 px trop bas. Pas de transition pendant l'entrée ;
+  // à la fin, tout est rendu au CSS (survol de la carte, repère qui s'efface au défilement).
+  var enTransition = hero.querySelectorAll(".paths > *, .scroll-cue");
+  enTransition.forEach(function (el) { el.style.transition = "none"; });
+
+  var tl = window.gsap.timeline({
+    defaults: { ease: "power3.out" },
+    onComplete: function () {
+      window.gsap.set(enTransition, { clearProps: "transform,opacity,visibility" });
+      enTransition.forEach(function (el) { el.style.transition = ""; });
+    }
+  });
   function step(sel, vars, pos) {
     var els = hero.querySelectorAll(sel);
     if (els.length) tl.from(els, vars, pos);

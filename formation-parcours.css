@@ -2,7 +2,7 @@
 .fg-header{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px;padding:12px 28px;background:rgba(10,14,23,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #1e293b}
 .fg-brand{display:flex;align-items:center;gap:12px;min-width:0;min-height:44px;text-decoration:none}
 .fg-brand img{display:block;width:88px;max-width:100%;height:auto;background:#000;border-radius:6px;padding:3px 5px}
-.fg-brand span{max-width:150px;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;color:#aab6c9;line-height:1.4}
+.fg-brand span{max-width:150px;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;color:#aab6c9;line-height:1.2}
 .fg-header-nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0}
 .fg-header-paths{display:flex;min-width:0;background:#0d1320;border:1px solid #1e293b;border-radius:14px;padding:3px}
 .fg-header-paths .fg-seg{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:.85rem;text-align:center;line-height:1.2;color:#aab6c9;text-decoration:none}

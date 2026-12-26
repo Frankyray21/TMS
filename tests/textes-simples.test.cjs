@@ -15,6 +15,13 @@ for (const f of ["index.html", "index.en.html", "formation.html", "formation.en.
     assert.equal(etapes.length, 3);
     for (const e of etapes) assert.doesNotMatch(e, /\d|semaine|week|phase/i, e);
   });
+  /* « Même hors effort » puis « Même au repos » : deux fois la même chose. Stades du CCHST : après le travail, puis même au repos. */
+  test(f + " : l'étape 2 dure après le travail, l'étape 3 ne lâche plus", () => {
+    const [, deux, trois] = [...lire(f).matchAll(/class="eb-phase">([^<]+)</g)].map(m => m[1]);
+    assert.match(deux, /^(Au travail, et encore après|At work, and still afterwards)$/);
+    assert.match(trois, /^(Tout le temps, même au repos|All the time, even at rest)$/);
+    assert.match(lire(f), /<b>(après le travail|after work)<\/b>[\s\S]*<b>(tout le temps, même au repos|all the time, even at rest)<\/b>/, "les colonnes disent la même chose que la frise");
+  });
 }
 
 /* Le quiz de la formation guidée est lu dans son vrai code. */
@@ -37,6 +44,17 @@ test("titres du bilan, familles de contraintes et leçons : des mots courants", 
   for (const f of ["evaluation/bilan.js", "index.html", "index.en.html", "partie-2.html", "partie-2.en.html", "formation.html", "formation.en.html",
     "formation-2.html", "formation-2.en.html", "formation-guidee.js", "formation-guidee.en.js", "app.js", "app.en.js"]) {
     assert.doesNotMatch(lire(f), savants, f);
+  }
+});
+
+/* Le site tutoie partout : « Continuez » accueillait encore la première fiche ouverte. */
+test("le site tutoie : ni « vous », ni « votre », ni verbe en -ez dans les textes français", () => {
+  const dossiers = ["", "evaluation/"], racine = path.join(__dirname, "..");
+  const fichiers = dossiers.flatMap(d => fs.readdirSync(path.join(racine, d)).filter(n => /\.(html|js)$/.test(n) && !/\.en\.|\.min\./.test(n)).map(n => d + n));
+  assert.ok(fichiers.includes("app.js") && fichiers.includes("index.html") && fichiers.includes("evaluation/bilan.js"));
+  for (const f of fichiers) {
+    const trouves = (lire(f).match(/(?<!\p{L})(?:vous|votre|vos|vôtres?|\p{L}+ez)(?!\p{L})/giu) || []).filter(m => !/^(?:chez|assez|nez)$/i.test(m));
+    assert.deepEqual(trouves, [], f);
   }
 });
 
@@ -113,5 +131,28 @@ test("vidéo en français : chaque page anglaise l'annonce au menu et près de l
     assert.match(fenetre, /The video is in French\.<\/strong> Its message: [^<]{100,}/, f);
     assert.match(s, /class="video-titre">[^<]*in French</, f);
     assert.doesNotMatch(lire(f.replace(".en.html", ".html")), /in French/, f);
+  }
+});
+
+/* Agir tôt aide, sans garantie : le CCHST dit que l'atteinte peut devenir chronique et parfois irréversible.
+   Le site promettait « pris tôt, tout se corrige facilement ». */
+const PROMESSES = /se règle vite|se soigne vite|(?:tout )?se corrige facilement|reste réversible|récupération rapide|retrouver sa capacité|évite que (?:le problème|ça|les microlésions)|sorted out fast|heals fast|easily fixed|still reversible|fast recovery|get your capacity back|keeps (?:the problem|it|the micro-injuries) from/i;
+test("agir tôt : le site dit « plus facilement », jamais « vite guéri »", () => {
+  const racine = path.join(__dirname, "..");
+  const fichiers = fs.readdirSync(racine).filter(n => /\.(html|js)$/.test(n) && !/\.min\.|-design\./.test(n));
+  assert.ok(fichiers.includes("partie-5.en.html") && fichiers.includes("app.js"));
+  for (const f of fichiers) {
+    const promesse = PROMESSES.exec(lire(f));
+    assert.equal(promesse && promesse[0], null, f);
+  }
+});
+
+/* Le disque L4-L5 n'est pas « tout en bas de la colonne » : L5-S1, le sacrum et le coccyx sont plus bas. */
+test("disque L4-L5 : dans le bas du dos, jamais tout en bas de la colonne", () => {
+  const pages = fs.readdirSync(path.join(__dirname, "..")).filter(f => f.endsWith(".html") && /assis_basdudos/.test(lire(f)));
+  assert.equal(pages.length, 20);
+  for (const f of pages) {
+    assert.match(lire(f), /<figcaption>(?:La zone L4-L5, dans le bas du dos,|The L4-L5 area, in the lower back,)/, f);
+    assert.doesNotMatch(lire(f), /tout en bas de la colonne|right at the bottom of the spine/, f);
   }
 });

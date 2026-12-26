@@ -328,10 +328,10 @@ document.querySelectorAll('.faccard').forEach(function(c){
   if(!cmdk||!openBtn)return;
   document.querySelectorAll('h3.sub-h').forEach(function(h,i){if(!h.id)h.id='sujet-'+i;});
   var ITEMS=[];
-  document.querySelectorAll('.toc-link').forEach(function(l){if(!l.hash)return;ITEMS.push({k:'Section',label:l.textContent.trim(),sub:'',go:l.getAttribute('href')});});
-  document.querySelectorAll('h3.sub-h').forEach(function(h){ITEMS.push({k:'Topic',label:h.textContent.replace(/\s+/g,' ').replace(/:.*clique.*$/i,'').trim(),sub:'',go:'#'+h.id});});
+  /* The menu number ("01", "?") is not part of the title. The quiz only exists in part 5: the menu link leads there from any page. */
+  document.querySelectorAll('.toc-link').forEach(function(l){if(!l.hash)return;var n=l.querySelector('.tnum'),quiz=l.hash==='#quiz';ITEMS.push({k:'Section',label:quiz?'MSD prevention quiz':l.textContent.replace(n?n.textContent:'','').trim(),sub:'',go:l.getAttribute('href'),kw:quiz?'quiz test questions knowledge evaluation':''});});
+  document.querySelectorAll('h3.sub-h').forEach(function(h){ITEMS.push({k:'Topic',label:h.textContent.replace(/\s+/g,' ').replace(/:.*click.*$/i,'').trim(),sub:'',go:'#'+h.id});});
   Object.keys(MODAL_DATA).forEach(function(key){var d=MODAL_DATA[key];ITEMS.push({k:'Card',label:d.title,sub:d.tag,modal:key,kw:(d.desc+' '+d.risk.join(' ')+' '+d.prev.join(' '))});});
-  ITEMS.push({k:'Section',label:'MSD prevention quiz',sub:'#quiz',go:'#quiz',kw:'quiz test questions knowledge evaluation'});
   ITEMS.push({k:'Page',label:'My training: quiz and certificate',sub:'formation-guidee.en.html',go:'formation-guidee.en.html',kw:'quiz certificate attestation guided training score'});
   var filtered=[],active=0;
   /* The screen reader announces the result the arrow keys are on; the keyboard stays in the field. */
@@ -926,7 +926,7 @@ const DETAILS = {
   },
   "agir-tot": {
     categorie: "Worth remembering", titre: "Acting early changes everything", icone: "💡", couleur: "#d6111e",
-    description: "An MSD sets in by stages, and caught early it's easily fixed, while once it's settled in it can take months to heal, if it heals.",
+    description: "An MSD sets in by stages. Caught early, it's easier to fix. Once it's settled in, it can take months to heal, if it heals.",
     exemples: [
       "Stage 1: discomfort at the end of the day, gone after rest.",
       "Stage 2: pain during work that hangs on into the evening.",
@@ -1073,7 +1073,7 @@ const SIM_COMBOS = [
 ];
 /* What to do for each level (cards "Acting early", "Combination" and the "Report it" part) */
 const SIM_ACTIONS = {
-  "faible": { etiquette: "Low risk", titre: "Watch for the first signals: discomfort, stiffness, tingling.", texte: "An MSD sets in by stages: caught early, it's easily fixed.", fiche: "agir-tot" },
+  "faible": { etiquette: "Low risk", titre: "Watch for the first signals: discomfort, stiffness, tingling.", texte: "An MSD sets in by stages: caught early, it's easier to fix.", fiche: "agir-tot" },
   "modere": { etiquette: "Moderate risk", titre: "Adjust your workstation or your pace quickly.", texte: "Vary your movements, rotate tasks and take real breaks before you're worn out.", ouvrir: "reflexes" },
   "eleve": { etiquette: "High risk", titre: "Talk to your supervisor.", texte: "Your factors combine and multiply: reported early, the workstation or the task can be adjusted.", contacts: true, fiche: "agir-tot" },
   "tres-eleve": { etiquette: "Very high risk", titre: "Don't wait for it to get worse.", texte: "Report your situation now: the workstation or the task can be adjusted, and your report protects your co-workers too.", contacts: true, fiche: "agir-tot" }
@@ -2298,14 +2298,14 @@ if (voileSim) {
   function qesc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":"&quot;";});}
   var QUESTIONS=[
     {q:"What is a musculoskeletal disorder (MSD)?",
-     o:["A sudden, one-time injury, like a fracture","Wear and tear of the muscles, tendons or joints","A contagious disease specific to mines","A purely psychological disorder linked to stress"],
-     a:1,f:"An MSD affects the muscles, tendons, nerves, ligaments or joints. It's rarely caused by a single accident: it builds up gradually when the load exceeds your capacity to recover."},
+     o:["A sudden, one-time injury, like a fracture after a fall","Damage to the muscles, tendons, nerves or joints","Normal wear of the body, caused by age","Muscle soreness that goes away after a good night's sleep"],
+     a:1,f:"An MSD affects the muscles, tendons, nerves, ligaments or joints. It's rarely caused by a single accident: it builds up gradually when the load exceeds your capacity to recover. It's not just age or sore muscles: work causes it or makes it worse."},
     {q:"In what order does the pain of an MSD develop if you don't act?",
      o:["Lesion, then pain, then discomfort","Pain, then discomfort, then healing","Discomfort, then pain, then lesion","It all hits at once, with no stages"],
      a:2,f:"The same damage goes from simple discomfort to stubborn pain, then to a lasting lesion. The longer you wait, the longer recovery takes: that's why you need to act as soon as the discomfort shows up."},
     {q:"When should you act to keep an MSD from setting in?",
      o:["As soon as the first discomfort appears","Only when the pain keeps you from working","When the lesion is confirmed by a doctor","When a coworker notices it"],
-     a:0,f:"The window to act is the discomfort stage. At this stage the damage is still reversible: acting early (recovery, adjustments) keeps the micro-injuries from building up toward pain and then a lesion."},
+     a:0,f:"The window to act is the discomfort stage. At this stage, the damage can still heal: acting early (recovery, adjustments) helps keep the micro-injuries from building up toward pain, and then a lesion."},
     {q:"An MSD usually has…",
      o:["A single specific cause","Several causes that combine","Always an environmental cause","A purely genetic cause"],
      a:1,f:"Effort, posture, repetition, fatigue and environment add up. Ticking off several families of factors at once drives the risk up faster, because the factors multiply with one another."},

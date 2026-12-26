@@ -328,10 +328,10 @@ document.querySelectorAll('.faccard').forEach(function(c){
   if(!cmdk||!openBtn)return;
   document.querySelectorAll('h3.sub-h').forEach(function(h,i){if(!h.id)h.id='sujet-'+i;});
   var ITEMS=[];
-  document.querySelectorAll('.toc-link').forEach(function(l){if(!l.hash)return;ITEMS.push({k:'Section',label:l.textContent.trim(),sub:'',go:l.getAttribute('href')});});
+  /* Le numéro du menu (« 01 », « ? ») ne fait pas partie du titre. Le quiz n'existe que dans la partie 5 : le lien du menu y mène de partout. */
+  document.querySelectorAll('.toc-link').forEach(function(l){if(!l.hash)return;var n=l.querySelector('.tnum'),quiz=l.hash==='#quiz';ITEMS.push({k:'Section',label:quiz?'Quiz prévention TMS':l.textContent.replace(n?n.textContent:'','').trim(),sub:'',go:l.getAttribute('href'),kw:quiz?'quiz test questions connaissances évaluation':''});});
   document.querySelectorAll('h3.sub-h').forEach(function(h){ITEMS.push({k:'Sujet',label:h.textContent.replace(/\s+/g,' ').replace(/:.*clique.*$/i,'').trim(),sub:'',go:'#'+h.id});});
   Object.keys(MODAL_DATA).forEach(function(key){var d=MODAL_DATA[key];ITEMS.push({k:'Fiche',label:d.title,sub:d.tag,modal:key,kw:(d.desc+' '+d.risk.join(' ')+' '+d.prev.join(' '))});});
-  ITEMS.push({k:'Section',label:'Quiz prévention TMS',sub:'#quiz',go:'#quiz',kw:'quiz test questions connaissances évaluation'});
   ITEMS.push({k:'Page',label:'Ma formation : quiz et attestation',sub:'formation-guidee.html',go:'formation-guidee.html',kw:'quiz attestation certificat formation guidée score'});
   var filtered=[],active=0;
   /* Le lecteur d'écran annonce le résultat où sont les flèches ; le clavier reste dans le champ. */
@@ -926,7 +926,7 @@ const DETAILS = {
   },
   "agir-tot": {
     categorie: "À retenir", titre: "Agir tôt, ça change tout", icone: "💡", couleur: "#d6111e",
-    description: "Un TMS s'installe par étapes, et pris tôt tout se corrige facilement, alors qu'installé il peut prendre des mois à guérir, quand il guérit.",
+    description: "Un TMS s'installe par étapes. Pris tôt, il se corrige plus facilement. Installé, il peut prendre des mois à guérir, quand il guérit.",
     exemples: [
       "Stade 1 : gêne en fin de journée, qui disparaît au repos.",
       "Stade 2 : douleur pendant le travail qui persiste le soir.",
@@ -1073,7 +1073,7 @@ const SIM_COMBOS = [
 ];
 /* Quoi faire selon le niveau (fiches « Agir tôt », « Combinaison » et partie « Signaler ») */
 const SIM_ACTIONS = {
-  "faible": { etiquette: "Risque faible", titre: "Surveille les premiers signaux : gêne, raideur, fourmillements.", texte: "Un TMS s'installe par étapes : pris tôt, tout se corrige facilement.", fiche: "agir-tot" },
+  "faible": { etiquette: "Risque faible", titre: "Surveille les premiers signaux : gêne, raideur, fourmillements.", texte: "Un TMS s'installe par étapes : pris tôt, il se corrige plus facilement.", fiche: "agir-tot" },
   "modere": { etiquette: "Risque modéré", titre: "Ajuste vite ton poste ou ton rythme.", texte: "Varie tes gestes, alterne les tâches et prends de vraies pauses avant l'épuisement.", ouvrir: "reflexes" },
   "eleve": { etiquette: "Risque élevé", titre: "Parles-en à ton superviseur.", texte: "Tes facteurs se combinent et se multiplient : signalé tôt, on peut ajuster le poste ou la tâche.", contacts: true, fiche: "agir-tot" },
   "tres-eleve": { etiquette: "Risque très élevé", titre: "N'attends pas que ça empire.", texte: "Signale ta situation maintenant : on peut ajuster le poste ou la tâche, et ton signalement protège aussi tes collègues.", contacts: true, fiche: "agir-tot" }
@@ -1192,7 +1192,7 @@ function marquerVisite(cle) {
   majProgression();
   if (!ORDRE_PRINCIPAL.includes(cle)) return; // sous-facteur : passe au vert, sans compter dans la progression
   const n = ORDRE_PRINCIPAL.filter(c => visites.has(c)).length;
-  if (n === 1) toast("Première fiche explorée ! Continuez : " + (ORDRE_PRINCIPAL.length - 1) + " restantes.", "🚀");
+  if (n === 1) toast("Première fiche explorée ! Continue : " + (ORDRE_PRINCIPAL.length - 1) + " restantes.", "🚀");
   else if (n === 7) toast("Plus de la moitié du schéma exploré !", "⭐");
   else if (n === ORDRE_PRINCIPAL.length) {
     toast("Bravo ! Tu as exploré tout le schéma. Prêt pour la formation guidée ?", "🏆");
@@ -2298,14 +2298,14 @@ if (voileSim) {
   function qesc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":"&quot;";});}
   var QUESTIONS=[
     {q:"Qu'est-ce qu'un trouble musculosquelettique (TMS) ?",
-     o:["Une blessure soudaine et unique, comme une fracture","Une usure des muscles, tendons ou articulations","Une maladie contagieuse propre aux mines","Un trouble uniquement psychologique lié au stress"],
-     a:1,f:"Un TMS touche les muscles, tendons, nerfs, ligaments ou articulations. Il est rarement dû à un seul accident : il s'installe progressivement quand la charge dépasse la capacité de récupération."},
+     o:["Une blessure soudaine et unique, comme une fracture après une chute","Une atteinte des muscles, tendons, nerfs ou articulations","Une usure normale du corps, causée par l'âge","Une courbature qui passe après une bonne nuit de sommeil"],
+     a:1,f:"Un TMS touche les muscles, tendons, nerfs, ligaments ou articulations. Il est rarement dû à un seul accident : il s'installe progressivement quand la charge dépasse la capacité de récupération. Ce n'est pas juste l'âge ou une courbature : le travail le cause ou l'aggrave."},
     {q:"Dans quel ordre la douleur d'un TMS évolue-t-elle si on n'agit pas ?",
      o:["Lésion, puis douleur, puis inconfort","Douleur, puis inconfort, puis guérison","Inconfort, puis douleur, puis lésion","Tout arrive d'un coup, sans étapes"],
      a:2,f:"La même atteinte passe d'un simple inconfort à une douleur tenace, puis à une lésion durable. Plus on attend, plus la récupération est longue : c'est pourquoi il faut agir dès l'inconfort."},
     {q:"À quel moment faut-il agir pour éviter qu'un TMS s'installe ?",
      o:["Dès les premiers inconforts","Seulement quand la douleur empêche de travailler","Quand la lésion est confirmée par un médecin","Quand un collègue le remarque"],
-     a:0,f:"La fenêtre d'action, c'est le stade inconfort. À ce stade l'atteinte reste réversible : agir tôt (récupération, ajustements) évite que les microlésions s'accumulent vers la douleur puis la lésion."},
+     a:0,f:"La fenêtre d'action, c'est le stade inconfort. À ce stade, l'atteinte peut encore guérir : agir tôt (récupération, ajustements) aide à éviter que les microlésions s'accumulent vers la douleur, puis la lésion."},
     {q:"Un TMS a généralement…",
      o:["Une seule cause précise","Plusieurs causes qui se combinent","Toujours une cause environnementale","Une cause purement génétique"],
      a:1,f:"Effort, posture, répétition, fatigue et environnement se cumulent. Cocher plusieurs familles de facteurs à la fois fait grimper le risque plus vite, car les facteurs se multiplient entre eux."},

@@ -98,6 +98,21 @@ for (const fichier of ["app.js", "app.en.js"]) {
   });
 }
 
+/* « Une usure des muscles, tendons ou articulations » oubliait les nerfs, et « une maladie contagieuse » ne trompait personne. */
+for (const [fichier, accueil, tissus, evident] of [
+  ["app.js", "index.html", ["muscles", "tendons", "nerfs", "articulations"], /contagieu|psychologique/i],
+  ["app.en.js", "index.en.html", ["muscles", "tendons", "nerves", "joints"], /contagious|psychological/i]]) {
+  test(fichier + " : question 1, la bonne réponse décrit un TMS comme l'accueil, sans choix que personne ne prendrait", () => {
+    const choix = ouvrirQuiz(fichier).boutons(), bon = choix.find(b => b.dataset.i === "1").texte;
+    const definition = fs.readFileSync(path.join(__dirname, "..", accueil), "utf8").split('<section id="comprendre"')[1].split("</p>")[0];
+    for (const t of tissus) {
+      assert.ok(bon.includes(t), t);
+      assert.ok(definition.includes("<strong>" + t + "</strong>"), "accueil : " + t);
+    }
+    assert.doesNotMatch(choix.map(b => b.texte).join(" | "), evident);
+  });
+}
+
 /* À la fin, chaque question manquée mène à la section qui y répond. */
 for (const [fichier, x] of [["app.js", ""], ["app.en.js", ".en"]]) {
   for (const parcours of ["partie", "formation"]) {

@@ -15,6 +15,9 @@ html.no-js .reveal{opacity:1!important;transform:none!important}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 /* Typographie : titres equilibres, prose sans orphelines (degrade proprement si non supporte) */
 h1,h2,h3,h4{text-wrap:balance}
+/* Un titre sans interligne à lui prenait celui du texte (1,7) : sur deux lignes, on croyait lire deux titres.
+   :where() n'a aucun poids : une règle qui donne son interligne passe toujours avant. */
+:where(h1,h2,h3,h4,h5,.eyebrow,.vxc-t,.nuance-h,.m2-k,.sb-titre,.ev-comment-t,.pl-etape,.pl-resume-t,.pl-sigplein-t,.pl-fin-t){line-height:1.2}
 p,li,figcaption{text-wrap:pretty}
 /* subtle film grain over the whole page */
 body::before{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -147,7 +150,7 @@ section+section::after{content:'';position:absolute;top:-2px;left:50%;width:5px;
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}}
 
 /* headings */
-.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-size:1.15rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-l);margin-bottom:1rem;padding:.45rem 1.1rem;border:1px solid rgba(210,35,37,.35);background:rgba(210,35,37,.08);border-radius:50px;backdrop-filter:blur(4px)}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-size:1.15rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-l);margin-bottom:1rem;padding:.7rem 1.1rem;border:1px solid rgba(210,35,37,.35);background:rgba(210,35,37,.08);border-radius:50px;backdrop-filter:blur(4px)}
 .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 8px rgba(210,35,37,.9)}
 :is(h1,h2).title{position:relative;font-family:var(--font-display);font-size:clamp(2.1rem,4vw,3.1rem);font-weight:800;line-height:1.04;margin-bottom:.7rem;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
 /* ===== en-tete de section : reveal rapide et sobre (le titre grandit jusqu'a sa taille SANS la depasser, puis la partie puis la ligne) ===== */
@@ -204,7 +207,7 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;max-width:1000px}
 .path-card{position:relative;display:block;background:rgba(17,24,39,.66);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.3rem;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer}
 .path-card:hover{transform:translateY(-3px);border-color:rgba(210,35,37,.55);box-shadow:0 14px 38px rgba(0,0,0,.45),0 6px 24px rgba(210,35,37,.18)}
-.path-card .pk{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-display);font-size:.84rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-l);margin-bottom:.4rem}
+.path-card .pk{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-display);font-size:.84rem;line-height:1.2;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-l);margin-bottom:.6rem}
 .path-card h3{font-family:var(--font-display);font-size:1.45rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin-bottom:.3rem}
 .path-card p{color:var(--muted);font-size:.9rem;line-height:1.5}
 .path-card .pmeta{display:flex;gap:.9rem;margin-top:.7rem;color:var(--dim);font-size:.84rem;font-weight:600}
@@ -333,7 +336,7 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 .eb2 .eb-num{box-shadow:0 0 14px rgba(251,191,36,.28)}
 .eb3 .eb-num{box-shadow:0 0 14px rgba(248,113,113,.3)}
 .eb-name{display:block;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.02em;font-weight:800;font-size:1.3rem;color:#fff;line-height:1.05}
-.eb-phase{display:block;font-size:.84rem;font-weight:600;color:var(--c);margin-top:.25rem}
+.eb-phase{display:block;font-size:.84rem;line-height:1.35;text-wrap:balance;font-weight:600;color:var(--c);margin-top:.35rem}
 .eb-arrow{flex-shrink:0;color:#fff;opacity:.9}
 .evo-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.6rem}
 .evo-col{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:.15rem 0 0 1.2rem}
@@ -808,7 +811,7 @@ h3.sub-h::before{content:'';width:5px;height:1.3rem;background:var(--brand);bord
 .quiz-bar{margin-top:.4rem;height:8px;border-radius:50px;background:var(--bg-2);overflow:hidden}
 .quiz-bar>span{display:block;height:100%;width:10%;border-radius:50px;background:var(--g-red);transition:width .4s ease}
 .quiz-score{font-weight:800;font-size:.9rem;color:var(--accent-l);background:rgba(210,35,37,.1);border:1px solid rgba(210,35,37,.3);padding:.4rem .9rem;border-radius:50px}
-.quiz-q{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.01em;font-size:1.3rem;line-height:1.25;margin-bottom:1.2rem}
+.quiz-q{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.01em;font-size:1.3rem;line-height:1.2;margin-bottom:1.2rem}
 .quiz-opts{display:flex;flex-direction:column;gap:.7rem}
 .quiz-opt{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;background:var(--bg-2);border:1.5px solid var(--border);border-radius:12px;padding:1rem 1.15rem;font-family:inherit;font-size:.98rem;color:var(--text);cursor:pointer;transition:border-color .2s,background .2s,transform .12s}
 .quiz-opt:hover:not(:disabled){border-color:rgba(210,35,37,.5);transform:translateY(-2px)}
