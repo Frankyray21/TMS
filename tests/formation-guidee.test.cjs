@@ -61,7 +61,7 @@ for (const langue of ['fr', 'en']) {
   }
 }
 
-/* Un vrai titre prend jusqu'à quatre lignes au téléphone : aucun guillemet ni deux-points seul au bord d'une ligne,
+/* Un vrai titre prend jusqu'à quatre lignes au téléphone : aucun guillemet, deux-points ou « p. » seul au bord d'une ligne,
    et le texte prend la place qui reste sans écraser l'icône (elle tombait à 5 pixels). */
 for (const langue of ['fr', 'en']) {
   test(`${langue} : la référence de chaque question se lit bien sur plusieurs lignes`, () => {
@@ -74,7 +74,7 @@ for (const langue of ['fr', 'en']) {
       });
       const refs = [...app.innerHTML.matchAll(/<span style="flex:1 1 0;min-width:0">(?:Référence : |Reference: )(.*?)<\/span>/g)].map(r => r[1]);
       assert.equal(refs.length, m.quiz.length, 'module ' + m.num);
-      refs.forEach(r => assert.doesNotMatch(r, /« | [»:;!?]/, r));
+      refs.forEach(r => assert.doesNotMatch(r, /« | [»:;!?]|\bp\. /, r));
     });
   });
 }
