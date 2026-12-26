@@ -559,8 +559,9 @@ const DETAILS = {
       "Bolting with an impact wrench over and over."
     ],
     prevention: [
+      "Get the tool serviced or replaced if it vibrates too much.",
       "Limit your daily exposure time and switch between tasks.",
-      "Wear anti-vibration gloves and don't grip the tool too tight."
+      "Wear anti-vibration gloves without gripping the tool too tight: they help, but they are not enough."
     ],
     zones: ["poignets-mains", "coudes", "epaules"],
     voirAussi: ["outils", "froid", "prise-serree"]
@@ -775,6 +776,8 @@ const DETAILS = {
       "A dull blade or bit that makes you bear down."
     ],
     prevention: [
+      "Get a worn, dull or poorly suited tool serviced or replaced.",
+      "Go for a full-hand grip instead of a pinch."
     ],
     zones: ["poignets-mains", "coudes", "epaules"],
     voirAussi: ["outils-vibrants", "prise-serree"]
@@ -884,8 +887,10 @@ const DETAILS = {
       "Bolting with an impact wrench all shift long."
     ],
     prevention: [
+      "Get the tool serviced or replaced if it vibrates too much.",
       "Let the weight of the tool do the work instead of bearing down hard.",
-      "Switch between tasks and wear anti-vibration gloves."
+      "Switch between tasks.",
+      "Wear anti-vibration gloves without gripping the tool too tight: they help, but they are not enough."
     ],
     zones: ["poignets-mains", "coudes", "epaules"],
     voirAussi: ["outils-vibrants", "prise-serree", "froid"]
@@ -1056,10 +1061,10 @@ const SIM_ITEMS = [
   { cle: "s-pauses", libelle: "Breaks often cut short or skipped", poids: 2, cat: "ind", conseil: "Plan breaks as required steps of the job.", fiches: ["recuperation"] },
   { cle: "s-froid", libelle: "Cold or drafts", poids: 1, cat: "env", facteur: "temperature", conseil: "Dress for it and plan breaks in a temperate area.", fiches: ["froid"] },
   { cle: "s-chaleur", libelle: "Excessive heat", poids: 1, cat: "env", facteur: "temperature", conseil: "Drink water often in the heat.", fiches: ["chaleur"] },
-  { cle: "s-vibrations", libelle: "Vibrating tools used regularly", poids: 2, cat: "env", conseil: "Limit your daily exposure time and switch between tasks.", fiches: ["outils-vibrants", "outil-percussion"] },
+  { cle: "s-vibrations", libelle: "Vibrating tools used regularly", poids: 2, cat: "env", conseil: "Get the tool serviced or replaced if it vibrates too much.", fiches: ["outils-vibrants", "outil-percussion"] },
   { cle: "s-espace", libelle: "Cramped or cluttered work space", poids: 1, cat: "env", conseil: "Clear out and reorganize the work space.", fiches: ["espace-travail", "passage-etroit"] },
   { cle: "s-sol", libelle: "Uneven, slippery or cluttered floor", poids: 1, cat: "env", conseil: "Maintain the floors and keep them clear.", fiches: ["sol-inegal", "surface-appui"] },
-  { cle: "s-outils", libelle: "Poorly suited or poorly maintained tools", poids: 2, cat: "env", conseil: "Go for a full-hand grip instead of a pinch.", fiches: ["outils", "prise-serree"] }
+  { cle: "s-outils", libelle: "Poorly suited or poorly maintained tools", poids: 2, cat: "env", conseil: "Get a worn, dull or poorly suited tool serviced or replaced.", fiches: ["outils", "prise-serree"] }
 ];
 const SIM_CATS = { bio: "The task", ind: "The person", env: "The workstation and surroundings" };
 

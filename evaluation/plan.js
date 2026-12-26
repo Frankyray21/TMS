@@ -289,9 +289,10 @@
   "Match your work clothing to the temperature."
  ],
  "s-vibrations": [
+  "Get the tool serviced or replaced if it vibrates too much.",
   "Limit your daily exposure time and switch between tasks.",
-  "Wear anti-vibration gloves and don't grip the tool too tight.",
-  "Let the weight of the tool do the work instead of bearing down hard."
+  "Let the weight of the tool do the work instead of bearing down hard.",
+  "Wear anti-vibration gloves without gripping the tool too tight: they help, but they are not enough."
  ],
  "s-espace": [
   "Clear and organize the space before you start.",
@@ -306,6 +307,7 @@
   "Make sure your footing is stable and wide enough before you work."
  ],
  "s-outils": [
+  "Get a worn, dull or poorly suited tool serviced or replaced.",
   "Go for a full-hand grip instead of a pinch.",
   "Wear well-fitted gloves that don't make you grip harder."
  ]
@@ -393,9 +395,10 @@
   "Adapte tes vêtements de travail à la température."
  ],
  "s-vibrations": [
+  "Fais entretenir ou changer l'outil s'il vibre trop.",
   "Limite le temps d'exposition par jour et alterne les tâches.",
-  "Porte des gants antivibrations et évite de trop serrer l'outil.",
-  "Laisse le poids de l'outil travailler plutôt que d'appuyer fort."
+  "Laisse le poids de l'outil travailler plutôt que d'appuyer fort.",
+  "Porte des gants antivibrations sans trop serrer l'outil : ils aident, mais ne suffisent pas."
  ],
  "s-espace": [
   "Dégage et organise l'espace avant de commencer.",
@@ -410,6 +413,7 @@
   "Assure-toi d'appuis stables et assez larges avant de travailler."
  ],
  "s-outils": [
+  "Fais entretenir ou changer l'outil usé, émoussé ou mal adapté.",
   "Privilégie la prise pleine main plutôt que la pince.",
   "Porte des gants ajustés qui n'obligent pas à serrer plus."
  ]
@@ -534,8 +538,10 @@
  "s-vibrations": {
   "Choisir des outils antivibratiles et limiter la durée d'exposition.": "Limite le temps d'exposition par jour et alterne les tâches.",
   "Choose anti-vibration tools and limit how long you're exposed.": "Limit your daily exposure time and switch between tasks.",
-  "Alterne les tâches et porte des gants antivibrations.": "Porte des gants antivibrations et évite de trop serrer l'outil.",
-  "Switch between tasks and wear anti-vibration gloves.": "Wear anti-vibration gloves and don't grip the tool too tight."
+  "Porte des gants antivibrations et évite de trop serrer l'outil.": "Porte des gants antivibrations sans trop serrer l'outil : ils aident, mais ne suffisent pas.",
+  "Wear anti-vibration gloves and don't grip the tool too tight.": "Wear anti-vibration gloves without gripping the tool too tight: they help, but they are not enough.",
+  "Alterne les tâches et porte des gants antivibrations.": "Porte des gants antivibrations sans trop serrer l'outil : ils aident, mais ne suffisent pas.",
+  "Switch between tasks and wear anti-vibration gloves.": "Wear anti-vibration gloves without gripping the tool too tight: they help, but they are not enough."
  },
  "s-espace": {
   "Dégager et réorganiser l'espace de travail.": "Dégage et organise l'espace avant de commencer.",

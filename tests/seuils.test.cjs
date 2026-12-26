@@ -167,3 +167,50 @@ test("cadrans : l'arc prend la couleur du niveau dès 25, 50 et 75 (pages, bilan
   teintes.forEach((c, i) => assert.ok(lire("evaluation/plan.js").includes(`gr.addColorStop(${places[i] / 100}, "${c}")`), c));
   for (const f of ["app.js", "app.en.js"]) assert.deepEqual([...lire(f).matchAll(/coul = "(#[0-9a-f]{6})"/g)].map(m => m[1]), teintes, f);
 });
+
+/* Choix 13 : devant un outil qui vibre, le plan proposait la durée puis les gants, jamais l'outil ; la fiche « Outils »
+   n'avait aucune piste, et rien ne disait que les gants ne suffisent pas. */
+const L_OUTIL = /^(Fais entretenir ou changer l'outil|Get (the|a) .*tool serviced or replaced)/;
+const objet = (debut, EN) => { const s = lire("evaluation/plan.js"), i = s.indexOf(debut); return new Function("EN", "return " + s.slice(i + debut.length, s.indexOf("\n};", i) + 2))(EN); };
+
+for (const lang of ["fr", "en"]) {
+  const mesures = objet("var MESURES = ", lang === "en"), anciennes = objet("var ANCIENNES = "), fiches = evaluation(lang).details, items = evaluation(lang).items;
+  const gants = l => l.filter(t => /gants antivibrations|anti-vibration gloves/i.test(t));
+
+  test(lang + " : vibrations et outils : entretenir ou changer l'outil d'abord, les gants en dernier", () => {
+    for (const [ou, liste] of [["plan, vibrations", mesures["s-vibrations"]], ["plan, outils", mesures["s-outils"]],
+      ["fiche Vibrations", fiches["outils-vibrants"].prevention], ["fiche Outils", fiches["outils"].prevention], ["fiche Outil à percussion", fiches["outil-percussion"].prevention]]) {
+      assert.match(liste[0], L_OUTIL, ou);
+    }
+    for (const liste of [mesures["s-vibrations"], fiches["outils-vibrants"].prevention, fiches["outil-percussion"].prevention]) assert.equal(gants([...liste]).join(), liste[liste.length - 1]);
+    for (const cle of ["s-vibrations", "s-outils"]) assert.equal(items.find(i => i.cle === cle).conseil, mesures[cle][0], cle);
+    for (const [cle, f] of Object.entries(fiches)) assert.ok(f.prevention.length >= 1, cle + " : une fiche sans aucune piste");
+  });
+
+  test(lang + " : chaque conseil du bilan s'ajoute au plan sous une mesure proposée", () => {
+    for (const i of items) assert.ok(mesures[i.cle].includes((anciennes[i.cle] || {})[i.conseil] || i.conseil), i.cle + " : " + i.conseil);
+  });
+
+  test(lang + " : une mesure « gants » déjà gardée devient celle qui dit que les gants ne suffisent pas", async () => {
+    const vieux = lang === "en" ? ["Wear anti-vibration gloves and don't grip the tool too tight.", "Switch between tasks and wear anti-vibration gloves."]
+      : ["Porte des gants antivibrations et évite de trop serrer l'outil.", "Alterne les tâches et porte des gants antivibrations."];
+    for (const t of vieux) {
+      const stockage = new Map([["tms-plan-" + lang, JSON.stringify({ "s-vibrations": [{ t, qui: 0, quand: 0, perso: false }] })], ["tms-eval-activite", String(Date.now())]]);
+      const a = app({ lang, stockage, cases: { "s-vibrations": "V" } });
+      await a.calme(); a.cocher("s-vibrations"); a.ecrireNom("Alice Tremblay");
+      const ecran = a.document.getElementById("planApp").textContent, neuve = gants(mesures["s-vibrations"])[0];
+      assert.ok(a.window.TMS_PLAN.contient("s-vibrations", neuve) && ecran.includes(neuve), ecran);
+      assert.ok(!ecran.includes(t), t);
+    }
+  });
+}
+
+test("gants antivibrations : partout où ils sont nommés, la page dit qu'ils ne suffisent pas", () => {
+  let vus = 0;
+  for (const f of PUBLIES) {
+    /* plan.js garde les anciens libellés à gauche des deux-points, pour retrouver les mesures déjà enregistrées */
+    const s = f === "evaluation/plan.js" ? lire(f).replace(/^\s*"[^"]+": /gm, "") : lire(f);
+    for (const [, phrase] of s.matchAll(/["'>]([^"<>]*(?:gants antivibrations|anti-vibration gloves)[^"<>]*)/gi)) { vus++; assert.match(phrase, /ne suffisent pas|are not enough/, f); }
+  }
+  assert.ok(vus >= 6, vus);
+});
