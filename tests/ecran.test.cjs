@@ -84,6 +84,12 @@ test('cotation vidéo : sur une colonne, la fiche d\'un segment s\'ouvre sous l\
   assert.match(js, /dessous \? el\.scene\.after\(d\) : el\.scene\.append\(d\)/);
 });
 
+test('cotation vidéo : le rapport imprimé avec ses couleurs garde des marges blanches', () => {
+  /* Le fond sombre de la page (:root) remplit aussi les marges de la feuille. */
+  const imprime = blocs(lire('cotation-video/css/parcours.css'), /@media print/g).map(b => b.corps).join(' ');
+  assert.match(imprime, /:root\s*\{[^}]*background:#fff/);
+});
+
 test('la carte du corps existe aussi en gros boutons au téléphone, dans les deux langues', () => {
   for (const [f, nom] of [['app.js', 'Zones du corps'], ['app.en.js', 'Body areas']]) {
     const js = lire(f);

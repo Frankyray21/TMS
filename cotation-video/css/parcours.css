@@ -163,7 +163,8 @@ select,input[type=text],input[type=date] { min-height:40px; border-radius:6px; }
   .detail { min-width:0; width:calc(100% - 16px); }
   .astuce { display:none; }
 }
-/* Petit téléphone : les titres de colonne, à 12 px, se touchaient presque. */
-@media (max-width:380px) { .segments th { letter-spacing:0; } }
+/* Téléphone : les titres de colonne, à 12 px, se touchaient presque. En minuscules, ils tiennent, même avec un grand texte. */
+@media (max-width:430px) { .segments th { letter-spacing:0; text-transform:none; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
-@media print { .parcours,.accueil,.atelier-pied,.export-barre,.message-session { display:none!important; } }
+/* Le thème sombre de la page remplissait de noir les marges du rapport imprimé avec les arrière-plans. */
+@media print { :root { color-scheme:light; background:#fff; } .parcours,.accueil,.atelier-pied,.export-barre,.message-session { display:none!important; } }

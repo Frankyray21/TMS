@@ -426,13 +426,14 @@ select{
    on imprime un document. Toute l'application est masquée et le rapport prend
    la page. */
 @media print{
-  @page{size:A4;margin:14mm}
+  /* Marges et blancs serrés : une photo tient sur une page, en A4 comme en Letter, conseil des genoux compris. */
+  @page{size:A4;margin:12mm 14mm}
   body{background:#fff;color:#111;font-size:10.5pt}
   .tete,.grille,.detail,.astuce{display:none!important}
   .rapport{display:block}
 
   .rap-tete{display:flex;justify-content:space-between;gap:1.5rem;align-items:flex-start;
-            border-bottom:2px solid #111;padding-bottom:.6rem;margin-bottom:1rem}
+            border-bottom:2px solid #111;padding-bottom:.5rem;margin-bottom:.8rem}
   .rap-tete h1{font-family:var(--disp);font-size:20pt;margin:0;color:#111}
   .rap-tete p{font-size:9.5pt;color:#555;margin-top:.15rem}
   .rap-id{margin:0;font-size:9pt;text-align:right;color:#333;min-width:38%}
@@ -442,7 +443,7 @@ select{
 
   .rap-priorite{border:1.5pt solid #111;padding:.15rem .7rem .6rem;margin-bottom:.9rem;break-inside:avoid}
   .rap-priorite h2{margin-top:.45rem;border:0}
-  .rap-priorite ol{margin:0;padding-left:1.3rem;font-size:10.5pt}
+  .rap-priorite ol{margin:0;padding-left:1.3rem;font-size:10.5pt;gap:.1rem}
   /* Plus précis que la couleur de l'écran (.priorites li), pâle sur une feuille blanche. */
   .rap-priorite .priorites li{color:#333;margin-bottom:.15rem}
   .rap-priorite .priorites b{color:#111}
@@ -470,6 +471,6 @@ select{
   .rap-barres{display:flex;height:16px;border:1px solid #999;margin:.2rem 0}
   .rap-barres i{display:block;height:100%}
   .rap-legende{font-size:8.5pt;color:#555;margin-top:.25rem}
-  .rap-pied{margin-top:1.2rem;padding-top:.5rem;border-top:1px solid #ccc;
+  .rap-pied{margin-top:.9rem;padding-top:.4rem;border-top:1px solid #ccc;
             font-size:8.5pt;color:#555;line-height:1.4}
 }
