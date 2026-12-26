@@ -45,7 +45,8 @@ function brancher(contexte, window, executer) {
   Object.assign(window, { history: h.objet, MutationObserver: contexte.MutationObserver, pageYOffset: 0, setTimeout: contexte.setTimeout, clearTimeout: contexte.clearTimeout });
   executer('retour.js');
   const calme = () => { for (let i = 0; i < 6; i++) { h.passer(); minuteries.filter(m => m.f && m.ms < 1000).forEach(m => { const f = m.f; m.f = null; f(); }); } h.passer(); };
-  return Object.assign(h, { ecoutes, remarquer: () => observateur(), calme, retour(n = 1) { for (let i = 0; i < n; i++) h.objet.back(); calme(); }, avancer() { h.objet.forward(); calme(); } });
+  const minuterie = () => minuteries.filter(m => m.f && m.ms < 1000).forEach(m => { const f = m.f; m.f = null; f(); });   // le temps passe, aucun déplacement n'arrive
+  return Object.assign(h, { ecoutes, remarquer: () => observateur(), calme, minuterie, retour(n = 1) { for (let i = 0; i < n; i++) h.objet.back(); calme(); }, avancer() { h.objet.forward(); calme(); } });
 }
 
 /* ---- Formation guidée ---- */
@@ -141,8 +142,11 @@ function avecFenetres() {
     f.dispatchEvent = ev => { vrai.call(f, ev); return !ev.defaultPrevented; };
     return { f, ouvrir() { f.classList.add(classe); h.remarquer(); }, croix() { b.click(); h.remarquer(); }, ouverte: () => f.classList.contains(classe) };
   };
-  w.location.origin = 'https://exemple.test'; w.location.replace = u => { w.location.remplace = u; };
   const h = brancher(w, w, f => p.executer(f));
+  /* Le serveur met du temps à répondre : le changement de page demandé reste « en attente », et reculer l'annule, comme dans un vrai navigateur. */
+  const vraiGo = h.objet.go; let attente = '';
+  w.location = { origin: 'https://exemple.test', get href() { return 'https://exemple.test/TMS/index.html'; }, set href(u) { attente = u; }, replace(u) { attente = u; } };
+  h.objet.go = n => { attente = ''; vraiGo(n); }; h.vers = () => attente;
   return { p, w, h, fiche: creer('modal', 'open', 'mclose'), image: creer('lb', 'open', 'lbclose') };
 }
 
@@ -173,15 +177,24 @@ test('la page peut refuser de fermer (signature tracée) : la fenêtre et son en
   refuse = false; h.retour(); assert.equal(fiche.ouverte(), false); assert.equal(h.depart, false); h.retour(); assert.equal(h.depart, true);
 });
 
-test('lien suivi depuis une fenêtre qui se ferme : la nouvelle page prend sa place ; un lien ordinaire n\'est pas touché', () => {
-  const { w, h, fiche } = avecFenetres();
+test('lien suivi depuis une fenêtre qui se ferme : la page s\'ouvre même si le serveur est lent, et un seul Retour ramène ; un lien ordinaire n\'est pas touché', () => {
+  const { w, h, fiche } = avecFenetres(), suivi = 'https://exemple.test/TMS/partie-3.html';
   const clic = a => { const e = { type: 'click', button: 0, target: { closest: () => a }, preventDefault() { this.retenu = true; } }; w.dispatchEvent(e); return !!e.retenu; };
-  const lien = o => ({ href: 'https://exemple.test/TMS/partie-3.html', origin: 'https://exemple.test', target: '', hasAttribute: () => false, ...o });
+  const lien = o => ({ href: suivi, origin: 'https://exemple.test', target: '', hasAttribute: () => false, ...o });
   assert.equal(clic(lien()), false); fiche.ouvrir(); assert.equal(clic(lien()), false, 'la fenêtre reste ouverte');
-  fiche.f.classList.remove('open'); assert.equal(clic(lien({ target: '_blank' })), false); assert.equal(clic(lien({ origin: 'https://ailleurs.test' })), false);
-  assert.equal(clic(lien()), true); assert.equal(w.location.remplace, 'https://exemple.test/TMS/partie-3.html');
-  fiche.ouvrir(); fiche.f.classList.remove('open'); w.TMSRetour.aller('partie-4.html'); assert.equal(w.location.remplace, 'partie-4.html', 'recherche, visite guidée : pareil');
-  clic(null); h.calme(); w.TMSRetour.aller('partie-5.html'); assert.equal(w.location.href, 'partie-5.html');
+  fiche.f.classList.remove('open'); assert.equal(clic(lien({ target: '_blank' })), false); assert.equal(clic(lien({ origin: 'https://ailleurs.test' })), false); h.calme();
+  /* menu ☰ : la fenêtre se ferme, le navigateur le signale, puis le lien part */
+  fiche.ouvrir(); fiche.f.classList.remove('open'); h.remarquer(); assert.equal(clic(lien()), true); h.calme();
+  assert.equal(h.vers(), suivi, 'aucun recul après le départ : il annulerait le changement de page'); assert.equal(h.objet.state.tms.f, 0, 'l\'entrée de la fenêtre est derrière nous');
+  /* recherche, fin de la visite guidée */
+  fiche.ouvrir(); fiche.f.classList.remove('open'); h.remarquer(); w.TMSRetour.aller('partie-4.html'); h.calme(); assert.equal(h.vers(), 'partie-4.html'); assert.equal(h.objet.state.tms.f, 0);
+  /* le recul est déjà parti quand le lien est touché : on attend son arrivée */
+  fiche.ouvrir(); fiche.croix(); h.minuterie(); assert.equal(clic(lien()), true); assert.equal(h.vers(), '', 'pas encore'); h.calme(); assert.equal(h.vers(), suivi);
+  /* « #section » du menu : dans la page, donc tout de suite */
+  fiche.ouvrir(); fiche.f.classList.remove('open'); h.remarquer(); assert.equal(clic(lien({ href: 'https://exemple.test/TMS/index.html#s2' })), true); assert.equal(h.vers(), 'https://exemple.test/TMS/index.html#s2');
+  /* rien n'est ouvert : tout de suite */
+  h.objet.go(0); h.calme(); w.TMSRetour.aller('partie-5.html'); assert.equal(h.vers(), 'partie-5.html');
+  h.calme(); assert.equal(h.vers(), 'partie-5.html');
 });
 
 test('lien « #section » : rien ne se ferme, Retour y revient ; l\'état posé par la page est gardé', () => {

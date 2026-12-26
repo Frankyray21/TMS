@@ -23,6 +23,7 @@
   var suiveur = null;     // la page montre les étapes qu'on lui redonne ; false = elle refuse
   var enRoute = null;     // déplacement demandé par ce script, pas encore arrivé
   var minuterie = 0, remettre = false;
+  var ensuite = '';       // page à ouvrir quand ce déplacement est arrivé
 
   /* Ce que dit une entrée : { e: étapes, f: nombre de fenêtres, y: défilement au moment d'ouvrir }.
      Le reste de l'état appartient à la page (l'autoévaluation y note sa partie). */
@@ -74,7 +75,7 @@
   function planifier(ms) { clearTimeout(minuterie); minuterie = setTimeout(function () { regarder(); accorder(); }, ms); }
   /* Recule (entrées en trop) ou avance (la page a refusé de fermer : son entrée est encore là, juste après). */
   function aller(n) {
-    enRoute = { vers: voulue(), garde: setTimeout(function () { enRoute = null; if (n < 0) ecrire(voulue()); else accorder(); }, 1500) };   // rien n'est venu : le navigateur a oublié ces entrées
+    enRoute = { vers: voulue(), garde: setTimeout(function () { enRoute = null; if (n < 0) ecrire(voulue()); else accorder(); repartir(); }, 1500) };   // rien n'est venu : le navigateur a oublié ces entrées
     history.go(n);
   }
 
@@ -83,6 +84,8 @@
     if (enRoute) {
       var arrive = m && hauteur(m) === enRoute.vers;
       clearTimeout(enRoute.garde); enRoute = null;
+      if (arrive && repartir()) return;
+      ensuite = '';
       if (arrive) { replacer(m); accorder(); } else planifier(150);   // un Retour de la personne s'est glissé là : il arrive aussi
       return;
     }
@@ -106,18 +109,24 @@
     if (document.readyState === 'complete') poser(); else window.addEventListener('load', poser);
   }
 
-  /* L'entrée d'une fenêtre déjà fermée : le lien suivi prend sa place, sinon il faudrait deux Retour. */
-  function perimee() { regarder(); var m = marque(); return !enRoute && !!m && hauteur(m) > voulue(); }
+  /* Une fenêtre vient de se fermer, son entrée est encore là : la garder obligerait à faire deux Retour.
+     On recule d'abord, on change de page ensuite. Jamais les deux à la fois : tant que le serveur n'a pas
+     répondu, un recul annule le changement de page, et le lien touché ne mène nulle part. */
+  function enTrop() { regarder(); var m = marque(); return !!enRoute || (!!m && hauteur(m) > voulue()); }
+  function partir(url) { ensuite = url; accorder(); }
+  function repartir() { var url = ensuite; ensuite = ''; if (url) location.href = url; return !!url; }
   window.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (a && !e.defaultPrevented && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) &&
-        (!a.target || a.target === '_self') && !a.hasAttribute('download') && a.origin === location.origin && perimee()) {
-      e.preventDefault(); location.replace(a.href);
+        (!a.target || a.target === '_self') && !a.hasAttribute('download') && a.origin === location.origin && enTrop()) {
+      e.preventDefault();
+      if (!enRoute && a.href.indexOf(location.href.split('#')[0] + '#') === 0) location.replace(a.href);   // « #section » : tout de suite, à la place de l'entrée
+      else partir(a.href);
       return;
     }
     if (!minuterie) planifier(60);
   });
-  window.addEventListener('pageshow', function (e) { if (e.persisted) { if (enRoute) clearTimeout(enRoute.garde); enRoute = null; regarder(); accorder(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { if (enRoute) clearTimeout(enRoute.garde); enRoute = null; ensuite = ''; regarder(); accorder(); } });
 
   new MutationObserver(function () {
     var avant = fenetres; regarder();
@@ -130,7 +139,7 @@
     etapes: function (liste) { etapes = liste.slice(); regarder(); accorder(); },
     suivre: function (f) { suiveur = f; defilement(); },
     /* Changer de page par le code, juste après avoir fermé une fenêtre. Un « location.href » tout court serait annulé par le retour en arrière. */
-    aller: function (url) { if (perimee()) location.replace(url); else location.href = url; }
+    aller: function (url) { if (enTrop()) partir(url); else location.href = url; }
   };
 
   /* Page rechargée, ou retrouvée par Retour : rien n'est ouvert, on efface les entrées des fenêtres et des étapes d'avant. */

@@ -212,3 +212,13 @@ for (const [lang, garde, rester] of [['fr', /gardé sur cet appareil/, 'Reste su
     assert.match(b.envoi(), garde, 'mémoire suffisante : le message d\'attente reste'); assert.ok(!b.envoi().includes(rester));
   });
 }
+
+/* ---- Retour après « passer l'appareil » ---- */
+/* Le navigateur remet de lui-même les cases d'un formulaire quand on revient en arrière : celles d'Alice, douleur
+   comprise, sous le nom de Bruno. Seul ce que l'appareil garde (vidé au changement de personne) doit compter. */
+test('les cases de l\'autoévaluation ne sont jamais remises par le navigateur, sur les 22 pages', () => {
+  const racine = path.join(__dirname, '..'), pages = ['', 'evaluation/'].flatMap(d => fs.readdirSync(path.join(racine, d)).filter(f => f.endsWith('.html')).map(f => d + f));
+  const formulaires = pages.flatMap(f => (fs.readFileSync(path.join(racine, f), 'utf8').match(/<form[^>]*id="form-sim"[^>]*>/g) || []).map(b => [f, b]));
+  assert.equal(formulaires.length, 22);
+  for (const [f, balise] of formulaires) assert.match(balise, / autocomplete="off"/, f);
+});

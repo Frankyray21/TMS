@@ -66,6 +66,7 @@ for (const [app, guidee] of [["app.js", "formation-guidee.js"], ["app.en.js", "f
     assert.equal(a.length, 11); assert.equal(g.length, 11);
     for (let n = 0; n <= 10; n++) {
       assert.match(a[n].zone, ZONES.find(([max]) => n <= max)[1], app + " niveau " + n);
+      assert.equal(g[n].nom, a[n].nom, "niveau " + n + " : le nom appris dans la formation");
       assert.equal(g[n].zone, a[n].zone, "niveau " + n);
       assert.equal(g[n].couleur, a[n].couleur, "niveau " + n);
     }
