@@ -2075,12 +2075,14 @@ if (voileSim) {
     ["Très très dur","Effort extrêmement difficile."],
     ["Maximal","Effort maximal, à la limite de mes capacités."]
   ];
-  var BORG_COUL=["#2e9c4f","#43a047","#66bb6a","#9ccc65","#f9d423","#ffb300","#fb8c00","#f4661e","#ef4423","#e02d2d","#c01717"];
+  /* Une seule table de zones, la même que dans formation-guidee.js : 0 à 3 vert, 4 et 5 jaune, 6 et 7 orange, 8 à 10 rouge. */
+  var BORG_COUL=["#22c55e","#34c759","#4ec13a","#86c531","#f9d423","#eab308","#f97316","#f76b1c","#ef4444","#e02424","#c81e1e"];
   var BORG_SEL=-1;
   function borgZone(v){
-    if(v<=3)return["Zone soutenable longtemps","rgba(16,185,129,.15)","#34d399"];
-    if(v<=6)return["Surveille la durée et prévois des pauses","rgba(245,158,11,.15)","#f59e0b"];
-    return["Risque élevé : réduis l'effort ou récupère","rgba(226,58,60,.16)","#ef5a5c"];
+    if(v<=3)return["Zone verte · effort durable","rgba(16,185,129,.15)","#34d399"];
+    if(v<=5)return["Zone jaune · à surveiller","rgba(234,179,8,.15)","#eab308"];
+    if(v<=7)return["Zone orange · alerte","rgba(249,115,22,.15)","#f97316"];
+    return["Zone rouge · à éviter","rgba(226,58,60,.16)","#ef5a5c"];
   }
   function choisirBorg(v){
     BORG_SEL=v;var c=BORG_COUL[v],z=borgZone(v);
@@ -2114,9 +2116,9 @@ if (voileSim) {
     "Effort léger : encore largement soutenable.",
     "Effort modéré : commence à surveiller la durée et à prévoir des pauses.",
     "Effort soutenu : alterne les tâches et fais des micro-pauses régulières.",
-    "Effort exigeant : la fatigue s'installe, espace les efforts.",
+    "Effort exigeant : la fatigue s'installe. Allège la charge, fais une micro-pause ou change de tâche.",
     "Effort difficile : réduis la charge ou récupère avant de continuer.",
-    "Effort très difficile : à éviter de répéter, risque de blessure en hausse.",
+    "Effort très difficile : arrête ou demande de l'aide. Évite de le répéter, le risque de blessure monte.",
     "Presque maximal : ne tiens pas ce niveau, récupère.",
     "Effort maximal : intenable, arrête et récupère immédiatement."
   ];

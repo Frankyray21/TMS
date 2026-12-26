@@ -50,3 +50,41 @@ test("quiz : la bonne réponse donne la même fréquence que la leçon, et sa lo
     assert.ok(bonne < Math.max(...l) && bonne > Math.min(...l), f + " " + module + " : " + l.join("/"));
   }
 });
+
+/* Choix 11 : l'autoévaluation avait trois zones (4 à 6 jaune, dès 7 rouge), la formation guidée quatre, et la
+   question 2 du module 02 disait encore autre chose. Un même effort de 6 était jaune ici, orange là. */
+const extrait = (f, debut, fin) => { const s = lire(f), i = s.indexOf(debut); assert.ok(i >= 0, f + " : " + debut); return s.slice(i, s.indexOf(fin, i) + fin.length); };
+const echelleApp = f => new Function(extrait(f, "var BORG=[", "\n  ];") + extrait(f, "var BORG_COUL=", ";") + extrait(f, "function borgZone(", "\n  }")
+  + "return BORG.map((b, n) => ({ nom: b[0], zone: borgZone(n)[0], couleur: BORG_COUL[n] }));")();
+const echelleGuidee = f => new Function(extrait(f, "var BORG_LEVELS = [", "\n  ];") + extrait(f, "var BORG_ZONES = {", "\n  };") + extrait(f, "function borgZone(", "\n")
+  + "return BORG_LEVELS.map(l => ({ nom: l.name, zone: borgZone(l.num).label, couleur: l.badge }));")();
+const ZONES = [[3, /^(Zone verte|Green zone) · /], [5, /^(Zone jaune|Yellow zone) · /], [7, /^(Zone orange|Orange zone) · /], [10, /^(Zone rouge|Red zone) · /]];
+
+for (const [app, guidee] of [["app.js", "formation-guidee.js"], ["app.en.js", "formation-guidee.en.js"]]) {
+  test("échelle de l'effort : la même table dans " + app + " et " + guidee, () => {
+    const a = echelleApp(app), g = echelleGuidee(guidee);
+    assert.equal(a.length, 11); assert.equal(g.length, 11);
+    for (let n = 0; n <= 10; n++) {
+      assert.match(a[n].zone, ZONES.find(([max]) => n <= max)[1], app + " niveau " + n);
+      assert.equal(g[n].zone, a[n].zone, "niveau " + n);
+      assert.equal(g[n].couleur, a[n].couleur, "niveau " + n);
+    }
+  });
+  test(guidee + " : la question 2 du module 02 dit la même table que l'échelle", () => {
+    const q = modules(guidee).find(m => m.id === "charge").quiz[1], six = echelleGuidee(guidee)[6].nom.toLowerCase();
+    assert.match(q.explain, /(De 0 à 3, zone verte|From 0 to 3, green zone)/);
+    assert.match(q.explain, /(À 4 et 5, zone jaune|At 4 and 5, yellow zone)/);
+    assert.match(q.explain, new RegExp("(Dès 6|From 6), [«“]\\s?" + six + "\\s?[»”], (c'est la zone orange|it is the orange zone)"));
+    assert.match(q.explain, /(À 8 et plus, zone rouge|At 8 and above, red zone)/);
+    assert.ok(q.options[q.answer].includes(six), "la bonne réponse nomme le niveau 6 : " + q.options[q.answer]);
+    const l = q.options.map(o => o.length);
+    assert.ok(l[q.answer] < Math.max(...l) && l[q.answer] > Math.min(...l), l.join("/"));
+  });
+}
+
+test("échelle de l'effort : plus aucune trace des trois anciennes zones", () => {
+  const vieux = /Zone soutenable longtemps|Surveille la durée et prévois des pauses|Risque élevé : réduis l'effort|zones verte\/jaune|zones orange\/rouge|sustain for a long time"|Level you can keep up for a long time|Watch the duration and plan breaks|High risk: ease off the effort|green\/yellow zones|orange\/red zones/;
+  for (const f of PUBLIES) assert.doesNotMatch(lire(f), vieux, f);
+  for (const f of FR) assert.match(lire(f), /id="bdZone">Zone verte · effort durable</, f);
+  for (const f of EN) assert.match(lire(f), /id="bdZone">Green zone · sustainable effort</, f);
+});

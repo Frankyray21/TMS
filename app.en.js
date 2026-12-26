@@ -2075,12 +2075,14 @@ if (voileSim) {
     ["Extremely hard","Extremely difficult effort."],
     ["Maximal","Maximal effort, right at the limit of what I can do."]
   ];
-  var BORG_COUL=["#2e9c4f","#43a047","#66bb6a","#9ccc65","#f9d423","#ffb300","#fb8c00","#f4661e","#ef4423","#e02d2d","#c01717"];
+  /* One zone table, the same as in formation-guidee.en.js: 0 to 3 green, 4 and 5 yellow, 6 and 7 orange, 8 to 10 red. */
+  var BORG_COUL=["#22c55e","#34c759","#4ec13a","#86c531","#f9d423","#eab308","#f97316","#f76b1c","#ef4444","#e02424","#c81e1e"];
   var BORG_SEL=-1;
   function borgZone(v){
-    if(v<=3)return["Zone you can sustain for a long time","rgba(16,185,129,.15)","#34d399"];
-    if(v<=6)return["Watch the duration and plan breaks","rgba(245,158,11,.15)","#f59e0b"];
-    return["High risk: ease off the effort or recover","rgba(226,58,60,.16)","#ef5a5c"];
+    if(v<=3)return["Green zone · sustainable effort","rgba(16,185,129,.15)","#34d399"];
+    if(v<=5)return["Yellow zone · to watch","rgba(234,179,8,.15)","#eab308"];
+    if(v<=7)return["Orange zone · warning","rgba(249,115,22,.15)","#f97316"];
+    return["Red zone · to avoid","rgba(226,58,60,.16)","#ef5a5c"];
   }
   function choisirBorg(v){
     BORG_SEL=v;var c=BORG_COUL[v],z=borgZone(v);
@@ -2114,9 +2116,9 @@ if (voileSim) {
     "Light effort: still easily sustainable.",
     "Moderate effort: start watching the duration and planning breaks.",
     "Sustained effort: switch up tasks and take regular micro-breaks.",
-    "Demanding effort: fatigue is setting in, space out the efforts.",
+    "Demanding effort: fatigue is setting in. Lighten the load, take a micro-break or switch tasks.",
     "Tough effort: ease off the load or recover before continuing.",
-    "Very tough effort: avoid repeating it, the injury risk is rising.",
+    "Very tough effort: stop or ask for help. Avoid repeating it, the injury risk is rising.",
     "Almost maximal: don't hold this level, recover.",
     "Maximal effort: unsustainable, stop and recover right away."
   ];

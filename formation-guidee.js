@@ -40,7 +40,7 @@
     { id: 'charge', num: '02', title: 'Fatigue & charge',
       notions: [
         { id: 'borg', title: "L'échelle de l'effort", extra: 'borg', intro: "Pour savoir si un effort est risqué, on écoute son corps. L'échelle de Borg note l'intensité ressentie, de « aucun effort » à « effort maximal ».",
-          points: [ { title: 'Repère ta zone', text: "Entre « facile » et « un peu dur », tu tiens la durée. Au-delà de « dur », le risque grimpe vite." } ] },
+          points: [ { title: 'Repère ta zone', text: "De 0 à 3, tu tiens la durée. À 4 et 5, surveille. Dès 6, « un peu dur », allège ou fais une pause. À 8, arrête ou demande de l'aide." } ] },
         { id: 'fatigue', title: 'La fatigue musculaire', extra: 'fatigue', intro: "Un muscle fatigué protège moins l'articulation et se blesse plus facilement.",
           points: [ { title: "Ça s'accumule", text: "La fatigue monte sur le quart et sur la semaine si la récupération manque." }, { title: 'Écoute les signaux', text: "Souffle court, muscles qui brûlent, gestes moins précis : ce sont des alertes." }, { title: 'Varie les efforts', text: "Changer de tâche ou de prise répartit la charge sur le corps." }, { title: 'Alterne', text: "Des micro-pauses régulières valent mieux qu'un long effort sans relâche." }, { title: 'Récupère vraiment', text: "Pauses, eau et sommeil font partie du travail de prévention." } ] },
         { id: 'assis', title: 'Le travail statique', extra: 'diapo', intro: "Rester figé, assis ou debout, fatigue aussi : le sang circule moins et les muscles posturaux se crispent en continu.",
@@ -53,8 +53,8 @@
       quiz: [
         { q: "L'échelle de Borg sert à…", options: ["Mesurer le poids exact d'une charge", "Compter le nombre de pauses dans ton quart", "Estimer l'intensité de l'effort que tu ressens"], answer: 2,
           explain: "L'échelle de Borg note l'effort que tu ressens, de « aucun effort » à « effort maximal ». C'est un repère simple pendant une tâche.", ref: "INSPQ, Évaluation de la charge physique" },
-        { q: "Sur l'échelle de l'effort, à partir de quel niveau faut-il alléger la charge ou faire une pause ?", options: ["Quand l'effort reste « dur » pendant un bon moment", "Seulement à l'effort maximal, quand tu n'en peux plus", "Dès que ça devient un peu plus que « très facile »"], answer: 0,
-          explain: "Entre « facile » et « un peu dur », tu tiens la durée (zones verte/jaune). Au-delà de « dur » (zones orange/rouge), le risque grimpe vite : il faut alléger, faire une micro-pause ou alterner.", ref: "INSPQ, Charge physique de travail" },
+        { q: "Sur l'échelle de l'effort, à partir de quel niveau faut-il alléger la charge ou faire une pause ?", options: ["Dès que l'effort que tu fais devient « un peu dur »", "Seulement à l'effort maximal, quand tu n'en peux plus", "Dès que ça devient un peu plus que « très facile »"], answer: 0,
+          explain: "De 0 à 3, zone verte : tu tiens la durée. À 4 et 5, zone jaune : surveille et prévois des pauses. Dès 6, « un peu dur », c'est la zone orange : allège, fais une micro-pause ou change de tâche. À 8 et plus, zone rouge : arrête ou demande de l'aide.", ref: "INSPQ, Charge physique de travail" },
         { q: "Un muscle fatigué…", options: ["Travaille comme d'habitude, la fatigue ne change rien", "Protège encore mieux l'articulation, car il est échauffé", "Protège moins l'articulation et se blesse plus facilement"], answer: 2,
           explain: "Un muscle fatigué soutient et amortit moins bien : il protège moins ce qui l'entoure et la blessure devient plus probable.", ref: "INSPQ, Fatigue musculaire" },
         { q: "Quelles habitudes aident à limiter la fatigue sur un quart ?", multi: true, answers: [0, 1, 3], options: ["Prendre des micro-pauses régulières", "Varier les tâches et les postures", "Tout donner en début de quart pour finir plus tôt", "Bouger et t'hydrater entre les efforts", "Garder la même position le plus longtemps possible"],
@@ -137,8 +137,8 @@
     { num: 1, name: 'Très très facile', desc: 'À peine perceptible.', badge: '#34c759' },
     { num: 2, name: 'Très facile', desc: 'Effort très léger.', badge: '#4ec13a' },
     { num: 3, name: 'Facile', desc: 'Effort léger.', badge: '#86c531' },
-    { num: 4, name: 'Effort modéré', desc: 'Effort confortable mais notable.', badge: '#eab308' },
-    { num: 5, name: 'Moyen', desc: 'Effort soutenu, respiration plus marquée.', badge: '#f5a524' },
+    { num: 4, name: 'Effort modéré', desc: 'Effort confortable mais notable.', badge: '#f9d423' },
+    { num: 5, name: 'Moyen', desc: 'Effort soutenu, respiration plus marquée.', badge: '#eab308' },
     { num: 6, name: 'Un peu dur', desc: 'Effort exigeant.', badge: '#f97316' },
     { num: 7, name: 'Dur', desc: 'Effort difficile, respiration forte.', badge: '#f76b1c' },
     { num: 8, name: 'Très dur', desc: 'Effort très difficile.', badge: '#ef4444' },
@@ -151,7 +151,7 @@
       action: "Travaille à ton rythme. C'est le bon niveau pour les tâches qui durent ; garde quand même la charge près du corps." },
     jaune: { label: 'Zone jaune · à surveiller', color: '#eab308',
       work: "Effort notable mais encore tenable. La respiration se marque : tu approches de la limite du soutenable.",
-      action: "Reste vigilant : garde la charge près du corps, hydrate-toi et prévois des micro-pauses pour ne pas glisser vers le rouge." },
+      action: "Reste vigilant : garde la charge près du corps, hydrate-toi et prévois des micro-pauses pour ne pas glisser vers l'orange." },
     orange: { label: 'Zone orange · alerte', color: '#f97316',
       work: "Effort exigeant : le risque de TMS grimpe vite si tu restes longtemps à ce niveau. Tes gestes deviennent moins précis.",
       action: "Écoute les signaux : allège la charge, fais une micro-pause ou alterne de tâche pour répartir l'effort." },
@@ -643,7 +643,7 @@
     }).join('');
     return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;line-height:1.2;color:#ef5a5c;display:flex;align-items:baseline;gap:0 10px;flex-wrap:wrap;margin-bottom:8px">Échelle de l\'effort perçu <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(échelle de Borg)</span></div>'
       + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Choisis un niveau : tu verras ce qu\'il veut dire au travail, et quoi faire.</p>'
-      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(58px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Intensité<br>faible</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">Intensité<br>élevée</span></div>'
+      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(58px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Intensité<br>faible</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 32%,#f9d423 40%,#eab308 51%,#f97316 60%,#f76b1c 70%,#ef4444 78%,#c81e1e)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">Intensité<br>élevée</span></div>'
       + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + (state.borgSel == null ? BORG_DETAIL + '</div>' : '') + '</div></div></div>';
   }
   function borgDetail() {

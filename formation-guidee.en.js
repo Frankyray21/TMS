@@ -40,7 +40,7 @@
     { id: 'charge', num: '02', title: 'Fatigue & load',
       notions: [
         { id: 'borg', title: "The effort scale", extra: 'borg', intro: "To know whether an effort is risky, you listen to your body. The Borg scale rates the intensity you feel, from “no effort” to “maximal effort”.",
-          points: [ { title: 'Find your zone', text: "Between “easy” and “somewhat hard”, you can keep going. Past “hard”, the risk climbs fast." } ] },
+          points: [ { title: 'Find your zone', text: "From 0 to 3, you can keep going. At 4 and 5, watch it. From 6, “somewhat hard”, lighten up or take a break. At 8, stop or ask for help." } ] },
         { id: 'fatigue', title: 'Muscle fatigue', extra: 'fatigue', intro: "A tired muscle protects the joint less and gets injured more easily.",
           points: [ { title: "It builds up", text: "Fatigue rises over the shift and over the week if recovery is lacking." }, { title: 'Listen to the signals', text: "Short of breath, burning muscles, less precise movements: these are warning signs." }, { title: 'Vary your efforts', text: "Switching task or grip spreads the load across the body." }, { title: 'Alternate', text: "Regular micro-breaks beat one long effort without letup." }, { title: 'Recover for real', text: "Breaks, water and sleep are part of the prevention work." } ] },
         { id: 'assis', title: 'Static work', extra: 'diapo', intro: "Staying frozen, sitting or standing, is tiring too: blood circulates less and the postural muscles stay tensed nonstop.",
@@ -53,8 +53,8 @@
       quiz: [
         { q: "The Borg scale is used to…", options: ["Measure the exact weight of a load", "Count the number of breaks in your shift", "Estimate the intensity of the effort you feel"], answer: 2,
           explain: "The Borg scale rates the effort you feel, from “no effort” to “maximal effort”. It is a simple marker to use during a task.", ref: "INSPQ, Assessing physical load" },
-        { q: "On the effort scale, at what level should you lighten the load or take a break?", options: ["When the effort stays “hard” for a good while", "Only at maximal effort, when you can't take any more", "As soon as it gets a bit more than “very easy”"], answer: 0,
-          explain: "Between “easy” and “somewhat hard”, you can keep going (green/yellow zones). Past “hard” (orange/red zones), the risk climbs fast: you need to lighten up, take a micro-break or alternate.", ref: "INSPQ, Physical work load" },
+        { q: "On the effort scale, at what level should you lighten the load or take a break?", options: ["As soon as the effort feels “somewhat hard” to you", "Only at maximal effort, when you can't take any more", "As soon as it gets a bit more than “very easy”"], answer: 0,
+          explain: "From 0 to 3, green zone: you can keep going. At 4 and 5, yellow zone: watch it and plan breaks. From 6, “somewhat hard”, it is the orange zone: lighten up, take a micro-break or switch tasks. At 8 and above, red zone: stop or ask for help.", ref: "INSPQ, Physical work load" },
         { q: "A tired muscle…", options: ["Works as usual, because fatigue changes nothing", "Protects the joint even better, as it's warmed up", "Protects the joint less and gets injured more easily"], answer: 2,
           explain: "A tired muscle supports and cushions less well: it protects what surrounds it less, and injury becomes more likely.", ref: "INSPQ, Muscle fatigue" },
         { q: "Which habits help limit fatigue over a shift?", multi: true, answers: [0, 1, 3], options: ["Taking regular micro-breaks", "Varying tasks and postures", "Giving it everything at the start of the shift to finish sooner", "Moving and hydrating between efforts", "Holding the same position as long as possible"],
@@ -138,8 +138,8 @@
     { num: 1, name: 'Extremely easy', desc: 'Barely noticeable.', badge: '#34c759' },
     { num: 2, name: 'Very easy', desc: 'Very light effort.', badge: '#4ec13a' },
     { num: 3, name: 'Easy', desc: 'Light effort.', badge: '#86c531' },
-    { num: 4, name: 'Moderate effort', desc: 'Comfortable but noticeable effort.', badge: '#eab308' },
-    { num: 5, name: 'Medium', desc: 'Sustained effort, breathing more noticeable.', badge: '#f5a524' },
+    { num: 4, name: 'Moderate effort', desc: 'Comfortable but noticeable effort.', badge: '#f9d423' },
+    { num: 5, name: 'Medium', desc: 'Sustained effort, breathing more noticeable.', badge: '#eab308' },
     { num: 6, name: 'Somewhat hard', desc: 'Demanding effort.', badge: '#f97316' },
     { num: 7, name: 'Hard', desc: 'Difficult effort, heavy breathing.', badge: '#f76b1c' },
     { num: 8, name: 'Very hard', desc: 'Very difficult effort.', badge: '#ef4444' },
@@ -152,7 +152,7 @@
       action: "Work at your own pace. This is the right level for tasks that last; still keep the load close to the body." },
     jaune: { label: 'Yellow zone · to watch', color: '#eab308',
       work: "A noticeable but still manageable effort. Your breathing picks up: you're nearing the limit of what's sustainable.",
-      action: "Stay alert: keep the load close to the body, hydrate and plan micro-breaks so you don't slip into the red." },
+      action: "Stay alert: keep the load close to the body, hydrate and plan micro-breaks so you don't slip into the orange." },
     orange: { label: 'Orange zone · warning', color: '#f97316',
       work: "A demanding effort: the risk of an MSD climbs fast if you stay at this level for long. Your movements become less precise.",
       action: "Listen to the signals: lighten the load, take a micro-break or switch tasks to spread the effort." },
@@ -644,7 +644,7 @@
     }).join('');
     return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;line-height:1.2;color:#ef5a5c;display:flex;align-items:baseline;gap:0 10px;flex-wrap:wrap;margin-bottom:8px">Perceived exertion scale <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(Borg scale)</span></div>'
       + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Pick a level: you will see what it means at work, and what to do.</p>'
-      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(58px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Low<br>intensity</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 22%,#eab308 45%,#f97316 68%,#ef4444 100%)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">High<br>intensity</span></div>'
+      + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(58px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Low<br>intensity</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 32%,#f9d423 40%,#eab308 51%,#f97316 60%,#f76b1c 70%,#ef4444 78%,#c81e1e)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">High<br>intensity</span></div>'
       + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + (state.borgSel == null ? BORG_DETAIL + '</div>' : '') + '</div></div></div>';
   }
   function borgDetail() {
