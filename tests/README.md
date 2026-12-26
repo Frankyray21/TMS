@@ -57,4 +57,8 @@ Le bouton Retour du téléphone passe par `retour.js`, chargé par les pages qui
 fenêtre : il ferme la fenêtre du dessus, puis revient à la notion d'avant, puis au
 sommaire, puis quitte. Une nouvelle fenêtre s'ajoute à sa liste `FENETRES`
 (`tests/retour.test.cjs`, avec un historique simulé). À essayer aussi dans un vrai
-navigateur : deux Retour rapides, puis Avancer.
+navigateur : deux Retour rapides, puis Avancer. Puis avec un serveur lent (3 s par
+fichier) : toucher un lien, ouvrir le menu et le fermer en attendant. La page demandée
+doit arriver. Reculer dans l'historique annule un changement de page en attente, et
+Playwright attend la fin d'un changement de page avant de toucher : passer par
+`page.touchscreen`.

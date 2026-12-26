@@ -157,6 +157,35 @@ test('another tab cancels stale work and reloads once after handover without sto
   assert.equal(other.writes.length, 0);
 });
 
+test('a step back cancels the pending reload: it is asked again, the previous worker never stays on screen', () => {
+  const origin = harness(signedSeed());
+  const other = harness({}, origin.data);
+  other.event('popstate'); other.event('pageshow');
+  assert.equal(other.reloads, 0, 'nothing to reload yet');
+  origin.api.resetAll();
+  other.event('focus');
+  other.flush();
+  assert.equal(other.reloads, 1);
+  other.event('popstate');
+  assert.equal(other.reloads, 2, 'Back pressed, or a window closed, while the server was answering');
+  other.event('pageshow', { persisted: true });
+  assert.equal(other.reloads, 3, 'left meanwhile, then found again as it was');
+});
+
+test('a page kept as it was by the browser, then found again with Back, catches up with a handover made elsewhere', () => {
+  const origin = harness(signedSeed());
+  const kept = harness({}, origin.data);
+  kept.event('pageshow', { persisted: true });
+  kept.flush();
+  assert.equal(kept.reloads, 0, 'same worker: the page stays as it was');
+  origin.api.resetAll();
+  kept.event('pageshow', { persisted: true });
+  kept.flush();
+  assert.equal(kept.events[0].type, 'tms:session-reset');
+  assert.equal(kept.reloads, 1);
+  assert.equal(kept.writes.length, 0);
+});
+
 test('anonymous reset is propagated even when both tabs have no identity', () => {
   const origin = harness({ tms_form_progress: '[1]' });
   const other = harness({}, origin.data);

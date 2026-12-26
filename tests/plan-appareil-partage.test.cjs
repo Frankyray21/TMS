@@ -222,3 +222,11 @@ test('les cases de l\'autoévaluation ne sont jamais remises par le navigateur, 
   assert.equal(formulaires.length, 22);
   for (const [f, balise] of formulaires) assert.match(balise, / autocomplete="off"/, f);
 });
+
+/* Cotation vidéo : même chose pour le nom de l'observateur et la personne observée. Rien ne les garde sur l'appareil. */
+test('cotation vidéo : le navigateur ne remet jamais les noms écrits par la personne d\'avant', () => {
+  for (const f of ['index.html', 'index.en.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'cotation-video', f), 'utf8');
+    for (const id of ['idTravailleur', 'idObservateur']) assert.match(new RegExp('<input[^>]*id="' + id + '"[^>]*>').exec(html)[0], / autocomplete="off"/, f + ' : ' + id);
+  }
+});
