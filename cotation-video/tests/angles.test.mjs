@@ -4,7 +4,10 @@
    conventions de signe sans ouvrir un navigateur. */
 
 import { extraireAngles, anglesTronc, anglesCou, anglesJambes, anglesBras,
-         repereDuCorps, angleArticulaire, P } from "../js/angles.js";
+         repereDuCorps, angleArticulaire, P, AVANCE_OREILLE } from "../js/angles.js";
+import { coteCou as couREBA } from "../js/reba.js";
+import { coteCou as couRULA } from "../js/rula.js";
+import { photo } from "./photos.mjs";
 
 let ok = 0, ko = 0;
 const proche = (nom, obtenu, attendu, tol = 1.5) => {
@@ -71,9 +74,9 @@ function corps(o = {}) {
   haut[P.EPAULE_G] = pt( 0.18, -0.50, 0);
   haut[P.EPAULE_D] = pt(-0.18, -0.50, 0);
 
-  /* Tête : le cou fléchit par rapport au tronc. */
-  const hy = -0.50 - 0.14 * Math.cos(rad(couDeg));
-  const hz =  0.14 * Math.sin(rad(couDeg));
+  /* Tête : le cou fléchit par rapport au tronc. Tête droite, l'oreille est déjà devant l'épaule. */
+  const hy = -0.50 - 0.14 * Math.cos(rad(couDeg + AVANCE_OREILLE));
+  const hz =  0.14 * Math.sin(rad(couDeg + AVANCE_OREILLE));
   haut[P.OREILLE_G] = pt( 0.08, hy, hz);
   haut[P.OREILLE_D] = pt(-0.08, hy, hz);
   haut[P.NEZ]       = pt(0, hy - 0.02, hz + 0.11);
@@ -182,6 +185,29 @@ for (const deg of [0, 25, 40]) {
   /* Le cou se mesure par rapport au tronc : tronc basculé, cou droit → 0°. */
   const pts = corps({ troncDeg: 40, couDeg: 0 });
   proche("cou droit sur tronc penché", anglesCou(pts, repereDuCorps(pts)).flexion, 0, 3);
+}
+{
+  /* De vrais repères : l'homme de la photo du principe 1, debout, tête droite. */
+  const lire = monde => anglesCou(monde, repereDuCorps(monde)).flexion;
+  const droit = photo("principe1").monde, cou = lire(droit);
+  vrai(`photo, tête droite : lue à ${cou.toFixed(0)}°`, cou > -5 && cou <= 10);
+  vrai("tête droite : score 1 dans les deux méthodes", couRULA({ flexion: cou }).cote === 1 && couREBA({ flexion: cou }).cote === 1);
+
+  /* La même tête, basculée autour de la base du cou, 3 cm au-dessus des épaules. */
+  const { haut, avant, midEpaules } = repereDuCorps(droit);
+  const sur = (p, axe) => ["x", "y", "z"].reduce((s, k) => s + (p[k] - midEpaules[k]) * axe[k], 0);
+  const basculer = (p, deg) => {
+    const h = sur(p, haut) - 0.03, a = sur(p, avant), c = Math.cos(rad(deg)), s = Math.sin(rad(deg));
+    const dh = h * c - a * s - h, da = h * s + a * c - a;
+    return { ...p, x: p.x + dh * haut.x + da * avant.x, y: p.y + dh * haut.y + da * avant.y, z: p.z + dh * haut.z + da * avant.z };
+  };
+  const tete = [P.NEZ, 1, 2, 3, 4, 5, 6, P.OREILLE_G, P.OREILLE_D, P.BOUCHE_G, P.BOUCHE_D];
+  const pencher = (deg, points = tete) => droit.map((p, i) => points.includes(i) ? basculer(p, deg) : p);
+  const arriere = lire(pencher(-20)), avantDe30 = lire(pencher(30));
+  vrai(`tête renversée de 20° : lue à ${arriere.toFixed(0)}°, en extension`, couRULA({ flexion: arriere }).cote === 4 && couREBA({ flexion: arriere }).cote === 2);
+  vrai(`tête penchée de 30° : lue à ${avantDe30.toFixed(0)}°`, couRULA({ flexion: avantDe30 }).cote === 3 && couREBA({ flexion: avantDe30 }).cote === 2);
+  /* L'oreille recule, mais le visage reste droit : la tête est droite, pas renversée. */
+  vrai("oreilles en arrière, visage droit : pas d'extension", lire(pencher(-20, [P.OREILLE_G, P.OREILLE_D])) > -5);
 }
 
 /* ---------- Jambes ---------- */

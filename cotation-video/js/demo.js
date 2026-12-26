@@ -9,7 +9,7 @@
    le dit explicitement tant qu'aucune vidéo n'est chargée.
    ============================================================================ */
 
-import { P } from "./angles.js";
+import { P, AVANCE_OREILLE } from "./angles.js";
 
 const rad = d => d * Math.PI / 180;
 
@@ -37,7 +37,8 @@ function corps({ tronc = 0, genou = 0, bras = 0, coude = 20, cou = 10 }) {
 
   const haut = {};
   haut[P.EPAULE_G] = pt(0.18, -0.50, 0); haut[P.EPAULE_D] = pt(-0.18, -0.50, 0);
-  const hy = -0.50 - 0.14 * Math.cos(rad(cou)), hz = 0.14 * Math.sin(rad(cou));
+  const tete = rad(cou + AVANCE_OREILLE);               // tête droite, l'oreille est déjà devant l'épaule
+  const hy = -0.50 - 0.14 * Math.cos(tete), hz = 0.14 * Math.sin(tete);
   haut[P.OREILLE_G] = pt(0.08, hy, hz); haut[P.OREILLE_D] = pt(-0.08, hy, hz);
   haut[P.NEZ] = pt(0, hy - 0.02, hz + 0.11);
 

@@ -295,7 +295,7 @@ export function dessinerHauteurMains(canvas, analyse, { curseur = null, origine 
   ctx.beginPath(); ctx.moveTo(0, y(75)); ctx.lineTo(L, y(75)); ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle = "rgba(148,163,184,.9)";
-  ctx.font = "11px Barlow, sans-serif";
+  ctx.font = "12px Barlow, sans-serif";
   ctx.fillText(T("nio.optimale"), 6, y(75) - 5);
 
   ctx.beginPath();
@@ -311,7 +311,7 @@ export function dessinerHauteurMains(canvas, analyse, { curseur = null, origine 
     ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2);
     ctx.fillStyle = couleur; ctx.fill();
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = couleur; ctx.font = "600 11px 'Barlow Condensed', sans-serif";
+    ctx.fillStyle = couleur; ctx.font = "600 12px 'Barlow Condensed', sans-serif";
     ctx.fillText(libelle, Math.min(L - 60, px + 7), 13);
   }
 

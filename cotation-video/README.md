@@ -57,7 +57,8 @@ charger un fichier. Les postures y sont simulées, l'interface le dit.
 Cliquer un segment ouvre sa fiche : l'angle mesuré, la cote et sa décomposition
 (base, puis chaque majoration avec sa cause chiffrée — « torsion 28° (+1) »), et
 la règle publiée qui s'applique. L'os cliqué reçoit un halo, pour que la fiche
-se rattache à quelque chose plutôt que de flotter.
+se rattache à quelque chose plutôt que de flotter. Sur un téléphone ou une tablette,
+l'image est trop petite pour la contenir : la fiche s'ouvre dessous, en pleine largeur.
 
 La fiche porte aussi une **échelle des bandes d'angle** : chaque plage colorée
 avec sa cote, les seuils chiffrés, et un repère sur la valeur mesurée. Une règle
@@ -312,6 +313,15 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
   Les −50° et −30° relevés plus haut sur des mains à peu près droites venaient
   surtout du calcul, corrigé depuis : flexion et déviation y étaient échangées, et
   la longueur de l'avant-bras gonflait l'angle (10° se lisait 35°).
+- **Le cou, tête droite.** L'oreille est devant l'épaule même quand la tête est droite.
+  Relevé avec le moteur de l'outil sur 16 personnes, tête jugée droite à l'œil : 13° en
+  moyenne, de −1 à 21° (15 photos d'essai publiques d'outils de vision, et la photo du
+  principe 1). L'outil retire donc 10°. Il ne compte une extension que si le visage se lève
+  aussi : la ligne de la bouche aux yeux, 13° en moyenne sur les mêmes personnes.
+  Ces 16 têtes droites reçoivent le score 1 de RULA 15 fois, contre 4 sans la correction.
+  Renversées de 20° par calcul, elles comptent toutes en extension, contre 5. Entre 10 et 15°
+  vers l'arrière, près d'une sur deux passe encore pour droite : à corriger à l'œil quand le cou compte.
+  Les tables de REBA et de RULA ne changent pas.
 - **Le tronc peut être lu en extension à tort** quand le visage est de trois
   quarts ou partiellement masqué : le sens « avant » est déduit du nez et des
   oreilles, et devient fragile si la tête est tournée.
@@ -332,8 +342,11 @@ mais laissées à l'opérateur — et ça reste la première cause d'erreur.
   Movement*, table 4.1). Loin derrière les pieds, un siège le porte : assis. Sinon :
   accroupi, qui cote plus haut. Il pose ensuite la question, et la réponse l'emporte.
   La position choisie dans « Contexte de la tâche » l'emporte aussi, jambes visibles ou
-  non. Vérifié sur des squelettes calculés et sur l'image du site qui montre une personne
-  accroupie (`images/posture_p2.webp`) ; aucune image de personne assise n'a encore servi d'essai.
+  non. Pieds avancés sur des pédales, le genou ne plie que de 30 à 60° : la question se pose
+  aussi. Vérifié sur des squelettes calculés, sur l'image du site qui montre une personne
+  accroupie (`images/posture_p2.webp`), et sur six vues de personnes assises (photos d'essai
+  publiques) : cinq lues assises, une manquée, vue de face, genoux vers la caméra. Aucune photo
+  de conducteur, pieds sur les pédales, n'a encore servi d'essai.
 - **RULA, dos appuyé.** Le tronc à 1 suppose une personne assise et bien soutenue. L'image
   ne montre pas l'appui : une case le déclare, sinon le tronc est coté selon son angle.
 - **Un seul sujet à la fois.** S'il y a deux personnes dans le cadre, une seule est
@@ -360,8 +373,9 @@ C'est la variable qui pèse le plus sur la justesse, avant tout réglage :
 4. **Caméra fixe**, à hauteur de hanche, à 3–5 m.
 5. **Le cycle complet**, du départ au retour : c'est le pic qui compte, et il
    dure souvent moins d'une seconde.
-- **Le tronc et la tête « droits » ont une tolérance de 5°.** REBA et RULA donnent 1
-  au tronc droit sans chiffrer l'écart, et comptent le cou en extension dès qu'il part en arrière. Sur une image, l'angle ne tombe jamais à 0° pile.
+- **Le tronc, la tête et le poignet « droits » ont une tolérance de 5°.** REBA et RULA donnent 1
+  au tronc droit sans chiffrer l'écart, et comptent le cou en extension dès qu'il part en arrière.
+  RULA donne 1 au poignet droit, là aussi sans chiffre. Sur une image, l'angle ne tombe jamais à 0° pile.
   Les deux méthodes appliquent donc la même limite ; c'est un choix de l'outil,
   pas un seuil publié.
 - **L'épaule haussée (+1) et le bras soutenu (−1)** ne sont pas détectés. REBA et RULA

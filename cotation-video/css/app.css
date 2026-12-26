@@ -38,7 +38,7 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 
 .etiquette{
-  font-family:var(--disp);font-weight:600;font-size:.72rem;
+  font-family:var(--disp);font-weight:600;font-size:.75rem;
   letter-spacing:.16em;text-transform:uppercase;color:var(--sourd);
 }
 .discret{color:var(--sourd);font-size:.87rem}
@@ -64,7 +64,7 @@ p{margin:0}
   display:flex;flex-direction:column;line-height:1.15;text-align:left;
 }
 .methode:last-child{border-right:0}
-.methode span{font-family:var(--corps);font-weight:400;font-size:.7rem;letter-spacing:0}
+.methode span{font-family:var(--corps);font-weight:400;font-size:.75rem;letter-spacing:0}
 .methode:hover{background:var(--carte-2);color:var(--texte-2)}
 .methode.actif{background:var(--accent);color:#180708}
 .methode.actif span{color:rgba(24,7,8,.75)}
@@ -121,12 +121,12 @@ p{margin:0}
 
 .avis{
   margin-top:.7rem;padding:.55rem .7rem;border-radius:3px;
-  background:rgba(234,179,8,.12);border-left:3px solid var(--n-jaune);
+  background:rgba(234,179,8,.12);border:1px solid #78652a;
   font-size:.85rem;color:var(--texte-2);
 }
 
 .puce{
-  font-family:var(--disp);font-weight:600;font-size:.73rem;letter-spacing:.1em;
+  font-family:var(--disp);font-weight:600;font-size:.75rem;letter-spacing:.1em;
   text-transform:uppercase;padding:.3rem .6rem;border-radius:3px;
   border:1px solid var(--bord-fort);color:var(--texte-2);background:var(--carte);
 }
@@ -205,8 +205,7 @@ p{margin:0}
 /* Détail d'un segment, ouvert au clic sur le squelette. */
 .detail{
   position:absolute;z-index:6;max-width:22rem;min-width:15rem;
-  background:rgba(13,19,32,.97);border:1px solid var(--bord-fort);
-  border-left:3px solid var(--stripe,var(--accent));border-radius:3px;
+  background:rgba(13,19,32,.97);border:1px solid var(--bord-fort);border-radius:3px;
   padding:.75rem .85rem .8rem;box-shadow:0 10px 30px rgba(0,0,0,.5);
   backdrop-filter:blur(8px);
 }
@@ -216,11 +215,13 @@ p{margin:0}
 }
 .detail-x:hover{color:var(--texte)}
 .detail-titre{font-family:var(--disp);font-weight:700;font-size:1.05rem;padding-right:1rem}
+/* La couleur du niveau, en petit carré, comme dans le tableau des segments. */
+.detail-titre::before{content:"";display:inline-block;width:.7rem;height:.7rem;margin-right:.45rem;border-radius:2px;background:var(--stripe,var(--accent))}
 .detail-etat{font-family:var(--disp);font-weight:600;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;margin-top:.1rem}
 .detail-mesure{font-size:1.5rem;font-family:var(--disp);font-weight:700;margin-top:.45rem;font-variant-numeric:tabular-nums}
 .detail-mesure small{font-family:var(--corps);font-weight:400;font-size:.8rem;color:var(--sourd);letter-spacing:0}
 .picto{display:block;width:100%;max-width:18.5rem;height:auto;margin:.45rem auto .1rem;overflow:visible}
-.picto-vue{text-align:center;font-size:.74rem;color:var(--sourd);font-style:italic;margin-bottom:.2rem}
+.picto-vue{text-align:center;font-size:.75rem;color:var(--sourd);font-style:italic;margin-bottom:.2rem}
 .detail-calc{margin-top:.5rem;font-size:.85rem;color:var(--texte-2)}
 .detail-calc b{color:var(--texte)}
 .detail-calc li{margin-left:1rem;list-style:none;position:relative}
@@ -241,7 +242,7 @@ p{margin:0}
 .vide{
   /* En haut : le bas du cadre est occupé par les pieds du sujet. */
   position:absolute;left:1rem;right:1rem;top:1rem;
-  background:rgba(10,14,23,.86);border:1px solid var(--bord-fort);border-left:3px solid var(--n-jaune);
+  background:rgba(10,14,23,.86);border:1px solid #736227;
   border-radius:3px;padding:.75rem .9rem;display:flex;flex-direction:column;gap:.2rem;
   backdrop-filter:blur(6px);
 }
@@ -312,7 +313,6 @@ p{margin:0}
 .jauge-texte strong{font-family:var(--disp);font-size:1.5rem;font-weight:700}
 
 .carte{background:var(--carte);border:1px solid var(--bord);border-radius:4px;padding:.9rem .95rem}
-.carte.accent{border-left:3px solid var(--accent)}
 .carte h2{font-size:1.12rem;font-weight:700;margin-bottom:.6rem}
 .carte .intro{font-size:.87rem;color:var(--texte-2);margin-bottom:.85rem}
 .carte details,.carte summary{margin:0}
@@ -324,7 +324,7 @@ details.carte summary h2{margin:0}
 /* Tableau de décomposition */
 .segments{width:100%;border-collapse:collapse;font-size:.87rem}
 .segments th{
-  text-align:left;font-family:var(--disp);font-weight:600;font-size:.68rem;
+  text-align:left;font-family:var(--disp);font-weight:600;font-size:.75rem;
   letter-spacing:.14em;text-transform:uppercase;color:var(--sourd);
   padding:.25rem .4rem .4rem 0;border-bottom:1px solid var(--bord-fort);
 }
@@ -335,7 +335,7 @@ details.carte summary h2{margin:0}
 /* Petit téléphone : le tableau tient dans la page, sans défilement de côté. */
 @media (max-width:380px){
   .segments,#carteNiosh .segments{font-size:.78rem}
-  .segments th{letter-spacing:0;font-size:.66rem;padding-right:.25rem}
+  .segments th{letter-spacing:0;padding-right:.25rem}
   .segments td{padding-right:.25rem}
   .segments td.num{white-space:normal}
 }
@@ -349,7 +349,7 @@ details.carte summary h2{margin:0}
 /* Champs */
 .champ{display:flex;flex-direction:column;gap:.28rem;margin-bottom:.7rem}
 .champ > span:first-child,.champ legend{
-  font-family:var(--disp);font-weight:600;font-size:.74rem;letter-spacing:.13em;
+  font-family:var(--disp);font-weight:600;font-size:.75rem;letter-spacing:.13em;
   text-transform:uppercase;color:var(--sourd);padding:0;
 }
 .champ .ligne{display:flex;align-items:center;gap:.7rem}
@@ -446,6 +446,7 @@ select{
   /* Plus précis que la couleur de l'écran (.priorites li), pâle sur une feuille blanche. */
   .rap-priorite .priorites li{color:#333;margin-bottom:.15rem}
   .rap-priorite .priorites b{color:#111}
+  .rap-priorite p{color:#333;font-size:10.5pt;margin-top:.3rem}
   .rap-priorite .discret{color:#555;font-size:8.5pt;margin-top:.3rem}
   .rap-corps{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;break-inside:avoid}
   .rap-figure{margin:0;flex:0 0 52%}

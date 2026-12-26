@@ -19,7 +19,8 @@ const COUDE = { flexion: 80 };        // la bande de 60 à 100° est la moins co
 const METHODES = {
   reba: {
     calculer: calculerREBA,
-    repos: { tronc: DROIT, bras: DROIT, charge: {}, jambes: { appuiBilateral: true }, cou: DROIT,
+    /* À effet égal, l'ordre d'ici tranche : la hauteur du travail (les jambes) avant le poids. */
+    repos: { tronc: DROIT, jambes: { appuiBilateral: true }, bras: DROIT, charge: {}, cou: DROIT,
              poignet: DROIT, avantBras: COUDE, prise: {}, activite: {} }
   },
   rula: {
@@ -54,7 +55,7 @@ const RAISONS = {
               e.abduction && ["bras.ecarte"], e.epauleHaussee && ["bras.epaule"]],
   avantBras: e => [e.flexion < 60 && ["avantBras.tendu", e.flexion], e.flexion > 100 && ["avantBras.plie", e.flexion],
                    e.horsAxe && ["avantBras.horsAxe"]],
-  poignet: (e, rula) => [Math.abs(e.flexion) > (rula ? 2 : 15) && ["poignet.plie", e.flexion], e.deviation && ["poignet.devie"]],
+  poignet: (e, rula) => [(rula ? Math.abs(e.flexion) >= 5 : Math.abs(e.flexion) > 15) && ["poignet.plie", e.flexion], e.deviation && ["poignet.devie"]],
   pronosupination: () => [["pronosupination"]],
   charge: e => [e.chargeKg > 0 && ["charge.poids", e.chargeKg], e.effortBrusque && ["charge.brusque"]]
 };
@@ -80,6 +81,45 @@ export function raison(methode, cle, image) {
   }
   const phrase = l.filter(Boolean).join(", ");
   return phrase && phrase[0].toUpperCase() + phrase.slice(1) + ".";
+}
+
+/* Genoux pliés au point de peser dans le score : au-delà de 30° pour REBA, dès 60° pour RULA. */
+const genouxPlies = (methode, { assis, flexionGenou }) => !assis && (methode === "rula" ? flexionGenou >= 60 : flexionGenou > 30);
+
+/**
+ * Le conseil et son effet : « Dos droit, le score passerait de 8 à 5. »
+ * Des genoux pliés demandent de corriger la hauteur du travail, pas le geste : pour lever du sol,
+ * la formation enseigne de plier les genoux.
+ * @param {number} depart — le score d'aujourd'hui
+ * @param {number|null} apres — le score si ce seul élément était au repos ; nul quand aucun changement seul ne suffit
+ */
+export function conseil(methode, cle, image, depart, apres = null) {
+  const j = image.entrees.reba.jambes;
+  if (cle !== "jambes" || !genouxPlies(methode, j))
+    return apres === null ? "" : t("prio.effet", { si: t("prio.si." + cle), a: depart, b: apres });
+  const hauteur = t("prio.genoux.hauteur");
+  return [!j.appuiBilateral && t("prio.genoux.appui"),
+          apres === null ? hauteur + "." : t("prio.genoux.effet", { si: hauteur, a: depart, b: apres }),
+          t("prio.genoux.sol")].filter(Boolean).join(" ");
+}
+
+/**
+ * La carte « À corriger en premier », la même à l'écran et dans le rapport.
+ * @param {"reba"|"rula"} methode
+ * @param {object} image — l'image cotée la plus dure
+ * @returns {{ lignes: Array<{cle:string, texte:string}>, hauteur: string, ensemble: boolean }}
+ *   au plus trois lignes, du plus utile au moins utile, aucune quand le score est au plus bas ;
+ *   `hauteur` : le conseil des genoux pliés, quand les jambes n'ont pas leur ligne ;
+ *   `ensemble` : aucun changement seul ne fait baisser le score
+ */
+export function carte(methode, image) {
+  const { score, echelle, dominant } = image.resultats[methode];
+  const trouves = leviers(methode, image.entrees[methode]).slice(0, 3);
+  const ensemble = !trouves.length && score > echelle.min && !!dominant;
+  const lignes = (ensemble ? [{ cle: dominant.nom, score: null }] : trouves).map(l => ({ cle: l.cle,
+    texte: [raison(methode, l.cle, image), conseil(methode, l.cle, image, score, l.score)].filter(Boolean).join(" ") }));
+  const hauteur = lignes.length && !lignes.some(l => l.cle === "jambes") ? conseil(methode, "jambes", image, score) : "";
+  return { lignes, hauteur, ensemble };
 }
 
 /**

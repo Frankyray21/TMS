@@ -14,7 +14,7 @@
 
 /* Indices des repères MediaPipe Pose. */
 export const P = {
-  NEZ: 0, OREILLE_G: 7, OREILLE_D: 8,
+  NEZ: 0, OEIL_G: 2, OEIL_D: 5, OREILLE_G: 7, OREILLE_D: 8, BOUCHE_G: 9, BOUCHE_D: 10,
   EPAULE_G: 11, EPAULE_D: 12, COUDE_G: 13, COUDE_D: 14,
   POIGNET_G: 15, POIGNET_D: 16, AURICULAIRE_G: 17, AURICULAIRE_D: 18,
   INDEX_G: 19, INDEX_D: 20,
@@ -128,10 +128,24 @@ export function anglesTronc(pts, R) {
 }
 
 /* ---------- Cou ----------
-   REBA mesure le cou par rapport au tronc, pas à la verticale. */
+   REBA mesure le cou par rapport au tronc, pas à la verticale.
+
+   Tête droite, l'oreille n'est pas au-dessus de l'épaule : elle est un peu devant. Relevé avec le
+   moteur de pose sur 16 personnes, tête droite : 13° en moyenne, de -1 à 21°. Sans correction, 12 de
+   ces têtes droites passaient pour penchées dans RULA, et 11 têtes renversées de 20° pour droites.
+   L'outil retire donc 10° : assez pour ramener la tête droite près de 0. Voir le README. */
+export const AVANCE_OREILLE = 10;
+/* La ligne de la bouche aux yeux part aussi vers l'avant : 13° en moyenne, sur les mêmes personnes. */
+const AVANCE_VISAGE = 13;
+
 export function anglesCou(pts, R) {
   const tete = sub(milieu(v(pts[P.OREILLE_G]), v(pts[P.OREILLE_D])), R.midEpaules);
-  const flexion = angleSigne(tete, R.haut, R.avant);
+  let flexion = angleSigne(tete, R.haut, R.avant) - AVANCE_OREILLE;
+  /* Nuque pliée vers l'arrière : c'est le score le plus fort de RULA. L'oreille seule recule déjà chez
+     certaines têtes droites. Il faut que le visage se lève aussi, et l'on garde le plus petit angle. */
+  const visage = sub(milieu(v(pts[P.OEIL_G]), v(pts[P.OEIL_D])), milieu(v(pts[P.BOUCHE_G]), v(pts[P.BOUCHE_D])));
+  if (flexion < 0 && norme(visage) > 1e-3)
+    flexion = Math.min(0, Math.max(flexion, angleSigne(visage, R.haut, R.avant) - AVANCE_VISAGE));
   const inclinaisonDeg = angleHorsPlan(tete, R.droite);
 
   /* Torsion : le regard part-il de côté par rapport aux épaules ? */
@@ -187,9 +201,11 @@ export function anglesJambes(pts, R, seuil = 0.5) {
   /* Hanches et genoux à peu près à la même hauteur, genoux fléchis : la personne est assise ou
      accroupie. L'image ne montre pas toujours le siège, donc l'interface pose la question. En
      attendant la réponse, seul un poids porté loin derrière les pieds se lit « assis » : le doute
-     reste du côté accroupi, qui cote plus haut. */
+     reste du côté accroupi, qui cote plus haut.
+     Assis, pieds avancés sur des pédales, le genou ne plie que de 30 à 60°. Sous 30°, REBA n'ajoute
+     rien aux jambes : la réponse n'y changerait rien. On garde 5° de marge. */
   const genoux = milieu(v(pts[P.GENOU_G]), v(pts[P.GENOU_D]));
-  const hanchesBasses = (Math.abs(genoux.y - R.midHanches.y) / longueurJambe < 0.25) && flexionGenou > 60;
+  const hanchesBasses = (Math.abs(genoux.y - R.midHanches.y) / longueurJambe < 0.25) && flexionGenou > 25;
   const recul = reculDuPoids(R.midEpaules, R.midHanches, genoux, milieu(chevilleG, chevilleD));
 
   return {

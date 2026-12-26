@@ -31,6 +31,22 @@ test("assis sur un siège : le genou plié n'ajoute rien, pieds avancés ou dos 
   }
 });
 
+test("assis, pieds avancés sur les pédales : le genou peu plié n'en fait pas quelqu'un debout", () => {
+  for (const genou of [30, 45, 55, 60]) for (const cuisse of [85, 90, 95]) for (const tronc of [-10, 10, 25]) {
+    const posture = { cuisse, tibia: genou - cuisse, tronc }, im = image(posture), cas = JSON.stringify(posture);
+    assert.equal(Math.round(im.angles.jambes.flexionGenou), genou, cas);
+    assert.equal(im.angles.jambes.hanchesBasses, true, "la question se pose : " + cas);
+    assert.deepEqual(jambes(im), [1, 1], cas);
+    assert.deepEqual(jambes(image(posture, { siege: true })), [1, 1], cas);
+  }
+  /* Debout, genoux pliés d'autant : les hanches sont bien plus hautes, la question ne se pose pas. */
+  for (const [genou, attendu] of [[30, 1], [45, 2], [55, 2]]) {
+    const im = image({ tibia: genou / 2, cuisse: genou / 2 });
+    assert.equal(im.angles.jambes.hanchesBasses, false);
+    assert.equal(jambes(im)[0], attendu, `debout, genou plié de ${genou}°`);
+  }
+});
+
 test("la réponse à « assis ou accroupi ? » l'emporte sur la lecture de l'image", () => {
   assert.deepEqual(jambes(image(ACCROUPI, { siege: true })), [1, 1]);
   assert.deepEqual(jambes(image(ASSIS, { siege: false })), [3, 2]);
