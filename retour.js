@@ -89,7 +89,7 @@
     regarder();
     if (!m) { accorder(); return; }   // lien « #… » dans la page : nouvelle entrée, rien ne se ferme
     /* Menu, puis « #section », puis Retour : l'entrée quittée avec le menu ouvert est restée « manuelle ». On remet la page où elle était. */
-    try { if (!suiveur && fenetres.length <= m.f && history.scrollRestoration === 'manual') window.scrollTo({ top: m.y || 0, behavior: 'instant' }); } catch (e) {}
+    try { if (!suiveur && !m.f && !fenetres.length && history.scrollRestoration === 'manual') window.scrollTo({ top: m.y || 0, behavior: 'instant' }); } catch (e) {}
     for (var n = fenetres.length; n > m.f; n--) {
       fermer(fenetres[n - 1]); regarder();
       if (fenetres.length >= n) break;   // elle est restée ouverte

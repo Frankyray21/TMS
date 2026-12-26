@@ -192,7 +192,7 @@ test('lien « #section » : rien ne se ferme, Retour y revient ; l\'état posé 
 
 test('menu, « #section », puis Retour : la page revient où elle était, même si la fenêtre la figeait', () => {
   const { w, h, p, fiche } = avecFenetres(), vus = []; w.scrollTo = o => vus.push(o.top);
-  fiche.ouvrir(); h.retour(); assert.deepEqual(vus, [], 'une fenêtre fermée ne fait pas bouger la page');
+  fiche.ouvrir(); h.retour(); h.avancer(); assert.deepEqual(vus, [], 'une fenêtre fermée ne fait pas bouger la page, Avancer non plus');
   for (const [haut, fige] of [[640, ''], [0, '-640px']]) {
     w.pageYOffset = haut; p.document.body.style.top = fige; fiche.ouvrir();
     p.document.body.style.top = ''; fiche.f.classList.remove('open'); h.lien(undefined, true); w.pageYOffset = 2059; h.calme();
