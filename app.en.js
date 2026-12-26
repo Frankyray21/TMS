@@ -2085,11 +2085,11 @@ if (voileSim) {
     ["Easy","Light effort."],
     ["Moderate effort","Comfortable but noticeable effort."],
     ["Medium","Sustained effort, breathing more noticeable."],
-    ["A bit hard","Demanding effort."],
-    ["Hard","Tough effort, heavy breathing."],
-    ["Very hard","Very tough effort."],
+    ["Somewhat hard","Demanding effort."],
+    ["Hard","Difficult effort, heavy breathing."],
+    ["Very hard","Very difficult effort."],
     ["Extremely hard","Extremely difficult effort."],
-    ["Maximal","Maximal effort, right at the limit of what I can do."]
+    ["Maximal","Maximal effort, at the limit of my capacity."]
   ];
   /* One zone table, the same as in formation-guidee.en.js: 0 to 3 green, 4 and 5 yellow, 6 and 7 orange, 8 to 10 red. */
   var BORG_COUL=["#22c55e","#34c759","#4ec13a","#86c531","#f9d423","#eab308","#f97316","#f76b1c","#ef4444","#e02424","#c81e1e"];
