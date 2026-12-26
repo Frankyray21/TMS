@@ -27,15 +27,15 @@
       ],
       quiz: [
         { q: "Un TMS, dans la plupart des cas, c'est…", options: ["Un accident soudain, arrivé d'un seul coup", "Une atteinte qui s'installe peu à peu", "Une courbature normale, qui passe toute seule"], answer: 1,
-          explain: "Un TMS vient rarement d'un seul geste, et ce n'est pas une simple courbature. Il s'installe peu à peu, quand l'effort demandé dépasse ce que le corps peut récupérer.", ref: "CNESST, Les TMS (2023)" },
+          explain: "Un TMS vient rarement d'un seul geste, et ce n'est pas une simple courbature. Il s'installe peu à peu, quand l'effort demandé dépasse ce que le corps peut récupérer.", ref: "CNESST, « Troubles musculosquelettiques : une démarche simple de prévention » (2019)" },
         { q: "Quelle zone du corps est la plus souvent touchée chez les travailleurs ?", options: ["Les épaules et le cou", "Le bas du dos", "Les genoux"], answer: 1,
-          explain: "Le bas du dos est de loin la zone la plus touchée (lombalgie). La manutention, les postures contraignantes et les efforts répétés s'y concentrent.", ref: "INSPQ, Portrait des TMS" },
+          explain: "Le bas du dos est de loin la zone la plus touchée (lombalgie). La manutention, les postures contraignantes et les efforts répétés s'y concentrent.", ref: "INSPQ, « Les troubles musculo-squelettiques reconnus par la CNESST de 2010 à 2012 » (2021), p. 10 et 11" },
         { q: "Parmi ces atteintes, laquelle est un TMS ?", options: ["Une tendinite à l'épaule", "Une fracture après une chute", "Une coupure à la main"], answer: 0,
-          explain: "Tendinite, bursite, lombalgie et syndrome du canal carpien sont des TMS. Une fracture ou une coupure est une lésion accidentelle, pas un TMS.", ref: "CNESST, Les TMS (2023)" },
+          explain: "Tendinite, bursite, lombalgie et syndrome du canal carpien sont des TMS. Une fracture ou une coupure est une lésion accidentelle, pas un TMS.", ref: "INSPQ, « Les troubles musculo-squelettiques liés au travail : un fardeau humain et économique évitable » (2021)" },
         { q: "Le syndrome du canal carpien correspond à…", options: ["Une inflammation du genou qui reste plié", "Une compression du nerf médian au poignet", "Une douleur au cou qui dure longtemps"], answer: 1,
-          explain: "Au poignet, le nerf médian passe dans un canal étroit. Les gestes répétés et les postures forcées le compriment. La main fourmille et perd de la force.", ref: "INSPQ, Fiches TMS membre supérieur" },
+          explain: "Au poignet, le nerf médian passe dans un canal étroit. Les gestes répétés et les postures forcées le compriment. La main fourmille et perd de la force.", ref: "CCHST, « Syndrome du canal carpien » (2024)" },
         { q: "Pourquoi faut-il agir dès le premier inconfort ?", options: ["Pour finir ta tâche avant que la douleur soit trop forte", "Parce que, pris tôt, il se règle plus facilement", "Pour t'en occuper sans avoir à en parler"], answer: 1,
-          explain: "Plus la douleur dure, plus elle devient chronique et longue à récupérer. Agir tôt (signaler, ajuster le poste) aide à éviter la lésion durable.", ref: "CNESST, Prévention des TMS" }
+          explain: "Plus la douleur dure, plus elle devient chronique et longue à récupérer. Agir tôt (signaler, ajuster le poste) aide à éviter la lésion durable.", ref: "CNESST, « Troubles musculosquelettiques : une démarche simple de prévention » (2019)" }
       ] },
     { id: 'charge', num: '02', title: 'Fatigue & charge',
       notions: [
@@ -52,19 +52,19 @@
       ],
       quiz: [
         { q: "L'échelle de Borg sert à…", options: ["Mesurer le poids exact d'une charge", "Compter le nombre de pauses dans ton quart", "Estimer l'intensité de l'effort que tu ressens"], answer: 2,
-          explain: "L'échelle de Borg note l'effort que tu ressens, de « aucun effort » à « effort maximal ». C'est un repère simple pendant une tâche.", ref: "INSPQ, Évaluation de la charge physique" },
+          explain: "L'échelle de Borg note l'effort que tu ressens, de « aucun effort » à « effort maximal ». C'est un repère simple pendant une tâche.", ref: "INSPQ, « Contraintes du travail associées aux troubles musculosquelettiques : évaluation rapide » (2021), p. 14" },
         { q: "Sur l'échelle de l'effort, à partir de quel niveau faut-il alléger la charge ou faire une pause ?", options: ["Dès que l'effort que tu fais devient « un peu dur »", "Seulement à l'effort maximal, quand tu n'en peux plus", "Dès que ça devient un peu plus que « très facile »"], answer: 0,
-          explain: "De 0 à 3, zone verte : tu tiens la durée. À 4 et 5, zone jaune : surveille et prévois des pauses. Dès 6, « un peu dur », c'est la zone orange : allège, fais une micro-pause ou change de tâche. À 8 et plus, zone rouge : arrête ou demande de l'aide.", ref: "INSPQ, Charge physique de travail" },
+          explain: "De 0 à 3, zone verte : tu tiens la durée. À 4 et 5, zone jaune : surveille et prévois des pauses. Dès 6, « un peu dur », c'est la zone orange : allège, fais une micro-pause ou change de tâche. À 8 et plus, zone rouge : arrête ou demande de l'aide.", ref: "leçon « L'échelle de l'effort »" },
         { q: "Un muscle fatigué…", options: ["Travaille comme d'habitude, la fatigue ne change rien", "Protège encore mieux l'articulation, car il est échauffé", "Protège moins l'articulation et se blesse plus facilement"], answer: 2,
-          explain: "Un muscle fatigué soutient et amortit moins bien : il protège moins ce qui l'entoure et la blessure devient plus probable.", ref: "INSPQ, Fatigue musculaire" },
+          explain: "Un muscle fatigué soutient et amortit moins bien : il protège moins ce qui l'entoure et la blessure devient plus probable.", ref: "leçon « La fatigue musculaire »" },
         { q: "Quelles habitudes aident à limiter la fatigue sur un quart ?", multi: true, answers: [0, 1, 3], options: ["Prendre des micro-pauses régulières", "Varier les tâches et les postures", "Tout donner en début de quart pour finir plus tôt", "Bouger et t'hydrater entre les efforts", "Garder la même position le plus longtemps possible"],
-          explain: "Micro-pauses, variation des tâches et des postures, hydratation et petits mouvements répartissent la charge et retardent la fatigue. Forcer à fond ou rester figé fait l'inverse.", ref: "CNESST, Organisation du travail" },
+          explain: "Micro-pauses, variation des tâches et des postures, hydratation et petits mouvements répartissent la charge et retardent la fatigue. Forcer à fond ou rester figé fait l'inverse.", ref: "leçon « Moyens de contrôle » ; leçon « Hydratation & alimentation »" },
         { q: "À quelle fréquence prendre des micro-pauses pour relâcher les muscles ?", options: ["Une seule grande pause au milieu du quart suffit", "30 à 60 secondes, toutes les 20 à 30 minutes", "Cinq minutes complètes, une fois par heure"], answer: 1,
-          explain: "Une micro-pause de 30 à 60 secondes, toutes les 20 à 30 minutes, relâche les muscles. Le sang circule et tu gardes ton rythme.", ref: "CNESST, Moyens de contrôle" },
+          explain: "Une micro-pause de 30 à 60 secondes, toutes les 20 à 30 minutes, relâche les muscles. Le sang circule et tu gardes ton rythme.", ref: "leçon « Moyens de contrôle »" },
         { q: "Rester assis ou debout sans bouger longtemps…", options: ["C'est reposant pour les muscles puisque tu ne bouges pas", "C'est sans risque tant que tu ne portes pas de charge", "Ça fatigue aussi : rester figé est une charge statique"], answer: 2,
-          explain: "Rester figé crispe les muscles et ralentit la circulation du sang. Changer de position toutes les 20 à 30 minutes réduit la tension.", ref: "INSPQ, Postures statiques" },
+          explain: "Rester figé crispe les muscles et ralentit la circulation du sang. Changer de position toutes les 20 à 30 minutes réduit la tension.", ref: "CCHST, « Travail en position assise - Aperçu » (2022)" },
         { q: "Comment les disques de la colonne se nourrissent-ils principalement ?", options: ["En restant bien immobile pour ne pas les user", "Par le mouvement, qui y fait circuler l'eau", "Surtout en buvant beaucoup d'eau pendant le quart"], answer: 1,
-          explain: "Les disques n'ont pas de vaisseaux sanguins. Ils se nourrissent par « pompage » : bouger fait entrer l'eau, les nutriments et l'oxygène. Une pression qui ne change pas les prive et les affaiblit.", ref: "INSPQ, Colonne et disques intervertébraux" }
+          explain: "Les disques n'ont pas de vaisseaux sanguins. Ils se nourrissent par « pompage » : bouger fait entrer l'eau, les nutriments et l'oxygène. Une pression qui ne change pas les prive et les affaiblit.", ref: "leçon « Bouger nourrit tes disques » ; CCHST, « Travail en position assise - Aperçu » (2022)" }
       ] },
     { id: 'sommeil', num: '03', title: 'Sommeil & récupération',
       notions: [
@@ -76,17 +76,17 @@
       ],
       quiz: [
         { q: "Tu finis un quart après être resté éveillé environ 17 h d'affilée. Ton niveau de vigilance est…", options: ["Comparable à celui du début de ton quart", "Comparable à un taux d'alcool d'environ 0,05", "Intact tant que tu restes debout et actif"], answer: 1,
-          explain: "Après environ 17 h sans dormir, ta vigilance baisse comme avec un taux d'alcool d'environ 0,05. Tes réflexes et ton jugement ralentissent. Le risque de faux mouvement grimpe.", ref: "INSPQ, Fatigue et vigilance" },
+          explain: "Après environ 17 h sans dormir, ta vigilance baisse comme avec un taux d'alcool d'environ 0,05. Tes réflexes et ton jugement ralentissent. Le risque de faux mouvement grimpe.", ref: "CCHST, « Fatigue » (2024)" },
         { q: "Combien d'heures de sommeil viser par tranche de 24 h pour bien récupérer ?", options: ["4 à 5 h si tu te sens en forme", "7 à 9 h", "Peu importe en semaine, on rattrape la fin de semaine"], answer: 1,
-          explain: "La cible est de 7 à 9 h par 24 h. En dessous, la dette s'accumule et la réparation des tissus se fait mal.", ref: "INSPQ, Besoins de sommeil" },
+          explain: "La cible est de 7 à 9 h par 24 h. En dessous, la dette s'accumule et la réparation des tissus se fait mal.", ref: "CCHST, « Fatigue » (2024)" },
         { q: "Peux-tu rattraper la fatigue accumulée d'une semaine par une grosse grasse matinée ?", options: ["Oui, une longue matinée au lit efface la dette", "Non, la dette ne s'efface pas d'un seul coup", "Oui, à condition de prendre un café au réveil"], answer: 1,
-          explain: "La fatigue ne se rattrape pas en une fois : elle se comporte comme une dette. Seul un sommeil suffisant et régulier la résorbe vraiment.", ref: "INSPQ, Dette de sommeil" },
+          explain: "La fatigue ne se rattrape pas en une fois : elle se comporte comme une dette. Seul un sommeil suffisant et régulier la résorbe vraiment.", ref: "NIOSH, « Training for Nurses on Shift Work and Long Work Hours », module 2 (2020, en anglais)" },
         { q: "Après un quart de nuit, quels réflexes protègent réellement ton sommeil de jour ?", multi: true, answers: [0, 1, 3], options: ["Chambre noire, calme et fraîche", "Pas de caféine dans les 6 h avant de dormir", "Garder la télé allumée pour le bruit de fond", "Avertir l'entourage et couper les notifications", "Boire un café juste avant de te coucher"],
-          explain: "Une chambre noire, calme et fraîche imite la nuit. Couper la caféine et les notifications protège ton sommeil. La télé allumée et le café juste avant le coupent en morceaux.", ref: "INSPQ, Sommeil et horaires atypiques" },
-        { q: "Avant un quart de nuit, une bonne sieste dure…", options: ["2 à 3 heures", "20 à 30 minutes", "Le plus longtemps possible"], answer: 1,
-          explain: "Une sieste de 20 à 30 min redonne de la vigilance. Plus longue, elle mène au sommeil profond, et le réveil est pénible.", ref: "INSPQ, Sieste et vigilance" },
+          explain: "Une chambre noire, calme et fraîche imite la nuit. Couper la caféine et les notifications protège ton sommeil. La télé allumée et le café juste avant le coupent en morceaux.", ref: "leçon « Le quart de nuit » ; CCHST, « Travail en rotation » (2023)" },
+        { q: "Pendant un quart de nuit, à la pause, une bonne sieste dure…", options: ["Une heure", "20 à 30 minutes", "Le plus longtemps possible"], answer: 1,
+          explain: "Une sieste de 20 à 30 min redonne de la vigilance. Après une heure, tu es en plein sommeil profond : le réveil est pénible et tu restes au ralenti. L'après-midi d'avant une nuit, une sieste plus longue aide aussi, si tu as le temps de bien te réveiller.", ref: "SFMT et INRS, « Surveillance médico-professionnelle des travailleurs postés et/ou de nuit » (2012)" },
         { q: "Au réveil, pour relancer rapidement ta vigilance, le mieux est de…", options: ["Rester dans le noir encore un moment", "T'exposer à une lumière vive", "Refaire une courte sieste"], answer: 1,
-          explain: "La lumière vive dit à ton corps qu'il est temps d'être éveillé. Rester dans le noir garde la somnolence.", ref: "INSPQ, Lumière et rythme circadien" }
+          explain: "La lumière vive dit à ton corps qu'il est temps d'être éveillé. Rester dans le noir garde la somnolence.", ref: "Transports Canada, « Gestion des risques liés à la fatigue pour les employés » (2026)" }
       ] },
     { id: 'hygiene', num: '04', title: 'Hygiène de vie',
       notions: [
@@ -97,15 +97,15 @@
       ],
       quiz: [
         { q: "Quand faut-il boire pour bien rester hydraté pendant le quart ?", options: ["Seulement quand tu commences à avoir soif", "Régulièrement, avant même d'avoir soif", "Uniquement aux pauses repas"], answer: 1,
-          explain: "La soif est déjà un signe de déshydratation : à ce stade, tu as pris du retard. Boire régulièrement, avant d'avoir soif, garde les muscles performants.", ref: "CNESST, Contraintes thermiques" },
+          explain: "La soif est déjà un signe de déshydratation : à ce stade, tu as pris du retard. Boire régulièrement, avant d'avoir soif, garde les muscles performants.", ref: "CNESST, « Travailler à la chaleur... Attention ! » (2019)" },
         { q: "Pourquoi limiter les sucres rapides (boissons sucrées, friandises) pendant le quart ?", options: ["Ils hydratent moins bien que l'eau mais nourrissent le muscle", "Ils donnent un pic d'énergie, puis fringales et fatigue", "Ils remplacent un repas complet sans inconvénient"], answer: 1,
-          explain: "Le sucre rapide donne un pic d'énergie suivi d'une chute : fringales, fatigue et perte de concentration. C'est l'inverse d'une énergie stable.", ref: "INSPQ, Alimentation et travail" },
+          explain: "Le sucre rapide donne un pic d'énergie suivi d'une chute : fringales, fatigue et perte de concentration. C'est l'inverse d'une énergie stable.", ref: "Transports Canada, « Gestion des risques liés à la fatigue pour les employés » (2026)" },
         { q: "Parmi ces habitudes, lesquelles nuisent à la récupération ou à la vigilance ?", multi: true, answers: [0, 2, 4], options: ["Le tabac", "L'activité physique régulière", "L'alcool avant de dormir", "Une bonne hydratation", "Le cannabis"],
-          explain: "Le tabac réduit la circulation du sang. L'alcool coupe le sommeil profond. Le cannabis ralentit la vigilance et les réflexes. Bouger et boire de l'eau, au contraire, t'aident à récupérer.", ref: "INSPQ, Saines habitudes de vie" },
+          explain: "Le tabac réduit la circulation du sang. L'alcool coupe le sommeil profond. Le cannabis ralentit la vigilance et les réflexes. Bouger et boire de l'eau, au contraire, t'aident à récupérer.", ref: "leçon « Habitudes & activité »" },
         { q: "Le tabac ralentit la guérison des tissus parce qu'il…", options: ["Réduit la circulation sanguine vers les tissus", "Augmente la souplesse des muscles et tendons", "Améliore le sommeil profond"], answer: 0,
-          explain: "Le tabac réduit la circulation du sang. Les tissus reçoivent moins d'oxygène et de nutriments. Les blessures et les muscles guérissent plus lentement.", ref: "INSPQ, Tabac et santé" },
+          explain: "Le tabac réduit la circulation du sang. Les tissus reçoivent moins d'oxygène et de nutriments. Les blessures et les muscles guérissent plus lentement.", ref: "Santé Canada, « Les conséquences visibles du tabagisme sur la santé » (2023)" },
         { q: "Tu travailles assis plusieurs heures d'affilée. Le mieux pour ton corps est de…", options: ["Rester immobile pour économiser ton énergie", "Bouger un peu toutes les 20 à 30 minutes", "Attendre la fin du quart pour t'étirer"], answer: 1,
-          explain: "Rester assis longtemps raidit le corps. Bouger un peu toutes les 20 à 30 minutes garde la souplesse et fait circuler le sang. C'est bien mieux qu'un seul étirement en fin de quart.", ref: "INSPQ, Sédentarité" }
+          explain: "Rester assis longtemps raidit le corps. Bouger un peu toutes les 20 à 30 minutes garde la souplesse et fait circuler le sang. C'est bien mieux qu'un seul étirement en fin de quart.", ref: "leçon « Habitudes & activité »" }
       ] },
     { id: 'reflexes', num: '05', title: 'Bons réflexes au poste',
       notions: [
@@ -120,15 +120,15 @@
       ],
       quiz: [
         { q: "Pour soulever une charge au sol, il faut…", options: ["Plier le dos en gardant les jambes bien tendues", "Plier les genoux, dos en position naturelle", "Tourner le tronc en soulevant la charge"], answer: 1,
-          explain: "Plie les genoux, garde le dos en position naturelle et la charge près du corps. Ce sont tes jambes, plus fortes, qui font l'effort. Pas le bas du dos.", ref: "CNESST, Manutention sécuritaire" },
+          explain: "Plie les genoux, garde le dos en position naturelle et la charge près du corps. Ce sont tes jambes, plus fortes, qui font l'effort. Pas le bas du dos.", ref: "CCHST, « Levage - Généralités » (2026)" },
         { q: "Face à un inconfort qui persiste, le bon réflexe est de…", options: ["Le signaler tôt", "Attendre que ça empire", "Ne rien dire"], answer: 0,
-          explain: "Signaler tôt permet d'ajuster le poste et d'agir avant la blessure. Cela protège aussi les collègues exposés au même risque.", ref: "CNESST, Déclaration et prévention" },
+          explain: "Signaler tôt permet d'ajuster le poste et d'agir avant la blessure. Cela protège aussi les collègues exposés au même risque.", ref: "CCHST, « Douleur chronique au travail » (2025)" },
         { q: "Entre pousser et tirer une charge lourde, mieux vaut…", options: ["Tirer, parce que c'est toujours plus sûr", "Pousser en utilisant le poids du corps", "Peu importe, c'est pareil"], answer: 1,
-          explain: "Pousser utilise le poids du corps et garde le dos en position neutre. Tirer force plus sur les épaules et le bas du dos.", ref: "INSPQ, Manutention de charges" },
+          explain: "Pousser utilise le poids du corps et garde le dos en position neutre. Tirer force plus sur les épaules et le bas du dos.", ref: "CCHST, « Poussée et traction - Chariots à main » (2024)" },
         { q: "Travailler les bras au-dessus des épaules longtemps…", options: ["Repose les épaules et le haut du dos", "Augmente le risque de TMS à l'épaule", "N'a aucun effet si la charge est légère"], answer: 1,
-          explain: "Les bras levés tirent sur les tendons de l'épaule et y réduisent l'arrivée de sang. C'est une cause fréquente de tendinite de l'épaule.", ref: "INSPQ, TMS de l'épaule" },
+          explain: "Les bras levés tirent sur les tendons de l'épaule et y réduisent l'arrivée de sang. C'est une cause fréquente de tendinite de l'épaule.", ref: "CCHST, « Troubles musculo-squelettiques liés au travail - Facteurs de risque » (2024)" },
         { q: "À qui signaler en premier un inconfort lié au poste ?", options: ["À personne, ça passe", "À ton superviseur", "Seulement si c'est grave"], answer: 1,
-          explain: "Le superviseur peut ajuster la tâche, le poste ou l'équipement. Le signalement précoce fait partie de la prévention.", ref: "CNESST, Rôles en SST" }
+          explain: "Le superviseur peut ajuster la tâche, le poste ou l'équipement. Le signalement précoce fait partie de la prévention.", ref: "leçon « Signaler tôt : à qui, comment »" }
       ] }
   ];
 
@@ -184,7 +184,7 @@
     { title: 'Chambre noire et fraîche', text: "Rideaux opaques, bouchons, masque. Le noir imite la nuit.", icon: '<path d="M20 13.4A7 7 0 1 1 10.6 4a5.5 5.5 0 0 0 9.4 9.4z"/><path d="M18 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L16 5.5l1.5-.5z"/>' },
     { title: 'Routine fixe', text: "Fais toujours les mêmes gestes avant de dormir, même le matin.", icon: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/><path d="M3 12a9 9 0 0 0 3 6.7"/><path d="M3 20v-4h4"/>' },
     { title: 'Pas de café trop tard', text: "Pas de café dans les 6 h avant de dormir.", icon: '<path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><line x1="6" y1="3" x2="6" y2="5"/><line x1="10" y1="3" x2="10" y2="5"/><line x1="14" y1="3" x2="14" y2="5"/>' },
-    { title: 'Courte sieste', text: "Dors 20 à 30 min avant un quart de nuit.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
+    { title: 'La bonne sieste', text: "À la pause ou juste avant le quart : 20 à 30 min. L'après-midi d'avant une nuit, une sieste plus longue aide aussi, si tu as le temps de bien te réveiller.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
     { title: 'Lumière au réveil', text: "Mets-toi à la lumière vive : ça te réveille.", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
     { title: 'Protège ton sommeil', text: "Avertis ton entourage. Coupe les notifications.", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' }
   ];
@@ -641,7 +641,7 @@
         + '<span style="flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px"><span style="flex:0 0 auto;min-width:128px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.98rem;color:#fff">' + esc(l.name) + '</span>'
         + '<span style="flex:1 1 180px;min-width:0;color:#9aa7bd;font-size:.9rem">' + esc(l.desc) + '</span></span></button>' + (on ? BORG_DETAIL + borgDetail() + '</div>' : '');
     }).join('');
-    return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;line-height:1.2;color:#ef5a5c;display:flex;align-items:baseline;gap:0 10px;flex-wrap:wrap;margin-bottom:8px">Échelle de l\'effort perçu <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(échelle de Borg)</span></div>'
+    return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;line-height:1.2;color:#ef5a5c;display:flex;align-items:baseline;gap:0 10px;flex-wrap:wrap;margin-bottom:8px">Échelle de l\'effort perçu <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(adaptée de Borg)</span></div>'
       + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Choisis un niveau : tu verras ce qu\'il veut dire au travail, et quoi faire.</p>'
       + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(58px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Intensité<br>faible</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 32%,#f9d423 40%,#eab308 51%,#f97316 60%,#f76b1c 70%,#ef4444 78%,#c81e1e)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">Intensité<br>élevée</span></div>'
       + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + (state.borgSel == null ? BORG_DETAIL + '</div>' : '') + '</div></div></div>';
@@ -993,7 +993,7 @@
         var fbColor = correct ? '#34d399' : '#f87171';
         var fbBg = correct ? 'rgba(16,185,129,.08)' : 'rgba(239,68,68,.08)';
         var fbBorder = correct ? 'rgba(16,185,129,.35)' : 'rgba(239,68,68,.35)';
-        fb = '<div id="fgRetour' + qi + '" tabindex="-1" style="margin-top:12px;border-radius:10px;border:1px solid ' + fbBorder + ';background:' + fbBg + ';padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.84rem;color:' + fbColor + ';margin-bottom:5px">' + (correct ? '✓ Bonne réponse' : '✗ Pas tout à fait') + '</div><p style="color:#dbe3ee;font-size:.93rem;margin:0 0 7px">' + esc(q.explain) + '</p><div style="display:flex;align-items:center;gap:6px;font-size:.78rem;color:#8694ad">' + svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>', 2, 13) + '<span>Référence : ' + esc(q.ref || 'CNESST') + '</span></div></div>';
+        fb = '<div id="fgRetour' + qi + '" tabindex="-1" style="margin-top:12px;border-radius:10px;border:1px solid ' + fbBorder + ';background:' + fbBg + ';padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.84rem;color:' + fbColor + ';margin-bottom:5px">' + (correct ? '✓ Bonne réponse' : '✗ Pas tout à fait') + '</div><p style="color:#dbe3ee;font-size:.93rem;margin:0 0 7px">' + esc(q.explain) + '</p><div style="display:flex;align-items:baseline;gap:6px;font-size:.78rem;color:#8694ad">' + svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>', 2, 13) + '<span style="flex:1 1 0;min-width:0">Référence : ' + esc(q.ref || 'CNESST').replace(/(«|p\.) /g, '$1&nbsp;').replace(/ ([»:;!?])/g, '&nbsp;$1') + '</span></div></div>';
         fb += '<div class="qfb" data-qfb-key="fg:' + esc(m.id) + ':' + qi + '" data-qfb-ref="' + esc('M' + m.num + ' · Q' + (qi + 1)) + '" data-qfb-quiz="' + esc('Formation guidée · Module ' + m.num + ' · ' + m.title) + '" data-qfb-q="' + esc(q.q) + '"></div>';
       }
       var multiHint = isMulti ? '<div style="display:inline-flex;align-items:center;gap:6px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.74rem;color:#ef5a5c;background:rgba(210,35,37,.1);border:1px solid rgba(210,35,37,.3);border-radius:6px;padding:3px 9px;margin:-4px 0 12px 26px">☑ Plusieurs réponses possibles</div>' : '';

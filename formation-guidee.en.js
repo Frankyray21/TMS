@@ -27,15 +27,15 @@
       ],
       quiz: [
         { q: "In most cases, an MSD is…", options: ["A sudden accident that happens all at once", "An injury that sets in gradually", "Normal muscle soreness that goes away on its own"], answer: 1,
-          explain: "An MSD rarely comes from one single movement, and it is not just sore muscles. It builds up little by little, when the effort goes beyond what your body can recover from.", ref: "CNESST, MSDs (2023)" },
+          explain: "An MSD rarely comes from one single movement, and it is not just sore muscles. It builds up little by little, when the effort goes beyond what your body can recover from.", ref: "CCOHS, “Musculoskeletal Disorders (MSDs)” (2026)" },
         { q: "Which body area is most often affected in workers?", options: ["The shoulders and neck", "The lower back", "The knees"], answer: 1,
-          explain: "The lower back is by far the most affected area (low-back pain). Material handling, awkward postures and repeated efforts all concentrate there.", ref: "INSPQ, Overview of MSDs" },
+          explain: "The lower back is by far the most affected area (low-back pain). Material handling, awkward postures and repeated efforts all concentrate there.", ref: "INSPQ, “Les troubles musculo-squelettiques reconnus par la CNESST de 2010 à 2012” (2021, in French), p. 10 and 11" },
         { q: "Among these injuries, which one is an MSD?", options: ["Shoulder tendinitis", "A fracture after a fall", "A cut on the hand"], answer: 0,
-          explain: "Tendinitis, bursitis, low-back pain and carpal tunnel syndrome are MSDs. A fracture or a cut is an accidental injury, not an MSD.", ref: "CNESST, MSDs (2023)" },
+          explain: "Tendinitis, bursitis, low-back pain and carpal tunnel syndrome are MSDs. A fracture or a cut is an accidental injury, not an MSD.", ref: "CCOHS, “Musculoskeletal Disorders (MSDs)” (2026)" },
         { q: "Carpal tunnel syndrome is…", options: ["An inflammation of the knee that stays bent", "A compression of the median nerve at the wrist", "A pain in the neck that lasts a long time"], answer: 1,
-          explain: "At the wrist, the median nerve passes through a narrow tunnel. Repeated movements and forced postures squeeze it. The hand tingles and loses strength.", ref: "INSPQ, Upper-limb MSD fact sheets" },
+          explain: "At the wrist, the median nerve passes through a narrow tunnel. Repeated movements and forced postures squeeze it. The hand tingles and loses strength.", ref: "CCOHS, “Carpal Tunnel Syndrome” (2024)" },
         { q: "Why should you act at the very first sign of discomfort?", options: ["To finish your task before the pain gets too strong", "Because it's easier to deal with early on", "To handle it without telling anyone"], answer: 1,
-          explain: "The longer the pain lasts, the more it becomes chronic and slow to recover from. Acting early (reporting it, adjusting the workstation) helps prevent lasting injury.", ref: "CNESST, MSD prevention" }
+          explain: "The longer the pain lasts, the more it becomes chronic and slow to recover from. Acting early (reporting it, adjusting the workstation) helps prevent lasting injury.", ref: "CCOHS, “Musculoskeletal Disorders (MSDs)” (2026)" }
       ] },
     { id: 'charge', num: '02', title: 'Fatigue & load',
       notions: [
@@ -52,19 +52,19 @@
       ],
       quiz: [
         { q: "The Borg scale is used to…", options: ["Measure the exact weight of a load", "Count the number of breaks in your shift", "Estimate the intensity of the effort you feel"], answer: 2,
-          explain: "The Borg scale rates the effort you feel, from “no effort” to “maximal effort”. It is a simple marker to use during a task.", ref: "INSPQ, Assessing physical load" },
+          explain: "The Borg scale rates the effort you feel, from “no effort” to “maximal effort”. It is a simple marker to use during a task.", ref: "INSPQ, “Contraintes du travail associées aux troubles musculosquelettiques : évaluation rapide” (2021, in French), p. 14" },
         { q: "On the effort scale, at what level should you lighten the load or take a break?", options: ["As soon as the effort feels “somewhat hard” to you", "Only at maximal effort, when you can't take any more", "As soon as it gets a bit more than “very easy”"], answer: 0,
-          explain: "From 0 to 3, green zone: you can keep going. At 4 and 5, yellow zone: watch it and plan breaks. From 6, “somewhat hard”, it is the orange zone: lighten up, take a micro-break or switch tasks. At 8 and above, red zone: stop or ask for help.", ref: "INSPQ, Physical work load" },
+          explain: "From 0 to 3, green zone: you can keep going. At 4 and 5, yellow zone: watch it and plan breaks. From 6, “somewhat hard”, it is the orange zone: lighten up, take a micro-break or switch tasks. At 8 and above, red zone: stop or ask for help.", ref: "lesson “The effort scale”" },
         { q: "A tired muscle…", options: ["Works as usual, because fatigue changes nothing", "Protects the joint even better, as it's warmed up", "Protects the joint less and gets injured more easily"], answer: 2,
-          explain: "A tired muscle supports and cushions less well: it protects what surrounds it less, and injury becomes more likely.", ref: "INSPQ, Muscle fatigue" },
+          explain: "A tired muscle supports and cushions less well: it protects what surrounds it less, and injury becomes more likely.", ref: "lesson “Muscle fatigue”" },
         { q: "Which habits help limit fatigue over a shift?", multi: true, answers: [0, 1, 3], options: ["Taking regular micro-breaks", "Varying tasks and postures", "Giving it everything at the start of the shift to finish sooner", "Moving and hydrating between efforts", "Holding the same position as long as possible"],
-          explain: "Micro-breaks, varying tasks and postures, hydration and small movements spread the load and delay fatigue. Going all out or staying frozen does the opposite.", ref: "CNESST, Work organization" },
+          explain: "Micro-breaks, varying tasks and postures, hydration and small movements spread the load and delay fatigue. Going all out or staying frozen does the opposite.", ref: "lesson “Control measures”; lesson “Hydration & nutrition”" },
         { q: "How often should you take micro-breaks to relax the muscles?", options: ["A single long break in the middle of the shift is enough", "30 to 60 seconds, every 20 to 30 minutes", "A full five minutes, once an hour"], answer: 1,
-          explain: "A micro-break of 30 to 60 seconds, every 20 to 30 minutes, relaxes your muscles. Your blood keeps moving and you keep your rhythm.", ref: "CNESST, Control measures" },
+          explain: "A micro-break of 30 to 60 seconds, every 20 to 30 minutes, relaxes your muscles. Your blood keeps moving and you keep your rhythm.", ref: "lesson “Control measures”" },
         { q: "Sitting or standing without moving for a long time…", options: ["Is restful for the muscles since you're not moving", "Carries no risk as long as you don't carry a load", "Is tiring too: staying frozen is a static load"], answer: 2,
-          explain: "Staying still tenses the muscles and slows blood flow. Changing position every 20 to 30 minutes reduces the tension.", ref: "INSPQ, Static postures" },
+          explain: "Staying still tenses the muscles and slows blood flow. Changing position every 20 to 30 minutes reduces the tension.", ref: "CCOHS, “Working in a Sitting Position - Overview” (2022)" },
         { q: "How do the discs in your spine get nourished, mainly?", options: ["By staying very still so as not to wear them out", "Through movement, which draws water into them", "Mainly by drinking a lot of water during the shift"], answer: 1,
-          explain: "The discs have no blood vessels. They feed by “pumping”: moving brings in water, nutrients and oxygen. A pressure that never changes starves and weakens them.", ref: "INSPQ, The spine and intervertebral discs" }
+          explain: "The discs have no blood vessels. They feed by “pumping”: moving brings in water, nutrients and oxygen. A pressure that never changes starves and weakens them.", ref: "lesson “Moving feeds your discs”; CCOHS, “Working in a Sitting Position - Overview” (2022)" }
       ] },
     { id: 'sommeil', num: '03', title: 'Sleep & recovery',
       notions: [
@@ -76,17 +76,17 @@
       ],
       quiz: [
         { q: "You finish a shift after staying awake for about 17 hours straight. Your alertness level is…", options: ["About the same as at the start of your shift", "Comparable to a blood alcohol level of about 0.05", "Intact as long as you stay standing and active"], answer: 1,
-          explain: "After about 17 h awake, your alertness drops as it does with a blood alcohol level of about 0.05. Your reflexes and judgment slow down. The risk of a wrong move climbs.", ref: "INSPQ, Fatigue and alertness" },
+          explain: "After about 17 h awake, your alertness drops as it does with a blood alcohol level of about 0.05. Your reflexes and judgment slow down. The risk of a wrong move climbs.", ref: "CCOHS, “Fatigue” (2024)" },
         { q: "How many hours of sleep should you aim for per 24-hour period to recover well?", options: ["4 to 5 h if you feel fine", "7 to 9 h", "Doesn't matter on weekdays, you catch up on the weekend"], answer: 1,
-          explain: "The target is 7 to 9 h per 24 h. Below that, the debt builds up and tissue repair happens poorly.", ref: "INSPQ, Sleep needs" },
+          explain: "The target is 7 to 9 h per 24 h. Below that, the debt builds up and tissue repair happens poorly.", ref: "CCOHS, “Fatigue” (2024)" },
         { q: "Can you make up a week's accumulated fatigue with one big sleep-in?", options: ["Yes, a long morning in bed wipes out the debt", "No, the debt can't be cleared all at once", "Yes, as long as you have a coffee when you wake up"], answer: 1,
-          explain: "Fatigue can't be made up all at once: it behaves like a debt. Only enough regular sleep truly clears it.", ref: "INSPQ, Sleep debt" },
+          explain: "Fatigue can't be made up all at once: it behaves like a debt. Only enough regular sleep truly clears it.", ref: "NIOSH, “Training for Nurses on Shift Work and Long Work Hours”, module 2 (2020)" },
         { q: "After a night shift, which habits really protect your daytime sleep?", multi: true, answers: [0, 1, 3], options: ["A dark, quiet, cool room", "No caffeine in the 6 h before sleep", "Keeping the TV on for background noise", "Letting those around you know and turning off notifications", "Having a coffee right before going to bed"],
-          explain: "A dark, quiet, cool room feels like night. Cutting caffeine and notifications protects your sleep. The TV on and a coffee right before bed break it up.", ref: "INSPQ, Sleep and atypical schedules" },
-        { q: "Before a night shift, a good nap lasts…", options: ["2 to 3 hours", "20 to 30 minutes", "As long as possible"], answer: 1,
-          explain: "A nap of 20 to 30 min brings back your alertness. A longer one leads to deep sleep, and waking up is hard.", ref: "INSPQ, Napping and alertness" },
+          explain: "A dark, quiet, cool room feels like night. Cutting caffeine and notifications protects your sleep. The TV on and a coffee right before bed break it up.", ref: "lesson “The night shift”; CCOHS, “Rotational Shiftwork” (2023)" },
+        { q: "During a night shift, at break time, a good nap lasts…", options: ["One hour", "20 to 30 minutes", "As long as possible"], answer: 1,
+          explain: "A nap of 20 to 30 min brings back your alertness. After one hour, you are in deep sleep: waking up is hard and you stay slow for a while. In the afternoon before a night shift, a longer nap helps too, if you have time to wake up fully.", ref: "NIOSH, “Training for Nurses on Shift Work and Long Work Hours”, module 7 (2020)" },
         { q: "When you wake up, to quickly boost your alertness, it's best to…", options: ["Stay in the dark for a while longer", "Expose yourself to bright light", "Take another short nap"], answer: 1,
-          explain: "Bright light tells your body it is time to be awake. Staying in the dark keeps you drowsy.", ref: "INSPQ, Light and the circadian rhythm" }
+          explain: "Bright light tells your body it is time to be awake. Staying in the dark keeps you drowsy.", ref: "NIOSH, “Training for Nurses on Shift Work and Long Work Hours”, module 8 (2020)" }
       ] },
     { id: 'hygiene', num: '04', title: 'Healthy lifestyle',
       notions: [
@@ -97,15 +97,15 @@
       ],
       quiz: [
         { q: "When should you drink to stay well hydrated during the shift?", options: ["Only when you're starting to feel thirsty", "Regularly, before you even feel thirsty", "Only at meal breaks"], answer: 1,
-          explain: "Thirst is already a sign of dehydration: by then, you've already fallen behind. Drinking regularly, before you're thirsty, keeps the muscles performing.", ref: "CNESST, Thermal stress" },
+          explain: "Thirst is already a sign of dehydration: by then, you've already fallen behind. Drinking regularly, before you're thirsty, keeps the muscles performing.", ref: "CCOHS, “Hot Environments - Assessment and Control Measures” (2026)" },
         { q: "Why limit fast sugars (sugary drinks, candy) during the shift?", options: ["They hydrate less well than water but feed the muscle", "They give an energy spike, then cravings and fatigue", "They replace a full meal with no downside"], answer: 1,
-          explain: "Fast sugar gives an energy spike followed by a crash: cravings, fatigue and loss of focus. It is the opposite of stable energy.", ref: "INSPQ, Nutrition and work" },
+          explain: "Fast sugar gives an energy spike followed by a crash: cravings, fatigue and loss of focus. It is the opposite of stable energy.", ref: "Transport Canada, “Fatigue Risk Management for Employees” (accessed in 2026)" },
         { q: "Among these habits, which ones harm recovery or alertness?", multi: true, answers: [0, 2, 4], options: ["Smoking", "Regular physical activity", "Alcohol before sleep", "Good hydration", "Cannabis"],
-          explain: "Smoking reduces blood flow. Alcohol breaks up deep sleep. Cannabis slows your alertness and reflexes. Moving and drinking water, on the other hand, help you recover.", ref: "INSPQ, Healthy lifestyle habits" },
+          explain: "Smoking reduces blood flow. Alcohol breaks up deep sleep. Cannabis slows your alertness and reflexes. Moving and drinking water, on the other hand, help you recover.", ref: "lesson “Habits & activity”" },
         { q: "Smoking slows tissue healing because it…", options: ["Reduces blood flow to the tissues", "Makes your muscles more flexible", "Improves deep sleep"], answer: 0,
-          explain: "Smoking reduces blood flow. The tissues get less oxygen and fewer nutrients. Injuries and muscles heal more slowly.", ref: "INSPQ, Tobacco and health" },
+          explain: "Smoking reduces blood flow. The tissues get less oxygen and fewer nutrients. Injuries and muscles heal more slowly.", ref: "Health Canada, “The visible health consequences of smoking” (2023)" },
         { q: "You work sitting for several hours straight. The best thing for your body is to…", options: ["Stay still to save your energy", "Move a little every 20 to 30 minutes", "Wait until the end of the shift to stretch"], answer: 1,
-          explain: "Sitting for a long time stiffens the body. Moving a little every 20 to 30 minutes keeps you supple and the blood flowing. It works far better than a single stretch at the end of the shift.", ref: "INSPQ, Sedentary behaviour" }
+          explain: "Sitting for a long time stiffens the body. Moving a little every 20 to 30 minutes keeps you supple and the blood flowing. It works far better than a single stretch at the end of the shift.", ref: "lesson “Habits & activity”" }
       ] },
     { id: 'reflexes', num: '05', title: 'Good habits on the job',
       notions: [
@@ -121,15 +121,15 @@
       ],
       quiz: [
         { q: "To lift a load off the ground, you should…", options: ["Bend your back and keep your legs fully straight", "Bend your knees, back in its natural position", "Twist your trunk as you lift the load"], answer: 1,
-          explain: "Bend your knees, keep your back in its natural position and the load close to your body. Your legs are stronger: they do the work. Not your lower back.", ref: "CNESST, Safe material handling" },
+          explain: "Bend your knees, keep your back in its natural position and the load close to your body. Your legs are stronger: they do the work. Not your lower back.", ref: "CCOHS, “Lifting - General” (2026)" },
         { q: "When discomfort persists, the right thing to do is to…", options: ["Report it early", "Wait for it to get worse", "Say nothing"], answer: 0,
-          explain: "Reporting early helps adjust the workstation and act before an injury. It also protects co-workers exposed to the same risk.", ref: "CNESST, Reporting and prevention" },
+          explain: "Reporting early helps adjust the workstation and act before an injury. It also protects co-workers exposed to the same risk.", ref: "CCOHS, “Chronic Pain at Work” (2025)" },
         { q: "Between pushing and pulling a heavy load, it's better to…", options: ["Pull, because it's always safer", "Push using your body weight", "It doesn't matter, it's the same"], answer: 1,
-          explain: "Pushing uses your body weight and keeps your back in a neutral position. Pulling puts more strain on the shoulders and lower back.", ref: "INSPQ, Handling loads" },
+          explain: "Pushing uses your body weight and keeps your back in a neutral position. Pulling puts more strain on the shoulders and lower back.", ref: "CCOHS, “Pushing and Pulling - Handcarts” (2024)" },
         { q: "Working with your arms above your shoulders for a long time…", options: ["Rests the shoulders and the upper back", "Increases the risk of a shoulder MSD", "Has no effect if the load is light"], answer: 1,
-          explain: "Raised arms pull on the shoulder tendons and reduce their blood supply. It is a common cause of shoulder tendinitis.", ref: "INSPQ, Shoulder MSDs" },
+          explain: "Raised arms pull on the shoulder tendons and reduce their blood supply. It is a common cause of shoulder tendinitis.", ref: "CCOHS, “Work-related Musculoskeletal Disorders (WMSDs) - Risk Factors” (2024)" },
         { q: "Who should you report a workstation-related discomfort to first?", options: ["No one, it'll pass", "Your supervisor", "Only if it's serious"], answer: 1,
-          explain: "The supervisor can adjust the task, the workstation or the equipment. Early reporting is part of prevention.", ref: "CNESST, OHS roles" }
+          explain: "The supervisor can adjust the task, the workstation or the equipment. Early reporting is part of prevention.", ref: "lesson “Report early: who to tell, and how”" }
       ] }
   ];
 
@@ -185,7 +185,7 @@
     { title: 'Dark, cool room', text: "Blackout curtains, earplugs, a mask. Darkness mimics night.", icon: '<path d="M20 13.4A7 7 0 1 1 10.6 4a5.5 5.5 0 0 0 9.4 9.4z"/><path d="M18 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L16 5.5l1.5-.5z"/>' },
     { title: 'Fixed routine', text: "Always do the same things before sleep, even in the morning.", icon: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/><path d="M3 12a9 9 0 0 0 3 6.7"/><path d="M3 20v-4h4"/>' },
     { title: 'No coffee too late', text: "No coffee in the 6 h before you sleep.", icon: '<path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><line x1="6" y1="3" x2="6" y2="5"/><line x1="10" y1="3" x2="10" y2="5"/><line x1="14" y1="3" x2="14" y2="5"/>' },
-    { title: 'Short nap', text: "Sleep 20 to 30 min before a night shift.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
+    { title: 'A good nap', text: "At break time or right before the shift: 20 to 30 min. In the afternoon before a night shift, a longer nap helps too, if you have time to wake up fully.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
     { title: 'Light on waking', text: "Get into bright light: it wakes you up.", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
     { title: 'Protect your sleep', text: "Let those around you know. Turn off notifications.", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' }
   ];
@@ -642,7 +642,7 @@
         + '<span style="flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px"><span style="flex:0 0 auto;min-width:128px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.98rem;color:#fff">' + esc(l.name) + '</span>'
         + '<span style="flex:1 1 180px;min-width:0;color:#9aa7bd;font-size:.9rem">' + esc(l.desc) + '</span></span></button>' + (on ? BORG_DETAIL + borgDetail() + '</div>' : '');
     }).join('');
-    return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;line-height:1.2;color:#ef5a5c;display:flex;align-items:baseline;gap:0 10px;flex-wrap:wrap;margin-bottom:8px">Perceived exertion scale <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(Borg scale)</span></div>'
+    return '<div style="margin-top:26px"><div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.35rem;line-height:1.2;color:#ef5a5c;display:flex;align-items:baseline;gap:0 10px;flex-wrap:wrap;margin-bottom:8px">Perceived exertion scale <span style="font-size:.92rem;color:#8694ad;letter-spacing:.02em">(adapted from Borg)</span></div>'
       + '<p style="color:#9aa7bd;font-size:.96rem;margin:0 0 16px">Pick a level: you will see what it means at work, and what to do.</p>'
       + '<div style="display:flex;gap:clamp(8px,2vw,14px);align-items:stretch"><div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:clamp(58px,14vw,78px)"><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#34d399;text-align:center;line-height:1.2;margin-bottom:6px">Low<br>intensity</span><span style="flex:1 1 auto;width:9px;border-radius:999px;background:linear-gradient(#22c55e,#86c531 32%,#f9d423 40%,#eab308 51%,#f97316 60%,#f76b1c 70%,#ef4444 78%,#c81e1e)"></span><span style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;font-size:.72rem;color:#ef4444;text-align:center;line-height:1.2;margin-top:6px">High<br>intensity</span></div>'
       + '<div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:7px">' + rows + (state.borgSel == null ? BORG_DETAIL + '</div>' : '') + '</div></div></div>';
@@ -994,7 +994,7 @@
         var fbColor = correct ? '#34d399' : '#f87171';
         var fbBg = correct ? 'rgba(16,185,129,.08)' : 'rgba(239,68,68,.08)';
         var fbBorder = correct ? 'rgba(16,185,129,.35)' : 'rgba(239,68,68,.35)';
-        fb = '<div id="fgRetour' + qi + '" tabindex="-1" style="margin-top:12px;border-radius:10px;border:1px solid ' + fbBorder + ';background:' + fbBg + ';padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.84rem;color:' + fbColor + ';margin-bottom:5px">' + (correct ? '✓ Correct answer' : '✗ Not quite') + '</div><p style="color:#dbe3ee;font-size:.93rem;margin:0 0 7px">' + esc(q.explain) + '</p><div style="display:flex;align-items:center;gap:6px;font-size:.78rem;color:#8694ad">' + svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>', 2, 13) + '<span>Reference: ' + esc(q.ref || 'CNESST') + '</span></div></div>';
+        fb = '<div id="fgRetour' + qi + '" tabindex="-1" style="margin-top:12px;border-radius:10px;border:1px solid ' + fbBorder + ';background:' + fbBg + ';padding:12px 14px"><div style="display:flex;align-items:center;gap:8px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.84rem;color:' + fbColor + ';margin-bottom:5px">' + (correct ? '✓ Correct answer' : '✗ Not quite') + '</div><p style="color:#dbe3ee;font-size:.93rem;margin:0 0 7px">' + esc(q.explain) + '</p><div style="display:flex;align-items:baseline;gap:6px;font-size:.78rem;color:#8694ad">' + svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>', 2, 13) + '<span style="flex:1 1 0;min-width:0">Reference: ' + esc(q.ref || 'CNESST').replace(/(«|p\.) /g, '$1&nbsp;').replace(/ ([»:;!?])/g, '&nbsp;$1') + '</span></div></div>';
         fb += '<div class="qfb" data-qfb-key="fg:' + esc(m.id) + ':' + qi + '" data-qfb-ref="' + esc('M' + m.num + ' · Q' + (qi + 1)) + '" data-qfb-quiz="' + esc('Guided training · Module ' + m.num + ' · ' + m.title) + '" data-qfb-q="' + esc(q.q) + '"></div>';
       }
       var multiHint = isMulti ? '<div style="display:inline-flex;align-items:center;gap:6px;font-family:\'Barlow Condensed\',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.74rem;color:#ef5a5c;background:rgba(210,35,37,.1);border:1px solid rgba(210,35,37,.3);border-radius:6px;padding:3px 9px;margin:-4px 0 12px 26px">☑ Multiple answers possible</div>' : '';

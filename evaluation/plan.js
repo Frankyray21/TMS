@@ -1336,7 +1336,7 @@
     /* mêmes familles et mêmes teintes qu'à l'écran, foncées pour rester lisibles sur papier blanc */
     var TEINTE = { bio: [[29, 111, 165], [230, 242, 250]], ind: [[180, 95, 6], [253, 240, 224]], env: [[77, 124, 15], [236, 246, 222]] };
     var catPDF = null;
-    function libPDF(c) { var rg = rangPriorite(c.cle); return (rg ? T.priorite + " " + rg + " : " : "") + c.libelle; }
+    function libPDF(c) { var rg = rangPriorite(c.cle); return (rg ? T.priorite + " " + rg + T.sep : "") + c.libelle; }
     function bandeFamille(c) {
       var t = TEINTE[c.cat] || [GRIS, [238, 241, 245]];
       doc.setFillColor.apply(doc, t[1]); doc.setDrawColor.apply(doc, TRAIT); doc.setLineWidth(0.6);
