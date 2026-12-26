@@ -217,7 +217,7 @@ test('le serveur met du temps à répondre : une fenêtre ouverte puis fermée e
     fiche.ouvrir(); fiche.croix(); h.calme(); assert.equal(h.vers(), autre);
     w.dispatchEvent({ type: 'pageshow', persisted: true }); h.calme(); assert.equal(h.objet.state.tms.f, 0); h.retour(); assert.equal(h.depart, true, nom + ' : un seul Retour quitte');
     /* rien n'est venu (« Rester sur la page », fichier enregistré) : l'entrée s'efface plus tard, sans rien toucher */
-    const b = avecFenetres(); partir(b); b.fiche.ouvrir(); b.fiche.croix(); b.h.calme(1001); assert.equal(b.h.objet.state.tms.f, 1);
+    const b = avecFenetres(); partir(b); b.fiche.ouvrir(); b.fiche.croix(); b.p.horloge.t += 40000; b.h.calme(1001); assert.equal(b.h.objet.state.tms.f, 1, 'réseau très lent : on attend encore');
     b.p.horloge.t += 21000; b.h.calme(1001); assert.equal(b.h.objet.state.tms.f, 0, nom); b.h.retour(); assert.equal(b.h.depart, true);
   }
 });

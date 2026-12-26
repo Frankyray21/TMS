@@ -120,7 +120,7 @@
   function partir(url) { ensuite = url; depart = 0; accorder(); }
   function repartir() { var url = ensuite; ensuite = ''; if (url) quitter(url); return !!url; }
   function quitter(url) { attendre(); location.href = url; }
-  function attendre() { depart = Date.now() + 20000; }
+  function attendre() { depart = Date.now() + 60000; }   // au pire, une entrée en trop pendant une minute ; trop court, le lien touché ne mènerait nulle part
   window.addEventListener('beforeunload', attendre);   // tout le reste : page rechargée, « location.href » d'un autre script
   window.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'), ici = location.href.split('#')[0] + '#';
