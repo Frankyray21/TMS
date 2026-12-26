@@ -534,7 +534,7 @@
     return '<div class="fg-att-details" style="margin-top:24px;position:relative;max-width:560px">' + attReceiptBlock()
       + '<div id="certDoc" style="background:#fff;color:#111;border-radius:14px;padding:32px 30px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)">'
       + '<img src="images/logo_roger.png" alt="Machines Roger International" style="height:50px;background:#000;border-radius:8px;padding:4px 6px;margin-bottom:14px">'
-      + '<div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;letter-spacing:.06em;font-size:1.4rem;color:#d22325">ATTESTATION DE FORMATION</div>'
+      + '<div style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;letter-spacing:.06em;font-size:1.4rem;line-height:1.2;color:#d22325">ATTESTATION DE FORMATION</div>'
       + '<div style="color:#555;font-size:.92rem;margin:4px 0 20px">Prévention des troubles musculosquelettiques · Mine souterraine</div>'
       + '<div style="font-size:.74rem;text-transform:uppercase;letter-spacing:.14em;color:#888">Décerné à</div>'
       + '<div id="certName" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:800;font-size:1.6rem;color:#111;border-bottom:2px solid #d22325;display:inline-block;margin:8px auto 12px;padding:2px 18px 4px">' + (esc(state.certName) || '—') + '</div>'
