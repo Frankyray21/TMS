@@ -200,6 +200,21 @@ test('menu, « #section », puis Retour : la page revient où elle était, même
   }
 });
 
+test('plan de l\'app : une signature tracée, pas encore enregistrée, demande avant de quitter la page', () => {
+  const source = lire('evaluation/plan.js'), bloc = /  var signaturesEnregistrees = null;[\s\S]*?\n  \}, true\);\n/.exec(source)[0];
+  const page = { ecoute: {}, questions: [], reponse: false }, ecouter = (t, f) => (page.ecoute[t] ||= []).push(f);
+  const p = new Function('window', 'document', 'location', 'T', 'signatures', bloc + 'return { enregistrer: () => { signaturesEnregistrees = signatures.slice(); } };')(
+    { addEventListener: ecouter, confirm: q => { page.questions.push(q); return page.reponse; } }, { addEventListener: ecouter }, { href: 'https://exemple.test/TMS/evaluation/#plan' }, { sigQuitter: 'Quitter ?' }, page.signatures = [null, null]);
+  const evenement = (type, plus) => { const e = { type, preventDefault() { this.retenu = true; }, stopPropagation() {}, ...plus }; page.ecoute[type].forEach(f => f(e)); return !!e.retenu; };
+  const lien = (href, plus) => evenement('click', { target: { closest: () => ({ href, target: '', hasAttribute: () => false, ...plus }) } }), site = 'https://exemple.test/TMS/index.html';
+  assert.equal(lien(site) || evenement('beforeunload'), false, 'rien de signé'); page.signatures[0] = 'tracé';
+  assert.equal(lien('https://exemple.test/TMS/evaluation/#aide'), false, 'même page'); assert.equal(lien(site, { target: '_blank' }), false); assert.deepEqual(page.questions, []);
+  assert.equal(evenement('beforeunload'), true); assert.equal(lien(site), true, 'Annuler : on reste'); assert.deepEqual(page.questions, ['Quitter ?']);
+  page.reponse = true; assert.equal(lien(site), false); assert.equal(evenement('beforeunload'), false, 'une seule question'); evenement('pageshow'); assert.equal(evenement('beforeunload'), true, 'page retrouvée : encore protégée');
+  p.enregistrer(); assert.equal(lien(site) || evenement('beforeunload'), false, 'plan enregistré : plus de question'); assert.equal(page.questions.length, 2);
+  assert.match(source, /sigQuitter: "Ta signature n'est pas encore enregistrée\. Quitter quand même \?"/); assert.match(source, /sigQuitter: "Your signature is not saved yet\. Leave anyway\?"/);
+});
+
 test('chaque page qui a une fenêtre charge retour.js, et il est gardé hors ligne', () => {
   for (const n of ['index', 'partie-2', 'partie-3', 'partie-4', 'partie-5', 'formation', 'formation-2', 'formation-3', 'formation-4', 'formation-5', 'formation-guidee', 'evaluation/index', 'cotation-video/index']) for (const l of ['', '.en']) {
     const html = lire(`${n}${l}.html`);

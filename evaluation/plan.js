@@ -84,7 +84,7 @@
     plus: function (n) { return "See " + n + " more measure" + (n > 1 ? "s" : ""); },
     ouvrirCarte: "Show the measures", suivante: "Next strain →",
     sigT: ["Worker's signature", "Supervisor's signature"],
-    sigOk: "OK", sigAnnuler: "Cancel", sigGrand: "Sign here with your finger.", sigPerdue: "Your signature is not kept yet. Close anyway?", finT: "✓ All done!",
+    sigOk: "OK", sigAnnuler: "Cancel", sigGrand: "Sign here with your finger.", sigPerdue: "Your signature is not kept yet. Close anyway?", sigQuitter: "Your signature is not saved yet. Leave anyway?", finT: "✓ All done!",
     sigEffacer: "Clear", sigLabel: function (q) { return q + ": signing area"; }, sigSigne: "✓ Signed",
     docPied: "Risk level calculated from the strains checked. Not a diagnosis. If you are in pain, report it to your supervisor.",
     partageTitre: "My MSD action plan",
@@ -156,7 +156,7 @@
     plus: function (n) { return "Voir " + n + " autre" + (n > 1 ? "s" : "") + " mesure" + (n > 1 ? "s" : ""); },
     ouvrirCarte: "Afficher les mesures", suivante: "Contrainte suivante →",
     sigT: ["Signature du travailleur", "Signature du superviseur"],
-    sigOk: "OK", sigAnnuler: "Annuler", sigGrand: "Signe ici avec ton doigt.", sigPerdue: "Ta signature n'est pas encore gardée. Fermer quand même ?", finT: "✓ C'est fait !",
+    sigOk: "OK", sigAnnuler: "Annuler", sigGrand: "Signe ici avec ton doigt.", sigPerdue: "Ta signature n'est pas encore gardée. Fermer quand même ?", sigQuitter: "Ta signature n'est pas encore enregistrée. Quitter quand même ?", finT: "✓ C'est fait !",
     sigEffacer: "Effacer", sigLabel: function (q) { return q + " : zone de signature"; }, sigSigne: "✓ Signé",
     docPied: "Niveau de risque calculé à partir des contraintes cochées. Ce n'est pas un diagnostic. Une douleur ? Signale-la à ton superviseur.",
     partageTitre: "Mon plan d'action TMS",
@@ -1595,10 +1595,20 @@
     });
   }
   var signaturesEnregistrees = null;   /* signatures parties avec le dernier plan enregistré */
-  /* Signature tracée, pas encore dans un plan enregistré : elle n'est que dans cette page. Le navigateur demande avant de la quitter. */
-  window.addEventListener("beforeunload", function (e) {
-    if (signatures.some(function (sg, k) { return sg && !(signaturesEnregistrees && signaturesEnregistrees[k] === sg); })) { e.preventDefault(); e.returnValue = ""; }
-  });
+  /* Signature tracée, pas encore dans un plan enregistré : elle n'est que dans cette page. Une question avant de la quitter.
+     iPhone : le navigateur ne demande rien quand on quitte la page. La question vient avec le lien. */
+  var partir = false;
+  function signatureNonGardee() {
+    return !partir && signatures.some(function (sg, k) { return sg && !(signaturesEnregistrees && signaturesEnregistrees[k] === sg); });
+  }
+  window.addEventListener("beforeunload", function (e) { if (signatureNonGardee()) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("pageshow", function () { partir = false; });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || a.hasAttribute("download") || e.ctrlKey || e.metaKey || e.shiftKey || !/^http/.test(a.href) ||
+        a.href.split("#")[0] === location.href.split("#")[0] || !signatureNonGardee()) return;
+    if (window.confirm(T.sigQuitter)) partir = true; else { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   var effacements = 0;                 /* « J'ai fini » pendant la création du PDF : ce PDF est abandonné */
 
   function enregistrer() {
