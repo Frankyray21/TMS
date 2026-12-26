@@ -26,6 +26,7 @@ html.tms-loading{overflow:hidden!important}
 <link rel="alternate" hreflang="fr" href="https://frankyray21.github.io/TMS/formation.html">
 <link rel="alternate" hreflang="en" href="https://frankyray21.github.io/TMS/formation.en.html">
 <link rel="alternate" hreflang="x-default" href="https://frankyray21.github.io/TMS/formation.html">
+<meta name="robots" content="noindex">
 <meta name="description" content="Module 1 de la formation TMS : comprends ce que sont les TMS, les zones du corps touchées et les facteurs de risque en mine souterraine.">
 <meta name="theme-color" content="#0a0e17">
 <meta property="og:type" content="website">
@@ -71,7 +72,7 @@ html.tms-loading{overflow:hidden!important}
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <nav class="switch" aria-label="Choisir la section">
   <a class="seg" href="index.html">&#128214; Base de connaissances</a>
-  <span class="seg active" aria-current="page">&#127891; Formation guidée</span>
+  <a class="seg" href="formation-guidee.html">&#127891; Formation guidée</a>
 </nav>
 <nav class="langswitch" aria-label="Langue / Language">
   <a class="on" href="formation.html" lang="fr" hreflang="fr" aria-current="true">FR</a>
@@ -115,14 +116,15 @@ html.tms-loading{overflow:hidden!important}
       <a class="toc-link" href="formation-5.html#retenir"><span class="tnum">&#10003;</span>À retenir</a>
     </nav>
     <a class="toc-cta" href="formation-5.html#quiz"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/><circle cx="12" cy="12" r="10"/></svg> Teste tes connaissances<span class="tc-sub">Quiz prévention TMS</span></a>
-    <div class="toc-foot">Formation guidée &middot; Nouveaux travailleurs<br>Sources : CNESST (2023) &middot; INSPQ</div>
+    <div class="toc-foot">Ancien parcours de formation<br>Sources : CNESST (2023) &middot; INSPQ</div>
   </aside>
 
   <main class="main">
     <aside class="legacy-training-notice" aria-label="À propos de cet ancien parcours">
-      <h2>Ancien parcours : ta progression est conservée</h2>
-      <p>Tu peux poursuivre ce parcours ici. La nouvelle formation guidée a une progression distincte : les anciennes validations ne sont pas transférées et ses quiz doivent être repassés. L’ouvrir n’efface pas ta progression dans ce parcours.</p>
-      <a href="formation-guidee.html">Ouvrir la nouvelle formation guidée &rarr;</a>
+      <h2>Ancien parcours : il ne donne plus d’attestation</h2>
+      <p>Pour ton attestation, fais la formation guidée, puis signe à la fin.</p>
+      <a href="formation-guidee.html">Ouvrir la formation guidée &rarr;</a>
+      <p class="legacy-garde">Ta progression d’ici est conservée. Les anciennes validations ne sont pas transférées : dans la formation guidée, tu refais les quiz.</p>
     </aside>
 
     <!-- HERO -->
@@ -157,7 +159,7 @@ html.tms-loading{overflow:hidden!important}
             <p>Tous les sujets à ton rythme : types de TMS, facteurs de risque, sommeil, bons gestes, avec l'exploration interactive (schéma cliquable, carte du corps, simulateur de poste de travail).</p>
             <span class="pmeta"><span>&#8599; Consultation libre</span><span>~15-20 min</span></span>
           </a>
-          <a class="path-card" href="formation.html">
+          <a class="path-card" href="formation-guidee.html">
             <span class="pk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> Section 2 &middot; Formation guidée</span>
             <h3>Suivre la formation</h3>
             <p>Parcours pas-à-pas avec quiz, score et attestation : idéal pour les nouveaux travailleurs.</p>
@@ -576,7 +578,7 @@ html.tms-loading{overflow:hidden!important}
               <li><a href="formation-4.html#hygiene">Hygiène</a></li>
               <li><a href="formation-5.html#reflexes">Réflexes</a></li>
               <li><a href="formation-5.html#quiz">Quiz prévention TMS &rarr;</a></li>
-              <li><a href="formation.html">Formation guidée (quiz + attestation) &rarr;</a></li>
+              <li><a href="formation-guidee.html">Formation guidée (quiz + attestation) &rarr;</a></li>
             </ul>
           </div>
         </div>
@@ -846,5 +848,6 @@ html.tms-loading{overflow:hidden!important}
 <script src="app.js" defer></script>
 <script src="formation.js" defer></script>
 <script src="session.js" defer></script>
+<script src="retour.js" defer></script>
 </body>
 </html>

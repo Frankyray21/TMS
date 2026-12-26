@@ -347,7 +347,7 @@ document.querySelectorAll('.faccard').forEach(function(c){
   function closeK(){if(!cmdk.classList.contains('open'))return;cmdk.classList.remove('open');bgInert(false);unlockScroll();if(lastFocus)lastFocus.focus();}
   function pick(i){var it=filtered[i];if(!it)return;closeK();
     if(it.modal){openModal(it.modal);return;}
-    if(it.go&&it.go.charAt(0)!=='#'){window.location.href=it.go;return;}
+    if(it.go&&it.go.charAt(0)!=='#'){if(window.TMSRetour)TMSRetour.aller(it.go);else window.location.href=it.go;return;}
     var t=document.querySelector(it.go);if(t){t.scrollIntoView({behavior:RM?'auto':'smooth'});t.setAttribute('tabindex','-1');setTimeout(function(){t.focus({preventScroll:true});},RM?0:450);}}
   openBtn.addEventListener('click',openK);
   input.addEventListener('input',function(){render(input.value);});

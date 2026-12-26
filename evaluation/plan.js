@@ -84,7 +84,7 @@
     plus: function (n) { return "See " + n + " more measure" + (n > 1 ? "s" : ""); },
     ouvrirCarte: "Show the measures", suivante: "Next strain →",
     sigT: ["Worker's signature", "Supervisor's signature"],
-    sigOk: "OK", sigAnnuler: "Cancel", sigGrand: "Sign here with your finger.", finT: "✓ All done!",
+    sigOk: "OK", sigAnnuler: "Cancel", sigGrand: "Sign here with your finger.", sigPerdue: "Your signature is not kept yet. Close anyway?", sigQuitter: "Your signature is not saved yet. Leave anyway?", finT: "✓ All done!",
     sigEffacer: "Clear", sigLabel: function (q) { return q + ": signing area"; }, sigSigne: "✓ Signed",
     docPied: "Risk level calculated from the strains checked. Not a diagnosis. If you are in pain, report it to your supervisor.",
     partageTitre: "My MSD action plan",
@@ -156,7 +156,7 @@
     plus: function (n) { return "Voir " + n + " autre" + (n > 1 ? "s" : "") + " mesure" + (n > 1 ? "s" : ""); },
     ouvrirCarte: "Afficher les mesures", suivante: "Contrainte suivante →",
     sigT: ["Signature du travailleur", "Signature du superviseur"],
-    sigOk: "OK", sigAnnuler: "Annuler", sigGrand: "Signe ici avec ton doigt.", finT: "✓ C'est fait !",
+    sigOk: "OK", sigAnnuler: "Annuler", sigGrand: "Signe ici avec ton doigt.", sigPerdue: "Ta signature n'est pas encore gardée. Fermer quand même ?", sigQuitter: "Ta signature n'est pas encore enregistrée. Quitter quand même ?", finT: "✓ C'est fait !",
     sigEffacer: "Effacer", sigLabel: function (q) { return q + " : zone de signature"; }, sigSigne: "✓ Signé",
     docPied: "Niveau de risque calculé à partir des contraintes cochées. Ce n'est pas un diagnostic. Une douleur ? Signale-la à ton superviseur.",
     partageTitre: "Mon plan d'action TMS",
@@ -834,6 +834,8 @@
       var act = el("div", "pl-sigplein-act");
       var bRaz = el("button", "ev-btn", T.sigEffacer), bNon = el("button", "ev-btn", T.sigAnnuler), bOk = el("button", "ev-btn ev-btn-plein", T.sigOk);
       [bRaz, bNon, bOk].forEach(function (b) { b.type = "button"; act.appendChild(b); });
+      bNon.classList.add("pl-sigplein-non");   /* bouton Retour du téléphone (retour.js) : une question avant de perdre le tracé */
+      ov.addEventListener("tms:retour", function (e) { if (bx && !window.confirm(T.sigPerdue)) e.preventDefault(); });
       boite.appendChild(act); ov.appendChild(boite);
       var c2 = g.getContext("2d"), tr = false, bx = null;
       function q(e) { var r = g.getBoundingClientRect(); return { x: (e.clientX - r.left) * g.width / (r.width || 1), y: (e.clientY - r.top) * g.height / (r.height || 1) }; }
@@ -1599,6 +1601,20 @@
     });
   }
   var signaturesEnregistrees = null;   /* signatures parties avec le dernier plan enregistré */
+  /* Signature tracée, pas encore dans un plan enregistré : elle n'est que dans cette page. Une question avant de la quitter.
+     iPhone : le navigateur ne demande rien quand on quitte la page. La question vient avec le lien. */
+  var partir = false;
+  function signatureNonGardee() {
+    return !partir && signatures.some(function (sg, k) { return sg && !(signaturesEnregistrees && signaturesEnregistrees[k] === sg); });
+  }
+  window.addEventListener("beforeunload", function (e) { if (signatureNonGardee()) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("pageshow", function () { partir = false; });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || a.hasAttribute("download") || e.ctrlKey || e.metaKey || e.shiftKey || !/^http/.test(a.href) ||
+        a.href.split("#")[0] === location.href.split("#")[0] || !signatureNonGardee()) return;
+    if (window.confirm(T.sigQuitter)) partir = true; else { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   var effacements = 0;                 /* « J'ai fini » pendant la création du PDF : ce PDF est abandonné */
 
   function enregistrer() {
@@ -1866,7 +1882,7 @@
   /* Page rouverte telle quelle par le bouton Retour, ou restée derrière : elle n'a pas toujours été prévenue.
      Si l'appareil a changé de mains, elle se recharge et repart de ce qu'il garde, comme le site (session.js). */
   function reveil() {
-    if (cleSession() !== sessionVue && !(fileVolatile && aEnvoyer(lireFile()).length)) { location.reload(); return; }
+    if (cleSession() !== sessionVue && !(fileVolatile && aEnvoyer(lireFile()).length)) { signatures = [null, null]; location.reload(); return; }
     verifierInactivite();
   }
 

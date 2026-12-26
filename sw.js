@@ -46,6 +46,7 @@ const CORE = [
   "formation-attestation.js",
   "formation-parcours.css",
   "session.js",
+  "retour.js",
   "quiz-feedback.js",
   "interactif.html",
   "manifest.webmanifest",
@@ -123,7 +124,7 @@ const PAGES = ["./", "index.html", "index.en.html",
   "evaluation/", "evaluation/index.en.html", "evaluation/evaluation.css", "evaluation/evaluation.js", "evaluation/plan.js", "evaluation/plan-envoi.js", "evaluation/bilan.js", "evaluation/parcours.js", "echauffement.js",
   "evaluation/manifest.webmanifest", "evaluation/manifest.en.webmanifest",
   "interactif.html", "manifest.webmanifest", "manifest.en.webmanifest",
-  "styles.css", "app.js", "app.en.js", "formation.js", "diapos.js", "formation-guidee.js", "formation-guidee.en.js", "formation-attestation.js", "formation-parcours.css", "session.js", "quiz-feedback.js", "gsap.min.js", "hero-anim.js", "anatomy-hero-model.js"];
+  "styles.css", "app.js", "app.en.js", "formation.js", "diapos.js", "formation-guidee.js", "formation-guidee.en.js", "formation-attestation.js", "formation-parcours.css", "session.js", "retour.js", "quiz-feedback.js", "gsap.min.js", "hero-anim.js", "anatomy-hero-model.js"];
 
 /* « Télécharger hors ligne » (bouton du pied de page) : tout ce qui n'est pas préchargé
    d'office — vidéo et modèles 3D — en plus des pages et images, pour un usage sans réseau. */

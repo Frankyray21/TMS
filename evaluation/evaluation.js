@@ -18,13 +18,18 @@
   function partieDe(n) { var p = n && n.closest && n.closest("[data-part]"); p = p && p.getAttribute("data-part"); return p === "eval" || p === "info" || p === "accueil" ? p : null; }
   function poserMode(m, pousser) {
     if (!coquille || modeActuel() === m) return false;
+    var prof = m === "accueil" ? 0 : modeActuel() === "accueil" ? 1 : surAccueil() ? surAccueil() + 1 : 0;
     coquille.setAttribute("data-mode", m);
-    if (pousser) { try { history.pushState({ mode: m }, "", location.pathname + location.search + (ANCRE[m] ? "#" + ANCRE[m] : "")); } catch (e) {} }
+    if (pousser) { try { history.pushState({ mode: m, prof: prof }, "", location.pathname + location.search + (ANCRE[m] ? "#" + ANCRE[m] : "")); } catch (e) {} }
     /* les sections qui réapparaissent se remesurent (corps 3D, liaisons du schéma, compteurs) */
     try { window.dispatchEvent(new Event("resize")); window.dispatchEvent(new Event("scroll")); } catch (e) {}
     return true;
   }
+  /* Nombre d'écrans ouverts depuis l'accueil : « ← Accueil » y revient en reculant. Sinon Retour, depuis l'accueil,
+     rouvrirait la partie qu'on vient de fermer au lieu de quitter. 0 : l'app s'est ouverte directement dans une partie. */
+  function surAccueil() { return (history.state && history.state.prof) || 0; }
   function ouvrirPartie(m, pousser) {
+    if (m === "accueil" && pousser && surAccueil()) { history.go(-surAccueil()); return; }
     poserMode(m, pousser);
     window.scrollTo({ top: 0, behavior: "instant" });
     var t = m === "accueil" ? document.getElementById("accueil") : m === "eval" ? document.getElementById("evaluation") : document.getElementById("definition");

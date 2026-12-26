@@ -1057,7 +1057,48 @@
       window.TMSRequireIdentity(function () { go._ok = true; go(view, idx); go._ok = false; });
       return;
     }
-    state.view = view; if (idx != null) state.idx = idx; state.certVisible = state.certVisible && view === 'sommaire'; state.vientDeFinir = false; render(false, '#fgTitre'); }
+    if (view === 'viewer') {
+      var n = chemin.length;
+      if (state.view === 'viewer' && idx < state.idx) { if (chemin[n - 2] === idx) chemin.pop(); else chemin[n - 1] = idx; }   // « Précédent » : comme Retour
+      else if (chemin[n - 1] !== idx) chemin.push(idx);
+    } else chemin = signatureEnAttente() ? chemin.slice(0, chemin.indexOf('att') + 1) : [];
+    state.view = view; if (idx != null) state.idx = idx; state.certVisible = view === 'sommaire' && chemin[chemin.length - 1] === 'att'; state.vientDeFinir = false; render(false, '#fgTitre');
+    noterChemin();
+  }
+
+  /* ---------------- BOUTON RETOUR (retour.js) ----------------
+     chemin : ce qui est ouvert par-dessus le sommaire, dans l'ordre. Le numéro d'une étape, ou 'att' pour
+     l'attestation. Retour revient à la précédente, puis au sommaire, puis quitte la page. */
+  var chemin = [];
+  function noterChemin() { if (window.TMSRetour) window.TMSRetour.etapes(chemin); }
+  function revenir(liste) {
+    var haut = liste[liste.length - 1], att = haut === 'att', viewer = liste.length > 0 && !att, qui = window.TMSRequireIdentity;
+    if (viewer && (!(haut < steps().length) || (state.view !== 'viewer' && qui && qui.ok && !qui.ok()))) return false;   // « Avancer » vers une étape : il faut toujours savoir qui lit
+    if (att && !allModulesDone()) return false;
+    if (chemin.indexOf('att') >= 0 && liste.indexOf('att') < 0 && signatureEnAttente() && !quitterSignature()) return false;
+    var fermee = state.certVisible && !liste.length;
+    chemin = liste; state.view = viewer ? 'viewer' : 'sommaire'; if (viewer) state.idx = haut;
+    state.certVisible = att; state.vientDeFinir = false;
+    render(fermee, fermee ? '[data-act="getCert"]' : att ? '#attestation' : '#fgTitre');
+    if (att) montrerAttestation();
+    return true;
+  }
+  /* Signature tracée, pas encore transmise : elle n'est que dans cette page. Jamais perdue sans question. */
+  function signatureEnAttente() { return !!state.sigData && !attRecorded(); }
+  function quitterSignature() {
+    if (!window.confirm(attText('Ta signature n’est pas encore transmise. Fermer quand même et l’effacer ?', 'Your signature has not been sent yet. Close anyway and erase it?'))) return false;
+    resetAttestation(false);
+    return true;
+  }
+  function garderSignature() {
+    window.addEventListener('beforeunload', function (e) { if (signatureEnAttente()) { e.preventDefault(); e.returnValue = ''; } });
+    /* iPhone : le navigateur ne demande rien quand on quitte la page. La question vient avec le lien. */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || e.ctrlKey || e.metaKey || e.shiftKey || a.getAttribute('href').charAt(0) === '#' || !signatureEnAttente()) return;
+      if (!quitterSignature()) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  }
 
   function start() {
     go('viewer', resumeIndex());
@@ -1084,7 +1125,11 @@
      le temps de lire l'explication de sa dernière question. */
   function finishToAttestation() {
     state.vientDeFinir = false; state.finished = true; state.certVisible = true; state.view = 'sommaire';
+    chemin = ['att']; noterChemin();
     render(true, '#attestation');
+    montrerAttestation();
+  }
+  function montrerAttestation() {
     setTimeout(function () { var el = document.getElementById('attestation'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }, 90);
   }
   function pickSingle(qid, qi, oi) {
@@ -1330,6 +1375,8 @@
   function getCert() {
     if (!allModulesDone()) return;
     state.certVisible = true;
+    if (chemin.indexOf('att') < 0) chemin.push('att');
+    noterChemin();
     render(true); // garde la position (ne pas renvoyer en haut de page)
     setTimeout(function () { var el = document.getElementById('certDoc') || document.getElementById('attestation'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } }, 60);
   }
@@ -1710,6 +1757,8 @@
     window.addEventListener('pagehide', _tFlush);
     window.addEventListener('beforeunload', _tFlush);
     render();
+    if (window.TMSRetour) window.TMSRetour.suivre(revenir);
+    garderSignature();
     initAttestationEvents(); // Seule une attestation déjà signée et transmise par la personne part d'elle-même (attFile).
   }
   if (document.readyState !== 'loading') init();

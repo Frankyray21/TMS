@@ -59,9 +59,9 @@ Ouvre l'URL du Worker dans le navigateur (requête GET). Tu dois voir :
 ## Brancher le site
 
 Une fois l'URL connue, on renseigne la constante `ATTEST_ENDPOINT` en haut de
-**`formation.js`** (à la racine du dépôt) avec l'URL du Worker, puis on bumpe la
-version du Service Worker (`sw.js`). Tant que cette constante est vide, le site
-fonctionne normalement — il n'envoie simplement rien à Airtable.
+**`formation-guidee.js`** et de **`formation-guidee.en.js`** (à la racine du dépôt)
+avec l'URL du Worker. Seule la formation guidée envoie une attestation : l'ancien
+parcours (`formation.js`) n'envoie plus rien.
 
 ---
 

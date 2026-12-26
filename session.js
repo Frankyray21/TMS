@@ -807,19 +807,23 @@
     }
     function finishToFormation() {
       finish();
-      if (!isFormationGuidee()) { location.href = formationHref(); }
+      if (!isFormationGuidee()) { if (window.TMSRetour) window.TMSRetour.aller(formationHref()); else location.href = formationHref(); }
     }
     return { start: start, finish: finish };
   })();
   window.TMSTour = Tour;
   /* Formation : exige un travailleur choisi dans la liste avant de commencer.
      Déjà relié à un dossier → on continue tout de suite ; sinon panneau d'identification. */
-  window.TMSRequireIdentity = function (cb) {
+  function identifie() {
     var s = TMSSession.get();
-    if (s && s.name && (s.empId || s.manual || navigator.onLine === false)) { cb(); return; } /* hors ligne : nom tel quel accepté */
+    return !!(s && s.name && (s.empId || s.manual || navigator.onLine === false)); /* hors ligne : nom tel quel accepté */
+  }
+  window.TMSRequireIdentity = function (cb) {
+    if (identifie()) { cb(); return; }
     openPanel('gate');
     gateCb = cb;
   };
+  window.TMSRequireIdentity.ok = identifie;
 
   /* -------------------------------------------------------------------- init */
   function init() {
