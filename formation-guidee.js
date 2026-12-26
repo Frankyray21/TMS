@@ -83,8 +83,8 @@
           explain: "La fatigue ne se rattrape pas en une fois : elle se comporte comme une dette. Seul un sommeil suffisant et régulier la résorbe vraiment.", ref: "INSPQ, Dette de sommeil" },
         { q: "Après un quart de nuit, quels réflexes protègent réellement ton sommeil de jour ?", multi: true, answers: [0, 1, 3], options: ["Chambre noire, calme et fraîche", "Pas de caféine dans les 6 h avant de dormir", "Garder la télé allumée pour le bruit de fond", "Avertir l'entourage et couper les notifications", "Boire un café juste avant de te coucher"],
           explain: "Une chambre noire, calme et fraîche imite la nuit. Couper la caféine et les notifications protège ton sommeil. La télé allumée et le café juste avant le coupent en morceaux.", ref: "INSPQ, Sommeil et horaires atypiques" },
-        { q: "Avant un quart de nuit, une bonne sieste dure…", options: ["2 à 3 heures", "20 à 30 minutes", "Le plus longtemps possible"], answer: 1,
-          explain: "Une sieste de 20 à 30 min redonne de la vigilance. Plus longue, elle mène au sommeil profond, et le réveil est pénible.", ref: "INSPQ, Sieste et vigilance" },
+        { q: "Pendant un quart de nuit, à la pause, une bonne sieste dure…", options: ["Une heure", "20 à 30 minutes", "Le plus longtemps possible"], answer: 1,
+          explain: "Une sieste de 20 à 30 min redonne de la vigilance. Après une heure, tu es en plein sommeil profond : le réveil est pénible et tu restes au ralenti. L'après-midi d'avant une nuit, une sieste plus longue aide aussi, si tu as le temps de bien te réveiller.", ref: "INSPQ, Sieste et vigilance" },
         { q: "Au réveil, pour relancer rapidement ta vigilance, le mieux est de…", options: ["Rester dans le noir encore un moment", "T'exposer à une lumière vive", "Refaire une courte sieste"], answer: 1,
           explain: "La lumière vive dit à ton corps qu'il est temps d'être éveillé. Rester dans le noir garde la somnolence.", ref: "INSPQ, Lumière et rythme circadien" }
       ] },
@@ -184,7 +184,7 @@
     { title: 'Chambre noire et fraîche', text: "Rideaux opaques, bouchons, masque. Le noir imite la nuit.", icon: '<path d="M20 13.4A7 7 0 1 1 10.6 4a5.5 5.5 0 0 0 9.4 9.4z"/><path d="M18 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L16 5.5l1.5-.5z"/>' },
     { title: 'Routine fixe', text: "Fais toujours les mêmes gestes avant de dormir, même le matin.", icon: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/><path d="M3 12a9 9 0 0 0 3 6.7"/><path d="M3 20v-4h4"/>' },
     { title: 'Pas de café trop tard', text: "Pas de café dans les 6 h avant de dormir.", icon: '<path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><line x1="6" y1="3" x2="6" y2="5"/><line x1="10" y1="3" x2="10" y2="5"/><line x1="14" y1="3" x2="14" y2="5"/>' },
-    { title: 'Courte sieste', text: "Dors 20 à 30 min avant un quart de nuit.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
+    { title: 'La bonne sieste', text: "À la pause ou juste avant le quart : 20 à 30 min. L'après-midi d'avant une nuit, une sieste plus longue aide aussi, si tu as le temps de bien te réveiller.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
     { title: 'Lumière au réveil', text: "Mets-toi à la lumière vive : ça te réveille.", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
     { title: 'Protège ton sommeil', text: "Avertis ton entourage. Coupe les notifications.", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' }
   ];

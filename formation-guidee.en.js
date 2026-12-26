@@ -83,8 +83,8 @@
           explain: "Fatigue can't be made up all at once: it behaves like a debt. Only enough regular sleep truly clears it.", ref: "INSPQ, Sleep debt" },
         { q: "After a night shift, which habits really protect your daytime sleep?", multi: true, answers: [0, 1, 3], options: ["A dark, quiet, cool room", "No caffeine in the 6 h before sleep", "Keeping the TV on for background noise", "Letting those around you know and turning off notifications", "Having a coffee right before going to bed"],
           explain: "A dark, quiet, cool room feels like night. Cutting caffeine and notifications protects your sleep. The TV on and a coffee right before bed break it up.", ref: "INSPQ, Sleep and atypical schedules" },
-        { q: "Before a night shift, a good nap lasts…", options: ["2 to 3 hours", "20 to 30 minutes", "As long as possible"], answer: 1,
-          explain: "A nap of 20 to 30 min brings back your alertness. A longer one leads to deep sleep, and waking up is hard.", ref: "INSPQ, Napping and alertness" },
+        { q: "During a night shift, at break time, a good nap lasts…", options: ["One hour", "20 to 30 minutes", "As long as possible"], answer: 1,
+          explain: "A nap of 20 to 30 min brings back your alertness. After one hour, you are in deep sleep: waking up is hard and you stay slow for a while. In the afternoon before a night shift, a longer nap helps too, if you have time to wake up fully.", ref: "INSPQ, Napping and alertness" },
         { q: "When you wake up, to quickly boost your alertness, it's best to…", options: ["Stay in the dark for a while longer", "Expose yourself to bright light", "Take another short nap"], answer: 1,
           explain: "Bright light tells your body it is time to be awake. Staying in the dark keeps you drowsy.", ref: "INSPQ, Light and the circadian rhythm" }
       ] },
@@ -185,7 +185,7 @@
     { title: 'Dark, cool room', text: "Blackout curtains, earplugs, a mask. Darkness mimics night.", icon: '<path d="M20 13.4A7 7 0 1 1 10.6 4a5.5 5.5 0 0 0 9.4 9.4z"/><path d="M18 3.5l.5 1.5 1.5.5-1.5.5-.5 1.5-.5-1.5L16 5.5l1.5-.5z"/>' },
     { title: 'Fixed routine', text: "Always do the same things before sleep, even in the morning.", icon: '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/><path d="M3 12a9 9 0 0 0 3 6.7"/><path d="M3 20v-4h4"/>' },
     { title: 'No coffee too late', text: "No coffee in the 6 h before you sleep.", icon: '<path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h15v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><line x1="6" y1="3" x2="6" y2="5"/><line x1="10" y1="3" x2="10" y2="5"/><line x1="14" y1="3" x2="14" y2="5"/>' },
-    { title: 'Short nap', text: "Sleep 20 to 30 min before a night shift.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
+    { title: 'A good nap', text: "At break time or right before the shift: 20 to 30 min. In the afternoon before a night shift, a longer nap helps too, if you have time to wake up fully.", icon: '<path d="M2 18v-5a2 2 0 0 1 2-2h11a4 4 0 0 1 4 4v3"/><path d="M2 14h17M2 18h20"/><circle cx="7" cy="9" r="1.6"/>' },
     { title: 'Light on waking', text: "Get into bright light: it wakes you up.", icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
     { title: 'Protect your sleep', text: "Let those around you know. Turn off notifications.", icon: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>' }
   ];
