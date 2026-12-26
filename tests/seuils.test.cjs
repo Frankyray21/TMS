@@ -90,6 +90,17 @@ test("échelle de l'effort : plus aucune trace des trois anciennes zones", () =>
   for (const f of EN) assert.match(lire(f), /id="bdZone">Green zone · sustainable effort</, f);
 });
 
+/* Les mots du site sont décalés de la CR-10 qu'emploie l'INSPQ (guide 2796 : 3 modéré, 5 élevé, 7 très élevé ; ici
+   4 modéré, 5 moyen, 7 dur). Sous le seul nom « échelle de Borg », on comparait son chiffre à une grille faite pour l'autre. */
+test("échelle de l'effort : « adaptée de Borg » là où elle est présentée", () => {
+  const fenetre = f => (lire(f).match(/class="borg-modal-titre">[^<]+<span>· ([^<]+)<\/span>/) || [])[1];
+  for (const f of FR) assert.equal(fenetre(f), "(adaptée de Borg)", f);
+  for (const f of EN) assert.equal(fenetre(f), "(adapted from Borg)", f);
+  assert.match(lire("formation-guidee.js"), /Échelle de l\\'effort perçu <span[^>]*>\(adaptée de Borg\)</);
+  assert.match(lire("formation-guidee.en.js"), /Perceived exertion scale <span[^>]*>\(adapted from Borg\)</);
+  for (const f of PUBLIES) assert.doesNotMatch(lire(f), /aussi appelée échelle de Borg|also called the Borg scale/, f);
+});
+
 /* Choix 12 : deux facteurs forts (14 sur 100), vibrations et froid (7) ou une douleur seule (7) donnaient « Risque faible ».
    Le vrai calcul et le vrai bilan sont rejoués pour chaque couple de cases. */
 const { evaluation } = require("./evaluation-simulee.cjs");
