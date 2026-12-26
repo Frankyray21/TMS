@@ -52,3 +52,9 @@ L'ancien parcours (`formation.html`, `formation-2` à `-5`) reste accessible, ho
 plan du site. Il ne délivre plus d'attestation et renvoie vers la formation guidée.
 Ses validations restent sur l'appareil ; elles ne sont pas transférées vers les quiz
 de la formation guidée (`tests/formation-classique.test.cjs`).
+
+Le bouton Retour du téléphone passe par `retour.js`, chargé par les pages qui ont une
+fenêtre : il ferme la fenêtre du dessus, puis revient à la notion d'avant, puis au
+sommaire, puis quitte. Une nouvelle fenêtre s'ajoute à sa liste `FENETRES`
+(`tests/retour.test.cjs`, avec un historique simulé). À essayer aussi dans un vrai
+navigateur : deux Retour rapides, puis Avancer.
