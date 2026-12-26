@@ -90,15 +90,15 @@ for (const langue of ['fr', 'en']) {
   test(langue + ' : la « Référence » de chaque question est un vrai document, ou la leçon qui y répond', () => {
     const lecons = new Function(bloc(GUIDEE[langue], 'var LECON_DU_QUIZ = {', '\n  };') + 'return LECON_DU_QUIZ;')();
     const cites = new Set(), docs = DOCUMENTS[langue];
+    const titre = n => langue === 'fr' ? `leçon « ${n.title} »` : `lesson “${n.title}”`;
+    const tous = modules(GUIDEE[langue]), existantes = tous.flatMap(m => m.notions.map(titre));
     let nb = 0, seules = 0;
-    for (const m of modules(GUIDEE[langue])) m.quiz.forEach((q, i) => {
-      const ou = m.num + ', question ' + (i + 1) + ' : ' + q.ref, morceaux = q.ref.split(/ ?; /);
-      const lecon = m.notions.find(n => n.id === lecons[m.id][i]).title;
-      for (const r of morceaux) {
-        if (docs[r]) { cites.add(r); continue; }
-        /* même leçon que le bouton « À revoir » à la fin du quiz */
-        assert.equal(r, langue === 'fr' ? `leçon « ${lecon} »` : `lesson “${lecon}”`, ou);
-      }
+    for (const m of tous) m.quiz.forEach((q, i) => {
+      const ou = m.num + ', question ' + (i + 1) + ' : ' + q.ref, morceaux = q.ref.split(/ ?; /), citees = morceaux.filter(r => !docs[r]);
+      morceaux.filter(r => docs[r]).forEach(r => cites.add(r));
+      for (const r of citees) assert.ok(existantes.includes(r), ou);
+      /* la première leçon citée est celle du bouton « À revoir » à la fin du quiz */
+      if (citees.length) assert.equal(citees[0], titre(m.notions.find(n => n.id === lecons[m.id][i])), ou);
       assert.ok(q.ref.length <= 120, ou + ' : trop long pour un téléphone');
       if (!morceaux.some(r => docs[r])) seules++;
       nb++;
