@@ -24,6 +24,7 @@
   var enRoute = null;     // déplacement demandé par ce script, pas encore arrivé
   var minuterie = 0, remettre = false;
   var ensuite = '';       // page à ouvrir quand ce déplacement est arrivé
+  var depart = 0;         // la page s'en va : on attend le serveur jusqu'à cette heure-là
 
   /* Ce que dit une entrée : { e: étapes, f: nombre de fenêtres, y: défilement au moment d'ouvrir }.
      Le reste de l'état appartient à la page (l'autoévaluation y note sa partie). */
@@ -66,7 +67,9 @@
     var n = voulue(), m = marque();
     if (!m) { ecrire(etapes.length); m = marque(); if (!m) return; }
     var ici = hauteur(m);
-    if (ici > n) { aller(n - ici); return; }
+    /* Reculer annule un changement de page tant que le serveur n'a pas répondu. La personne qui ouvre et referme le menu en
+       attendant resterait là. L'entrée en trop attend : elle s'efface quand on revient, ou plus tard si la page est restée. */
+    if (ici > n) { if (Date.now() < depart) planifier(1000); else aller(n - ici); return; }
     if (!memes(m.e, etapes.slice(0, ici)) || (ici < n && fenetres.length)) ecrire(ici);
     if (fenetres.length) defilement();   // avant d'empiler : l'entrée de dessous garde ce réglage
     while (ici < n) ecrire(++ici, true);
@@ -81,6 +84,7 @@
 
   window.addEventListener('popstate', function () {
     var m = marque();
+    depart = 0;   // un déplacement est arrivé : le changement de page qui attendait est annulé
     if (enRoute) {
       var arrive = m && hauteur(m) === enRoute.vers;
       clearTimeout(enRoute.garde); enRoute = null;
@@ -113,20 +117,25 @@
      On recule d'abord, on change de page ensuite. Jamais les deux à la fois : tant que le serveur n'a pas
      répondu, un recul annule le changement de page, et le lien touché ne mène nulle part. */
   function enTrop() { regarder(); var m = marque(); return !!enRoute || (!!m && hauteur(m) > voulue()); }
-  function partir(url) { ensuite = url; accorder(); }
-  function repartir() { var url = ensuite; ensuite = ''; if (url) location.href = url; return !!url; }
+  function partir(url) { ensuite = url; depart = 0; accorder(); }
+  function repartir() { var url = ensuite; ensuite = ''; if (url) quitter(url); return !!url; }
+  function quitter(url) { attendre(); location.href = url; }
+  function attendre() { depart = Date.now() + 20000; }
+  window.addEventListener('beforeunload', attendre);   // tout le reste : page rechargée, « location.href » d'un autre script
   window.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (a && !e.defaultPrevented && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) &&
-        (!a.target || a.target === '_self') && !a.hasAttribute('download') && a.origin === location.origin && enTrop()) {
+    var a = e.target.closest && e.target.closest('a[href]'), ici = location.href.split('#')[0] + '#';
+    var suivi = a && !e.defaultPrevented && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) &&
+      (!a.target || a.target === '_self') && !a.hasAttribute('download') && /^http/.test(a.href);
+    if (suivi && a.origin === location.origin && enTrop()) {
       e.preventDefault();
-      if (!enRoute && a.href.indexOf(location.href.split('#')[0] + '#') === 0) location.replace(a.href);   // « #section » : tout de suite, à la place de l'entrée
+      if (!enRoute && a.href.indexOf(ici) === 0) location.replace(a.href);   // « #section » : tout de suite, à la place de l'entrée
       else partir(a.href);
       return;
     }
+    if (suivi && a.href.indexOf(ici) !== 0) attendre();   // iPhone : il n'a pas « beforeunload »
     if (!minuterie) planifier(60);
   });
-  window.addEventListener('pageshow', function (e) { if (e.persisted) { if (enRoute) clearTimeout(enRoute.garde); enRoute = null; ensuite = ''; regarder(); accorder(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { if (enRoute) clearTimeout(enRoute.garde); enRoute = null; ensuite = ''; depart = 0; regarder(); accorder(); } });
 
   new MutationObserver(function () {
     var avant = fenetres; regarder();
@@ -139,7 +148,7 @@
     etapes: function (liste) { etapes = liste.slice(); regarder(); accorder(); },
     suivre: function (f) { suiveur = f; defilement(); },
     /* Changer de page par le code, juste après avoir fermé une fenêtre. Un « location.href » tout court serait annulé par le retour en arrière. */
-    aller: function (url) { if (enTrop()) partir(url); else location.href = url; }
+    aller: function (url) { if (enTrop()) partir(url); else quitter(url); }
   };
 
   /* Page rechargée, ou retrouvée par Retour : rien n'est ouvert, on efface les entrées des fenêtres et des étapes d'avant. */

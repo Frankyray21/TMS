@@ -44,7 +44,7 @@ function brancher(contexte, window, executer) {
   Object.assign(contexte, { history: h.objet, MutationObserver: class { constructor(f) { observateur = f; } observe() {} }, setTimeout: (f, ms) => { minuteries.push({ f, ms: ms || 0 }); return minuteries.length; }, clearTimeout: i => { if (minuteries[i - 1]) minuteries[i - 1].f = null; } });
   Object.assign(window, { history: h.objet, MutationObserver: contexte.MutationObserver, pageYOffset: 0, setTimeout: contexte.setTimeout, clearTimeout: contexte.clearTimeout });
   executer('retour.js');
-  const calme = () => { for (let i = 0; i < 6; i++) { h.passer(); minuteries.filter(m => m.f && m.ms < 1000).forEach(m => { const f = m.f; m.f = null; f(); }); } h.passer(); };
+  const calme = (jusque = 1000) => { for (let i = 0; i < 6; i++) { h.passer(); minuteries.filter(m => m.f && m.ms < jusque).forEach(m => { const f = m.f; m.f = null; f(); }); } h.passer(); };
   const minuterie = () => minuteries.filter(m => m.f && m.ms < 1000).forEach(m => { const f = m.f; m.f = null; f(); });   // le temps passe, aucun déplacement n'arrive
   return Object.assign(h, { ecoutes, remarquer: () => observateur(), calme, minuterie, retour(n = 1) { for (let i = 0; i < n; i++) h.objet.back(); calme(); }, avancer() { h.objet.forward(); calme(); } });
 }
@@ -195,6 +195,31 @@ test('lien suivi depuis une fenêtre qui se ferme : la page s\'ouvre même si le
   /* rien n'est ouvert : tout de suite */
   h.objet.go(0); h.calme(); w.TMSRetour.aller('partie-5.html'); assert.equal(h.vers(), 'partie-5.html');
   h.calme(); assert.equal(h.vers(), 'partie-5.html');
+});
+
+test('le serveur met du temps à répondre : une fenêtre ouverte puis fermée en attendant n\'annule pas le changement de page', () => {
+  const suivi = 'https://exemple.test/TMS/partie-3.html', autre = 'https://exemple.test/TMS/partie-4.html';
+  /* touche un lien ; si la page ne s'en occupe pas, le navigateur le suit lui-même */
+  const toucher = (w, href) => { const e = { type: 'click', button: 0, target: { closest: () => ({ href, origin: 'https://exemple.test', target: '', hasAttribute: () => false }) }, preventDefault() { this.retenu = true; } }; w.dispatchEvent(e); if (!e.retenu) w.location.href = href; };
+  const departs = {
+    'lien de la page (iPhone : pas de « beforeunload »)': ({ w }) => toucher(w, suivi),
+    'lien du menu': ({ w, h, fiche }) => { fiche.ouvrir(); fiche.f.classList.remove('open'); h.remarquer(); toucher(w, suivi); h.calme(); },
+    'recherche, visite guidée': ({ w }) => w.TMSRetour.aller(suivi),
+    'page rechargée, ou changée par un autre script': ({ w }) => { w.dispatchEvent({ type: 'beforeunload' }); w.location.href = suivi; }
+  };
+  for (const [nom, partir] of Object.entries(departs)) {
+    const o = avecFenetres(), { w, h, p, fiche } = o;
+    partir(o); assert.equal(h.vers(), suivi, nom);
+    for (let i = 0; i < 2; i++) { fiche.ouvrir(); fiche.croix(); h.calme(); assert.equal(h.vers(), suivi, nom + ' : la page demandée arrive toujours'); }
+    assert.deepEqual(h.entrees(), ['|0', '|1'], nom + ' : une seule entrée en trop');
+    toucher(w, autre); h.calme(); assert.equal(h.vers(), autre, nom + ' : un autre lien prend la place du premier'); assert.equal(h.objet.state.tms.f, 0);
+    /* la page est gardée telle quelle par le navigateur : au retour, l'entrée en trop s'efface */
+    fiche.ouvrir(); fiche.croix(); h.calme(); assert.equal(h.vers(), autre);
+    w.dispatchEvent({ type: 'pageshow', persisted: true }); h.calme(); assert.equal(h.objet.state.tms.f, 0); h.retour(); assert.equal(h.depart, true, nom + ' : un seul Retour quitte');
+    /* rien n'est venu (« Rester sur la page », fichier enregistré) : l'entrée s'efface plus tard, sans rien toucher */
+    const b = avecFenetres(); partir(b); b.fiche.ouvrir(); b.fiche.croix(); b.h.calme(1001); assert.equal(b.h.objet.state.tms.f, 1);
+    b.p.horloge.t += 21000; b.h.calme(1001); assert.equal(b.h.objet.state.tms.f, 0, nom); b.h.retour(); assert.equal(b.h.depart, true);
+  }
 });
 
 test('lien « #section » : rien ne se ferme, Retour y revient ; l\'état posé par la page est gardé', () => {
