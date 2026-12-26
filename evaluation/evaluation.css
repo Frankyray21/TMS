@@ -358,11 +358,6 @@
 .bl-chrono-tx{display:flex;flex-direction:column;min-width:0}
 .bl-chrono-tx strong{font-size:1.25rem;font-weight:500;line-height:1.2}
 .bl-chrono-tx span{font-size:.88rem;color:#e5e7eb}
-.bl-chrono-axe{position:relative;display:flex;justify-content:space-between;margin:1.2rem .3rem 0;padding-top:1rem;font-weight:800;font-size:.85rem;color:#fff}
-.bl-chrono-axe::before{content:'';position:absolute;left:0;right:0;top:3px;height:3px;border-radius:3px;background:var(--brand)}
-.bl-chrono-axe span{position:relative}
-.bl-chrono-axe span::before{content:'';position:absolute;left:50%;top:-1rem;width:10px;height:10px;margin:-3.5px 0 0 -5px;border-radius:50%;background:var(--brand)}
-.bl-chrono-axe-l{margin:.3rem 0 0;text-align:center;font-size:.85rem;color:var(--muted)}
 .bl-chrono-bas{display:grid;gap:1.4rem;margin-top:1rem;align-items:center}
 .bl-chrono-points{margin:0;padding-left:1.2rem;display:grid;gap:.45rem;color:#fff;line-height:1.45}
 .bl-chrono-retenir{position:relative;border:2px solid var(--brand);border-radius:16px;padding:1.3rem 1rem 1rem}
@@ -379,11 +374,9 @@
   .bl-chrono-bas{grid-template-columns:1.3fr 1fr}
 }
 .sim-bilan .bl-postures{margin:.9rem 0;padding:0}
-.bl-postures-cadre{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:#000;-webkit-overflow-scrolling:touch}
-.bl-postures-cadre:focus-visible{outline:2px solid var(--accent-l);outline-offset:2px}
-.bl-postures-cadre img{display:block;width:100%;min-width:640px;height:auto}
-.bl-postures-aide{display:none;margin:.35rem 0 0;font-size:.8rem;color:var(--muted);text-align:center}
-@media (max-width:760px){.bl-postures-aide{display:block}}
+.bl-postures .dp{margin-top:0}
+.bl-charge{display:grid;gap:.35rem}
+.bl-charge-n{margin:0;font-size:.88rem;color:var(--dim)}
 .bl-sous{font-family:var(--font-display);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:.9rem 0 .45rem}
 .bl-priorites,.bl-lies{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;counter-reset:prio}
 .bl-prio,.bl-lie{--fam:#7cc3e8;display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;align-items:center;width:100%;min-height:52px;text-align:left;padding:.55rem .8rem;border-radius:12px;border:1px solid var(--border);background:rgba(10,14,23,.55);color:var(--text);font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
@@ -456,7 +449,7 @@ body.a-suite .totop{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
 .ev-debut-cta{margin:.2rem 0 1.4rem;max-width:420px}
 #evaluation,.ev-plan,.ev-corps,.ev-facteurs{scroll-margin-top:118px}
 .ev-main .sim-page .sim-bilan{scroll-margin-top:124px}
-.pl-facteur{scroll-margin-top:130px}
+.pl-facteur,.pl-ident{scroll-margin-top:130px}
 #form-sim{scroll-margin-top:130px}
 .bl-zone-puce,#sim-voir-bilan,.sim-boutons #sim-raz{min-height:44px}
 /* bilan court : diapos repliées */
@@ -634,23 +627,24 @@ details.ev-comment>ol{padding:0 1.2rem 1rem 2.5rem}
 .pl-aide-c p{margin:0}.pl-aide-c p+p{margin-top:.4rem}.pl-aide-c strong{color:#fff}
 
 /* lien discret vers l'APK Android (pied de page) */
-/* v2.62 : mini-cadran du niveau de risque, collé sous l'en-tête pendant le défilement */
-.mini-risque{position:fixed;left:50%;transform:translateX(-50%);z-index:158;display:inline-flex;align-items:center;gap:.45rem;
-  padding:.28rem .8rem .28rem .55rem;border-radius:50px;background:rgba(11,16,27,.96);border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 6px 18px rgba(0,0,0,.45);color:var(--text);font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;max-width:calc(100vw - 1.5rem)}
+/* v2.62 : mini-cadran du niveau de risque pendant le défilement. Dans l'en-tête, à côté du titre ; il prend la place
+   du titre quand l'écran est étroit. Il ne couvre donc jamais la liste, et l'en-tête garde sa hauteur (44 px au plus). */
+.mini-risque{flex:1 1 0;min-width:0;max-width:max-content;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;
+  padding:.15rem .8rem .15rem .55rem;border-radius:50px;background:rgba(11,16,27,.96);border:1px solid rgba(255,255,255,.14);
+  color:var(--text);font-family:inherit;font-size:.8rem;font-weight:700;line-height:1.1;text-align:left;cursor:pointer}
 .mini-risque[hidden]{display:none}
 .mini-risque svg{width:34px;height:20px;flex-shrink:0}
 .mini-risque .mr-score{font-family:'Barlow Condensed',sans-serif;font-size:1.15rem;font-weight:800;line-height:1}
-.mini-risque .mr-txt{overflow:hidden;text-overflow:ellipsis}
+.mini-risque .mr-txt{min-width:0}
 @media print{.mini-risque{display:none!important}}
-.ev-body.mini-risque-on .pwa-toast{top:calc(166px + env(safe-area-inset-top))}
 /* v2.64 : mini-cadran plus gros sur tablette et ordi (téléphone inchangé) */
-@media (min-width:660px){
-  .mini-risque{gap:.7rem;padding:.45rem 1.25rem .45rem .85rem;font-size:1.05rem;border-width:1.5px}
-  .mini-risque svg{width:62px;height:37px}
+@media (min-width:660px) and (min-height:501px){
+  .mini-risque{gap:.65rem;padding:.1rem 1.1rem .1rem .75rem;font-size:1.05rem;border-width:1.5px}
+  .mini-risque svg{width:58px;height:34px}
   .mini-risque .mr-score{font-size:1.9rem}
 }
-@media (min-width:660px){.ev-body.mini-risque-on .pwa-toast{top:calc(196px + env(safe-area-inset-top))}}
+@media (max-width:999px) and (min-height:501px),(max-width:559px){.mini-risque-on .ev-nom{display:none}}
+@media (max-width:340px){.mini-risque svg{display:none}}
 
 /* v2.69 : routine d'échauffement de François (echauffement.js) : repliée sous la mesure du plan et dans les fiches */
 .ech-details{margin:.1rem .6rem .55rem 2.55rem}
@@ -737,3 +731,22 @@ html.pdfv-ouvert,html.pdfv-ouvert body{overflow:hidden}
 
 /* Clavier : la barre fixe du bas ne cache jamais l'élément qui a le focus. */
 html{scroll-padding-bottom:110px}
+
+/* Téléphone couché : l'écran est bas. En haut, seuls les étapes et le niveau restent collés, sur une ligne (la première
+   rangée de l'en-tête défile avec la page) ; en bas, le bouton est moins haut. La liste garde plus de la moitié de l'écran. */
+@media (max-height:500px) and (min-width:560px){
+  .ev-bar{top:calc(env(safe-area-inset-top,0px) - var(--ev-rangee,0px));row-gap:.2rem;padding-bottom:.15rem}
+  .ev-bar:has(:focus-visible){top:0}   /* au clavier, l'élément visé dans la première rangée reste visible */
+  .ev-bar::before{content:'';order:8;flex:0 0 100%;height:0}   /* les étapes commencent toujours une ligne neuve */
+  .ev-pas{flex:1 1 0;min-width:0;margin:0}
+  .ev-pas ol{grid-template-columns:1.4fr 1fr 1fr;gap:.2rem}
+  .ev-pas-b{font-size:.8rem;gap:.28rem;letter-spacing:.02em;padding:.2rem .15rem}
+  .mini-risque{order:10;flex:0 1 auto}
+  .ev-suite{padding-top:.3rem;padding-bottom:calc(.3rem + env(safe-area-inset-bottom))}
+  .ev-suite-b{min-height:44px;padding:.3rem 1.1rem;font-size:.95rem}
+  #evaluation,.ev-plan,.ev-corps,.ev-facteurs,.bl-suite,.ev-rien-c,.pl-facteur,.pl-ident,#form-sim,.bl-panneau,.bl .sb-conseil,.ev-main .sim-page .sim-bilan{scroll-margin-top:2.4rem}
+  html{scroll-padding-bottom:3.8rem}
+  .ev-body .pwa-toast{top:calc(3.4rem + env(safe-area-inset-top))}
+  .ev-body .pwa-install{bottom:calc(4.2rem + env(safe-area-inset-bottom))}
+  .ev-body .sess-alerte{bottom:calc(3.9rem + env(safe-area-inset-bottom))}
+}

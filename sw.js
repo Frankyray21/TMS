@@ -66,6 +66,7 @@ const CORE = [
   "images/icon-512.png",
   "images/icon-maskable-512.png",
   "images/info_micro_ab.jpg",
+  "images/info_micro_ab_en.jpg",
   "images/logo_roger.png",
   "images/og.jpg",
   /* dessins sans mots des diapos (diapos.js) */
@@ -87,9 +88,13 @@ const CORE = [
   "images/position-doigts.webp",
   "images/moyens-controle.svg",
   "images/sd_circulation.jpg",
+  "images/sd_circulation_en.jpg",
   "images/sd_compression.jpg",
+  "images/sd_compression_en.jpg",
   "images/sd_tubes_dynamique.jpg",
+  "images/sd_tubes_dynamique_en.jpg",
   "images/sd_tubes_statique.jpg",
+  "images/sd_tubes_statique_en.jpg",
   "images/tms_bursite.jpeg",
   "images/tms_carpien.jpeg",
   "images/tms_lombalgie.jpeg",
@@ -104,7 +109,6 @@ const CORE = [
   "images/zones_corps_en.webp",
   "images/hero-anatomy.webp",
   "images/hero-corps.webp",
-  "images/positions-contraignantes-angles.webp",
   "videos/preserver-son-corps-affiche.jpg"
 ];
 /* pages + manifeste : doivent rester frais a chaque deploiement */
@@ -128,19 +132,25 @@ const EXTRA = ["videos/preserver-son-corps.mp4",
   "vendor/draco/draco_decoder.js", "vendor/draco/draco_decoder.wasm", "vendor/draco/draco_wasm_wrapper.js"];
 const OFFLINE_ALL = Array.from(new Set(PAGES.concat(CORE, EXTRA)));
 
-/* Polices Google du site (même adresse dans toutes les pages). À la toute première visite, la page
-   n'est pas encore contrôlée par le service worker : sans préchargement, les polices ne seraient
-   jamais mises en cache, et l'app ouverte depuis le code QR perdrait sa typographie hors ligne. */
-const FONT_CSS = "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap";
+/* Polices Google du site : une adresse pour toutes les pages, une autre (avec l'italique) pour la formation
+   guidée. À la toute première visite, la page n'est pas encore contrôlée par le service worker : sans
+   préchargement, les polices ne seraient jamais mises en cache, et l'app ouverte depuis le code QR perdrait
+   sa typographie hors ligne. */
+const FONT_CSS = [
+  "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap",
+  "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@600;700;800&display=swap"];
 async function precacheFonts(cache) {
-  try {
-    const res = await fetch(FONT_CSS, { mode: "cors" });
-    if (!res.ok) return;
-    const css = await res.clone().text();
-    await cache.put(FONT_CSS, res);
-    const files = Array.from(new Set(css.match(/https:\/\/fonts\.gstatic\.com\/[^)'"\s]+/g) || []));
-    await Promise.allSettled(files.map((u) => cache.add(new Request(u, { mode: "cors" }))));
-  } catch (_) { /* hors ligne à l'installation : les polices se mettront en cache au fil des visites */ }
+  for (const adresse of FONT_CSS) {
+    try {
+      if (await cache.match(adresse, { ignoreVary: true })) continue;
+      const res = await fetch(adresse, { mode: "cors" });
+      if (!res.ok) continue;
+      const css = await res.clone().text();
+      const files = Array.from(new Set(css.match(/https:\/\/fonts\.gstatic\.com\/[^)'"\s]+/g) || []));
+      await Promise.all(files.map(async (u) => (await cache.match(u, { ignoreVary: true })) || cache.add(new Request(u, { mode: "cors" }))));
+      await cache.put(adresse, res);   /* en dernier : une feuille gardée a toutes ses polices */
+    } catch (_) { /* hors ligne à l'installation : les polices se mettront en cache au fil des visites */ }
+  }
 }
 
 /* Mise à jour sur un réseau faible : ce qui n'a pas pu être retéléchargé (jsPDF, corps 3D, images) et les
@@ -165,32 +175,105 @@ async function reprendreAnciens(cache, anciens) {
       break;
     }
   }
-  const css = await caches.match(FONT_CSS, { ignoreVary: true });
-  if (css && !(await cache.match(FONT_CSS, { ignoreVary: true }))) {
+  if (await policesManquantes(cache)) {
     for (const nom of anciens) {
       const c = await caches.open(nom);
-      for (const r of await c.keys()) if (/^https:\/\/fonts\./.test(r.url)) await cache.put(r, await c.match(r, { ignoreVary: true }));
+      for (const r of await c.keys()) if (/^https:\/\/fonts\./.test(r.url) && !(await cache.match(r, { ignoreVary: true }))) await cache.put(r, await c.match(r, { ignoreVary: true }));
     }
   }
 }
+async function policesManquantes(cache) {
+  for (const u of FONT_CSS) if (!(await cache.match(u, { ignoreVary: true }))) return true;
+  return false;
+}
 
-/* Réseau présent mais muet (wifi du chantier sans internet) : passé ce délai, on sert la copie de l'appareil. */
-const DELAI_RESEAU = 5000;
+/* Réseau présent mais muet (wifi du chantier sans Internet) : passé DELAI_RESEAU, on sert la copie de l'appareil,
+   et on retient le silence : les pages suivantes viennent tout de suite de la copie, sans attendre. Chaque page
+   ouverte fait alors un petit essai en arrière-plan ; dès que le réseau répond vite, on revient au réseau d'abord.
+   Une nouvelle version ne dépend pas de ce fichier-ci : le navigateur relit sw.js lui-même à chaque page, et
+   l'installation prend tout au réseau, d'un bloc. */
+const DELAI_RESEAU = 3000, DELAI_SANS_COPIE = 5000, DELAI_ESSAI = 2000, REPONSE_LENTE = 1000;
 function avecDelai(promesse, ms) {
   return Promise.race([promesse, new Promise((_, ko) => setTimeout(() => ko(new Error("délai")), ms))]);
 }
-/* Réseau d'abord ; la copie si le réseau échoue ou se tait. Sans copie, on attend le réseau jusqu'au bout. */
-async function reseauPuisCache(e, enCache) {
-  const net = fetch(e.request).then((r) => {
-    if (r && r.ok) { /* ne pas écraser une copie saine du cache par une page d'erreur */
-      const copie = r.clone();
-      e.waitUntil(caches.open(VERSION).then((c) => c.put(e.request, copie)).catch(() => {}));
+/* Par hôte : le site d'un côté, les polices Google de l'autre. Noté aussi dans le cache, parce que le navigateur
+   arrête le service worker après quelques secondes sans travail. */
+const SITE = new URL(self.location.href).hostname, muets = {};
+const marqueMuet = (hote) => "reseau-muet/" + hote;
+async function estMuet(hote) {
+  if (!(hote in muets)) { const m = !!(await caches.match(marqueMuet(hote)).catch(() => 0)); if (!(hote in muets)) muets[hote] = m; }
+  return muets[hote];
+}
+async function noterReseau(hote, muet) {
+  if (muets[hote] === muet) return;
+  muets[hote] = muet;
+  try {
+    const c = await caches.open(VERSION);
+    if (muet) await c.put(marqueMuet(hote), new Response("")); else await c.delete(marqueMuet(hote));
+  } catch (_) { /* stockage plein : le silence n'est retenu qu'en mémoire */ }
+}
+async function essayerReseau() {
+  const essai = new AbortController(), fin = setTimeout(() => essai.abort(), DELAI_ESSAI);
+  try { if ((await fetch("./", { method: "HEAD", cache: "no-store", signal: essai.signal })).ok) await noterReseau(SITE, false); }
+  catch (_) { /* toujours muet, ou plus de réseau du tout */ }
+  clearTimeout(fin);
+}
+
+/* Jamais deux versions dans la même page :
+   - une page servie par la copie, ou identique à la copie, prend aussi ses scripts et ses styles dans la copie ;
+   - une page plus vieille que la copie sort du cache HTTP du navigateur (10 minutes) : la copie la remplace ;
+   - une page plus récente que la copie prend tout au serveur ; si un script n'arrive pas, elle se rouvre au complet
+     depuis la copie ;
+   - la copie installée reste entière : ce qu'on voit en ligne ne la remplace pas morceau par morceau (sauf sans
+     numéro de version, « tms-auto » : là, rien d'autre ne la rafraîchirait). */
+const pagesCopie = new Set(), pagesNeuves = new Map();
+/* -1 : a est plus vieille que b ; 0 : même version ; 1 : a est plus récente ; undefined : le serveur n'en dit rien. */
+function comparer(a, b) {
+  const lire = (r, h) => (r.headers.get(h) || "").replace(/^W\//, ""), dits = ["etag", "last-modified"].filter((h) => lire(a, h) && lire(b, h));
+  if (!dits.length) return undefined;
+  if (dits.every((h) => lire(a, h) === lire(b, h))) return 0;
+  return Date.parse(lire(a, "last-modified")) < Date.parse(lire(b, "last-modified")) ? -1 : 1;
+}
+
+/* Réseau d'abord ; la copie si le réseau échoue ou se tait ; sinon le secours. Sans rien de tout ça, on attend le réseau. */
+async function reseauPuisCache(e, chercher, secours) {
+  const page = e.request.mode === "navigate", id = (page ? e.resultingClientId : e.clientId) || "";
+  const enCache = () => chercher().catch(() => undefined);   /* stockage illisible : le réseau doit quand même répondre */
+  const copie = async () => {
+    const r = await enCache(), ouverte = pagesNeuves.get(id);
+    if (r && page && id) pagesCopie.add(id);
+    if (r && ouverte && e.request.destination === "script" && Date.now() - ouverte < 10000) {
+      e.waitUntil(noterReseau(SITE, true));   /* la page rouverte viendra de la copie, pas du réseau */
+      return new Response("location.reload()", { headers: { "Content-Type": "text/javascript; charset=utf-8" } });
+    }
+    return r;
+  };
+  const muet = await estMuet(SITE);
+  if (muet && page) e.waitUntil(essayerReseau());
+  if (muet || pagesCopie.has(id)) {
+    const r = await copie();
+    if (r) return r;
+  }
+  /* no-cache : le cache HTTP du navigateur tient encore les scripts de la version d'avant */
+  const debut = Date.now(), connue = enCache(), init = pagesNeuves.has(id) ? { cache: "no-cache" } : undefined;
+  const net = Promise.all([fetch(e.request, init), connue]).then(([r, c]) => {
+    const ecart = r.ok && c && page && id && VERSION !== "tms-auto" ? comparer(r, c) : undefined;
+    if (ecart === 1) pagesNeuves.set(id, Date.now());
+    else if (ecart !== undefined) { pagesCopie.add(id); if (ecart) return c; }
+    if (r.ok && (!c || VERSION === "tms-auto")) { /* ne pas écraser une copie saine du cache par une page d'erreur */
+      const double = r.clone();
+      e.waitUntil(caches.open(VERSION).then((x) => x.put(e.request, double)).catch(() => {}));
     }
     return r;
   });
   e.waitUntil(net.catch(() => {}));
-  try { return await avecDelai(net, DELAI_RESEAU); }
-  catch (_) { return (await enCache()) || net; }
+  try {
+    const r = await avecDelai(net, (await connue) ? DELAI_RESEAU : DELAI_SANS_COPIE);
+    if (r.status < 500) return r;
+  } catch (_) {
+    if (Date.now() - debut >= REPONSE_LENTE) e.waitUntil(noterReseau(SITE, true));
+  }
+  return (await copie()) || (secours && await secours()) || net;
 }
 /* La cotation vidéo ne marche qu'avec Internet : le dire, et offrir le retour au site (qui, lui, est sur l'appareil). */
 function pageReseauRequis() {
@@ -204,7 +287,7 @@ function pageReseauRequis() {
 }
 /* Page demandée hors ligne : « dossier/index.html » et « dossier » valent « dossier/ » (evaluation/ est préchargé ainsi) */
 async function pageEnCache(req) {
-  const u = new URL(req.url), racine = new URL("./", self.location.href).pathname;
+  const u = new URL(req.url);
   const essais = [u.pathname, u.pathname.replace(/index\.html$/, ""), u.pathname + "/"];
   for (const p of essais) {
     const r = await caches.match(p, { ignoreSearch: true });
@@ -212,7 +295,10 @@ async function pageEnCache(req) {
     /* adresse sans « / » final : les liens relatifs de la page seraient faux, on redirige */
     return p === u.pathname + "/" ? Response.redirect(p, 302) : r;
   }
-  /* page inconnue : on ouvre l'accueil à SA propre adresse, sinon ses styles et liens ne se chargent pas */
+}
+/* page inconnue : on ouvre l'accueil à SA propre adresse, sinon ses styles et liens ne se chargent pas */
+async function versAccueil() {
+  const racine = new URL("./", self.location.href).pathname;
   return (await caches.match(racine)) ? Response.redirect(racine, 302) : undefined;
 }
 
@@ -220,6 +306,7 @@ async function pageEnCache(req) {
    À l'installation, les fichiers de CORE sont pris « au mieux » : sur un réseau faible, il peut en manquer.
    L'app redemande donc cette liste à chaque ouverture (« app-download ») et affiche le résultat. */
 const APP_ALL = Array.from(new Set(PAGES.concat(CORE)));
+const DELAI_IMAGES = 180000, DELAI_POLICES = 10000;
 
 /* 404.html ne compte pas : GitHub peut la servir avec le statut 404, que cache.add refuse, et « Prête hors ligne »
    n'arriverait jamais. Sans réseau, une adresse inconnue ouvre l'accueil. */
@@ -264,7 +351,7 @@ self.addEventListener("message", (e) => {
         done++;
         reply({ type: "app-progress", done, total });
       }
-      if (!(await cache.match(FONT_CSS))) await precacheFonts(cache);
+      if (await policesManquantes(cache)) await avecDelai(precacheFonts(cache), DELAI_POLICES).catch(() => {});
       reply({ type: "app-done", failed, total, fetched: missing.length });
     })());
   }
@@ -275,10 +362,11 @@ self.addEventListener("install", (e) => {
     const cache = await caches.open(VERSION);
     /* pages : cache:"reload" pour contourner le cache HTTP et stocker des copies vraiment fraiches */
     await cache.addAll(PAGES.map((u) => new Request(u, { cache: "reload" })));
-    /* images : best-effort, cache HTTP autorise (revalidation 304 peu couteuse) -> pas de re-telechargement force a chaque version */
+    /* images : best-effort, cache HTTP autorise (revalidation 304 peu couteuse) -> pas de re-telechargement force a chaque version.
+       Attente bornée : le navigateur abandonne une installation de plus de 5 minutes, et la nouvelle version ne viendrait jamais. */
     const ASSETS = CORE.filter((u) => PAGES.indexOf(u) === -1);
-    await Promise.allSettled(ASSETS.map((u) => cache.add(u)));
-    await precacheFonts(cache);
+    await avecDelai(Promise.allSettled(ASSETS.map((u) => cache.add(u))), DELAI_IMAGES).catch(() => {});
+    await avecDelai(precacheFonts(cache), DELAI_POLICES).catch(() => {});
     /* NB : la grosse video (~26 Mo) n'est plus prechargee -> elle se charge a la lecture, ce qui allege fortement le 1er chargement / les MAJ */
     self.skipWaiting();
   })());
@@ -308,13 +396,13 @@ self.addEventListener("fetch", (e) => {
      cache du site, qu'on vient justement d'assainir. */
   if (url.origin === self.location.origin && url.pathname.includes("/cotation-video/")) {
     /* Sans réseau : un message clair, pas la page d'erreur du navigateur. */
-    if (req.mode === "navigate") e.respondWith(fetch(req).catch(() => pageReseauRequis()));
+    if (req.mode === "navigate") e.respondWith(avecDelai(fetch(req), 4 * DELAI_RESEAU).catch(() => pageReseauRequis()));
     return;
   }
 
   /* Pages : réseau d'abord (contenu frais), cache en secours */
   if (req.mode === "navigate") {
-    e.respondWith(reseauPuisCache(e, () => pageEnCache(req)));
+    e.respondWith(reseauPuisCache(e, () => pageEnCache(req), versAccueil));
     return;
   }
 
@@ -332,15 +420,24 @@ self.addEventListener("fetch", (e) => {
          qui diffèrent entre le préchargement et l'appel de la page */
       const cached = await caches.match(req, isFont ? { ignoreVary: true } : undefined);
       if (cached) return cached;
-      try {
-        const net = await fetch(req);
-        if (net && (net.ok || net.type === "opaque")) {
-          const cache = await caches.open(VERSION);
-          cache.put(req, net.clone());
+      const net = fetch(req).then((r) => {
+        if (r.ok || r.type === "opaque") {
+          const double = r.clone();
+          e.waitUntil(caches.open(VERSION).then((c) => c.put(req, double)).catch(() => {}));
         }
-        return net;
-      } catch (_) {
-        return Response.error(); /* cached est forcément absent ici (déjà testé plus haut) */
+        if (isFont) e.waitUntil(noterReseau(url.hostname, false));
+        return r;
+      });
+      e.waitUntil(net.catch(() => {}));
+      if (!isFont) return net.catch(() => Response.error()); /* cached est forcément absent ici (déjà testé plus haut) */
+      /* La feuille des polices retient l'affichage de toute la page : on ne l'attend pas longtemps, et pas deux
+         fois. Sans elle, la page s'affiche avec la police de l'appareil. */
+      if (await estMuet(SITE) || await estMuet(url.hostname)) return Response.error();
+      const debut = Date.now();
+      try { return await avecDelai(net, DELAI_RESEAU); }
+      catch (_) {
+        if (Date.now() - debut >= REPONSE_LENTE) e.waitUntil(noterReseau(url.hostname, true));
+        return Response.error();
       }
     })());
   }

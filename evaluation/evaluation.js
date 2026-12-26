@@ -334,13 +334,14 @@
   majZones(window.TMS_EVAL);
 })();
 
-/* v2.62 : mini-cadran « Niveau de risque » collé sous l'en-tête dès que le grand cadran sort de l'écran
-   (autoévaluation et plan) ; mis à jour en direct quand on coche ; toucher = remonter au grand cadran. */
+/* v2.62 : mini-cadran « Niveau de risque », dès que le grand cadran sort de l'écran (autoévaluation et plan) ;
+   mis à jour en direct quand on coche ; toucher = remonter au grand cadran. Il vit dans l'en-tête, à côté du titre
+   (à sa place au téléphone) : flottant sous l'en-tête, il cachait le texte des cases. */
 (function () {
   var grand = document.querySelector(".sim-resultat--haut");
   var zone = document.querySelector(".panneau-sim.sim-page");
-  var entete = document.querySelector(".ev-bar");
-  if (!grand || !zone || !("IntersectionObserver" in window)) return;
+  var titre = document.querySelector(".ev-bar .ev-nom");
+  if (!grand || !zone || !titre || !("IntersectionObserver" in window)) return;
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var b = document.createElement("button");
   b.type = "button"; b.className = "mini-risque"; b.hidden = true;
@@ -348,7 +349,7 @@
   b.innerHTML = '<svg viewBox="0 0 44 26" aria-hidden="true"><path d="M4 23 A18 18 0 0 1 40 23" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="5" stroke-linecap="round"/>' +
     '<path class="mr-arc" d="M4 23 A18 18 0 0 1 40 23" fill="none" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>' +
     '<span class="mr-score">0</span><span class="mr-txt"></span>';
-  document.body.appendChild(b);
+  titre.parentNode.insertBefore(b, titre.nextSibling);
   var arc = b.querySelector(".mr-arc"), sc = b.querySelector(".mr-score"), tx = b.querySelector(".mr-txt");
   var grandVisible = true, zoneVisible = false, aDesCoches = false;
   function maj(ev) {
@@ -365,14 +366,11 @@
     var mode = document.querySelector("[data-mode]");
     var enEval = !mode || mode.getAttribute("data-mode") === "eval";
     var montrer = enEval && zoneVisible && !grandVisible && aDesCoches;
-    if (montrer) b.style.top = Math.max(0, Math.round(entete ? entete.getBoundingClientRect().bottom : 0)) + 6 + "px";
     b.hidden = !montrer;
     document.body.classList.toggle("mini-risque-on", montrer);
   }
   new IntersectionObserver(function (es) { grandVisible = es[0].isIntersecting; afficher(); }, { threshold: 0 }).observe(grand);
   new IntersectionObserver(function (es) { zoneVisible = es[0].isIntersecting; afficher(); }, { threshold: 0 }).observe(zone);
-  window.addEventListener("resize", afficher);
-  window.addEventListener("scroll", function () { if (!b.hidden) afficher(); }, { passive: true });
   b.addEventListener("click", function () { grand.scrollIntoView({ behavior: "smooth", block: "center" }); });
   document.addEventListener("tms:evaluation", function (e) { maj(e.detail); });
   maj();

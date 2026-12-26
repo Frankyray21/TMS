@@ -617,7 +617,7 @@ const DETAILS = {
 
   /* ----- Sous-facteurs biomécaniques ----- */
   "efforts": {
-    image: { src: "images/info_micro_ab.jpg", alt: "Muscle fibres before and after effort: micro-injuries and inflammation appearing in red" },
+    image: { src: "images/info_micro_ab_en.jpg", alt: "Muscle fibres before and after effort: micro-injuries and inflammation appearing in red" },
     categorie: "Biomechanical sub-factor", titre: "Effort", icone: "🏋️", couleur: "#2e8fc0", famille: "biomecanique",
     description: "Straining to push, pull, lift or grip puts your muscles and tendons under heavy tension.",
     exemples: [
@@ -829,7 +829,7 @@ const DETAILS = {
   },
 
   "compression": {
-    image: { src: "images/sd_compression.jpg", alt: "Blockage and compression of blood flow: the vessel is squeezed by the contraction" },
+    image: { src: "images/sd_compression_en.jpg", alt: "Blockage and compression of blood flow: the vessel is squeezed by the contraction" },
     categorie: "Biomechanical sub-factor", titre: "Compression", icone: "⬇️", couleur: "#2e8fc0", famille: "biomecanique",
     description: "A part of your body pressed long against a hard surface crushes the tissues, cuts off circulation and irritates the nerves.",
     exemples: [
@@ -2255,12 +2255,12 @@ if (voileSim) {
   var ss=$("#sdSta"),sd=$("#sdDyn"),sdMod=$("#sdMod");
   var SD={
     sta:{mode:"Static",sub:"Sustained contraction",
-      img1:["images/sd_compression.jpg","Blockage and compression of blood flow: the vessel is squeezed by the contraction"],
-      img2:["images/sd_tubes_statique.jpg","Test tubes: the need for blood is high but blood flow is reduced"],
+      img1:["images/sd_compression_en.jpg","Blockage and compression of blood flow: the vessel is squeezed by the contraction"],
+      img2:["images/sd_tubes_statique_en.jpg","Test tubes: the need for blood is high but blood flow is reduced"],
       li:["The muscle stays contracted.","Blood flow is squeezed.","Fatigue sets in faster.","The risk of pain goes up."]},
     dyn:{mode:"Dynamic",sub:"Contraction / release",
-      img1:["images/sd_circulation.jpg","Blood flowing in and out: circulation alternates with the contraction"],
-      img2:["images/sd_tubes_dynamique.jpg","Test tubes: the need for blood and the blood flow stay balanced"],
+      img1:["images/sd_circulation_en.jpg","Blood flowing in and out: circulation alternates with the contraction"],
+      img2:["images/sd_tubes_dynamique_en.jpg","Test tubes: the need for blood and the blood flow stay balanced"],
       li:["The muscle alternates between contraction and release.","Blood circulates better.","Fatigue sets in more slowly.","The effort is easier to keep up."]}
   };
   function setSD(sta){

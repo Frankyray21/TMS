@@ -1245,6 +1245,8 @@
   }
   function attStatusDescription() {
     var receipt = attStatus(), s = receipt.status;
+    /* la copie n'a pas pu être faite, ou le service ne l'a pas gardée : la ligne est là sans elle, et la personne le sait */
+    if (s === 'sent' && receipt.imageConfirmed === false) return attText('Ta formation et ta signature ont été reçues, mais pas la copie en image. Garde la tienne : « Imprimer / enregistrer une copie ». Ce reçu reste sur cet appareil jusqu’au changement de travailleur.', 'Your training and signature were received, but not the picture copy. Keep your own: “Print / save a copy”. This receipt stays on this device until you switch worker.');
     if (s === 'sent') return attText('Ta formation et ta signature ont été reçues. Ce reçu reste sur cet appareil jusqu’au changement de travailleur.', 'Your training and signature were received. This receipt stays on this device until you switch worker.');
     if (s === 'queued') return navigator.onLine === false
       ? attText('Ton attestation est signée. Elle est gardée sur cet appareil. Elle partira toute seule quand il y aura du réseau et que ce site sera ouvert. Tu n’as rien à refaire.', 'Your certificate is signed. It is kept on this device. It will be sent on its own once there is a network and this site is open. You have nothing to redo.')

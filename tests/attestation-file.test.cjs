@@ -193,7 +193,7 @@ function page(langue) {
   const c = context.cours;
   c.load(); c.initAttestationEvents();
   c.state.completed = Array.from(c.MODULES, m => m.id); c.state.sigData = SIGNATURE; c.state.certVisible = true;
-  return { ...b, c, donnees, laFile, vu, actif, emettre: (t, detail) => (ecouteurs[t] || []).forEach(f => f({ detail })) };
+  return { ...b, c, window, donnees, laFile, vu, actif, emettre: (t, detail) => (ecouteurs[t] || []).forEach(f => f({ detail })) };
 }
 const unPeu = async () => { for (let i = 0; i < 40; i++) await Promise.resolve(); };
 
@@ -226,5 +226,18 @@ for (const langue of ['fr', 'en']) {
     assert.deepEqual(p.vu, ['écran center', 'clavier'], 'depuis « Envoyer maintenant », on voit la réponse');
     assert.match(p.c.certBlock(), /ligne-1/);
     assert.equal(p.srv.lignes.length, 1);
+  });
+}
+
+/* Vieux téléphone, dessin refusé : la ligne part sans la copie en image. La personne le sait et garde la sienne. */
+for (const [langue, sans, bouton] of [['fr', /mais pas la copie en image/, 'Imprimer / enregistrer une copie'], ['en', /but not the picture copy/, 'Print / save a copy']]) {
+  test(`${langue} : copie en image impossible : l’attestation part quand même, et le reçu dit que la copie manque`, async () => {
+    for (const [dessin, manque] of [[async () => { throw new Error('dessin refusé'); }, true], [async () => COPIE, false]]) {
+      const p = page(langue); p.etat.enLigne = true; p.window.modernScreenshot.domToPng = dessin;
+      p.c.saveCert(); for (let i = 0; i < 5; i++) await unPeu();
+      assert.equal(p.srv.lignes.length, 1); assert.equal(!p.srv.lignes[0].image, manque); assert.equal(p.c.attStatus().status, 'sent');
+      const html = p.c.certBlock();
+      assert.equal(sans.test(html), manque); assert.ok(html.split(bouton).length > (manque ? 2 : 1), 'le bouton cité existe');
+    }
   });
 }

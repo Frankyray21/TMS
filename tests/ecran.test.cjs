@@ -49,3 +49,22 @@ test('la carte du corps existe aussi en gros boutons au téléphone, dans les de
   const bouton = regles(lire('styles.css')).find(r => r.sel === '.cp-liste button');
   assert.ok(+bouton.corps.match(/min-height:\s*(\d+)px/)[1] >= 44);
 });
+
+test('autoévaluation : la pastille du niveau vit dans l\'en-tête, elle ne flotte jamais sur la liste', () => {
+  for (const r of regles(lire('evaluation/evaluation.css'))) {
+    if (/\.mini-risque(?![-\w])/.test(r.sel)) assert.doesNotMatch(r.corps, /position:\s*(fixed|absolute)/, r.sel);
+  }
+  const js = lire('evaluation/evaluation.js');
+  assert.match(js, /titre = document\.querySelector\("\.ev-bar \.ev-nom"\)/);
+  assert.match(js, /titre\.parentNode\.insertBefore\(b, titre\.nextSibling\)/);
+});
+
+test('autoévaluation au téléphone couché : une seule rangée reste collée en haut, le bouton du bas fait 44 px', () => {
+  const css = lire('evaluation/evaluation.css'), debut = css.indexOf('@media (max-height:500px) and (min-width:560px){');
+  assert.ok(debut > 0, 'pas de mise en page pour le téléphone couché');
+  const couche = regles(css.slice(debut + '@media (max-height:500px) and (min-width:560px){'.length));
+  const de = sel => couche.find(r => r.sel === sel).corps;
+  assert.match(de('.ev-bar'), /top:calc\(env\(safe-area-inset-top,0px\) - var\(--ev-rangee,0px\)\)/);
+  assert.match(lire('evaluation/parcours.js'), /setProperty\("--ev-rangee", nav\.offsetTop \+ "px"\)/);
+  assert.match(de('.ev-suite-b'), /min-height:44px/);
+});

@@ -64,3 +64,41 @@ test('plus aucune page servie ne montre une ancienne diapo en français', () => 
   const servis = fs.readdirSync(racine).filter(f => /\.(html|js|css)$/.test(f) && f !== 'formation-guidee-design.html');
   for (const nom of servis) for (const vieille of ANCIENNES) assert.ok(!lire(nom).includes('images/' + vieille), `${nom} : ${vieille}`);
 });
+
+/* Images où des mots français sont dessinés. Les pages anglaises prennent leur jumelle « _en ». */
+const MOTS_DESSINES = ['info_micro_ab.jpg', 'sd_compression.jpg', 'sd_tubes_statique.jpg', 'sd_tubes_dynamique.jpg', 'sd_circulation.jpg', 'zones_corps.webp'];
+const tailleJpeg = nom => { const b = fs.readFileSync(path.join(racine, nom)); for (let i = 2; i < b.length;) { if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + b.readUInt16BE(i + 2); } };
+
+test('en : aucune page ni aucun script ne sert une image à mots français ; la jumelle anglaise a le même format et marche sous terre', () => {
+  const anglais = ['', 'evaluation/'].flatMap(d => fs.readdirSync(path.join(racine, d)).filter(f => /\.en\.(html|js)$/.test(f)).map(f => d + f)), core = lire('sw.js');
+  assert.ok(anglais.length > 12);
+  for (const nom of anglais) for (const i of MOTS_DESSINES) assert.ok(!lire(nom).replace(/\/\*[\s\S]*?\*\//g, '').includes('images/' + i), `${nom} : ${i}`);
+  for (const i of MOTS_DESSINES) {
+    const en = i.replace('.', '_en.');
+    assert.ok(core.includes(`"images/${en}"`), en + ' absent de la liste hors ligne');
+    if (/jpg$/.test(i)) assert.deepEqual(tailleJpeg('images/' + en), tailleJpeg('images/' + i), en);
+  }
+});
+
+test('bilan de l\'app : la diapo des positions est en vrai texte, avec les équivalents de charge dans les deux langues', () => {
+  const bilan = lire('evaluation/bilan.js');
+  assert.ok(!bilan.includes('images/'), 'plus de diapo en image');
+  for (const l of ['fr', 'en']) assert.equal(D.html('contraignantes', l, 'h4').split('dp-note')[0].split('<h4').length, 2, 'la première note est celle de « Bras trop loin » : la charge se lit juste avant');
+  assert.match(bilan, /TMSDiapos\.html\("contraignantes", EN \? "en" : "fr", "h4"\)/);
+  const charges = [...bilan.matchAll(/charge: (\{.*\}),/g)].map(m => new Function('return ' + m[1])());
+  assert.equal(charges.length, 2);
+  for (const c of charges) assert.deepEqual([c.t, ...c.l.flat(), c.n].join(' ').match(/\d+/g), ['10', '8', '10', '16', '20', '24', '30']);
+  assert.doesNotMatch(JSON.stringify(charges[0]), /[éèêàç]| po\b/); assert.match(charges[1].l[0][0], / po de l'épaule$/);
+  for (const p of ['evaluation/index.html', 'evaluation/index.en.html']) assert.match(lire(p), /<script src="diapos\.js" defer><\/script>\n<script src="evaluation\/bilan\.js" defer>/, p);
+});
+
+test('bilan de l\'app : les trois étapes de la douleur n\'ont pas d\'échelle en semaines, et la troisième dit la même chose que la fiche « Agir tôt »', () => {
+  const bilan = lire('evaluation/bilan.js').replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(bilan, /semaine|week|bl-chrono-axe/i);
+  const etapes = [...bilan.matchAll(/etapes: (\[\[.*\]\]),/g)].map(m => JSON.parse(m[1]));
+  assert.deepEqual(etapes.map(e => e.length), [3, 3]);
+  for (const [app, e, stade] of [['app.en.js', etapes[0], 'Stage 3'], ['app.js', etapes[1], 'Stade 3']]) {
+    const fiche = lire(app).match(new RegExp('"' + stade + ' ?: (.*)\\."'))[1];
+    assert.ok(fiche.endsWith(', ' + e[2][1]), `${app} : « ${fiche} » et « ${e[2][1]} »`);
+  }
+});
