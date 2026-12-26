@@ -337,8 +337,9 @@ const COTE_DE_L_OS = { brasG: "G", brasD: "D", avantBrasG: "G", avantBrasD: "D",
    qui le fait monter. Le cou en donne l'exemple type — mesuré par rapport au
    tronc, il passe en « extension » chez quelqu'un qui a pourtant la tête
    baissée, simplement parce que son tronc est plus penché que sa tête. */
-/* Espace insécable devant « : » et « ? » : au téléphone, une ligne commençait par le signe seul. */
-const REGLE = (methode, cle, partie) => T(`regle.${methode}.${cle}.${partie}`).replace(/ (?=[:;?!])/g, "\u00a0");
+/* Espace insécable devant « : » et « ? » : au téléphone et sur le rapport, une ligne commençait par le signe seul. */
+const insecable = texte => texte.replace(/ (?=[:;?!])/g, "\u00a0");
+const REGLE = (methode, cle, partie) => insecable(T(`regle.${methode}.${cle}.${partie}`));
 
 /** Les majorations qui se sont appliquées, avec leur cause. */
 function majorations(cle, entrees, angles) {
@@ -776,8 +777,8 @@ function conclusionDe(s, niveaux) {
     Vide tant qu'il n'y a pas de résultat. Même contenu à l'écran et dans le rapport. */
 function prioriteHTML() {
   const a = etat.analyse, s = a?.synthese;
-  const liste = l => `<ol class="priorites">${l.map(([nom, texte]) => `<li><b>${nom}.</b> ${texte}</li>`).join("")}</ol>`;
-  const note = texte => `<p class="discret">${texte}</p>`;
+  const liste = l => `<ol class="priorites">${l.map(([nom, texte]) => `<li><b>${nom}.</b> ${insecable(texte)}</li>`).join("")}</ol>`;
+  const note = texte => `<p class="discret">${insecable(texte)}</p>`;
   if (METHODES[etat.methode].levage) {
     const r = resultatNiosh();
     if (!r) return "";
