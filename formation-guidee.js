@@ -48,7 +48,7 @@
         { id: 'disque', title: 'Bouger nourrit tes disques', extra: 'diapo', intro: "Les disques de la colonne se nourrissent par le mouvement : varier la pression y fait entrer l'eau, les nutriments et l'oxygène, alors qu'une pression statique prolongée les prive et les fragilise." },
         { id: 'source', title: 'D\'abord, réduire l\'effort', custom: 'cSource' },
         { id: 'controle', title: 'Moyens de contrôle', extra: 'diapo', intro: "Des gestes simples pour limiter la fatigue musculaire et récupérer au fil de la journée.",
-          cards: [ { num: 1, title: 'Micro-pauses', text: "15 à 30 secondes, 3 à 4 fois par heure, pour relâcher les muscles." }, { num: 2, title: 'Rotation des tâches', text: "Alterner les tâches pour varier les muscles sollicités." }, { num: 3, title: 'Étirements', text: "S'échauffer et s'étirer avant et pendant le travail." }, { num: 4, title: 'Alterner les postures', text: "Éviter de rester trop longtemps dans la même position." } ] }
+          cards: [ { num: 1, title: 'Micro-pauses', text: "30 à 60 secondes, toutes les 20 à 30 minutes, pour relâcher les muscles." }, { num: 2, title: 'Rotation des tâches', text: "Alterner les tâches pour varier les muscles sollicités." }, { num: 3, title: 'Étirements', text: "S'échauffer et s'étirer avant et pendant le travail." }, { num: 4, title: 'Alterner les postures', text: "Éviter de rester trop longtemps dans la même position." } ] }
       ],
       quiz: [
         { q: "L'échelle de Borg sert à…", options: ["Mesurer le poids exact d'une charge", "Compter le nombre de pauses dans ton quart", "Estimer l'intensité de l'effort que tu ressens"], answer: 2,
@@ -59,8 +59,8 @@
           explain: "Un muscle fatigué soutient et amortit moins bien : il protège moins ce qui l'entoure et la blessure devient plus probable.", ref: "INSPQ, Fatigue musculaire" },
         { q: "Quelles habitudes aident à limiter la fatigue sur un quart ?", multi: true, answers: [0, 1, 3], options: ["Prendre des micro-pauses régulières", "Varier les tâches et les postures", "Tout donner en début de quart pour finir plus tôt", "Bouger et t'hydrater entre les efforts", "Garder la même position le plus longtemps possible"],
           explain: "Micro-pauses, variation des tâches et des postures, hydratation et petits mouvements répartissent la charge et retardent la fatigue. Forcer à fond ou rester figé fait l'inverse.", ref: "CNESST, Organisation du travail" },
-        { q: "À quelle fréquence prendre des micro-pauses pour relâcher les muscles ?", options: ["Une seule grande pause au milieu du quart suffit", "Quelques secondes (15 à 30 s), 3 à 4 fois par heure", "Cinq minutes complètes, une fois par heure"], answer: 1,
-          explain: "Des micro-pauses de 15 à 30 secondes, 3 à 4 fois par heure, suffisent. Les muscles se relâchent et le sang circule, sans casser le rythme.", ref: "CNESST, Moyens de contrôle" },
+        { q: "À quelle fréquence prendre des micro-pauses pour relâcher les muscles ?", options: ["Une seule grande pause au milieu du quart suffit", "30 à 60 secondes, toutes les 20 à 30 minutes", "Cinq minutes complètes, une fois par heure"], answer: 1,
+          explain: "Une micro-pause de 30 à 60 secondes, toutes les 20 à 30 minutes, relâche les muscles. Le sang circule et tu gardes ton rythme.", ref: "CNESST, Moyens de contrôle" },
         { q: "Rester assis ou debout sans bouger longtemps…", options: ["C'est reposant pour les muscles puisque tu ne bouges pas", "C'est sans risque tant que tu ne portes pas de charge", "Ça fatigue aussi : rester figé est une charge statique"], answer: 2,
           explain: "Rester figé crispe les muscles et ralentit la circulation du sang. Changer de position toutes les 20 à 30 minutes réduit la tension.", ref: "INSPQ, Postures statiques" },
         { q: "Comment les disques de la colonne se nourrissent-ils principalement ?", options: ["En restant bien immobile pour ne pas les user", "Par le mouvement, qui y fait circuler l'eau", "Surtout en buvant beaucoup d'eau pendant le quart"], answer: 1,
@@ -104,8 +104,8 @@
           explain: "Le tabac réduit la circulation du sang. L'alcool coupe le sommeil profond. Le cannabis ralentit la vigilance et les réflexes. Bouger et boire de l'eau, au contraire, t'aident à récupérer.", ref: "INSPQ, Saines habitudes de vie" },
         { q: "Le tabac ralentit la guérison des tissus parce qu'il…", options: ["Réduit la circulation sanguine vers les tissus", "Augmente la souplesse des muscles et tendons", "Améliore le sommeil profond"], answer: 0,
           explain: "Le tabac réduit la circulation du sang. Les tissus reçoivent moins d'oxygène et de nutriments. Les blessures et les muscles guérissent plus lentement.", ref: "INSPQ, Tabac et santé" },
-        { q: "Tu travailles assis plusieurs heures d'affilée. Le mieux pour ton corps est de…", options: ["Rester immobile pour économiser ton énergie", "Bouger un peu chaque heure pour rester souple", "Attendre la fin du quart pour t'étirer"], answer: 1,
-          explain: "Rester assis longtemps raidit le corps. De courts mouvements chaque heure entretiennent la souplesse et la circulation. C'est bien mieux qu'un seul étirement en fin de quart.", ref: "INSPQ, Sédentarité" }
+        { q: "Tu travailles assis plusieurs heures d'affilée. Le mieux pour ton corps est de…", options: ["Rester immobile pour économiser ton énergie", "Bouger un peu toutes les 20 à 30 minutes", "Attendre la fin du quart pour t'étirer"], answer: 1,
+          explain: "Rester assis longtemps raidit le corps. Bouger un peu toutes les 20 à 30 minutes garde la souplesse et fait circuler le sang. C'est bien mieux qu'un seul étirement en fin de quart.", ref: "INSPQ, Sédentarité" }
       ] },
     { id: 'reflexes', num: '05', title: 'Bons réflexes au poste',
       notions: [
@@ -216,7 +216,7 @@
       { title: 'Bouger', icon: IC.stretch, rows: [
         { icon: IC.torso, bold: 'Renforce le ventre et le dos', text: "un dos et des abdos solides protègent ta colonne quand tu portes." },
         { icon: IC.stretch, bold: 'Garde ta souplesse', text: "des muscles souples bougent sans se blesser." },
-        { icon: IC.sitting, bold: 'Bouge un peu chaque heure', text: "rester assis longtemps raidit le corps." } ] },
+        { icon: IC.sitting, bold: 'Bouge toutes les 20 à 30 minutes', text: "rester assis longtemps raidit le corps." } ] },
       { title: 'Habitudes', icon: IC.noSmoke, rows: [
         { icon: IC.noSmoke, bold: 'Tabac', text: "il réduit la circulation du sang. Tes tissus guérissent plus lentement." },
         { icon: IC.wine, bold: 'Alcool', text: "il coupe le sommeil profond. Ton corps se répare moins, tu es plus fatigué." },
