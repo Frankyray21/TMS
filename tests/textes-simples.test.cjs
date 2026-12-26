@@ -134,13 +134,15 @@ test("vidéo en français : chaque page anglaise l'annonce au menu et près de l
   }
 });
 
+/* Les fichiers de la racine et de l'app « Autoévaluation » : elle a sa propre copie des fenêtres du site. */
+const pagesEtScripts = () => ["", "evaluation/"].flatMap(d => fs.readdirSync(path.join(__dirname, "..", d)).map(n => d + n));
+
 /* Agir tôt aide, sans garantie : le CCHST dit que l'atteinte peut devenir chronique et parfois irréversible.
    Le site promettait « pris tôt, tout se corrige facilement ». */
 const PROMESSES = /se règle vite|se soigne vite|(?:tout )?se corrige facilement|reste réversible|récupération rapide|retrouver sa capacité|évite que (?:le problème|ça|les microlésions)|sorted out fast|heals fast|easily fixed|still reversible|fast recovery|get your capacity back|keeps (?:the problem|it|the micro-injuries) from/i;
 test("agir tôt : le site dit « plus facilement », jamais « vite guéri »", () => {
-  const racine = path.join(__dirname, "..");
-  const fichiers = fs.readdirSync(racine).filter(n => /\.(html|js)$/.test(n) && !/\.min\.|-design\./.test(n));
-  assert.ok(fichiers.includes("partie-5.en.html") && fichiers.includes("app.js"));
+  const fichiers = pagesEtScripts().filter(n => /\.(html|js)$/.test(n) && !/\.min\.|-design\./.test(n));
+  assert.ok(["partie-5.en.html", "app.js", "evaluation/index.en.html", "evaluation/bilan.js"].every(f => fichiers.includes(f)));
   for (const f of fichiers) {
     const promesse = PROMESSES.exec(lire(f));
     assert.equal(promesse && promesse[0], null, f);
@@ -149,8 +151,8 @@ test("agir tôt : le site dit « plus facilement », jamais « vite guéri »", 
 
 /* Le disque L4-L5 n'est pas « tout en bas de la colonne » : L5-S1, le sacrum et le coccyx sont plus bas. */
 test("disque L4-L5 : dans le bas du dos, jamais tout en bas de la colonne", () => {
-  const pages = fs.readdirSync(path.join(__dirname, "..")).filter(f => f.endsWith(".html") && /assis_basdudos/.test(lire(f)));
-  assert.equal(pages.length, 20);
+  const pages = pagesEtScripts().filter(f => f.endsWith(".html") && /assis_basdudos/.test(lire(f)));
+  assert.equal(pages.length, 22);
   for (const f of pages) {
     assert.match(lire(f), /<figcaption>(?:La zone L4-L5, dans le bas du dos,|The L4-L5 area, in the lower back,)/, f);
     assert.doesNotMatch(lire(f), /tout en bas de la colonne|right at the bottom of the spine/, f);
