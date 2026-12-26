@@ -48,7 +48,7 @@
         { id: 'disque', title: 'Bouger nourrit tes disques', extra: 'diapo', intro: "Les disques de la colonne se nourrissent par le mouvement : varier la pression y fait entrer l'eau, les nutriments et l'oxygène, alors qu'une pression statique prolongée les prive et les fragilise." },
         { id: 'source', title: 'D\'abord, réduire l\'effort', custom: 'cSource' },
         { id: 'controle', title: 'Moyens de contrôle', extra: 'diapo', intro: "Des gestes simples pour limiter la fatigue musculaire et récupérer au fil de la journée.",
-          cards: [ { num: 1, title: 'Micro-pauses', text: "30 à 60 secondes, toutes les 20 à 30 minutes, pour relâcher les muscles." }, { num: 2, title: 'Rotation des tâches', text: "Alterner les tâches pour varier les muscles sollicités." }, { num: 3, title: 'Étirements', text: "S'échauffer et s'étirer avant et pendant le travail." }, { num: 4, title: 'Alterner les postures', text: "Éviter de rester trop longtemps dans la même position." } ] }
+          cards: [ { num: 1, title: 'Micro-pauses', text: "30 à 60 secondes, toutes les 20 à 30 minutes, pour relâcher les muscles." }, { num: 2, title: 'Rotation des tâches', text: "Alterner les tâches pour varier les muscles sollicités." }, { num: 3, title: 'Étirements', text: "S'échauffer et s'étirer un peu, en complément. Corriger la tâche et le poste reste la priorité." }, { num: 4, title: 'Alterner les postures', text: "Éviter de rester trop longtemps dans la même position." } ] }
       ],
       quiz: [
         { q: "L'échelle de Borg sert à…", options: ["Mesurer le poids exact d'une charge", "Compter le nombre de pauses dans ton quart", "Estimer l'intensité de l'effort que tu ressens"], answer: 2,
@@ -93,7 +93,7 @@
         { id: 'hydratation', title: 'Hydratation & alimentation', extra: 'leviers12', intro: "Bien boire et bien manger renforce les tissus et la résistance à l'effort.",
           points: [ { title: 'Bois régulièrement', text: "Des muscles hydratés fatiguent moins, surtout sous terre." }, { title: 'Mange équilibré', text: "Protéines et glucides aident la récupération." }, { title: "Limite l'excès", text: "Alcool et excès de sucre nuisent au sommeil et à la récup." } ] },
         { id: 'habitudes', title: 'Habitudes & activité', extra: 'leviers34', intro: "Quelques habitudes simples gardent le corps souple et solide.",
-          points: [ { title: 'Bouge hors travail', text: "Une activité physique régulière protège les articulations." }, { title: 'Échauffe-toi', text: "Quelques mouvements avant un effort intense préparent les muscles." }, { title: 'Écoute les signaux', text: "N'ignore pas les premières douleurs." } ] }
+          points: [ { title: 'Bouge hors travail', text: "Une activité physique régulière protège les articulations." }, { title: 'Échauffe-toi', text: "Quelques mouvements avant un effort intense préparent les muscles. C'est un complément." }, { title: 'Écoute les signaux', text: "N'ignore pas les premières douleurs." } ] }
       ],
       quiz: [
         { q: "Quand faut-il boire pour bien rester hydraté pendant le quart ?", options: ["Seulement quand tu commences à avoir soif", "Régulièrement, avant même d'avoir soif", "Uniquement aux pauses repas"], answer: 1,
@@ -215,7 +215,7 @@
     leviers34: { kicker: 'Habitudes 3 et 4', title: 'Bouger plus, saines habitudes', cards: [
       { title: 'Bouger', icon: IC.stretch, rows: [
         { icon: IC.torso, bold: 'Renforce le ventre et le dos', text: "un dos et des abdos solides protègent ta colonne quand tu portes." },
-        { icon: IC.stretch, bold: 'Garde ta souplesse', text: "des muscles souples bougent sans se blesser." },
+        { icon: IC.stretch, bold: 'Garde ta souplesse', text: "des muscles souples bougent plus facilement." },
         { icon: IC.sitting, bold: 'Bouge toutes les 20 à 30 minutes', text: "rester assis longtemps raidit le corps." } ] },
       { title: 'Habitudes', icon: IC.noSmoke, rows: [
         { icon: IC.noSmoke, bold: 'Tabac', text: "il réduit la circulation du sang. Tes tissus guérissent plus lentement." },
@@ -840,7 +840,7 @@
      réutilisent la modale des zones (#zoneFiche) pour être cliquables ici aussi. */
   var TYPE_FICHES = {
     lombalgie: { title: 'Lombalgie', img: 'images/tms_lombalgie.jpeg', desc: "Atteinte du bas du dos touchant les vertèbres lombaires, les disques et les muscles. C'est le trouble musculosquelettique le plus répandu en milieu de travail.", risk: ['Manutention de charges lourdes', 'Flexions et torsions répétées du tronc', 'Postures penchées ou assises prolongées', 'Vibrations transmises au corps entier'], prev: ['Plier les genoux, dos en position naturelle', 'Garder la charge près du corps', 'Ne pas tourner le tronc en soulevant', "Utiliser une aide mécanique ou demander de l'aide"] },
-    tendinite: { title: 'Tendinite', img: 'images/tms_tendinite.jpeg', desc: "Inflammation d'un tendon, le plus souvent à l'épaule, au coude ou au poignet. Apparaît quand le tendon est trop sollicité sans récupération suffisante.", risk: ['Mouvements répétitifs', 'Efforts intenses ou prolongés', 'Prises et serrages fréquents', 'Vibrations des outils'], prev: ['Alterner les tâches et les gestes', 'Prendre des micro-pauses', "S'échauffer avant l'effort", "Adapter l'outil et la hauteur de travail"] },
+    tendinite: { title: 'Tendinite', img: 'images/tms_tendinite.jpeg', desc: "Inflammation d'un tendon, le plus souvent à l'épaule, au coude ou au poignet. Apparaît quand le tendon est trop sollicité sans récupération suffisante.", risk: ['Mouvements répétitifs', 'Efforts intenses ou prolongés', 'Prises et serrages fréquents', 'Vibrations des outils'], prev: ["Adapter l'outil et la hauteur de travail", 'Alterner les tâches et les gestes', 'Prendre des micro-pauses', "S'échauffer avant l'effort"] },
     bursite: { title: 'Bursite', img: 'images/tms_bursite.jpeg', desc: "Inflammation des bourses séreuses, ces petits coussinets qui amortissent les articulations. Fréquente aux genoux et aux épaules.", risk: ['Position à genoux prolongée', 'Appuis et frottements répétés', 'Chocs ou pressions directes', 'Travail bras levés'], prev: ['Porter des genouillères', 'Varier les postures régulièrement', 'Éviter les appuis prolongés', 'Aménager un support sous les genoux'] },
     carpien: { title: 'Canal carpien', img: 'images/tms_carpien.jpeg', desc: "Compression du nerf médian dans le poignet. Provoque engourdissements, fourmillements et perte de force dans la main.", risk: ['Mouvements répétitifs du poignet', 'Serrer fort avec la main', 'Poignet plié longtemps', 'Vibrations des outils'], prev: ['Garder le poignet droit', 'Utiliser des outils ergonomiques', 'Réduire la force de serrage', 'Faire des pauses et des étirements'] }
   };

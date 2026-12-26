@@ -214,3 +214,26 @@ test("gants antivibrations : partout où ils sont nommés, la page dit qu'ils ne
   }
   assert.ok(vus >= 6, vus);
 });
+
+/* Choix 14 : « des muscles souples bougent sans se blesser », « 5 minutes d'échauffement valent mieux que des semaines
+   d'arrêt » : une fausse assurance. L'échauffement aide, en complément ; la tâche et le poste passent en premier. */
+test("échauffement et étirements : un complément, jamais la promesse de ne pas se blesser", () => {
+  const promesse = /sans se blesser|sans te blesser|muscle froid se blesse|valent mieux que des semaines|soulagent le bas du dos|without getting (?:hurt|injured)|cold muscle gets hurt|beats weeks off|ease your lower back|S\\?'échauffer et s\\?'étirer avant et pendant|Warm up and stretch before and during/i;
+  for (const f of PUBLIES) assert.doesNotMatch(lire(f), promesse, f);
+  const priorite = /complément[^"]{0,20}(?:corriger|Corriger|<b>Corriger) la tâche et le poste reste la priorité|extra[^"]{0,20}(?:fixing|Fixing|<b>Fixing) the task and the workstation comes first/;
+  for (const f of ["echauffement.js", "diapos.js", "partie-2.html", "partie-2.en.html", "formation-2.html", "formation-2.en.html", "formation-guidee.js", "formation-guidee.en.js",
+    "partie-5.html", "partie-5.en.html", "formation-5.html", "formation-5.en.html"]) assert.match(lire(f), priorite, f);
+  for (const f of FR) { assert.match(reflexe(f, "Étirements courts"), priorite, f); assert.match(reflexe(f, "Échauffe-toi avant le quart"), /C'est un complément : ça n'empêche pas toutes les blessures\./, f); }
+  for (const f of EN) { assert.match(reflexe(f, "Short stretches"), priorite, f); assert.match(reflexe(f, "Warm up before your shift"), /It's an extra: it doesn't prevent every injury\./, f); }
+});
+
+test("listes de prévention : l'échauffement et les étirements viennent après l'outil et le poste", () => {
+  for (const f of ["app.js", "app.en.js", "formation-guidee.js", "formation-guidee.en.js"]) {
+    const listes = [...lire(f).matchAll(/prev: ?\[([^\]]+)\]/g)].map(m => new Function("return [" + m[1] + "]")());
+    assert.ok(listes.length >= 3, f);
+    for (const l of listes) {
+      const outil = l.findIndex(t => /outil|tool/i.test(t)), chaud = l.findIndex(t => /échauff|étirement|warm up|stretch/i.test(t));
+      if (outil >= 0 && chaud >= 0) assert.ok(outil < chaud, f + " : " + l.join(" / "));
+    }
+  }
+});

@@ -48,7 +48,7 @@
         { id: 'disque', title: 'Moving feeds your discs', extra: 'diapo', intro: "The discs in your spine are fed through movement: varying the pressure draws in water, nutrients and oxygen, whereas prolonged static pressure starves them and weakens them." },
         { id: 'source', title: 'First, reduce the effort', custom: 'cSource' },
         { id: 'controle', title: 'Control measures', extra: 'diapo', intro: "Simple actions to limit muscle fatigue and recover as the day goes on.",
-          cards: [ { num: 1, title: 'Micro-breaks', text: "30 to 60 seconds, every 20 to 30 minutes, to relax the muscles." }, { num: 2, title: 'Task rotation', text: "Alternate tasks to vary the muscles being used." }, { num: 3, title: 'Stretching', text: "Warm up and stretch before and during work." }, { num: 4, title: 'Alternate postures', text: "Avoid staying too long in the same position." } ] }
+          cards: [ { num: 1, title: 'Micro-breaks', text: "30 to 60 seconds, every 20 to 30 minutes, to relax the muscles." }, { num: 2, title: 'Task rotation', text: "Alternate tasks to vary the muscles being used." }, { num: 3, title: 'Stretching', text: "Warm up and stretch a little, as an extra. Fixing the task and the workstation comes first." }, { num: 4, title: 'Alternate postures', text: "Avoid staying too long in the same position." } ] }
       ],
       quiz: [
         { q: "The Borg scale is used to…", options: ["Measure the exact weight of a load", "Count the number of breaks in your shift", "Estimate the intensity of the effort you feel"], answer: 2,
@@ -93,7 +93,7 @@
         { id: 'hydratation', title: 'Hydration & nutrition', extra: 'leviers12', intro: "Drinking and eating well strengthens the tissues and your resistance to effort.",
           points: [ { title: 'Drink regularly', text: "Hydrated muscles tire less, especially underground." }, { title: 'Eat balanced meals', text: "Protein and carbohydrates help recovery." }, { title: "Limit excess", text: "Alcohol and too much sugar harm sleep and recovery." } ] },
         { id: 'habitudes', title: 'Habits & activity', extra: 'leviers34', intro: "A few simple habits keep the body supple and strong.",
-          points: [ { title: 'Move outside work', text: "Regular physical activity protects the joints." }, { title: 'Warm up', text: "A few movements before an intense effort prepare the muscles." }, { title: 'Listen to the signals', text: "Don't ignore the first aches." } ] }
+          points: [ { title: 'Move outside work', text: "Regular physical activity protects the joints." }, { title: 'Warm up', text: "A few movements before an intense effort prepare the muscles. It is an extra." }, { title: 'Listen to the signals', text: "Don't ignore the first aches." } ] }
       ],
       quiz: [
         { q: "When should you drink to stay well hydrated during the shift?", options: ["Only when you're starting to feel thirsty", "Regularly, before you even feel thirsty", "Only at meal breaks"], answer: 1,
@@ -216,7 +216,7 @@
     leviers34: { kicker: 'Habits 3 and 4', title: 'Move more, healthy habits', cards: [
       { title: 'Move', icon: IC.stretch, rows: [
         { icon: IC.torso, bold: 'Strengthen your core and back', text: "a strong back and abs protect your spine when you carry." },
-        { icon: IC.stretch, bold: 'Stay flexible', text: "supple muscles move without getting injured." },
+        { icon: IC.stretch, bold: 'Stay flexible', text: "supple muscles move more easily." },
         { icon: IC.sitting, bold: 'Move every 20 to 30 minutes', text: "sitting for a long time stiffens the body." } ] },
       { title: 'Habits', icon: IC.noSmoke, rows: [
         { icon: IC.noSmoke, bold: 'Smoking', text: "it reduces blood flow. Your tissues heal more slowly." },
@@ -840,7 +840,7 @@
   /* MSD TYPE cards — same details as the knowledge base, reuse the zone modal (#zoneFiche) so they are clickable here too. */
   var TYPE_FICHES = {
     lombalgie: { title: 'Low-back pain', img: 'images/tms_lombalgie.jpeg', desc: "A lower-back problem affecting the lumbar vertebrae, the discs and the muscles. It's the most common musculoskeletal disorder in the workplace.", risk: ['Handling heavy loads', 'Repeated bending and twisting of the trunk', 'Prolonged leaning or sitting postures', 'Whole-body vibration'], prev: ['Bend your knees, back in its natural position', 'Keep the load close to your body', "Don't twist your trunk while lifting", 'Use a mechanical aid or ask for help'] },
-    tendinite: { title: 'Tendinitis', img: 'images/tms_tendinite.jpeg', desc: "Inflammation of a tendon, most often in the shoulder, elbow or wrist. It shows up when the tendon is overworked without enough recovery.", risk: ['Repetitive movements', 'Intense or prolonged effort', 'Frequent gripping and clamping', 'Tool vibration'], prev: ['Alternate your tasks and movements', 'Take micro-breaks', 'Warm up before effort', 'Adjust the tool and the working height'] },
+    tendinite: { title: 'Tendinitis', img: 'images/tms_tendinite.jpeg', desc: "Inflammation of a tendon, most often in the shoulder, elbow or wrist. It shows up when the tendon is overworked without enough recovery.", risk: ['Repetitive movements', 'Intense or prolonged effort', 'Frequent gripping and clamping', 'Tool vibration'], prev: ['Adjust the tool and the working height', 'Alternate your tasks and movements', 'Take micro-breaks', 'Warm up before effort'] },
     bursite: { title: 'Bursitis', img: 'images/tms_bursite.jpeg', desc: "Inflammation of the bursae, the small cushions that absorb shock in the joints. Common in the knees and shoulders.", risk: ['Prolonged kneeling', 'Repeated pressure and rubbing', 'Direct impacts or pressure', 'Working with arms raised'], prev: ['Wear knee pads', 'Vary your postures regularly', 'Avoid prolonged pressure', 'Set up a support under your knees'] },
     carpien: { title: 'Carpal tunnel', img: 'images/tms_carpien.jpeg', desc: "Compression of the median nerve in the wrist. Causes numbness, tingling and loss of strength in the hand.", risk: ['Repetitive wrist movements', 'Gripping hard with your hand', 'Wrist bent for a long time', 'Tool vibration'], prev: ['Keep your wrist straight', 'Use ergonomic tools', 'Reduce your gripping force', 'Take breaks and stretches'] }
   };

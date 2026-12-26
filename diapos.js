@@ -60,7 +60,7 @@
       },
       controle: {
         dit: 'Des gestes simples pour limiter la fatigue musculaire et récupérer au fil de la journée.',
-        c: [['Micro-pauses', '<b>30 à 60 secondes, toutes les 20 à 30 minutes,</b> pour relâcher les muscles.'], ['Rotation des tâches', 'Alterner les tâches pour varier les muscles sollicités.'], ['Étirements', 'S\'échauffer et s\'étirer avant et pendant le travail.'], ['Alterner les postures', 'Éviter de rester trop longtemps dans la même position.']],
+        c: [['Micro-pauses', '<b>30 à 60 secondes, toutes les 20 à 30 minutes,</b> pour relâcher les muscles.'], ['Rotation des tâches', 'Alterner les tâches pour varier les muscles sollicités.'], ['Étirements', 'S\'échauffer et s\'étirer un peu, en complément. <b>Corriger la tâche et le poste reste la priorité.</b>'], ['Alterner les postures', 'Éviter de rester trop longtemps dans la même position.']],
         cle: 'Ces gestes simples aident à réduire la fatigue musculaire.'
       },
       contraignantes: {
@@ -123,7 +123,7 @@
       },
       controle: {
         dit: 'Simple actions to limit muscle fatigue and recover as the day goes on.',
-        c: [['Micro-breaks', '<b>30 to 60 seconds, every 20 to 30 minutes,</b> to relax the muscles.'], ['Task rotation', 'Alternate tasks to vary the muscles being used.'], ['Stretching', 'Warm up and stretch before and during work.'], ['Alternate postures', 'Avoid staying too long in the same position.']],
+        c: [['Micro-breaks', '<b>30 to 60 seconds, every 20 to 30 minutes,</b> to relax the muscles.'], ['Task rotation', 'Alternate tasks to vary the muscles being used.'], ['Stretching', 'Warm up and stretch a little, as an extra. <b>Fixing the task and the workstation comes first.</b>'], ['Alternate postures', 'Avoid staying too long in the same position.']],
         cle: 'These simple actions help reduce muscle fatigue.'
       },
       contraignantes: {
