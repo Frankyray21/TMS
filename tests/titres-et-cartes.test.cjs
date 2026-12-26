@@ -86,3 +86,22 @@ test("app : le titre d'un volet et le gros lien rouge restent serrés sur deux l
     assert.ok(Number(/line-height:([\d.]+)/.exec(regle)[1]) <= 1.2, sel);
   }
 });
+
+/* evaluation/bilan.js sort « Quoi faire maintenant », « Combinaisons » et « Pour aller plus loin » du bilan (.sim-bilan)
+   et les pose sous le plan (.bl-suite). Écrites pour .sim-bilan seul, leurs règles ne s'appliquaient plus : les puces
+   tombaient sur le cadre. */
+test("app : les blocs du bilan déplacés sous le plan gardent leur mise en forme", () => {
+  const css = lire("styles.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  let vues = 0;
+  for (const [, sel] of css.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+    const liste = sel.split(",").map(x => x.trim());
+    for (const x of liste) {
+      if (!/^\.sim-bilan \.(?:sb-(?!titre|intro|groupe)|puces)/.test(x)) continue;   /* titre et phrase du haut : restés dans le bilan */
+      vues++;
+      assert.ok(liste.includes(x.replace(".sim-bilan ", ".bl-suite ")), x);
+    }
+  }
+  assert.ok(vues >= 20, String(vues));
+  for (const f of ["evaluation/index.html", "evaluation/index.en.html"]) assert.match(lire(f), /class="bl-suite" id="bilan-suite"/, f);
+  assert.match(lire("evaluation/evaluation.css"), /\.bl-suite \.bl-chrono-t\{/);
+});

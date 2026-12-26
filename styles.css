@@ -1827,10 +1827,11 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
   }
   .sim-bilan .sb-titre::after { content: ""; display: block; width: 46px; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--g-red, linear-gradient(135deg,#e23a3c,#a81a1c)); }
   .sim-bilan .sb-intro { color: #a8a8a8; font-size: .88rem; line-height: 1.5; margin: 10px 0 0; max-width: 62ch; }
+  /* .bl-suite : dans l'app, evaluation/bilan.js déplace ces blocs hors du bilan, sous le plan d'action. Même aspect aux deux endroits. */
   .sb-bloc { background: var(--carte); border: 1px solid var(--bordure); border-radius: 14px; padding: 18px 20px; margin-top: 14px; }
-  .sim-bilan .sb-bloc h4 { font-size: .86rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #ccc; margin: 0 0 10px; }
-  .sim-bilan .sb-texte { color: #cfcfcf; font-size: .9rem; line-height: 1.5; margin: 0; }
-  .sim-bilan .puces { margin: 12px 0 0; }
+  .sim-bilan .sb-bloc h4, .bl-suite .sb-bloc h4 { font-size: .86rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #ccc; margin: 0 0 10px; }
+  .sim-bilan .sb-texte, .bl-suite .sb-texte { color: #cfcfcf; font-size: .9rem; line-height: 1.5; margin: 0; }
+  .sim-bilan .puces, .bl-suite .puces { margin: 12px 0 0; }
 
   /* Quoi faire selon le niveau : la couleur du niveau teinte le cadre et la pastille */
   .sb-action { --niv: #6fc24a; border-color: color-mix(in srgb, var(--niv) 45%, var(--bordure)); }
@@ -1838,24 +1839,24 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
   .sb-action.niv-eleve { --niv: #f08a2e; }
   .sb-action.niv-tres-eleve { --niv: #e8404a; }
   .sb-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 10px; }
-  .sim-bilan .sb-tete h4 { margin: 0; }
+  .sim-bilan .sb-tete h4, .bl-suite .sb-tete h4 { margin: 0; }
   .sb-niveau { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 800; color: var(--niv); color: color-mix(in srgb, var(--niv) 70%, #fff); background: color-mix(in srgb, var(--niv) 12%, transparent); border: 1px solid color-mix(in srgb, var(--niv) 45%, transparent); border-radius: 999px; padding: 4px 12px; }
   .sb-niveau i { width: 9px; height: 9px; border-radius: 50%; background: var(--niv); box-shadow: 0 0 0 3px color-mix(in srgb, var(--niv) 25%, transparent); }
-  .sim-bilan .sb-fort { color: #fff; font-size: 1.12rem; font-weight: 800; line-height: 1.35; margin: 0 0 6px; }
+  .sim-bilan .sb-fort, .bl-suite .sb-fort { color: #fff; font-size: 1.12rem; font-weight: 800; line-height: 1.35; margin: 0 0 6px; }
   .sb-contacts { margin-top: 12px; }
-  .sim-bilan .sb-contacts p { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #bbb; margin: 0 0 6px; }
-  .sim-bilan .sb-contacts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  .sim-bilan .sb-contacts li { position: relative; padding-left: 16px; color: #eee; font-size: .9rem; line-height: 1.45; margin: 0; }
-  .sim-bilan .sb-contacts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand, #d22325); box-shadow: 0 0 0 3px rgba(210,35,37,.2); }
+  .sim-bilan .sb-contacts p, .bl-suite .sb-contacts p { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #bbb; margin: 0 0 6px; }
+  .sim-bilan .sb-contacts ul, .bl-suite .sb-contacts ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .sim-bilan .sb-contacts li, .bl-suite .sb-contacts li { position: relative; padding-left: 16px; color: #eee; font-size: .9rem; line-height: 1.45; margin: 0; }
+  .sim-bilan .sb-contacts li::before, .bl-suite .sb-contacts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--brand, #d22325); box-shadow: 0 0 0 3px rgba(210,35,37,.2); }
   .sb-douleur { margin-top: 16px; background: rgba(232,64,74,.07); border: 1px solid rgba(232,64,74,.38); border-radius: 12px; padding: 14px 16px; }
-  .sim-bilan .sb-douleur h5 { font-size: .84rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #ff9ea4; margin: 0 0 8px; }
-  .sim-bilan .sb-douleur > p { color: #ddd; font-size: .9rem; line-height: 1.5; margin: 0; }
-  .sim-bilan .sb-stades, .sim-bilan .sb-liste { list-style: none; margin: 10px 0 0; padding: 0; }
-  .sim-bilan .sb-stades li, .sim-bilan .sb-liste li { color: #ddd; font-size: .9rem; line-height: 1.5; margin: 0 0 5px; }
-  .sim-bilan .sb-stades strong { color: #fff; }
-  .sim-bilan .sb-liste li { position: relative; padding-left: 24px; }
-  .sim-bilan .sb-liste li::before { content: "⚠"; position: absolute; left: 0; color: #ffb3b8; }
-  .sim-bilan .sb-liste strong { color: #ffb3b8; }
+  .sim-bilan .sb-douleur h5, .bl-suite .sb-douleur h5 { font-size: .84rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #ff9ea4; margin: 0 0 8px; }
+  .sim-bilan .sb-douleur > p, .bl-suite .sb-douleur > p { color: #ddd; font-size: .9rem; line-height: 1.5; margin: 0; }
+  .sim-bilan .sb-stades, .sim-bilan .sb-liste, .bl-suite .sb-stades, .bl-suite .sb-liste { list-style: none; margin: 10px 0 0; padding: 0; }
+  .sim-bilan .sb-stades li, .sim-bilan .sb-liste li, .bl-suite .sb-stades li, .bl-suite .sb-liste li { color: #ddd; font-size: .9rem; line-height: 1.5; margin: 0 0 5px; }
+  .sim-bilan .sb-stades strong, .bl-suite .sb-stades strong { color: #fff; }
+  .sim-bilan .sb-liste li, .bl-suite .sb-liste li { position: relative; padding-left: 24px; }
+  .sim-bilan .sb-liste li::before, .bl-suite .sb-liste li::before { content: "⚠"; position: absolute; left: 0; color: #ffb3b8; }
+  .sim-bilan .sb-liste strong, .bl-suite .sb-liste strong { color: #ffb3b8; }
 
   /* Conseils enrichis : un conseil par facteur coché, dépliable (pourquoi, pistes, fiches) */
   .sim-bilan .sb-groupe { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin: 16px 0 8px; }
@@ -1883,8 +1884,8 @@ span.ghost{position:absolute;top:1.2rem;right:2rem;font-family:var(--font-displa
 
   /* Pour aller plus loin : une rangée pleine largeur par ressource, dans le vocabulaire des conseils
      et des cases (rangées empilées). Le texte garde toute la largeur ; la flèche dit « ça ouvre ». */
-  .sim-bilan .sb-suites-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .sim-bilan .sb-suites-liste li { margin: 0; }
+  .sim-bilan .sb-suites-liste, .bl-suite .sb-suites-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sim-bilan .sb-suites-liste li, .bl-suite .sb-suites-liste li { margin: 0; }
   .sb-suite { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 62px; text-align: left; font: inherit; text-decoration: none; color: #eee; background: #1c1c20; border: 1px solid #303036; border-radius: 12px; padding: 11px 14px; cursor: pointer; transition: border-color .15s, background .15s; }
   .sb-suite:hover { border-color: #55555e; background: #212126; }
   .sb-suite:active { background: #19191c; }
